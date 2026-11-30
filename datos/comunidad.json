@@ -9868,7 +9868,13 @@
         "lectores": 0.0027,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la ambiciosa narrativa de la obra, que aborda temas profundos como la influencia del arte y la humanidad. Se menciona que la historia abarca múltiples periodos históricos con una caracterización impresionante. Los lectores consideran que es una obra que invita a la reflexión sobre el impacto cultural.",
+        "resenas": 7,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-11-30"
+      },
       "capitulos": {
         "ultimo": 165,
         "tomos": 20
@@ -12154,7 +12160,13 @@
         "lectores": 0.0014,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan el arte magnífico y el humor hilarante que presenta la obra, señalando que la comedia se construye sobre las personalidades de los personajes. Algunos mencionan que la trama se vuelve exagerada o que el final resulta decepcionante. Se aprecia la forma en que se desarrollan los personajes a lo largo de la historia.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-11-30"
+      },
       "capitulos": {
         "ultimo": 277,
         "tomos": 28
@@ -13474,7 +13486,13 @@
         "lectores": 0.0013,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que la obra aborda temas sensibles como la salud mental, presentando un desarrollo de personajes creíble. Varios mencionan que la narración maneja bien el ritmo, aunque uno señala inconsistencias en la trama. En general, se percibe como un drama romántico con momentos emotivos.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-11-30"
+      },
       "capitulos": {
         "ultimo": 26,
         "tomos": 7
@@ -23088,7 +23106,13 @@
         "lectores": 0.0009,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que es una obra conmovedora centrada en el desarrollo personal y la adolescencia, más que en un romance tradicional. Se elogia la construcción de personajes y el diálogo, además de la calidad artística del manga. Los lectores consideran que la historia es muy bien lograda desde el principio hasta el final.",
+        "resenas": 7,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-11-30"
+      },
       "capitulos": {
         "ultimo": 54,
         "tomos": 8
@@ -33089,7 +33113,13 @@
         "lectores": 0.0019,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan el humor increíble y la originalidad de la premisa, considerándola un logro en el género de harén. Algunos opinan que la serie es muy entretenida gracias a su elenco de personajes. Sin embargo, otros lectores señalan que la trama presenta tonos oscuros y preocupantes.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-11-30"
+      },
       "capitulos": {
         "ultimo": 261,
         "tomos": 27
@@ -37725,7 +37755,13 @@
         "lectores": 0.0034,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la increíble calidad de las escenas de acción, describiéndolas como una película de acción en formato cómic. Además, aprecian mucho el arte, mencionando los fondos, los personajes y el ritmo rápido de las peleas. Los lectores también comentan que el elenco es muy entretenido.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-11-30"
+      },
       "capitulos": {
         "ultimo": 284,
         "tomos": 31
