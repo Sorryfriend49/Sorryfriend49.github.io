@@ -1,6 +1,11 @@
 {
   "_ayuda": "Obras que entraron solas al catálogo (scripts/nuevas.mjs). Si quitas una de catalogo.json, no vuelve a entrar.",
   "obras": {
+    "30004": {
+      "fecha": "2026-12-01",
+      "origen": "popular",
+      "titulo": "Yokohama Kaidashi Kikou"
+    },
     "30149": {
       "fecha": "2026-11-23",
       "origen": "popular",
@@ -21,6 +26,11 @@
       "origen": "popular",
       "titulo": "Claymore"
     },
+    "30743": {
+      "fecha": "2026-12-01",
+      "origen": "popular",
+      "titulo": "21st Century Boys"
+    },
     "30912": {
       "fecha": "2026-11-27",
       "origen": "popular",
@@ -30,6 +40,21 @@
       "fecha": "2026-11-25",
       "origen": "popular",
       "titulo": "JoJo's Bizarre Adventure Part 1: Phantom Blood"
+    },
+    "31630": {
+      "fecha": "2026-12-01",
+      "origen": "popular",
+      "titulo": "JoJo's Bizarre Adventure Part 2: Battle Tendency"
+    },
+    "32921": {
+      "fecha": "2026-12-01",
+      "origen": "popular",
+      "titulo": "Maid-sama!"
+    },
+    "33006": {
+      "fecha": "2026-12-01",
+      "origen": "popular",
+      "titulo": "JoJo's Bizarre Adventure Part 4: Diamond is Unbreakable"
     },
     "33008": {
       "fecha": "2026-11-30",
@@ -45,6 +70,11 @@
       "fecha": "2026-11-24",
       "origen": "popular",
       "titulo": "Pandora Hearts"
+    },
+    "33378": {
+      "fecha": "2026-12-01",
+      "origen": "popular",
+      "titulo": "Kimi ni Todoke: From Me to You"
     },
     "33731": {
       "fecha": "2026-11-24",
@@ -191,6 +221,11 @@
       "origen": "popular",
       "titulo": "Tomo-chan is a Girl!"
     },
+    "86568": {
+      "fecha": "2026-12-01",
+      "origen": "popular",
+      "titulo": "The Case Study of Vanitas"
+    },
     "86717": {
       "fecha": "2026-11-23",
       "origen": "popular",
@@ -206,10 +241,20 @@
       "origen": "popular",
       "titulo": "Boruto: Naruto Next Generations"
     },
+    "87208": {
+      "fecha": "2026-12-01",
+      "origen": "popular",
+      "titulo": "Our Dreams at Dusk: Shimanami Tasogare"
+    },
     "87347": {
       "fecha": "2026-11-30",
       "origen": "popular",
       "titulo": "Given"
+    },
+    "87459": {
+      "fecha": "2026-12-01",
+      "origen": "popular",
+      "titulo": "My Lesbian Experience With Loneliness"
     },
     "97553": {
       "fecha": "2026-11-23",
@@ -255,6 +300,11 @@
       "fecha": "2026-11-27",
       "origen": "popular",
       "titulo": "Fly Me to the Moon"
+    },
+    "105011": {
+      "fecha": "2026-12-01",
+      "origen": "popular",
+      "titulo": "More Than a Married Couple, but Not Lovers."
     },
     "105097": {
       "fecha": "2026-11-23",
@@ -306,10 +356,20 @@
       "origen": "tendencia",
       "titulo": "The Max Level Hero Strikes Back!"
     },
+    "126559": {
+      "fecha": "2026-12-01",
+      "origen": "tendencia",
+      "titulo": "Fool Night"
+    },
     "126693": {
       "fecha": "2026-11-25",
       "origen": "popular",
       "titulo": "Choujin X"
+    },
+    "129632": {
+      "fecha": "2026-12-01",
+      "origen": "tendencia",
+      "titulo": "The Tutorial Is Too Tough!"
     },
     "130149": {
       "fecha": "2026-11-26",
@@ -381,6 +441,11 @@
       "origen": "tendencia",
       "titulo": "After Ten Millennia in Hell"
     },
+    "155485": {
+      "fecha": "2026-12-01",
+      "origen": "tendencia",
+      "titulo": "Dungeon Odyssey"
+    },
     "159655": {
       "fecha": "2026-11-27",
       "origen": "tendencia",
@@ -395,6 +460,11 @@
       "fecha": "2026-11-30",
       "origen": "tendencia",
       "titulo": "Now That We Draw"
+    },
+    "164222": {
+      "fecha": "2026-12-01",
+      "origen": "tendencia",
+      "titulo": "Chronicles of the Demon Faction"
     },
     "167649": {
       "fecha": "2026-11-23",
@@ -416,6 +486,11 @@
       "origen": "tendencia",
       "titulo": "My Gyaru Wife's Secrets"
     },
+    "169978": {
+      "fecha": "2026-12-01",
+      "origen": "tendencia",
+      "titulo": "How to Love a Loser"
+    },
     "172369": {
       "fecha": "2026-11-30",
       "origen": "tendencia",
@@ -430,6 +505,16 @@
       "fecha": "2026-11-26",
       "origen": "tendencia",
       "titulo": "Learning to Love My Cat-like Classmate"
+    },
+    "175262": {
+      "fecha": "2026-12-01",
+      "origen": "tendencia",
+      "titulo": "The Reborn Young Lord is an Assassin"
+    },
+    "176812": {
+      "fecha": "2026-12-01",
+      "origen": "tendencia",
+      "titulo": "The Reincarnated King of Fists"
     },
     "177096": {
       "fecha": "2026-11-30",
@@ -501,6 +586,16 @@
       "origen": "tendencia",
       "titulo": "Bouryoku Banzai"
     },
+    "189808": {
+      "fecha": "2026-12-01",
+      "origen": "tendencia",
+      "titulo": "The Returned C-Rank Tank Won't Die!"
+    },
+    "193752": {
+      "fecha": "2026-12-01",
+      "origen": "tendencia",
+      "titulo": "Eunhae Merchant Guild's Youngest Son"
+    },
     "193817": {
       "fecha": "2026-11-23",
       "origen": "tendencia",
@@ -565,6 +660,11 @@
       "fecha": "2026-11-25",
       "origen": "estreno",
       "titulo": "Murim Psychopath"
+    },
+    "206766": {
+      "fecha": "2026-12-01",
+      "origen": "estreno",
+      "titulo": "There's No Such Thing as a Bad Lady"
     },
     "207089": {
       "fecha": "2026-11-25",

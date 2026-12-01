@@ -1,6 +1,6 @@
 {
   "esquema": 1,
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-12-01",
   "fuente": "AniList (https://anilist.co): títulos, géneros, fechas, portadas, puntaje, popularidad, dónde leer, orden de lectura y anime. Este archivo se genera solo a partir de catalogo.json (scripts/catalogo.mjs): para agregar o quitar obras, edita catalogo.json.",
   "obras": [
     {
@@ -23844,7 +23844,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 5985
+          "popularidad": 6040
         }
       },
       "agregada": "2026-11-23"
@@ -25426,7 +25426,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 6012
+          "popularidad": 6033
         }
       },
       "agregada": "2026-11-24"
@@ -27290,7 +27290,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 7689
+          "popularidad": 7703
         }
       },
       "agregada": "2026-11-25"
@@ -27366,7 +27366,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 3170
+          "popularidad": 3192
         }
       },
       "agregada": "2026-11-25"
@@ -27748,7 +27748,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 7231
+          "popularidad": 7245
         }
       },
       "agregada": "2026-11-25"
@@ -31354,7 +31354,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 4825
+          "popularidad": 4836
         }
       },
       "agregada": "2026-11-27"
@@ -31791,7 +31791,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 3403
+          "popularidad": 3410
         }
       },
       "agregada": "2026-11-27"
@@ -33053,7 +33053,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 3962
+          "popularidad": 4000
         }
       },
       "agregada": "2026-11-30"
@@ -34675,6 +34675,1873 @@
           {
             "sitio": "Crunchyroll",
             "url": "https://www.crunchyroll.com/prison-school"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-tutorial-is-too-tough",
+      "titulo": "The Tutorial Is Too Tough!",
+      "titulos": {
+        "romaji": "Tutorial-i Neomu Eoryeopda",
+        "ingles": "The Tutorial Is Too Tough!",
+        "nativo": "튜토리얼이 너무 어렵다"
+      },
+      "sinonimos": [
+        "The Tutorial is Too Hard",
+        "チュートリアルが死ぬほど難しい",
+        "新手教學有夠難",
+        "มิติโหด โหมดฝึกหัด"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2021-01-31",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Gandara",
+          "rol": "historia original"
+        },
+        {
+          "nombre": "Imae Daiki",
+          "rol": "historia y arte",
+          "nativo": "이마에 다이키"
+        }
+      ],
+      "generos": [
+        "accion",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx129632-ArHo6qvYQoHs.jpg",
+      "color": "#e4bb5d",
+      "ids": {
+        "anilist": 129632,
+        "mal": 146856
+      },
+      "enlaces": [
+        {
+          "sitio": "Tapas",
+          "url": "https://tapas.io/series/the-tutorial-is-too-tough/info",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "KakaoPage",
+          "url": "https://page.kakao.com/content/56443245",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Kakao Webtoon",
+          "url": "https://webtoon.kakao.com/content/튜토리얼이-너무-어렵다/2467?tab=episode",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 72,
+          "popularidad": 18894
+        }
+      },
+      "agregada": "2026-12-01"
+    },
+    {
+      "id": "theres-no-such-thing-as-a-bad-lady",
+      "titulo": "There's No Such Thing as a Bad Lady",
+      "titulos": {
+        "romaji": "Sesange Nappeun Yeongaeneun Eopda",
+        "ingles": "There's No Such Thing as a Bad Lady",
+        "nativo": "세상에 나쁜 영애는 없다"
+      },
+      "sinonimos": [
+        "Noble Lady Reformation Guide",
+        "There Are No Bad Young Ladies in This World",
+        "There Are No Bad Girls In the World",
+        "There Are No Bad Noble Ladies in This World",
+        "Aucune Lady n’est Mauvaise",
+        "世上沒有壞千金",
+        "ไม่มีหรอกนะ คุณหนูนิสัยเสีย"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2026-01-24",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Korita",
+          "rol": "historia original",
+          "nativo": "코리타"
+        },
+        {
+          "nombre": "Hui-Bin Sin",
+          "rol": "historia",
+          "nativo": "신희빈"
+        },
+        {
+          "nombre": "Team Pinksyak",
+          "rol": "arte",
+          "nativo": "팀 핑크샥"
+        }
+      ],
+      "generos": [
+        "accion",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx206766-W5A0TIH5RM0a.jpg",
+      "color": "#43aef1",
+      "ids": {
+        "anilist": 206766,
+        "mal": 190681
+      },
+      "enlaces": [
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/en/fantasy/theres-no-such-thing-as-a-bad-lady/list?title_no=9716",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Naver Webtoon",
+          "url": "https://comic.naver.com/webtoon/list?titleId=846779",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=13634266",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 73,
+          "popularidad": 7946
+        }
+      },
+      "agregada": "2026-12-01"
+    },
+    {
+      "id": "the-reincarnated-king-of-fists",
+      "titulo": "The Reincarnated King of Fists",
+      "titulos": {
+        "romaji": "Gwonwangjeonsaeng",
+        "ingles": "The Reincarnated King of Fists",
+        "nativo": "권왕전생"
+      },
+      "sinonimos": [
+        "The Indomitable Martial King",
+        "Time Slip of the Fist King"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2024-03-31",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Gyeong-Bae Im",
+          "rol": "historia original",
+          "nativo": "임경배"
+        },
+        {
+          "nombre": "Pun-Dal Na",
+          "rol": "historia",
+          "nativo": "나푼달"
+        },
+        {
+          "nombre": "Kyeong-Il Yang",
+          "rol": "arte",
+          "nativo": "양경일"
+        }
+      ],
+      "generos": [
+        "accion",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx176812-fXxJHqdO5Koo.png",
+      "color": "#f1931a",
+      "ids": {
+        "anilist": 176812,
+        "mal": 168970
+      },
+      "enlaces": [
+        {
+          "sitio": "Tapas",
+          "url": "https://tapas.io/series/the-reincarnated-king-of-fists/info",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "KakaoPage",
+          "url": "https://page.kakao.com/content/63857471?tab_type=overview",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 74,
+          "popularidad": 13397
+        }
+      },
+      "agregada": "2026-12-01"
+    },
+    {
+      "id": "the-returned-c-rank-tank-wont-die",
+      "titulo": "The Returned C-Rank Tank Won't Die!",
+      "titulos": {
+        "romaji": "Hoegwihan C-geup Tanker-ga Jukji Anha!",
+        "ingles": "The Returned C-Rank Tank Won't Die!",
+        "nativo": "회귀한 C급 탱커가 죽지 않아!"
+      },
+      "sinonimos": [
+        "C級坦克不死回歸！"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2025-04-01",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Coffee Pen",
+          "rol": "historia original",
+          "nativo": "커피펜"
+        },
+        {
+          "nombre": "Ttomin",
+          "rol": "historia y arte",
+          "nativo": "또민"
+        },
+        {
+          "nombre": "Busung",
+          "rol": "arte",
+          "nativo": "부숭"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx189808-cIiXollHBXUJ.jpg",
+      "color": "#e4bbff",
+      "ids": {
+        "anilist": 189808,
+        "mal": 180758
+      },
+      "enlaces": [
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/en/action/the-returned-c-rank-tank-wont-die/list?title_no=8474",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=12421813",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Webtoon",
+          "url": "https://comic.naver.com/webtoon/list?titleId=838037",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 67,
+          "popularidad": 4141
+        }
+      },
+      "agregada": "2026-12-01"
+    },
+    {
+      "id": "the-reborn-young-lord-is-an-assassin",
+      "titulo": "The Reborn Young Lord is an Assassin",
+      "titulos": {
+        "romaji": "Hoegwihan Gongjakgaui Mangnaedoryeonnimeun Amsalja",
+        "ingles": "The Reborn Young Lord is an Assassin",
+        "nativo": "회귀한 공작가의 막내도련님은 암살자"
+      },
+      "sinonimos": [
+        "The Regressed Son of a Duke Is an Assassin",
+        "The Regressed Youngest Son of the Duke is an Assassin",
+        "ลูกชายคนเล็กของดยุกคือมือสังหาร",
+        "El joven señor renacido es un asesino"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2024-02-25",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Coffee Lime",
+          "rol": "historia original",
+          "nativo": "커피라임"
+        },
+        {
+          "nombre": "Swing Bat",
+          "rol": "historia y arte",
+          "nativo": "스윙뱃"
+        }
+      ],
+      "generos": [
+        "accion",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx175262-shGEYbbfLHDD.jpg",
+      "color": "#f15dae",
+      "ids": {
+        "anilist": 175262,
+        "mal": 167734
+      },
+      "enlaces": [
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/es/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6790",
+          "idioma": "es",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/en/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6107",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=10719212",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Webtoon",
+          "url": "https://comic.naver.com/webtoon/list?titleId=821195",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 73,
+          "popularidad": 25352
+        }
+      },
+      "agregada": "2026-12-01"
+    },
+    {
+      "id": "how-to-love-a-loser",
+      "titulo": "How to Love a Loser",
+      "titulos": {
+        "romaji": "Dame Ningen no Aishikata",
+        "ingles": "How to Love a Loser",
+        "nativo": "ダメ人間の愛しかた"
+      },
+      "sinonimos": [
+        "How To Love A Misfit",
+        "How to Love a Useless Person",
+        "廢柴男的戀愛方式"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2023-11-11",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Iwaba",
+          "rol": "historia y arte",
+          "nativo": "岩葉"
+        }
+      ],
+      "generos": [
+        "psicologico",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx169978-fxwhcFHIaLVu.jpg",
+      "color": "#f1c9d6",
+      "ids": {
+        "anilist": 169978,
+        "mal": 164453
+      },
+      "enlaces": [
+        {
+          "sitio": "MangaPlaza",
+          "url": "https://mangaplaza.com/title/0303010298/",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Omoi",
+          "url": "https://www.azuki.co/series/how-to-love-a-loser",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "INKR",
+          "url": "https://comics.inkr.com/title/4660-how-to-love-a-loser",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Yen Press",
+          "url": "https://yenpress.com/series/how-to-love-a-loser",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Kadocomi",
+          "url": "https://comic-walker.com/contents/detail/KDCW_AP01204433010000_68/",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Nico Nico Seiga",
+          "url": "https://seiga.nicovideo.jp/comic/66097",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Pixiv Comic",
+          "url": "https://comic.pixiv.net/works/10205",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 68,
+          "popularidad": 4271
+        }
+      },
+      "agregada": "2026-12-01"
+    },
+    {
+      "id": "eunhae-merchant-guilds-youngest-son",
+      "titulo": "Eunhae Merchant Guild's Youngest Son",
+      "titulos": {
+        "romaji": "Eun-Hae-sangdan Mangnaeadeul",
+        "ingles": "Eunhae Merchant Guild's Youngest Son",
+        "nativo": "은해상단 막내아들"
+      },
+      "sinonimos": [
+        "The Youngest Son of the Eunhae Merchant Group",
+        "商皇归来"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2025-05-31",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Hwangnan",
+          "rol": "historia original",
+          "nativo": "향란"
+        },
+        {
+          "nombre": "Sipimomo",
+          "rol": "historia",
+          "nativo": "시피모모"
+        },
+        {
+          "nombre": "Seo-Ram Sin",
+          "rol": "arte",
+          "nativo": "신서람"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx193752-Qk3S6LdcAnRt.jpg",
+      "color": "#f15d43",
+      "ids": {
+        "anilist": 193752,
+        "mal": 182458
+      },
+      "enlaces": [
+        {
+          "sitio": "Tapas",
+          "url": "https://tapas.io/series/eunhae-merchant-guilds-youngest-son/info",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "KakaoPage",
+          "url": "https://page.kakao.com/content/66578139",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Kakao Webtoon",
+          "url": "https://webtoon.kakao.com/content/은해상단-막내아들/4515",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 70,
+          "popularidad": 3265
+        }
+      },
+      "agregada": "2026-12-01"
+    },
+    {
+      "id": "fool-night",
+      "titulo": "Fool Night",
+      "titulos": {
+        "romaji": "Fool Night",
+        "ingles": "Fool Night",
+        "nativo": "フールナイト"
+      },
+      "sinonimos": [],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2020-11-13",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Kasumi Yasuda",
+          "rol": "historia y arte",
+          "nativo": "安田佳澄"
+        }
+      ],
+      "generos": [
+        "drama",
+        "psicologico",
+        "ciencia-ficcion",
+        "suspenso"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx126559-MiEb13mkdPBL.jpg",
+      "color": "#e45d28",
+      "ids": {
+        "anilist": 126559,
+        "mal": 135264
+      },
+      "enlaces": [
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/vizmanga/chapters/fool-night",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/fool-night",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Nico Nico Seiga",
+          "url": "https://manga.nicovideo.jp/comic/56403",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Pixiv Comic",
+          "url": "https://comic.pixiv.net/works/7316",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 82,
+          "popularidad": 14309
+        }
+      },
+      "agregada": "2026-12-01",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 213457,
+            "titulo": "Fool Night",
+            "formato": "serie",
+            "anio": 2026,
+            "episodios": 12
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/title/81991076"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dungeon-odyssey",
+      "titulo": "Dungeon Odyssey",
+      "titulos": {
+        "romaji": "Dungeon Gyeonmullok",
+        "ingles": "Dungeon Odyssey",
+        "nativo": "던전 견문록"
+      },
+      "sinonimos": [
+        "Dungeon Experience Book",
+        "ダンジョン見聞録"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2022-09-26",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Glump",
+          "rol": "historia original",
+          "nativo": "글럼프"
+        },
+        {
+          "nombre": "Min-U Son",
+          "rol": "historia y arte",
+          "nativo": "손민우"
+        }
+      ],
+      "generos": [
+        "accion",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx155485-YlWPkBFvWG3v.jpg",
+      "color": null,
+      "ids": {
+        "anilist": 155485,
+        "mal": 152405
+      },
+      "enlaces": [
+        {
+          "sitio": "Tapas",
+          "url": "https://tapas.io/series/dungeon-odyssey/info",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "KakaoPage",
+          "url": "https://page.kakao.com/content/60241259",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 80,
+          "popularidad": 22900
+        }
+      },
+      "agregada": "2026-12-01"
+    },
+    {
+      "id": "chronicles-of-the-demon-faction",
+      "titulo": "Chronicles of the Demon Faction",
+      "titulos": {
+        "romaji": "Madojeonsaenggi",
+        "ingles": "Chronicles of the Demon Faction",
+        "nativo": "마도전생기"
+      },
+      "sinonimos": [
+        "魔道轉生記",
+        "魔道转生记",
+        "ตำนานการเกิดใหม่ในลัทธิมาร"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2023-03-24",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "codezero",
+          "rol": "historia original"
+        },
+        {
+          "nombre": "FORCE STUDIO",
+          "rol": "historia y arte",
+          "nativo": "포스스튜디오"
+        }
+      ],
+      "generos": [
+        "accion",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx164222-9wzDZENmjYtc.jpg",
+      "color": "#e4a186",
+      "ids": {
+        "anilist": 164222,
+        "mal": 157591
+      },
+      "enlaces": [
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/en/action/chronicles-of-the-demon-faction/list?title_no=5832",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=9525690",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Webtoon",
+          "url": "https://comic.naver.com/webtoon/list?titleId=807777",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 78,
+          "popularidad": 15380
+        }
+      },
+      "agregada": "2026-12-01"
+    },
+    {
+      "id": "more-than-a-married-couple-but-not-lovers",
+      "titulo": "More Than a Married Couple, but Not Lovers.",
+      "titulos": {
+        "romaji": "Fuufu Ijou, Koibito Miman.",
+        "ingles": "More Than a Married Couple, but Not Lovers.",
+        "nativo": "夫婦以上、恋人未満。"
+      },
+      "sinonimos": [
+        "More than a Couple, Less than Lovers.",
+        "แผนสมรสไม่สมเลิฟ",
+        "Fukomi",
+        "부부 이상, 연인 미만",
+        "夫婦以上，戀人未滿",
+        "Presque Mariés, loin d'être Amoureux"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2018-03-02",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Yuki Kanamaru",
+          "rol": "historia y arte",
+          "nativo": "金丸祐基"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "drama",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx105011-DxP8LvUSfRiJ.jpg",
+      "color": "#5dbbe4",
+      "ids": {
+        "anilist": 105011,
+        "mal": 115848
+      },
+      "enlaces": [
+        {
+          "sitio": "Kadocomi",
+          "url": "https://comic-walker.com/contents/detail/KDCW_KS02200254010000_68/",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Nico Nico Seiga",
+          "url": "https://manga.nicovideo.jp/comic/33499",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 78,
+          "popularidad": 38510
+        }
+      },
+      "agregada": "2026-12-01",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 141949,
+            "titulo": "More than a Married Couple, but Not Lovers.",
+            "formato": "serie",
+            "anio": 2022,
+            "episodios": 12
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/series/GJ0H7Q5N3/more-than-a-married-couple-but-not-lovers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kimi-ni-todoke-from-me-to-you",
+      "titulo": "Kimi ni Todoke: From Me to You",
+      "titulos": {
+        "romaji": "Kimi ni Todoke",
+        "ingles": "Kimi ni Todoke: From Me to You",
+        "nativo": "君に届け"
+      },
+      "sinonimos": [
+        "Reaching You",
+        "Llegando a Ti",
+        "Que Chegue a Você",
+        "Sawako",
+        "Nguyện ước yêu thương",
+        "Nah bei dir – Kimi ni todoke",
+        "너에게 닿기를"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2006-05-25",
+      "fin": "2017-11-13",
+      "capitulos": 127,
+      "tomos": 30,
+      "autores": [
+        {
+          "nombre": "Karuho Shiina",
+          "rol": "historia y arte",
+          "nativo": "椎名軽穂"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "drama",
+        "romance",
+        "recuentos-de-la-vida"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx33378-G9sHqsJryoP2.jpg",
+      "color": "#e4a15d",
+      "ids": {
+        "anilist": 33378,
+        "mal": 3378
+      },
+      "enlaces": [
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/vizmanga/chapters/kimi-ni-todoke",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "MANGA MILLION",
+          "url": "https://mangamillion.shueisha.co.jp/en/title/100",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/kimi-ni-todoke-from-me-to-you",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Rimacomi Plus",
+          "url": "https://rimacomiplus.jp/betsuma/series/c9054c6abb190",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Manga Mee",
+          "url": "https://manga-mee.jp/detail/241",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Piccoma",
+          "url": "https://piccoma.com/web/product/4133?etype=episode",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 83,
+          "popularidad": 38446
+        }
+      },
+      "agregada": "2026-12-01",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 112741,
+            "titulo": "Kimi ni Todoke: From Me to You: Soulmate",
+            "tipo": "manga",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx112741-YJn8BDEkHHta.jpg",
+            "relacion": "spin-off"
+          }
+        ]
+      },
+      "anime": {
+        "obras": [
+          {
+            "anilist": 6045,
+            "titulo": "Kimi ni Todoke: From Me to You",
+            "formato": "serie",
+            "anio": 2009,
+            "episodios": 25
+          },
+          {
+            "anilist": 9656,
+            "titulo": "Kimi ni Todoke: From Me to You Season 2",
+            "formato": "serie",
+            "anio": 2011,
+            "episodios": 13
+          },
+          {
+            "anilist": 168872,
+            "titulo": "Kimi ni Todoke: From Me to You Season 3",
+            "formato": "serie",
+            "anio": 2024,
+            "episodios": 5
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/title/80236253"
+          },
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/kimi-ni-todoke-from-me-to-you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "21st-century-boys",
+      "titulo": "21st Century Boys",
+      "titulos": {
+        "romaji": "21 Seiki Shounen",
+        "ingles": "21st Century Boys",
+        "nativo": "21世紀少年"
+      },
+      "sinonimos": [
+        "21stCB"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2006-12-25",
+      "fin": "2007-07-14",
+      "capitulos": 16,
+      "tomos": 2,
+      "autores": [
+        {
+          "nombre": "Naoki Urasawa",
+          "rol": "historia y arte",
+          "nativo": "浦沢直樹"
+        }
+      ],
+      "generos": [
+        "drama",
+        "misterio",
+        "psicologico",
+        "ciencia-ficcion"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx30743-eln5xX7mt8ps.jpg",
+      "color": "#e4c95d",
+      "ids": {
+        "anilist": 30743,
+        "mal": 743
+      },
+      "enlaces": [
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/read/manga/naoki-urasawa-s-21st-century-boys/all",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/manga-books/manga/naoki-urasawa-s-21st-century-boys/all",
+          "idioma": "en",
+          "tipo": "tomos"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 82,
+          "popularidad": 38438
+        }
+      },
+      "agregada": "2026-12-01",
+      "lectura": {
+        "orden": [
+          {
+            "anilist": 30003,
+            "titulo": "20th Century Boys",
+            "tipo": "manga",
+            "anio": 1999,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30003-E84fwIh22LAQ.jpg"
+          },
+          {
+            "anilist": 30743
+          }
+        ]
+      }
+    },
+    {
+      "id": "jojos-bizarre-adventure-part-2-battle-tendency",
+      "titulo": "JoJo's Bizarre Adventure Part 2: Battle Tendency",
+      "titulos": {
+        "romaji": "JoJo no Kimyou na Bouken: Sentou Chouryuu",
+        "ingles": "JoJo's Bizarre Adventure Part 2: Battle Tendency",
+        "nativo": "ジョジョの奇妙な冒険 戦闘潮流"
+      },
+      "sinonimos": [
+        "Dai 2 Bu Joseph Joestar: Sono Hokoritakaki Kettou",
+        "JoJo's Bizarre Adventure Part 2 Joseph Joestar: His Proud Lineage",
+        "Le bizzarre avventure di JoJo: Battle Tendency"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "1987-10-20",
+      "fin": "1989-03-14",
+      "capitulos": 69,
+      "tomos": 7,
+      "autores": [
+        {
+          "nombre": "Hirohiko Araki",
+          "rol": "historia y arte",
+          "nativo": "荒木飛呂彦"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "sobrenatural"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx31630-Fg8JERVKuWB5.jpg",
+      "color": "#e4c90d",
+      "ids": {
+        "anilist": 31630,
+        "mal": 1630
+      },
+      "enlaces": [
+        {
+          "sitio": "MANGA Plus",
+          "url": "https://mangaplus.shueisha.co.jp/titles/200043",
+          "idioma": "es",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "MANGA Plus",
+          "url": "https://mangaplus.shueisha.co.jp/titles/100072",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/shonenjump/chapters/jojos-bizarre-adventure-part-two",
+          "idioma": "en",
+          "tipo": "leer"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 78,
+          "popularidad": 38317
+        }
+      },
+      "agregada": "2026-12-01",
+      "lectura": {
+        "orden": [
+          {
+            "anilist": 31517,
+            "titulo": "JoJo's Bizarre Adventure Part 1: Phantom Blood",
+            "tipo": "manga",
+            "anio": 1986,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx31517-Y3pL6OTH74Iq.png"
+          },
+          {
+            "anilist": 31630
+          },
+          {
+            "anilist": 30872,
+            "titulo": "JoJo's Bizarre Adventure Part 3: Stardust Crusaders",
+            "tipo": "manga",
+            "anio": 1989,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx30872-BZM8n264VdlV.png"
+          },
+          {
+            "anilist": 33006,
+            "titulo": "JoJo's Bizarre Adventure Part 4: Diamond is Unbreakable",
+            "tipo": "manga",
+            "anio": 1992,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx33006-uFu4BInfxXNx.png"
+          },
+          {
+            "anilist": 33008,
+            "titulo": "JoJo's Bizarre Adventure Part 5: Golden Wind",
+            "tipo": "manga",
+            "anio": 1995,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx33008-HBnMTIGwREaV.png"
+          },
+          {
+            "anilist": 33009,
+            "titulo": "JoJo's Bizarre Adventure Part 6: Stone Ocean",
+            "tipo": "manga",
+            "anio": 1999,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx33009-jF9dqLJcZC4n.png"
+          },
+          {
+            "anilist": 31706,
+            "titulo": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run",
+            "tipo": "manga",
+            "anio": 2004,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx31706-lRncu9VbcBB7.png"
+          },
+          {
+            "anilist": 55515,
+            "titulo": "JoJo’s Bizarre Adventure: Part 8—JoJolion",
+            "tipo": "manga",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx55515-HhCsfAsd7VK1.png"
+          },
+          {
+            "anilist": 138072,
+            "titulo": "JoJo no Kimyou na Bouken: The JOJOLands",
+            "tipo": "manga",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx138072-G9PrTnqb8CRI.jpg"
+          }
+        ]
+      },
+      "anime": {
+        "obras": [
+          {
+            "anilist": 14719,
+            "titulo": "JoJo's Bizarre Adventure (TV)",
+            "formato": "serie",
+            "anio": 2012,
+            "episodios": 26
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/jojos-bizarre-adventure"
+          },
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/title/80179831"
+          },
+          {
+            "sitio": "Prime Video",
+            "url": "https://www.amazon.com/gp/video/detail/B0B8NCTBN7/ref=atv_dp_season_select_s1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "our-dreams-at-dusk-shimanami-tasogare",
+      "titulo": "Our Dreams at Dusk: Shimanami Tasogare",
+      "titulos": {
+        "romaji": "Shimanami Tasogare",
+        "ingles": "Our Dreams at Dusk: Shimanami Tasogare",
+        "nativo": "しまなみ誰そ彼"
+      },
+      "sinonimos": [
+        "岛并黄昏",
+        "Éclat(s) d'âme",
+        "Sombras sobre Shimanami",
+        "Wer bist du zur blauen Stunde?",
+        "เพียงพบ บรรจบฝัน",
+        "Nasze marzenia o zmierzchu",
+        "Oltre le Onde",
+        "Shimanami Tasogare: Sonhos ao Amanhecer ",
+        "Giấc Mộng Buổi Tà Dương",
+        "島波黃昏 來者何人"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2015-03-06",
+      "fin": "2018-05-23",
+      "capitulos": 23,
+      "tomos": 4,
+      "autores": [
+        {
+          "nombre": "Yuuki Kamatani",
+          "rol": "historia y arte",
+          "nativo": "鎌谷悠希"
+        }
+      ],
+      "generos": [
+        "drama",
+        "psicologico",
+        "recuentos-de-la-vida"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx87208-Ur9f4VA4M5JB.jpg",
+      "color": "#5dc9f1",
+      "ids": {
+        "anilist": 87208,
+        "mal": 97244
+      },
+      "enlaces": [
+        {
+          "sitio": "Seven Seas Entertainment",
+          "url": "https://sevenseasentertainment.com/series/shimanami-tasogare/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Pixiv Comic",
+          "url": "https://comic.pixiv.net/works/2408",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Piccoma",
+          "url": "https://piccoma.com/web/product/6966?etype=episode",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 84,
+          "popularidad": 37952
+        }
+      },
+      "agregada": "2026-12-01"
+    },
+    {
+      "id": "my-lesbian-experience-with-loneliness",
+      "titulo": "My Lesbian Experience With Loneliness",
+      "titulos": {
+        "romaji": "Sabishisugite Rezu Fuzoku ni Ikimashita Report",
+        "ingles": "My Lesbian Experience With Loneliness",
+        "nativo": "さびしすぎてレズ風俗に行きましたレポ"
+      },
+      "sinonimos": [
+        "The Private Report on My Lesbian Experience With Loneliness",
+        " Minha Experiência Lésbica Com A Solidão ",
+        "Solitude d'un autre genre",
+        "Moje lesbijskie doświadczenia w walce z samotnością ",
+        "Моя интимная жизнь с одиночеством",
+        "Mi experiencia lesbiana con la soledad",
+        "Мій лесбійський досвід самотности",
+        "Meine lesbische Erfahrung mit Einsamkeit",
+        "La mia prima volta - My Lesbian Experience with Loneliness",
+        "我可以被擁抱嗎？因為太過寂寞而叫了蕾絲邊應召"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2016-07-17",
+      "fin": "2016-07-17",
+      "capitulos": 6,
+      "tomos": 1,
+      "autores": [
+        {
+          "nombre": "Kabi Nagata",
+          "rol": "historia y arte",
+          "nativo": "永田カビ"
+        }
+      ],
+      "generos": [
+        "drama",
+        "psicologico",
+        "recuentos-de-la-vida"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx87459-KE9nHgcJhtgU.png",
+      "color": "#e4aebb",
+      "ids": {
+        "anilist": 87459,
+        "mal": 99969
+      },
+      "enlaces": [
+        {
+          "sitio": "Seven Seas Entertainment",
+          "url": "https://sevenseasentertainment.com/series/my-lesbian-experience-with-loneliness/",
+          "idioma": "en",
+          "tipo": "tomos"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 80,
+          "popularidad": 37847
+        }
+      },
+      "agregada": "2026-12-01",
+      "lectura": {
+        "orden": [
+          {
+            "anilist": 87459
+          },
+          {
+            "anilist": 99140,
+            "titulo": "My Solo Exchange Diary",
+            "tipo": "manga",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx99140-8O9nxn9LVeK5.jpg"
+          },
+          {
+            "anilist": 113168,
+            "titulo": "My Alcoholic Escape from Reality",
+            "tipo": "manga",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx113168-YxNpIPpbRED1.png"
+          },
+          {
+            "anilist": 117073,
+            "titulo": "My Wandering Warrior Existence",
+            "tipo": "manga",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx117073-2rtJoAYX0hD1.jpg"
+          },
+          {
+            "anilist": 134364,
+            "titulo": "My Twisted Eating Disorder",
+            "tipo": "manga",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx134364-9mch4Nt3lzki.jpg"
+          },
+          {
+            "anilist": 160706,
+            "titulo": "My Pancreas Broke, But My Life Got Better",
+            "tipo": "manga",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx160706-vV2szVYjXOD2.png"
+          },
+          {
+            "anilist": 197321,
+            "titulo": "My Sketchy Roommate",
+            "tipo": "manga",
+            "anio": 2025,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx197321-iIZCXevfLC1S.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maid-sama",
+      "titulo": "Maid-sama!",
+      "titulos": {
+        "romaji": "Kaichou wa Maid-sama!",
+        "ingles": "Maid-sama!",
+        "nativo": "会長はメイド様！"
+      },
+      "sinonimos": [
+        "Class President is a Maid!",
+        "Kaichou wa Maidsama",
+        "Toumei na Sekai",
+        "Transparent World",
+        "Służąca Przewodnicząca ",
+        "Староста-горничная",
+        "Maid Sama!",
+        "My Sweet Kaicho",
+        "學生會長是女僕！",
+        "會長是女僕大人！"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2005-12-24",
+      "fin": "2013-09-24",
+      "capitulos": 99,
+      "tomos": 18,
+      "autores": [
+        {
+          "nombre": "Hiro Fujiwara",
+          "rol": "historia y arte",
+          "nativo": "藤原ヒロ"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx32921-joMcvusRyZV6.jpg",
+      "color": "#feae28",
+      "ids": {
+        "anilist": 32921,
+        "mal": 2921
+      },
+      "enlaces": [
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/maid-sama",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Manga Park",
+          "url": "https://manga-park.com/title/14950",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Piccoma",
+          "url": "https://piccoma.com/web/product/3694?etype=episode",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 81,
+          "popularidad": 37595
+        }
+      },
+      "agregada": "2026-12-01",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 100692,
+            "titulo": "Yukiochimura ni Ojou-sama!",
+            "tipo": "manga",
+            "formato": "one-shot",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx100692-h1RMywAw4hdy.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 99632,
+            "titulo": "Saikyou no Meido in Gakuen",
+            "tipo": "manga",
+            "anio": 2017,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx99632-Skwaz64Jecbt.png",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 119301,
+            "titulo": "Kaichou wa Maid-sama!: Marriage",
+            "tipo": "manga",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx119301-Gy7Hwa41mmsX.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
+      },
+      "anime": {
+        "obras": [
+          {
+            "anilist": 7054,
+            "titulo": "Maid-Sama!",
+            "formato": "serie",
+            "anio": 2010,
+            "episodios": 26
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/title/81104406"
+          },
+          {
+            "sitio": "HIDIVE",
+            "url": "https://www.hidive.com/tv/maid-sama"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yokohama-kaidashi-kikou",
+      "titulo": "Yokohama Kaidashi Kikou",
+      "titulos": {
+        "romaji": "Yokohama Kaidashi Kikou",
+        "ingles": "Yokohama Kaidashi Kikou",
+        "nativo": "ヨコハマ買い出し紀行"
+      },
+      "sinonimos": [
+        "Yokohama Shopping Log",
+        "Yokohama Shopping Trip",
+        "Touge",
+        "Quiet Country Cafe",
+        "YKK",
+        "Escale à Yokohama",
+        "Путевые заметки о поездке за покупками в Йокогаму",
+        "Поездка за покупками в Иокогаму"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "1994-04-26",
+      "fin": "2006-02-26",
+      "capitulos": 144,
+      "tomos": 14,
+      "autores": [
+        {
+          "nombre": "Hitoshi Ashinano",
+          "rol": "historia y arte",
+          "nativo": "芦奈野ひとし"
+        }
+      ],
+      "generos": [
+        "ciencia-ficcion",
+        "recuentos-de-la-vida"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b30004-k0YUnO94IB4x.jpg",
+      "color": "#f1d61a",
+      "ids": {
+        "anilist": 30004,
+        "mal": 4
+      },
+      "enlaces": [
+        {
+          "sitio": "Seven Seas Entertainment",
+          "url": "https://sevenseasentertainment.com/series/yokohama-kaidashi-kikou-deluxe-edition/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Comic Days",
+          "url": "https://comic-days.com/episode/13932016480030383979",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 86,
+          "popularidad": 37520
+        }
+      },
+      "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b30004-k0YUnO94IB4x.jpg",
+      "agregada": "2026-12-01",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 975,
+            "titulo": "Yokohama Shopping Log",
+            "formato": "OVA",
+            "anio": 1998,
+            "episodios": 2
+          },
+          {
+            "anilist": 976,
+            "titulo": "Yokohama Kaidashi Kikou: Quiet Country Cafe",
+            "formato": "OVA",
+            "anio": 2002,
+            "episodios": 2
+          }
+        ],
+        "estrenado": true
+      }
+    },
+    {
+      "id": "jojos-bizarre-adventure-part-4-diamond-is-unbreakable",
+      "titulo": "JoJo's Bizarre Adventure Part 4: Diamond is Unbreakable",
+      "titulos": {
+        "romaji": "JoJo no Kimyou na Bouken: Diamond wa Kudakenai",
+        "ingles": "JoJo's Bizarre Adventure Part 4: Diamond is Unbreakable",
+        "nativo": "ジョジョの奇妙な冒険 ダイヤモンドは砕けない"
+      },
+      "sinonimos": [
+        "Dai 4 Bu Higashikata Jousuke",
+        "JoJo's Bizarre Adventure Part 4: Jōsuke Higashikata",
+        "JoJo's Bizarre Adventure Part 4: Diamond is Not Crash",
+        "Le bizzarre avventure di JoJo: Diamond is Unbreakable"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "1992-04-14",
+      "fin": "1995-11-21",
+      "capitulos": 174,
+      "tomos": 18,
+      "autores": [
+        {
+          "nombre": "Hirohiko Araki",
+          "rol": "historia y arte",
+          "nativo": "荒木飛呂彦"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "misterio",
+        "sobrenatural"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx33006-uFu4BInfxXNx.png",
+      "color": "#e4f15d",
+      "ids": {
+        "anilist": 33006,
+        "mal": 3006
+      },
+      "enlaces": [
+        {
+          "sitio": "MANGA Plus",
+          "url": "https://mangaplus.shueisha.co.jp/titles/200141",
+          "idioma": "es",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/shonenjump/chapters/jojos-bizarre-adventure-part-4-diamond-is-unbreakable",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "MANGA Plus",
+          "url": "https://mangaplus.shueisha.co.jp/titles/100501",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/manga-books/manga/jojo-s-bizarre-adventure-part-4-diamond-is-unbreakable/all",
+          "idioma": "en",
+          "tipo": "tomos"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 84,
+          "popularidad": 37163
+        }
+      },
+      "agregada": "2026-12-01",
+      "lectura": {
+        "orden": [
+          {
+            "anilist": 31517,
+            "titulo": "JoJo's Bizarre Adventure Part 1: Phantom Blood",
+            "tipo": "manga",
+            "anio": 1986,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx31517-Y3pL6OTH74Iq.png"
+          },
+          {
+            "anilist": 31630,
+            "titulo": "JoJo's Bizarre Adventure Part 2: Battle Tendency",
+            "tipo": "manga",
+            "anio": 1987,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx31630-Fg8JERVKuWB5.jpg"
+          },
+          {
+            "anilist": 30872,
+            "titulo": "JoJo's Bizarre Adventure Part 3: Stardust Crusaders",
+            "tipo": "manga",
+            "anio": 1989,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx30872-BZM8n264VdlV.png"
+          },
+          {
+            "anilist": 33006
+          },
+          {
+            "anilist": 33008,
+            "titulo": "JoJo's Bizarre Adventure Part 5: Golden Wind",
+            "tipo": "manga",
+            "anio": 1995,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx33008-HBnMTIGwREaV.png"
+          },
+          {
+            "anilist": 33009,
+            "titulo": "JoJo's Bizarre Adventure Part 6: Stone Ocean",
+            "tipo": "manga",
+            "anio": 1999,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx33009-jF9dqLJcZC4n.png"
+          },
+          {
+            "anilist": 31706,
+            "titulo": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run",
+            "tipo": "manga",
+            "anio": 2004,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx31706-lRncu9VbcBB7.png"
+          },
+          {
+            "anilist": 55515,
+            "titulo": "JoJo’s Bizarre Adventure: Part 8—JoJolion",
+            "tipo": "manga",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx55515-HhCsfAsd7VK1.png"
+          },
+          {
+            "anilist": 138072,
+            "titulo": "JoJo no Kimyou na Bouken: The JOJOLands",
+            "tipo": "manga",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx138072-G9PrTnqb8CRI.jpg"
+          }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 138070,
+            "titulo": "JoJo’s Bizarre Adventure: Shining Diamond’s Demonic Heartbreak",
+            "tipo": "manga",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx138070-2m6Unixib5ZV.png",
+            "relacion": "precuela"
+          },
+          {
+            "anilist": 185705,
+            "titulo": "Hazamada Toshikazu no Bimyou na Bouken",
+            "tipo": "manga",
+            "formato": "one-shot",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx185705-UXUAP4vt4lBo.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 49423,
+            "titulo": "Rohan at the Louvre",
+            "tipo": "manga",
+            "formato": "one-shot",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx49423-HOfH9EK94vUW.jpg",
+            "relacion": "spin-off"
+          },
+          {
+            "anilist": 103029,
+            "titulo": "Thus Spoke Rohan Kishibe",
+            "tipo": "manga",
+            "anio": 2013,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx103029-rUdZJkr43ljj.jpg",
+            "relacion": "spin-off"
+          }
+        ],
+        "masRelacionadas": 1
+      },
+      "anime": {
+        "obras": [
+          {
+            "anilist": 21450,
+            "titulo": "JoJo's Bizarre Adventure: Diamond is Unbreakable",
+            "formato": "serie",
+            "anio": 2016,
+            "episodios": 39
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/jojos-bizarre-adventure"
+          },
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/title/80179831"
+          },
+          {
+            "sitio": "Prime Video",
+            "url": "https://www.amazon.com/gp/video/detail/B0B75Z4JDX/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-case-study-of-vanitas",
+      "titulo": "The Case Study of Vanitas",
+      "titulos": {
+        "romaji": "Vanitas no Carte",
+        "ingles": "The Case Study of Vanitas",
+        "nativo": "ヴァニタスの手記"
+      },
+      "sinonimos": [
+        "Memoir of Vanitas",
+        "Vanitas no Tehai",
+        "Vanitas no Shuki",
+        "Księga Vanitasa",
+        "Los Apuntes de Vanitas",
+        "Les mémoires de Vanitas",
+        "瓦尼塔斯的手记",
+        "Мемуары Ванитаса",
+        "บันทึกแวมไพร์วานิทัส",
+        "Hồi kí Vanitas"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2015-12-22",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Jun Mochizuki",
+          "rol": "historia y arte",
+          "nativo": "望月淳"
+        }
+      ],
+      "generos": [
+        "accion",
+        "drama",
+        "fantasia",
+        "misterio",
+        "sobrenatural"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx86568-IibEQI2zjYFl.jpg",
+      "color": "#e4c91a",
+      "ids": {
+        "anilist": 86568,
+        "mal": 93753
+      },
+      "enlaces": [
+        {
+          "sitio": "Manga UP!",
+          "url": "https://global.manga-up.com/manga/107",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Yen Press",
+          "url": "https://yenpress.com/series/the-case-study-of-vanitas",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Pixiv Comic",
+          "url": "https://comic.pixiv.net/works/2088",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 84,
+          "popularidad": 36569
+        }
+      },
+      "agregada": "2026-12-01",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 131646,
+            "titulo": "The Case Study of Vanitas",
+            "formato": "serie",
+            "anio": 2021,
+            "episodios": 12
+          },
+          {
+            "anilist": 135136,
+            "titulo": "The Case Study of Vanitas Part 2",
+            "formato": "serie",
+            "anio": 2022,
+            "episodios": 12
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/the-case-study-of-vanitas"
           }
         ]
       }
