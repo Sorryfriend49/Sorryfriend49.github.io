@@ -738,7 +738,13 @@
         "lectores": 0.0014,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la belleza artística de la obra, señalando su uso de colores y el ambiente melancólico. Además, elogian profundamente a los personajes y la historia, que exploran el valor de la vida en un mundo complejo. Consideran que es una experiencia de lectura muy gratificante y pausada.",
+        "resenas": 14,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-01"
+      },
       "capitulos": {
         "ultimo": 142,
         "tomos": 14
@@ -7959,7 +7965,13 @@
         "lectores": 0.0016,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la acción espectacular, la historia interesante y el desarrollo de los personajes en esta parte. Se menciona que el protagonista ofrece un contraste dinámico con el anterior, y los antagonistas poseen una profundidad inesperada. Los lectores aprecian la evolución del estilo narrativo y el contexto histórico de la obra.",
+        "resenas": 10,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-01"
+      },
       "capitulos": {
         "ultimo": 69,
         "tomos": 7
@@ -22746,7 +22758,13 @@
         "lectores": 0.0011,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la profunda representación de la comunidad LGBTQ+ y el desarrollo detallado de sus personajes. Varios consideran que el arte es impresionante y que la historia es muy emotiva. Sin embargo, algunos lectores señalan que la obra carece de profundidad emocional o que el arte no es lo suficientemente memorable.",
+        "resenas": 7,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-01"
+      },
       "capitulos": {
         "ultimo": 23,
         "tomos": 4
@@ -23627,7 +23645,13 @@
         "lectores": 0.0013,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la honestidad desgarradora del relato, describiéndolo como una representación poderosa de la soledad y la depresión. Aprecian cómo el estilo artístico, aunque simple, logra expresar profundamente la lucha emocional de la protagonista. El manga conecta con el lector gracias a su autenticidad cruda.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-01"
+      },
       "capitulos": {
         "ultimo": 6,
         "tomos": 1
