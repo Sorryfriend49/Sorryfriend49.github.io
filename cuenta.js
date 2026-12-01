@@ -248,8 +248,15 @@
                         const f = remotas.get(obra);
                         return f ? Date.parse(e.cambiada) > Date.parse(f.cambiada) : !e.borrada;
                     });
-                    await subirFilas(subir, id);
+                    // Salen de pendientes antes de subirlas: si cambian mientras se suben (por ejemplo,
+                    // tocas + otra vez), vuelven a entrar y se suben después, en vez de perderse
                     subir.forEach(([obra]) => pendientes.delete(obra));
+                    try {
+                        await subirFilas(subir, id);
+                    } catch (error){
+                        subir.forEach(([obra]) => pendientes.add(obra));
+                        throw error;
+                    }
                     const subidas = subir.filter(([, e]) => !e.borrada).length;
                     if (!vinculo && subidas) texto = `Listo: subimos ${plural(subidas, 'obra', 'obras')} de este navegador a tu cuenta.`;
                     else if (bajadas) texto = `Listo: ${bajadas === 1 ? 'llegó 1 cambio' : `llegaron ${bajadas} cambios`} de tus otros dispositivos.`;
@@ -435,10 +442,16 @@
         avisarDialogo('Guardando tus últimos cambios…');
         clearTimeout(temporizador);
         await subirPendientes();
-        if (pendientes.size && !aunqueFalte){
+        // Y una sincronización completa: sube también lo de aquí que la nube aún no tiene aunque no
+        // esté en pendientes (por ejemplo, un cambio de otra pestaña que se cerró antes de subirlo)
+        if (!pendientes.size) await sincronizar();
+        const sinSubir = pendientes.size || estado !== 'listo';
+        if (sinSubir && !aunqueFalte){
             $('cerrarSesion').disabled = false;
             $('cerrarIgual').hidden = false;
-            avisarDialogo(`Hay ${plural(pendientes.size, 'cambio', 'cambios')} que no se pudieron subir (¿sin internet?). Si cierras sesión ahora, se pierden.`, true);
+            avisarDialogo(pendientes.size
+                ? `Hay ${plural(pendientes.size, 'cambio', 'cambios')} que no se pudieron subir (¿sin internet?). Si cierras sesión ahora, se pierden.`
+                : 'No pudimos confirmar que tus últimos cambios estén en tu cuenta (¿sin internet?). Si cierras sesión ahora, podrías perderlos.', true);
             return;
         }
         saliendo = true;
@@ -509,8 +522,13 @@
     });
 
     // Al volver a la pestaña o al recuperar internet, se pone al día
+    // Al salir de la pestaña (o cerrarla), lo que falta por subir se sube ya, sin esperar
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && usuario && Date.now() - ultimaSync > CADA_CUANTO) sincronizar();
+        else if (document.visibilityState === 'hidden' && usuario && pendientes.size){
+            clearTimeout(temporizador);
+            subirPendientes();
+        }
     });
     window.addEventListener('online', () => {
         if (usuario) sincronizar();

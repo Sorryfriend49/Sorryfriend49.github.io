@@ -43,8 +43,9 @@
     }`;
 
     const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
-    // Capítulo (0 = ninguno) y nota redondeada del 1 al 10 (0 = sin nota), o null
-    const capituloDe = valor => { const n = Number(valor); return Number.isInteger(n) && n > 0 ? n : null; };
+    // Capítulo (0 = ninguno; como mucho 99.999) y nota redondeada del 1 al 10 (0 = sin nota), o null
+    const MAX_CAPITULO = Biblioteca.MAX_CAPITULO || 99999;
+    const capituloDe = valor => { const n = Number(valor); return Number.isInteger(n) && n > 0 ? Math.min(n, MAX_CAPITULO) : null; };
     const notaDe = valor => { const n = Number(valor); return Number.isFinite(n) && n > 0 ? Math.min(10, Math.max(1, Math.round(n))) : null; };
 
     function avisar(texto, error = false){

@@ -1249,6 +1249,12 @@
     }
 
     function pintarProgresoFicha(id, e){
+        // Si la obra sale de tu biblioteca (aquí, en otra pestaña o desde la nube) con el foco en
+        // estos campos, el foco pasa al primer botón de etiqueta en vez de perderse
+        if (!e && !progresoFicha.hidden && progresoFicha.contains(document.activeElement)){
+            const primero = botonesFicha.querySelector('button');
+            if (primero) primero.focus();
+        }
         progresoFicha.hidden = !e;
         progresoFicha.dataset.obra = id;
         if (!e) return;
@@ -1256,6 +1262,7 @@
         // Si estás escribiendo el número, no se te cambia mientras tanto
         if (document.activeElement !== campoCapitulo) campoCapitulo.value = capitulo ? String(capitulo) : '';
         $('capituloMenos').setAttribute('aria-disabled', String(!capitulo));
+        $('capituloMas').setAttribute('aria-disabled', String(capitulo >= MAX_CAPITULO));
         $('totalCapitulos').textContent = textoTotalCapitulos(porId.get(id), capitulo);
         campoNota.value = e.nota ? String(e.nota) : '';
     }
@@ -1281,11 +1288,15 @@
         campoCapitulo.value = n ? String(n) : '';
         const o = porId.get(id);
         const total = textoTotalCapitulos(o, n);
-        anuncioCapitulo.textContent = n ? `Vas en el capítulo ${formatoNumero.format(n)}${total ? ' ' + total : ''}.` : 'Sin capítulo marcado.';
-        if (empezo) avisarFicha(`Ahora está en «Leyendo»: vas en el capítulo ${formatoNumero.format(n)}.`);
-        else if (o && o.estado === 'terminado' && o.cap > 0 && n === o.cap && despues.estado !== 'leido'){
-            avisarFicha('Llegaste al último capítulo. Si ya la terminaste, márcala como «Leído».');
-        }
+        const ultimo = Boolean(o && o.estado === 'terminado' && o.cap > 0 && n === o.cap && despues.estado !== 'leido');
+        // Un solo aviso a la vez: el de la caja (que también se ve) o, si no hay, el de los lectores de
+        // pantalla. Cambiar el capítulo borra el aviso anterior, que ya no diría lo que pasa ahora.
+        const aviso = [
+            empezo ? `Ahora está en «Leyendo»: vas en el capítulo ${formatoNumero.format(n)}.` : '',
+            ultimo ? 'Llegaste al último capítulo. Si ya la terminaste, márcala como «Leído».' : ''
+        ].filter(Boolean).join(' ');
+        avisarFicha(aviso);
+        anuncioCapitulo.textContent = aviso ? '' : (n ? `Vas en el capítulo ${formatoNumero.format(n)}${total ? ' ' + total : ''}.` : 'Sin capítulo marcado.');
         if (!Biblioteca.disponible()) avisarFicha('Este navegador no deja guardar datos: se borrará al cerrar la página.');
     }
 
@@ -1303,23 +1314,40 @@
     $('capituloMenos').addEventListener('click', () => sumarCapitulo(-1));
     $('capituloMas').addEventListener('click', () => sumarCapitulo(1));
 
-    // Escribir el número: se guarda al salir del campo o con Enter
-    campoCapitulo.addEventListener('change', () => {
+    // Guarda el número escrito: con Enter, al salir del campo o al cerrar la ficha (en todos los
+    // navegadores, aunque alguno no avise del cambio al cerrarla)
+    function guardarCapituloEscrito(){
         const id = progresoFicha.dataset.obra;
         const e = id && Biblioteca.obtener(id);
         if (!e) return;
         const n = capituloEscrito();
         if (n === null){
-            campoCapitulo.value = e.capitulo ? String(e.capitulo) : '';    // no era un número: vuelve el que tenías
+            // No era un número: vuelve el que tenías
+            campoCapitulo.value = e.capitulo ? String(e.capitulo) : '';
+            anuncioCapitulo.textContent = `Eso no es un número de capítulo: sigues ${e.capitulo ? 'en el capítulo ' + formatoNumero.format(e.capitulo) : 'sin capítulo marcado'}.`;
+            return;
+        }
+        if (n === (e.capitulo || 0)){
+            campoCapitulo.value = n ? String(n) : '';        // p. ej. "12.5" se queda en 12
             return;
         }
         ponerCapitulo(id, n);
+    }
+
+    campoCapitulo.addEventListener('change', guardarCapituloEscrito);
+    campoCapitulo.addEventListener('keydown', ev => {
+        if (ev.key !== 'Enter') return;
+        ev.preventDefault();
+        guardarCapituloEscrito();
+        if (matchMedia('(pointer: coarse)').matches) campoCapitulo.blur();     // en el celular, cierra el teclado
     });
+    ficha.addEventListener('close', guardarCapituloEscrito);
 
     campoNota.addEventListener('change', () => {
         const id = progresoFicha.dataset.obra;
         if (!id || !Biblioteca.obtener(id)) return;
         Biblioteca.poner(id, { nota: Number(campoNota.value) || null });
+        avisarFicha('');
         if (!Biblioteca.disponible()) avisarFicha('Este navegador no deja guardar datos: se borrará al cerrar la página.');
     });
 

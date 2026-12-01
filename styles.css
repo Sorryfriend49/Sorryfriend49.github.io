@@ -1708,6 +1708,7 @@ header{
 
 .contador{
     display: flex;
+    flex-wrap: wrap;         /* en pantallas angostas, «de 1.199 publicados» baja a otra línea */
     align-items: center;
     gap: 6px;
 }
