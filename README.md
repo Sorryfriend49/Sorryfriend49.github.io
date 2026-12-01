@@ -18,7 +18,7 @@ Es un proyecto personal, gratis y sin fines comerciales: no tiene publicidad ni 
 - **Saber en qué orden leerla:** sus precuelas y secuelas en orden (JoJo tiene 9 partes), con la obra que estás viendo marcada, y sus historias paralelas y spin-offs.
 - **Saber si tiene anime:** sus adaptaciones y dónde verlas oficialmente, primero en los servicios que llegan a Latinoamérica y España.
 - **Ver qué está de moda:** lo más popular de hoy, de la semana y del mes, y las obras más recientes en salir.
-- **Armar tu biblioteca:** marca obras como Leyendo, Por leer, Leído, En pausa, Abandonado o Favorito. Funciona sin cuenta (se guarda en tu navegador) y, si entras con Google o Discord, se sincroniza en todos tus dispositivos. También puedes traer tu lista de AniList o MyAnimeList.
+- **Armar tu biblioteca:** marca obras como Leyendo, Por leer, Leído, En pausa, Abandonado o Favorito, anota por qué capítulo vas (con − y +) y ponles tu nota del 1 al 10; si salen capítulos después del tuyo, su portada te avisa cuántos (+3). Funciona sin cuenta (se guarda en tu navegador) y, si entras con Google o Discord, se sincroniza en todos tus dispositivos. También puedes traer tu lista de AniList o MyAnimeList, con tu capítulo y tu nota.
 - **Recibir recomendaciones para ti:** con tus favoritas y lo que leíste, el Inicio te muestra obras de la misma historia, del mismo autor, las que recomiendan los lectores de AniList y las parecidas. Se calcula en tu navegador.
 - **Compartir una obra:** cada una tiene su propia página (por ejemplo, [frozen-project.vercel.app/obra/berserk/](https://frozen-project.vercel.app/obra/berserk/)). Al mandarla por WhatsApp o Discord salen su portada y su título, y Google la puede encontrar.
 

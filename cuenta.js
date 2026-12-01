@@ -22,7 +22,7 @@
     const CLAVE_VINCULO = 'frozen-project:biblioteca:cuenta';  // cuenta con la que está sincronizada esta biblioteca
     const CLAVE_VOLVER = 'frozen-project:cuenta:volver';       // apartado al que se vuelve tras entrar con Discord
     const TABLA = 'biblioteca';
-    const COLUMNAS = 'obra,estado,favorito,borrada,agregada,cambiada';
+    const COLUMNAS = 'obra,estado,favorito,capitulo,nota,borrada,agregada,cambiada';
     const POR_PAGINA = 1000;          // Supabase devuelve como mucho 1000 filas por consulta
     const LOTE = 500;                 // filas por envío
     const ESPERA_SUBIDA = 1200;       // ms: varios cambios seguidos van en un solo envío
@@ -215,6 +215,8 @@
                 obra,
                 estado: e.borrada ? null : e.estado,
                 favorito: e.borrada ? false : e.favorito,
+                capitulo: e.borrada ? null : e.capitulo || null,
+                nota: e.borrada ? null : e.nota || null,
                 borrada: e.borrada,
                 agregada: e.agregada,
                 cambiada: e.cambiada
@@ -250,7 +252,7 @@
                     subir.forEach(([obra]) => pendientes.delete(obra));
                     const subidas = subir.filter(([, e]) => !e.borrada).length;
                     if (!vinculo && subidas) texto = `Listo: subimos ${plural(subidas, 'obra', 'obras')} de este navegador a tu cuenta.`;
-                    else if (bajadas) texto = `Listo: llegaron ${plural(bajadas, 'cambio', 'cambios')} de tus otros dispositivos.`;
+                    else if (bajadas) texto = `Listo: ${bajadas === 1 ? 'llegó 1 cambio' : `llegaron ${bajadas} cambios`} de tus otros dispositivos.`;
                 }
                 guardarLocal(CLAVE_VINCULO, id);
                 ultimaSync = Date.now();

@@ -34,10 +34,27 @@ begin
     select estado || '/' || favorito into e from public.biblioteca where obra = 'chainsaw-man';
     r := r || 'gana el cambio más reciente: ' || e || E' (esperado leido/true)\n';
 
-    insert into public.biblioteca (usuario, obra, estado, cambiada) values (u1, 'berserk', 'por-leer', '2030-01-01');
+    -- Tu capítulo y tu nota
+    update public.biblioteca set capitulo = 45, nota = 9, cambiada = '2026-11-22T10:00:00Z' where obra = 'chainsaw-man';
+    select capitulo || '/' || nota into e from public.biblioteca where obra = 'chainsaw-man';
+    r := r || 'guarda capítulo y nota: ' || e || E' (esperado 45/9)\n';
+    begin
+        update public.biblioteca set nota = 11 where obra = 'chainsaw-man';
+        r := r || E'FALLO: aceptó una nota de 11\n';
+    exception when check_violation then r := r || E'rechaza una nota fuera de 1 a 10: ok\n';
+    end;
+    begin
+        update public.biblioteca set capitulo = -1 where obra = 'chainsaw-man';
+        r := r || E'FALLO: aceptó un capítulo negativo\n';
+    exception when check_violation then r := r || E'rechaza un capítulo negativo: ok\n';
+    end;
+
+    insert into public.biblioteca (usuario, obra, estado, capitulo, nota, cambiada) values (u1, 'berserk', 'por-leer', 10, 7, '2030-01-01');
     select (cambiada < now() + interval '1 minute')::text into e from public.biblioteca where obra = 'berserk';
     r := r || 'fecha del futuro corregida: ' || e || E'\n';
     update public.biblioteca set borrada = true, estado = null, favorito = false, cambiada = now() where obra = 'berserk';
+    select coalesce(capitulo::text, 'vacío') || '/' || coalesce(nota::text, 'vacía') into e from public.biblioteca where obra = 'berserk';
+    r := r || 'al quitarla se borran capítulo y nota: ' || e || E' (esperado vacío/vacía)\n';
 
     begin
         insert into public.biblioteca (usuario, obra) values (u1, 'one-piece');

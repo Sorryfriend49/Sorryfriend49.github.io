@@ -1173,6 +1173,34 @@ nav{
     color: var(--lavanda);
 }
 
+/* En Mi biblioteca: cuántos capítulos salieron después del tuyo (arriba a la derecha de la portada) */
+.marca-sin-leer{
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--acero);
+    color: var(--fondo);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Y bajo el título: por qué capítulo vas y tu nota */
+.obra-mio{
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    margin-top: 3px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--hielo);
+}
+
 /* Copia para llevar la biblioteca a otro navegador */
 .biblioteca-copia{
     margin-top: 36px;
@@ -1652,6 +1680,119 @@ header{
     margin-top: 10px;
     font-size: 13px;
     color: var(--texto-suave);
+}
+
+/* Tu capítulo (con − y +) y tu nota, debajo de las etiquetas */
+.progreso-biblioteca{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 28px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--vidrio-borde);
+}
+
+.campo-progreso{
+    position: relative;      /* el aviso para lectores de pantalla queda dentro */
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.etiqueta-progreso{
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.contador{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.contador-boton{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--vidrio-borde);
+    border-radius: 50%;
+    background: rgba(3, 10, 19, 0.55);
+    color: var(--hielo);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.contador-boton:hover:not([aria-disabled="true"]){
+    border-color: rgba(168, 198, 236, 0.5);
+    background: rgba(124, 179, 234, 0.14);
+}
+
+.contador-boton:focus-visible,
+.contador-numero:focus-visible,
+.nota-select:focus-visible{
+    outline: 2px solid var(--hielo);
+    outline-offset: 2px;
+}
+
+.contador-boton[aria-disabled="true"]{
+    opacity: 0.35;
+    cursor: default;
+}
+
+.contador-numero{
+    width: 76px;
+    height: 40px;
+    padding: 0 6px;
+    border: 1px solid var(--vidrio-borde);
+    border-radius: 12px;
+    background: rgba(3, 10, 19, 0.7);
+    color: var(--hielo);
+    font: 600 16px 'Poppins', sans-serif;
+    text-align: center;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.contador-numero::-webkit-inner-spin-button,
+.contador-numero::-webkit-outer-spin-button{
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.contador-numero::placeholder{
+    color: var(--texto-suave);
+    opacity: 1;
+}
+
+.contador-total{
+    margin-left: 4px;
+    font-size: 14px;
+    color: var(--texto-suave);
+    white-space: nowrap;
+}
+
+.nota-select{
+    -webkit-appearance: none;
+    appearance: none;
+    max-width: 100%;
+    min-height: 40px;
+    padding: 0 40px 0 14px;
+    border: 1px solid var(--vidrio-borde);
+    border-radius: 12px;
+    background: rgba(3, 10, 19, 0.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%23a8c6ec' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 16px;
+    color: var(--hielo);
+    font: 500 16px 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+.nota-select option{
+    background: #0a1622;
+    color: var(--hielo);
 }
 
 /* ===================================
@@ -2692,6 +2833,16 @@ header{
 
     .mi-biblioteca{
         padding: 12px 12px 14px;
+    }
+
+    .contador-boton{
+        width: 44px;
+        height: 44px;
+    }
+
+    .contador-numero,
+    .nota-select{
+        height: 44px;
     }
 
     /* --- Ficha --- */

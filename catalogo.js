@@ -118,10 +118,18 @@
     // Lo que se puede ver en la biblioteca: todas, cada etiqueta o las favoritas
     const VISTAS_BIB = { 'todas': 'Todas', ...ETIQUETAS_BIB, 'favoritos': 'Favorito' };
     const fechaCambio = x => Date.parse(x.e.cambiada) || 0;
+    // Tu nota del 1 al 10, con palabras como las de MyAnimeList
+    const NOTAS = { 10: 'Obra maestra', 9: 'Excelente', 8: 'Muy buena', 7: 'Buena', 6: 'Pasable', 5: 'Regular', 4: 'Mala', 3: 'Muy mala', 2: 'Horrible', 1: 'Pésima' };
+    // Capítulos publicados después del tuyo, si la estás leyendo o la pausaste (o.cap: los de AniList
+    // si ya terminó; si sigue saliendo, los publicados hasta ahora según MangaUpdates o Kitsu)
+    const capitulosSinLeer = (o, e) => e && e.capitulo && (e.estado === 'leyendo' || e.estado === 'en-pausa')
+        && Number.isFinite(o.cap) && o.cap > e.capitulo ? o.cap - e.capitulo : 0;
     const ORDENES_BIB = {
         'recientes': (a, b) => fechaCambio(b) - fechaCambio(a),
         'titulo': (a, b) => a.o.titulo.localeCompare(b.o.titulo, 'es'),
-        'valorados': (a, b) => (puntaje(b.o) || 0) - (puntaje(a.o) || 0)
+        'valorados': (a, b) => (puntaje(b.o) || 0) - (puntaje(a.o) || 0),
+        'sin-leer': (a, b) => capitulosSinLeer(b.o, b.e) - capitulosSinLeer(a.o, a.e) || fechaCambio(b) - fechaCambio(a),
+        'mi-nota': (a, b) => (b.e.nota || 0) - (a.e.nota || 0) || (puntaje(b.o) || 0) - (puntaje(a.o) || 0)
     };
     const VISTA_BIB_INICIAL = { ver: 'todas', orden: 'recientes' };
     const cumpleVista = (e, ver) => ver === 'todas' || (ver === 'favoritos' ? e.favorito : e.estado === ver);
@@ -173,7 +181,7 @@
     let esperaVolver = 0;
     let vistaBib = { ...VISTA_BIB_INICIAL };
     let chipsBib = new Map();      // vista -> { boton, cuenta }
-    let tarjetasBib = new Map();   // id -> { li, a, marca } (se reusan para no recargar portadas)
+    let tarjetasBib = new Map();   // id -> { li, a, marca, sinLeer, mio } (se reusan para no recargar portadas)
     let ordenPintadoBib = '';
 
     // ---------- Textos ----------
@@ -1090,19 +1098,52 @@
             const portada = crear('div', 'obra-portada');
             colorDePlaca(portada, o);
             const marca = crear('span', 'marca-biblioteca');
-            portada.append(imagenPortada(o, '(max-width: 768px) 46vw, 190px'), etiquetaTipo(o.tipo), marca);
+            const sinLeer = crear('span', 'marca-sin-leer');
+            portada.append(imagenPortada(o, '(max-width: 768px) 46vw, 190px'), etiquetaTipo(o.tipo), marca, sinLeer);
             const datos = crear('span', 'obra-datos');
             datos.append(crear('span', null, o.inicio ? o.inicio.slice(0, 4) : ''));
             const p = datoPuntaje(o);
             if (p) datos.append(p);
-            a.append(portada, crear('span', 'obra-titulo', o.titulo), datos);
+            const mio = crear('span', 'obra-mio');
+            a.append(portada, crear('span', 'obra-titulo', o.titulo), datos, mio);
             li.append(a);
-            t = { li, a, marca };
+            t = { li, a, marca, sinLeer, mio };
             tarjetasBib.set(o.id, t);
         }
         t.a.href = hashBiblioteca(vistaBib, o.id);
         pintarMarca(t.marca, e);
+        pintarProgresoTarjeta(t, o, e);
         return t.li;
+    }
+
+    // Bajo la portada, por qué capítulo vas y tu nota ("Cap. 45/120", "Tu nota: 9"); sobre ella,
+    // cuántos capítulos salieron después del tuyo ("+3")
+    function pintarProgresoTarjeta(t, o, e){
+        const partes = [];
+        if (e.capitulo){
+            const total = Number.isFinite(o.cap) && o.cap >= e.capitulo ? o.cap : null;
+            const visible = crear('span', null, `Cap. ${formatoNumero.format(e.capitulo)}${total ? '/' + formatoNumero.format(total) : ''}`);
+            visible.setAttribute('aria-hidden', 'true');
+            const leido = crear('span', 'solo-lectores', `Vas en el capítulo ${formatoNumero.format(e.capitulo)}${total ? ' de ' + formatoNumero.format(total) : ''}. `);
+            const parte = crear('span');
+            parte.append(visible, leido);
+            partes.push(parte);
+        }
+        if (e.nota) partes.push(crear('span', null, `Tu nota: ${e.nota}`));
+        t.mio.replaceChildren(...partes);
+        t.mio.hidden = !partes.length;
+
+        const n = capitulosSinLeer(o, e);
+        t.sinLeer.hidden = !n;
+        if (!n){
+            t.sinLeer.replaceChildren();
+            return;
+        }
+        const texto = `${formatoNumero.format(n)} ${n === 1 ? 'capítulo' : 'capítulos'} sin leer`;
+        const visible = crear('span', null, '+' + formatoNumero.format(n));
+        visible.setAttribute('aria-hidden', 'true');
+        t.sinLeer.replaceChildren(visible, crear('span', 'solo-lectores', `. ${texto}`));
+        t.sinLeer.title = texto;
     }
 
     function estadoVacioBiblioteca(total){
@@ -1178,6 +1219,9 @@
         corazon.innerHTML = ICONO_CORAZON;
         favorito.append(corazon, crear('span', null, 'Favorito'));
         botonesFicha.replaceChildren(...botones, favorito);
+        // Tu nota: de la mejor a la peor, como en MyAnimeList
+        const notas = Object.keys(NOTAS).map(Number).sort((a, b) => b - a);
+        campoNota.replaceChildren(new Option('Sin nota', ''), ...notas.map(n => new Option(`${n} · ${NOTAS[n]}`, String(n))));
     }
 
     function pintarBotonesFicha(id){
@@ -1186,7 +1230,98 @@
         botonesFicha.querySelector('[data-favorito]').setAttribute('aria-pressed', String(Boolean(e && e.favorito)));
         $('quitarDeBiblioteca').hidden = !e;
         $('fichaBiblioteca').classList.toggle('guardada', Boolean(e));
+        pintarProgresoFicha(id, e);
     }
+
+    // ---------- Mi biblioteca (tu capítulo y tu nota, en la ficha) ----------
+    // Solo aparecen cuando la obra ya está en tu biblioteca
+    const progresoFicha = $('progresoBiblioteca');
+    const campoCapitulo = $('capituloBiblioteca');
+    const campoNota = $('notaBiblioteca');
+    const anuncioCapitulo = $('anuncioCapitulo');
+    const MAX_CAPITULO = Biblioteca.MAX_CAPITULO || 99999;
+    const limitarCapitulo = n => Math.min(Math.max(Math.floor(n), 0), MAX_CAPITULO);
+
+    // "de 120" si ya terminó; "de 120 publicados" si sigue saliendo (nada si no se sabe o ya vas más allá)
+    function textoTotalCapitulos(o, capitulo){
+        if (!o || !Number.isFinite(o.cap) || o.cap <= 0 || capitulo > o.cap) return '';
+        return `de ${formatoNumero.format(o.cap)}${o.estado === 'terminado' ? '' : ' publicados'}`;
+    }
+
+    function pintarProgresoFicha(id, e){
+        progresoFicha.hidden = !e;
+        progresoFicha.dataset.obra = id;
+        if (!e) return;
+        const capitulo = e.capitulo || 0;
+        // Si estás escribiendo el número, no se te cambia mientras tanto
+        if (document.activeElement !== campoCapitulo) campoCapitulo.value = capitulo ? String(capitulo) : '';
+        $('capituloMenos').setAttribute('aria-disabled', String(!capitulo));
+        $('totalCapitulos').textContent = textoTotalCapitulos(porId.get(id), capitulo);
+        campoNota.value = e.nota ? String(e.nota) : '';
+    }
+
+    // Lo escrito en el campo (aunque todavía no se haya guardado), o null si no es un número
+    function capituloEscrito(){
+        if (campoCapitulo.validity.badInput) return null;
+        const texto = campoCapitulo.value.trim();
+        if (!texto) return 0;
+        const n = Number(texto);
+        return Number.isFinite(n) ? limitarCapitulo(n) : null;
+    }
+
+    function ponerCapitulo(id, n){
+        const antes = Biblioteca.obtener(id);
+        if (!antes) return;
+        const cambios = { capitulo: n || null };
+        // Si estaba en «Por leer» y ya vas en un capítulo, pasa a «Leyendo»
+        const empezo = n > 0 && antes.estado === 'por-leer';
+        if (empezo) cambios.estado = 'leyendo';
+        const despues = Biblioteca.poner(id, cambios);
+        if (!despues) return;
+        campoCapitulo.value = n ? String(n) : '';
+        const o = porId.get(id);
+        const total = textoTotalCapitulos(o, n);
+        anuncioCapitulo.textContent = n ? `Vas en el capítulo ${formatoNumero.format(n)}${total ? ' ' + total : ''}.` : 'Sin capítulo marcado.';
+        if (empezo) avisarFicha(`Ahora está en «Leyendo»: vas en el capítulo ${formatoNumero.format(n)}.`);
+        else if (o && o.estado === 'terminado' && o.cap > 0 && n === o.cap && despues.estado !== 'leido'){
+            avisarFicha('Llegaste al último capítulo. Si ya la terminaste, márcala como «Leído».');
+        }
+        if (!Biblioteca.disponible()) avisarFicha('Este navegador no deja guardar datos: se borrará al cerrar la página.');
+    }
+
+    function sumarCapitulo(paso){
+        const id = progresoFicha.dataset.obra;
+        const e = id && Biblioteca.obtener(id);
+        if (!e) return;
+        const escrito = capituloEscrito();
+        const base = escrito === null ? (e.capitulo || 0) : escrito;
+        const n = limitarCapitulo(base + paso);
+        if (n === base && n === (e.capitulo || 0)) return;     // ya está en 0 (o en el máximo)
+        ponerCapitulo(id, n);
+    }
+
+    $('capituloMenos').addEventListener('click', () => sumarCapitulo(-1));
+    $('capituloMas').addEventListener('click', () => sumarCapitulo(1));
+
+    // Escribir el número: se guarda al salir del campo o con Enter
+    campoCapitulo.addEventListener('change', () => {
+        const id = progresoFicha.dataset.obra;
+        const e = id && Biblioteca.obtener(id);
+        if (!e) return;
+        const n = capituloEscrito();
+        if (n === null){
+            campoCapitulo.value = e.capitulo ? String(e.capitulo) : '';    // no era un número: vuelve el que tenías
+            return;
+        }
+        ponerCapitulo(id, n);
+    });
+
+    campoNota.addEventListener('change', () => {
+        const id = progresoFicha.dataset.obra;
+        if (!id || !Biblioteca.obtener(id)) return;
+        Biblioteca.poner(id, { nota: Number(campoNota.value) || null });
+        if (!Biblioteca.disponible()) avisarFicha('Este navegador no deja guardar datos: se borrará al cerrar la página.');
+    });
 
     function avisarFicha(texto){
         $('avisoBiblioteca').textContent = texto;

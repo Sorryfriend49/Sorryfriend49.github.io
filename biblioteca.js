@@ -2,7 +2,8 @@
    FROZEN PROJECT: mi biblioteca (datos)
    Guarda en este navegador (localStorage) las obras del catálogo que agregas, cada una
    con una etiqueta (Leyendo, Por leer, Leído, En pausa, Abandonado) y, si quieres,
-   marcada como favorita. Sin cuenta funciona igual: es gratis y privado, y para pasarla a
+   marcada como favorita, con el capítulo por el que vas y tu nota del 1 al 10.
+   Sin cuenta funciona igual: es gratis y privado, y para pasarla a
    otro navegador se guarda una copia (un archivo .json) y se carga allá.
    Con cuenta, cuenta.js la sincroniza con la nube (Supabase). Para eso también se recuerda
    qué obras quitaste y cuándo ("borradas"): así tus otros dispositivos las quitan también
@@ -17,6 +18,7 @@
     const ID_VALIDO = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;      // los id del catálogo: "chainsaw-man"
     const MAX_COPIA = 2 * 1024 * 1024;                    // una copia de más de 2 MB no es de aquí
     const MAX_BORRADAS = 2000;                            // se olvidan las más viejas
+    const MAX_CAPITULO = 99999;
 
     let disponible = true;          // false si el navegador no deja guardar (p. ej. en modo privado)
     const oyentes = new Set();
@@ -24,8 +26,22 @@
     const fechaValida = f => typeof f === 'string' && f.length <= 40 && !Number.isNaN(Date.parse(f));
     const idValido = id => typeof id === 'string' && id.length <= 200 && ID_VALIDO.test(id);
     const ms = f => Date.parse(f);
+    // El capítulo por el que vas (del 1 al 99.999) y tu nota (del 1 al 10); si no, null (0 = ninguno)
+    const capituloValido = c => Number.isInteger(c) && c >= 1 && c <= MAX_CAPITULO ? c : null;
+    const notaValida = n => Number.isInteger(n) && n >= 1 && n <= 10 ? n : null;
 
-    // Una entrada válida o null: { estado, favorito, agregada, cambiada }
+    // { estado, favorito, agregada, cambiada } y, solo si los tiene, capitulo y nota
+    function armarEntrada({ estado, favorito, capitulo, nota, agregada, cambiada }){
+        const e = { estado, favorito, agregada, cambiada };
+        if (capitulo) e.capitulo = capitulo;
+        if (nota) e.nota = nota;
+        return e;
+    }
+
+    const mismaEntrada = (a, b) => a.estado === b.estado && a.favorito === b.favorito
+        && (a.capitulo || null) === (b.capitulo || null) && (a.nota || null) === (b.nota || null);
+
+    // Una entrada válida o null
     function limpiarEntrada(e){
         if (!e || typeof e !== 'object') return null;
         const estado = ESTADOS.includes(e.estado) ? e.estado : null;
@@ -34,7 +50,7 @@
         const ahora = new Date().toISOString();
         const agregada = fechaValida(e.agregada) ? e.agregada : (fechaValida(e.cambiada) ? e.cambiada : ahora);
         const cambiada = fechaValida(e.cambiada) ? e.cambiada : agregada;
-        return { estado, favorito, agregada, cambiada };
+        return armarEntrada({ estado, favorito, capitulo: capituloValido(e.capitulo), nota: notaValida(e.nota), agregada, cambiada });
     }
 
     // { id: entrada } solo con id y entradas válidas (así un archivo raro no rompe nada)
@@ -116,18 +132,22 @@
         return new Date(Math.max(Date.now(), (previa || 0) + 1)).toISOString();
     }
 
-    // Cambia la etiqueta y/o el favorito de una obra. Si queda sin etiqueta y sin favorito, sale de la biblioteca.
+    // Cambia la etiqueta, el favorito, el capítulo y/o la nota de una obra (solo lo que venga en cambios).
+    // Si queda sin etiqueta y sin favorito, sale de la biblioteca (y con ella su capítulo y su nota).
     function poner(id, cambios){
         if (!idValido(id)) return null;
         const antes = obras.get(id);
-        const ahora = marcaNueva(id);
         const estado = 'estado' in cambios ? (ESTADOS.includes(cambios.estado) ? cambios.estado : null) : (antes ? antes.estado : null);
         const favorito = 'favorito' in cambios ? cambios.favorito === true : Boolean(antes && antes.favorito);
+        const capitulo = 'capitulo' in cambios ? capituloValido(cambios.capitulo) : (antes ? antes.capitulo || null : null);
+        const nota = 'nota' in cambios ? notaValida(cambios.nota) : (antes ? antes.nota || null : null);
+        if (antes && mismaEntrada(antes, { estado, favorito, capitulo, nota })) return copiar(antes);   // nada cambió
+        const ahora = marcaNueva(id);
         if (!estado && !favorito){
             if (!antes) return null;
             marcarBorrada(id, ahora);
         } else {
-            obras.set(id, { estado, favorito, agregada: antes ? antes.agregada : ahora, cambiada: ahora });
+            obras.set(id, armarEntrada({ estado, favorito, capitulo, nota, agregada: antes ? antes.agregada : ahora, cambiada: ahora }));
             borradas.delete(id);
         }
         guardar();
@@ -194,8 +214,10 @@
     }
 
     // Trae obras de una lista de AniList o MyAnimeList (importar.js ya las pasó a id del catálogo).
-    // entradas: [{ id, estado, favorito, agregada }]. Las que no tienes se agregan; las que ya tienes
-    // solo cambian si cambiarExistentes es true (si no, se respeta lo que ya habías puesto aquí).
+    // entradas: [{ id, estado, favorito, agregada, capitulo, nota }]. Las que no tienes se agregan.
+    // De las que ya tienes se respeta lo que pusiste aquí: solo se llenan el capítulo y la nota si
+    // no los tenían. Con cambiarExistentes, toman la etiqueta y la nota de la lista, el favorito se
+    // suma y queda el capítulo más alto de los dos.
     function importarLista(entradas, { cambiarExistentes = false } = {}){
         let nuevas = 0, actualizadas = 0, iguales = 0;
         const cambiadas = [];
@@ -204,18 +226,31 @@
             if (!e || !idValido(e.id)) continue;
             const estado = ESTADOS.includes(e.estado) ? e.estado : null;
             const favorito = e.favorito === true;
+            const capitulo = capituloValido(e.capitulo);
+            const nota = notaValida(e.nota);
             const actual = obras.get(e.id);
             if (!actual){
                 if (!estado && !favorito) continue;
-                obras.set(e.id, { estado, favorito, agregada: fechaValida(e.agregada) ? e.agregada : ahora, cambiada: marcaNueva(e.id) });
+                obras.set(e.id, armarEntrada({ estado, favorito, capitulo, nota, agregada: fechaValida(e.agregada) ? e.agregada : ahora, cambiada: marcaNueva(e.id) }));
                 borradas.delete(e.id);
                 nuevas++;
                 cambiadas.push(e.id);
-            } else if (cambiarExistentes && ((estado && estado !== actual.estado) || (favorito && !actual.favorito))){
-                obras.set(e.id, { ...actual, estado: estado || actual.estado, favorito: actual.favorito || favorito, cambiada: marcaNueva(e.id) });
-                actualizadas++;
-                cambiadas.push(e.id);
-            } else iguales++;
+                continue;
+            }
+            const nueva = { ...actual };
+            if (cambiarExistentes){
+                if (estado) nueva.estado = estado;
+                if (favorito) nueva.favorito = true;
+            }
+            if (capitulo && (!actual.capitulo || (cambiarExistentes && capitulo > actual.capitulo))) nueva.capitulo = capitulo;
+            if (nota && (!actual.nota || cambiarExistentes)) nueva.nota = nota;
+            if (mismaEntrada(nueva, actual)){
+                iguales++;
+                continue;
+            }
+            obras.set(e.id, armarEntrada({ ...nueva, cambiada: marcaNueva(e.id) }));
+            actualizadas++;
+            cambiadas.push(e.id);
         }
         if (cambiadas.length){
             guardar();
@@ -227,10 +262,10 @@
     // ===== Para la sincronización con la cuenta (cuenta.js) =====
 
     // Todo lo que hay que conocer para comparar con la nube, borradas incluidas:
-    // [[id, { estado, favorito, borrada, agregada, cambiada }], ...]
+    // [[id, { estado, favorito, capitulo, nota, borrada, agregada, cambiada }], ...]
     function registro(){
-        const lista = [...obras].map(([id, e]) => [id, { ...e, borrada: false }]);
-        borradas.forEach((f, id) => lista.push([id, { estado: null, favorito: false, borrada: true, agregada: f, cambiada: f }]));
+        const lista = [...obras].map(([id, e]) => [id, { ...e, capitulo: e.capitulo || null, nota: e.nota || null, borrada: false }]);
+        borradas.forEach((f, id) => lista.push([id, { estado: null, favorito: false, capitulo: null, nota: null, borrada: true, agregada: f, cambiada: f }]));
         return lista;
     }
 
@@ -308,6 +343,7 @@
 
     window.FrozenBiblioteca = {
         ESTADOS,
+        MAX_CAPITULO,
         obtener: id => copiar(obras.get(id)),
         todas: () => [...obras].map(([id, e]) => [id, { ...e }]),
         poner,

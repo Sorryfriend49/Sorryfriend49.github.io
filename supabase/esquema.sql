@@ -8,6 +8,8 @@
 -- quiten (si no, al sincronizar volvería a aparecer). Si la misma obra cambió en dos
 -- dispositivos, gana el cambio más reciente ("cambiada").
 -- Cada usuario solo puede ver y cambiar sus propias filas (Row Level Security).
+-- Las columnas capitulo y nota llegaron después, con la migración "capitulo_y_nota"
+-- (alter table ... add column y el trigger de abajo con "create or replace").
 -- =====================================================================
 
 create table public.biblioteca (
@@ -15,6 +17,8 @@ create table public.biblioteca (
     obra      text        not null check (char_length(obra) between 1 and 200 and obra ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
     estado    text        check (estado in ('leyendo', 'por-leer', 'leido', 'en-pausa', 'abandonado')),
     favorito  boolean     not null default false,
+    capitulo  integer     check (capitulo between 0 and 99999),   -- por qué capítulo vas (opcional)
+    nota      smallint    check (nota between 1 and 10),          -- tu nota del 1 al 10 (opcional)
     borrada   boolean     not null default false,
     agregada  timestamptz not null default now(),
     cambiada  timestamptz not null default now(),
@@ -46,12 +50,18 @@ create policy "cambiar mi biblioteca" on public.biblioteca
 create policy "borrar de mi biblioteca" on public.biblioteca
     for delete to authenticated using ((select auth.uid()) = usuario);
 
--- Antes de guardar: gana el cambio más reciente, fechas sensatas y un tope de obras por usuario
+-- Antes de guardar: gana el cambio más reciente, fechas sensatas, un tope de obras por usuario
+-- y una obra quitada no guarda ni capítulo ni nota
 create function public.biblioteca_revisar() returns trigger
 language plpgsql
 set search_path = ''
 as $$
 begin
+    if new.borrada then
+        new.capitulo := null;
+        new.nota := null;
+    end if;
+
     -- un reloj mal puesto (fecha del futuro) no puede ganarles para siempre a los demás cambios
     if new.cambiada > now() + interval '1 day' then
         new.cambiada := now();

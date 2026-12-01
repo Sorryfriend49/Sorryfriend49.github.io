@@ -6,8 +6,10 @@
      mismo, en tu navegador, y no se sube a ningún lado.
    Solo entran las obras que ya están en el catálogo (se reconocen por su número en AniList
    o en MAL); las demás se cuentan para avisarte. Las etiquetas se traducen así:
-   leyendo, por leer, leído, en pausa y abandonado. Si una obra ya estaba en tu biblioteca,
-   se respeta lo que tenías, salvo que marques "cambiar también las que ya tengo".
+   leyendo, por leer, leído, en pausa y abandonado. También llegan el capítulo por el que vas
+   y tu nota (pasada a la escala del 1 al 10). Si una obra ya estaba en tu biblioteca, se
+   respeta lo que tenías (solo se le pone el capítulo o la nota si no los tenía), salvo que
+   marques "cambiar también las que ya tengo".
 =================================== */
 (() => {
     const Biblioteca = window.FrozenBiblioteca;
@@ -28,9 +30,10 @@
         'plan to read': 'por-leer', '6': 'por-leer'
     };
 
+    // progress: capítulos leídos; score en la escala de 10 con decimales, sea cual sea la que uses en AniList
     const CONSULTA_LISTA = `query ($usuario: String) {
         MediaListCollection(userName: $usuario, type: MANGA) {
-            lists { entries { status createdAt media { id } } }
+            lists { entries { status createdAt progress score(format: POINT_10_DECIMAL) media { id } } }
         }
     }`;
     const CONSULTA_FAVORITOS = `query ($usuario: String, $pagina: Int) {
@@ -40,6 +43,9 @@
     }`;
 
     const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+    // Capítulo (0 = ninguno) y nota redondeada del 1 al 10 (0 = sin nota), o null
+    const capituloDe = valor => { const n = Number(valor); return Number.isInteger(n) && n > 0 ? n : null; };
+    const notaDe = valor => { const n = Number(valor); return Number.isFinite(n) && n > 0 ? Math.min(10, Math.max(1, Math.round(n))) : null; };
 
     function avisar(texto, error = false){
         const aviso = $('avisoImportar');
@@ -115,13 +121,18 @@
     async function traerAniList(usuario){
         const { anilist } = await cargarIndice();
         const datos = await preguntarAniList(CONSULTA_LISTA, { usuario });
-        const porObra = new Map();      // número de AniList → { estado, agregada }
+        const porObra = new Map();      // número de AniList → { estado, agregada, capitulo, nota }
         const listas = (datos.MediaListCollection && datos.MediaListCollection.lists) || [];
         listas.forEach(l => (l.entries || []).forEach(e => {
             const numero = e && e.media && Number(e.media.id);
             const estado = DE_ANILIST[e && e.status];
             if (!numero || !estado || porObra.has(numero)) return;
-            porObra.set(numero, { estado, agregada: e.createdAt ? new Date(e.createdAt * 1000).toISOString() : null });
+            porObra.set(numero, {
+                estado,
+                agregada: e.createdAt ? new Date(e.createdAt * 1000).toISOString() : null,
+                capitulo: capituloDe(e.progress),
+                nota: notaDe(e.score)
+            });
         }));
 
         // Favoritos (aunque no estén en la lista)
@@ -143,7 +154,7 @@
             const id = anilist.get(numero);
             if (!id) return;
             const e = porObra.get(numero) || {};
-            encontradas.push({ id, estado: e.estado || null, favorito: favoritos.has(numero), agregada: e.agregada });
+            encontradas.push({ id, estado: e.estado || null, favorito: favoritos.has(numero), agregada: e.agregada, capitulo: e.capitulo || null, nota: e.nota || null });
         });
         terminar('AniList', numeros.size, encontradas);
     }
@@ -205,7 +216,7 @@
             if (!id || !estado) return;
             const inicioLectura = dato(nodo, 'my_start_date');
             const agregada = /^\d{4}-\d{2}-\d{2}$/.test(inicioLectura) && inicioLectura !== '0000-00-00' ? `${inicioLectura}T12:00:00.000Z` : null;
-            encontradas.push({ id, estado, favorito: false, agregada });
+            encontradas.push({ id, estado, favorito: false, agregada, capitulo: capituloDe(dato(nodo, 'my_read_chapters')), nota: notaDe(dato(nodo, 'my_score')) });
         });
         terminar('MyAnimeList', vistos.size, encontradas);
     }

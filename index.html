@@ -98,7 +98,7 @@
          Si editas styles.css, sitio.js, biblioteca.js, catalogo.js o cuenta.js, sube ese número (v=3, v=4...).
          Las páginas de cada obra (obra/<id>/) usan el mismo número de styles.css: se ponen al día
          solas con la tarea de lunes a viernes, o al momento con node scripts/paginas.mjs. -->
-    <link rel="stylesheet" href="styles.css?v=22">
+    <link rel="stylesheet" href="styles.css?v=23">
 </head>
 
 <body>
@@ -283,7 +283,7 @@
                 <h2 id="tituloBiblioteca" tabindex="-1">Mi biblioteca</h2>
                 <p class="conteo" id="conteoBiblioteca" aria-live="polite"></p>
             </div>
-            <p class="biblioteca-intro">Guarda obras desde su ficha con una etiqueta (Leyendo, Por leer, Leído, En pausa o Abandonado) y marca tus favoritas.</p>
+            <p class="biblioteca-intro">Guarda obras desde su ficha con una etiqueta (Leyendo, Por leer, Leído, En pausa o Abandonado), marca tus favoritas y anota por qué capítulo vas y tu nota del 1 al 10. Si en una que lees ya salieron capítulos después del tuyo, su portada te avisa cuántos (+3).</p>
             <p class="aviso-almacenamiento" id="avisoAlmacenamiento" hidden>Este navegador no deja guardar datos de la página (pasa, por ejemplo, en modo incógnito). Lo que agregues se borrará al cerrarla.</p>
 
             <div class="filtros">
@@ -295,6 +295,8 @@
                             <option value="recientes">Movidas hace poco</option>
                             <option value="titulo">Título (A a la Z)</option>
                             <option value="valorados">Mejor valoradas</option>
+                            <option value="sin-leer">Capítulos sin leer</option>
+                            <option value="mi-nota">Tu nota</option>
                         </select>
                     </div>
                 </div>
@@ -320,7 +322,7 @@
             <!-- Traer tu lista de AniList o MyAnimeList (ver importar.js) -->
             <div class="biblioteca-copia biblioteca-importar">
                 <h3>Trae tu lista de AniList o MyAnimeList</h3>
-                <p>Entran las obras de tu lista que ya están en el catálogo, cada una con su etiqueta. Tus favoritos de AniList también llegan como favoritos.</p>
+                <p>Entran las obras de tu lista que ya están en el catálogo, cada una con su etiqueta, el capítulo por el que vas y tu nota. Tus favoritos de AniList también llegan como favoritos. A las que ya tenías solo se les agrega lo que les falte, salvo que marques la opción de abajo.</p>
                 <form class="importar-anilist" id="formAniList" novalidate>
                     <label for="usuarioAniList">Tu usuario de AniList (la lista tiene que ser pública)</label>
                     <div class="fila-importar">
@@ -378,6 +380,7 @@
 
                 <h3>Tu biblioteca y tu cuenta</h3>
                 <p>“Mi biblioteca” funciona sin cuenta: se guarda en tu navegador y nadie más la ve. Si quieres tenerla en todos tus dispositivos, entra con Google o Discord (botón “Entrar”, arriba): se guarda también en tu cuenta y se sincroniza sola. Entrar es opcional y gratis; solo se guarda tu nombre, tu correo, tu foto de perfil y tu biblioteca, y puedes borrar tu cuenta cuando quieras. Más detalles en la <a href="privacidad.html">política de privacidad</a> y los <a href="terminos.html">términos</a>.</p>
+                <p>En la ficha de cada obra de tu biblioteca puedes anotar por qué capítulo vas (con − y +, o escribiendo el número) y tu nota del 1 al 10. Si la estás leyendo o la pausaste y ya salieron capítulos después del tuyo, su portada en «Mi biblioteca» muestra cuántos (+3), y puedes ordenarla por «Capítulos sin leer». Los capítulos publicados de las obras que siguen saliendo se renuevan una vez por semana, así que el aviso puede tardar unos días. Al traer tu lista de AniList o MyAnimeList también llegan tu capítulo y tu nota.</p>
                 <p>Si tienes favoritas u obras leídas o que estás leyendo, en Inicio aparece «Para ti»: obras de la misma historia, del mismo autor, las que recomiendan los lectores de AniList y las parecidas por etiquetas y géneros, primero las mejor valoradas. Se calcula en tu navegador con lo que ya tienes guardado, y nunca te recomienda una obra que ya está en tu biblioteca.</p>
 
                 <h3>Compartir una obra</h3>
@@ -422,6 +425,27 @@
                         <button class="quitar-generos" id="quitarDeBiblioteca" type="button" hidden>Quitar de mi biblioteca</button>
                     </div>
                     <div class="botones-biblioteca" id="botonesBiblioteca"></div>
+                    <!-- Tu capítulo y tu nota: solo cuando la obra ya está en tu biblioteca (ver catalogo.js) -->
+                    <div class="progreso-biblioteca" id="progresoBiblioteca" hidden>
+                        <div class="campo-progreso">
+                            <label class="etiqueta-progreso" for="capituloBiblioteca">Vas en el capítulo</label>
+                            <div class="contador">
+                                <button class="contador-boton" id="capituloMenos" type="button" aria-label="Un capítulo menos" aria-controls="capituloBiblioteca">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                                </button>
+                                <input class="contador-numero" id="capituloBiblioteca" type="number" inputmode="numeric" min="0" max="99999" step="1" placeholder="0" aria-describedby="totalCapitulos">
+                                <button class="contador-boton" id="capituloMas" type="button" aria-label="Un capítulo más" aria-controls="capituloBiblioteca">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                                </button>
+                                <span class="contador-total" id="totalCapitulos"></span>
+                            </div>
+                            <span class="solo-lectores" id="anuncioCapitulo" aria-live="polite"></span>
+                        </div>
+                        <div class="campo-progreso">
+                            <label class="etiqueta-progreso" for="notaBiblioteca">Tu nota</label>
+                            <select class="nota-select" id="notaBiblioteca"><option value="">Sin nota</option></select>
+                        </div>
+                    </div>
                     <p class="aviso-biblioteca" id="avisoBiblioteca" role="status" aria-live="polite"></p>
                 </div>
 
@@ -499,10 +523,10 @@
     <div class="aviso-global" id="avisoGlobal" role="status" aria-live="polite" hidden></div>
 
     <script src="sitio.js?v=5" defer></script>
-    <script src="biblioteca.js?v=4" defer></script>
-    <script src="catalogo.js?v=25" defer></script>
-    <script src="cuenta.js?v=3" defer></script>
-    <script src="importar.js?v=2" defer></script>
+    <script src="biblioteca.js?v=5" defer></script>
+    <script src="catalogo.js?v=26" defer></script>
+    <script src="cuenta.js?v=4" defer></script>
+    <script src="importar.js?v=3" defer></script>
 
 </body>
 
