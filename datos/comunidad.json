@@ -6708,7 +6708,13 @@
         "lectores": 0.0017,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que esta parte es una aventura entretenida con batallas memorables y un arte mejorado. Se valora la estructura de viaje largo y la reinvención del protagonista. Los lectores consideran que el sistema de combate estratégico es un punto clave para el éxito de la franquicia.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-02"
+      },
       "capitulos": {
         "ultimo": 152,
         "tomos": 16
@@ -11069,7 +11075,13 @@
         "lectores": 0.0034,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la calidad de los personajes, la intrincada trama y la acción en esta obra. Señalan que la historia presenta juegos mentales complejos y un desarrollo constante de la narrativa. Además, algunos elogian la mejora notable en la calidad artística a lo largo del manga.",
+        "resenas": 9,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-02"
+      },
       "capitulos": {
         "ultimo": 541,
         "tomos": 49
@@ -12454,7 +12466,13 @@
         "lectores": 0.0014,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la calidad de la historia y el desarrollo de los personajes, encontrando una narrativa profunda y emotiva. Aprecian mucho el arte, el cual es calificado como particularmente hermoso. Varios comentan sobre la tensión entre los protagonistas y la naturaleza existencial de la obra.",
+        "resenas": 10,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-02"
+      },
       "capitulos": {
         "ultimo": 9,
         "tomos": 1
@@ -17591,7 +17609,13 @@
         "lectores": 0.0019,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan el arte y la atmósfera oscura y madura que presenta la obra, alabando el estilo visual y la ambientación histórica. Si bien hay opiniones muy positivas sobre el tono y la dirección artística, algunos lectores señalan que el desarrollo de ciertos personajes es lento o deficiente. El manga logra transmitir mensajes interesantes sobre la libertad.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-02"
+      },
       "capitulos": {
         "ultimo": 99,
         "tomos": 9
@@ -25513,7 +25537,13 @@
         "lectores": 0.0009,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la calidad de los personajes, la comedia y el arte visual del manga. Se menciona que ofrece una perspectiva fresca dentro del género de harem. Varios consideran que la historia es conmovedora y presenta situaciones románticas muy disfrutables.",
+        "resenas": 7,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-02"
+      },
       "capitulos": {
         "ultimo": 187,
         "tomos": 21
