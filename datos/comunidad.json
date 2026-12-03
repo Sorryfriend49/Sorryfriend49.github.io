@@ -8637,7 +8637,13 @@
         "lectores": 0.0014,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la inteligencia de la escritura y la dinámica entre los personajes principales, considerándolo un manga de estrategia muy ingenioso. Algunos mencionan que la narrativa se centra mucho en las personalidades de los personajes. No obstante, algunos lectores señalan una falta de desarrollo en los personajes y la explicación excesiva de los juegos.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-03"
+      },
       "capitulos": {
         "ultimo": 203,
         "tomos": 20
@@ -9868,7 +9874,13 @@
         "lectores": 0.0018,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la profunda complejidad psicológica de la obra, señalando que más allá de las peleas, es una historia de autodescubrimiento. Aprecian mucho el desarrollo de personajes y la calidad de los combates, que son descritos como muy realistas. La narrativa se centra en la lucha de un joven por encontrar su propósito.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-03"
+      },
       "capitulos": {
         "ultimo": 182,
         "tomos": 18
@@ -16065,7 +16077,13 @@
         "lectores": 0.0027,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la obra como una pieza artística impactante y un misterio psicológico atrapante. Señalan que el manga explora la complejidad humana a través de personajes profundos y relaciones intensas. Destacan especialmente la calidad del arte y la forma en que se desarrolla la narrativa.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-03"
+      },
       "capitulos": {
         "ultimo": 80,
         "tomos": 9
@@ -37181,7 +37199,13 @@
         "lectores": 0.0034,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la historia como profundamente emotiva y cruda, alabando la calidad del arte y la intensidad de los personajes. La mayoría considera que es una obra desgarradora que aborda temas difíciles. Algunos lectores señalan que la narrativa es muy pesada y difícil de abordar emocionalmente.",
+        "resenas": 9,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-03"
+      },
       "capitulos": {
         "ultimo": 5,
         "tomos": 1
