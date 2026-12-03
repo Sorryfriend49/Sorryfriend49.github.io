@@ -6,6 +6,11 @@
       "origen": "popular",
       "titulo": "Yokohama Kaidashi Kikou"
     },
+    "30145": {
+      "fecha": "2026-12-03",
+      "origen": "popular",
+      "titulo": "BECK"
+    },
     "30149": {
       "fecha": "2026-11-23",
       "origen": "popular",
@@ -25,6 +30,11 @@
       "fecha": "2026-11-23",
       "origen": "popular",
       "titulo": "Claymore"
+    },
+    "30658": {
+      "fecha": "2026-12-03",
+      "origen": "popular",
+      "titulo": "Blade of the Immortal"
     },
     "30743": {
       "fecha": "2026-12-01",
@@ -51,6 +61,11 @@
       "origen": "popular",
       "titulo": "JoJo's Bizarre Adventure Part 2: Battle Tendency"
     },
+    "31649": {
+      "fecha": "2026-12-03",
+      "origen": "popular",
+      "titulo": "LIAR GAME"
+    },
     "32921": {
       "fecha": "2026-12-01",
       "origen": "popular",
@@ -75,6 +90,11 @@
       "fecha": "2026-11-24",
       "origen": "popular",
       "titulo": "Pandora Hearts"
+    },
+    "33285": {
+      "fecha": "2026-12-03",
+      "origen": "popular",
+      "titulo": "Holyland"
     },
     "33378": {
       "fecha": "2026-12-01",
@@ -181,6 +201,11 @@
       "origen": "popular",
       "titulo": "orange"
     },
+    "66267": {
+      "fecha": "2026-12-03",
+      "origen": "popular",
+      "titulo": "Inside Mari"
+    },
     "73661": {
       "fecha": "2026-11-26",
       "origen": "popular",
@@ -191,10 +216,20 @@
       "origen": "popular",
       "titulo": "Food Wars!: Shokugeki no Soma"
     },
+    "76716": {
+      "fecha": "2026-12-03",
+      "origen": "popular",
+      "titulo": "Masamune-kun’s Revenge"
+    },
     "79865": {
       "fecha": "2026-11-24",
       "origen": "popular",
       "titulo": "Ajin: Demi-Human"
+    },
+    "80145": {
+      "fecha": "2026-12-03",
+      "origen": "popular",
+      "titulo": "Citrus"
     },
     "85165": {
       "fecha": "2026-12-02",
@@ -366,6 +401,11 @@
       "origen": "popular",
       "titulo": "The Eminence in Shadow"
     },
+    "106867": {
+      "fecha": "2026-12-03",
+      "origen": "popular",
+      "titulo": "My Dearest Self With Malice Aforethought"
+    },
     "107282": {
       "fecha": "2026-11-30",
       "origen": "popular",
@@ -375,6 +415,16 @@
       "fecha": "2026-11-30",
       "origen": "popular",
       "titulo": "My Love Story with Yamada-kun at Lv999"
+    },
+    "110473": {
+      "fecha": "2026-12-03",
+      "origen": "popular",
+      "titulo": "Insomniacs After School"
+    },
+    "112579": {
+      "fecha": "2026-12-03",
+      "origen": "popular",
+      "titulo": "My Broken Mariko"
     },
     "112981": {
       "fecha": "2026-11-27",
@@ -395,6 +445,11 @@
       "fecha": "2026-11-24",
       "origen": "popular",
       "titulo": "Boy's Abyss"
+    },
+    "120945": {
+      "fecha": "2026-12-03",
+      "origen": "tendencia",
+      "titulo": "Isshiki-san Wants to Know About Love"
     },
     "122063": {
       "fecha": "2026-12-02",
@@ -440,6 +495,11 @@
       "fecha": "2026-11-24",
       "origen": "tendencia",
       "titulo": "Ryoushin no Shakkin wo Katagawari Shite Morau Jouken wa Nihonichi Kawaii Joshikousei to Issho ni Kurasu Koto deshita."
+    },
+    "142352": {
+      "fecha": "2026-12-03",
+      "origen": "tendencia",
+      "titulo": "Best Teacher Baek"
     },
     "143031": {
       "fecha": "2026-11-24",
@@ -501,10 +561,20 @@
       "origen": "tendencia",
       "titulo": "After Ten Millennia in Hell"
     },
+    "154782": {
+      "fecha": "2026-12-03",
+      "origen": "tendencia",
+      "titulo": "Helmut"
+    },
     "155485": {
       "fecha": "2026-12-01",
       "origen": "tendencia",
       "titulo": "Dungeon Odyssey"
+    },
+    "158766": {
+      "fecha": "2026-12-03",
+      "origen": "tendencia",
+      "titulo": "Reborn Rich"
     },
     "159655": {
       "fecha": "2026-11-27",
@@ -581,6 +651,11 @@
       "origen": "tendencia",
       "titulo": "The Reborn Young Lord is an Assassin"
     },
+    "176790": {
+      "fecha": "2026-12-03",
+      "origen": "tendencia",
+      "titulo": "Reincarnated Murim Lord"
+    },
     "176812": {
       "fecha": "2026-12-01",
       "origen": "tendencia",
@@ -600,6 +675,11 @@
       "fecha": "2026-11-26",
       "origen": "tendencia",
       "titulo": "Solo Leveling: Ragnarok"
+    },
+    "179455": {
+      "fecha": "2026-12-03",
+      "origen": "tendencia",
+      "titulo": "Peaceful Camping Life in Another World"
     },
     "180422": {
       "fecha": "2026-11-25",
@@ -656,6 +736,11 @@
       "origen": "tendencia",
       "titulo": "The Academy’s Sashimi Sword Master"
     },
+    "185452": {
+      "fecha": "2026-12-03",
+      "origen": "tendencia",
+      "titulo": "The Sichuan Tang Clan’s Entomologist"
+    },
     "185816": {
       "fecha": "2026-12-02",
       "origen": "tendencia",
@@ -665,6 +750,11 @@
       "fecha": "2026-11-30",
       "origen": "tendencia",
       "titulo": "The Dragon Slayer's Regression on Another Level"
+    },
+    "186330": {
+      "fecha": "2026-12-03",
+      "origen": "tendencia",
+      "titulo": "The Villainous Noble is Way Too Fond of MILF Heroines"
     },
     "186490": {
       "fecha": "2026-12-02",
@@ -726,6 +816,11 @@
       "origen": "tendencia",
       "titulo": "The Patron of Villains"
     },
+    "201773": {
+      "fecha": "2026-12-03",
+      "origen": "tendencia",
+      "titulo": "Haimiya Is Scary Cute"
+    },
     "201855": {
       "fecha": "2026-11-25",
       "origen": "tendencia",
@@ -770,6 +865,11 @@
       "fecha": "2026-11-25",
       "origen": "estreno",
       "titulo": "Became the Lout First Prince"
+    },
+    "208208": {
+      "fecha": "2026-12-03",
+      "origen": "estreno",
+      "titulo": "The Shepherd Wizard"
     },
     "210414": {
       "fecha": "2026-11-27",
