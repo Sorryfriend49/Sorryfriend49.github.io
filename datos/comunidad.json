@@ -7240,7 +7240,13 @@
         "lectores": 0.0013,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la excelente ambientación y la calidad del arte en esta obra de ciencia ficción. Mencionan la fascinante historia de una ciborgena amnésica que busca su identidad. Los lectores consideran que el desarrollo de la protagonista a lo largo de su viaje es muy impactante.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-04"
+      },
       "capitulos": {
         "ultimo": 53,
         "tomos": 9
@@ -12476,7 +12482,13 @@
         "lectores": 0.0017,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la calidad excepcional del arte, señalando un nivel de detalle impresionante en cada panel. Además, valoran profundamente la inmersión cultural que ofrece la obra, haciendo sentir al lector parte de la ambientación. Los lectores consideran que la relación entre los personajes se desarrolla con una profundidad muy placentera.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-04"
+      },
       "capitulos": {
         "ultimo": 113,
         "tomos": 15
@@ -12794,7 +12806,13 @@
         "lectores": 0.0015,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que la historia tiene un ritmo agradable y que la simplicidad permite a los personajes desarrollarse bien. Algunos mencionan que la narrativa explora la historia de fondo de los personajes y cómo sus experiencias afectan a quienes los rodean. Se resalta también la calidad del arte en la obra.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-04"
+      },
       "capitulos": {
         "ultimo": 8,
         "tomos": 1
