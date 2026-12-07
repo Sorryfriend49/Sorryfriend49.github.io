@@ -8861,7 +8861,13 @@
         "lectores": 0.0024,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que la obra es una obra maestra que trasciende el género de manga de lucha. Señalan que el desarrollo de los personajes es excepcional, mostrando luchas y sufrimientos profundos. Además, el uso de lo visual para contar la historia es un gran acierto.",
+        "resenas": 10,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-07"
+      },
       "capitulos": {
         "ultimo": 171,
         "tomos": 20
@@ -31233,7 +31239,13 @@
         "lectores": 0.0017,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la calidad del arte y el desarrollo de los personajes a lo largo de la narrativa. Varios mencionan que la historia se aleja de ser solo un romance, presentando elementos de horror psicológico. Se señala que la trama contiene giros y secretos inesperados.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-07"
+      },
       "capitulos": {
         "ultimo": 69,
         "tomos": 11
