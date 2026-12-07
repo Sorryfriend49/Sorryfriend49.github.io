@@ -11,6 +11,11 @@
       "origen": "popular",
       "titulo": "Ouran High School Host Club"
     },
+    "30047": {
+      "fecha": "2026-12-07",
+      "origen": "popular",
+      "titulo": "Reborn!"
+    },
     "30145": {
       "fecha": "2026-12-03",
       "origen": "popular",
@@ -20,6 +25,11 @@
       "fecha": "2026-11-23",
       "origen": "popular",
       "titulo": "BLAME!"
+    },
+    "30267": {
+      "fecha": "2026-12-07",
+      "origen": "popular",
+      "titulo": "HELLSING"
     },
     "30336": {
       "fecha": "2026-11-24",
@@ -60,6 +70,11 @@
       "fecha": "2026-11-27",
       "origen": "popular",
       "titulo": "Tomie"
+    },
+    "31303": {
+      "fecha": "2026-12-07",
+      "origen": "popular",
+      "titulo": "Ashita no Joe: Fighting for Tomorrow"
     },
     "31517": {
       "fecha": "2026-11-25",
@@ -276,6 +291,11 @@
       "origen": "popular",
       "titulo": "Dead Dead Demon's Dededede Destruction"
     },
+    "85435": {
+      "fecha": "2026-12-07",
+      "origen": "popular",
+      "titulo": "The Ancient Magus' Bride"
+    },
     "85442": {
       "fecha": "2026-12-02",
       "origen": "popular",
@@ -411,6 +431,11 @@
       "origen": "tendencia",
       "titulo": "The Greatest Lady Boss \"Takizawasan\""
     },
+    "100557": {
+      "fecha": "2026-12-07",
+      "origen": "popular",
+      "titulo": "One Room of Happiness"
+    },
     "100664": {
       "fecha": "2026-11-23",
       "origen": "popular",
@@ -420,6 +445,11 @@
       "fecha": "2026-11-27",
       "origen": "popular",
       "titulo": "Fly Me to the Moon"
+    },
+    "101315": {
+      "fecha": "2026-12-07",
+      "origen": "popular",
+      "titulo": "Anjo the Mischievous Gal"
     },
     "105011": {
       "fecha": "2026-12-01",
@@ -455,6 +485,16 @@
       "fecha": "2026-11-30",
       "origen": "popular",
       "titulo": "Shikimori's Not Just a Cutie"
+    },
+    "107559": {
+      "fecha": "2026-12-07",
+      "origen": "popular",
+      "titulo": "Please Put Them On, Takamine-san"
+    },
+    "107987": {
+      "fecha": "2026-12-07",
+      "origen": "popular",
+      "titulo": "Whisper Me a Love Song"
     },
     "109501": {
       "fecha": "2026-11-30",
@@ -541,10 +581,20 @@
       "origen": "tendencia",
       "titulo": "Descended from Divinity"
     },
+    "136331": {
+      "fecha": "2026-12-07",
+      "origen": "popular",
+      "titulo": "The Return of the 8th Class Mage"
+    },
     "137623": {
       "fecha": "2026-12-04",
       "origen": "tendencia",
       "titulo": "A Yuri Love Story That Begins with Getting Dumped in a Dream"
+    },
+    "138072": {
+      "fecha": "2026-12-07",
+      "origen": "popular",
+      "titulo": "JoJo no Kimyou na Bouken: The JOJOLands"
     },
     "141705": {
       "fecha": "2026-11-25",
@@ -570,6 +620,11 @@
       "fecha": "2026-11-25",
       "origen": "tendencia",
       "titulo": "Dealing with Mikadono Sisters Is a Breeze"
+    },
+    "144866": {
+      "fecha": "2026-12-07",
+      "origen": "tendencia",
+      "titulo": "Akane-banashi"
     },
     "147149": {
       "fecha": "2026-11-25",
@@ -630,6 +685,11 @@
       "fecha": "2026-12-01",
       "origen": "tendencia",
       "titulo": "Dungeon Odyssey"
+    },
+    "157391": {
+      "fecha": "2026-12-07",
+      "origen": "tendencia",
+      "titulo": "I'm Dating a Dark Summoner"
     },
     "158766": {
       "fecha": "2026-12-03",
@@ -726,6 +786,11 @@
       "origen": "tendencia",
       "titulo": "The Reborn Young Lord is an Assassin"
     },
+    "176740": {
+      "fecha": "2026-12-07",
+      "origen": "tendencia",
+      "titulo": "Centuria"
+    },
     "176790": {
       "fecha": "2026-12-03",
       "origen": "tendencia",
@@ -755,6 +820,11 @@
       "fecha": "2026-12-03",
       "origen": "tendencia",
       "titulo": "Peaceful Camping Life in Another World"
+    },
+    "179655": {
+      "fecha": "2026-12-07",
+      "origen": "tendencia",
+      "titulo": "The Genius Murim Fitness Trainer"
     },
     "180422": {
       "fecha": "2026-11-25",
@@ -801,6 +871,11 @@
       "origen": "tendencia",
       "titulo": "Danjohi 1:5 no Sekai demo Futsu ni Ikirareru to Omotta? Geki Juu Kanjou na Kanojotachi ga Mujikaku Danshi ni Honrousaretara"
     },
+    "183719": {
+      "fecha": "2026-12-07",
+      "origen": "tendencia",
+      "titulo": "Since I Was Confessed To, Milady Has Been Acting Strange"
+    },
     "183855": {
       "fecha": "2026-12-02",
       "origen": "tendencia",
@@ -831,6 +906,11 @@
       "origen": "tendencia",
       "titulo": "The Dragon Slayer's Regression on Another Level"
     },
+    "185979": {
+      "fecha": "2026-12-07",
+      "origen": "tendencia",
+      "titulo": "The Legendary Hero is an Academy Honors Student"
+    },
     "186330": {
       "fecha": "2026-12-03",
       "origen": "tendencia",
@@ -845,6 +925,11 @@
       "fecha": "2026-11-24",
       "origen": "tendencia",
       "titulo": "Bouryoku Banzai"
+    },
+    "187656": {
+      "fecha": "2026-12-07",
+      "origen": "tendencia",
+      "titulo": "Koukou Jidai ni Gouman Datta Joou-sama to no Dousei Seikatsu wa Igai to Ikigokochi ga Warukunai"
     },
     "188155": {
       "fecha": "2026-12-02",
@@ -881,10 +966,20 @@
       "origen": "tendencia",
       "titulo": "Chronicles of the Lazy Sovereign"
     },
+    "196282": {
+      "fecha": "2026-12-07",
+      "origen": "tendencia",
+      "titulo": "The S-Class Hunter’s Peaceful Life with Monsters"
+    },
     "196875": {
       "fecha": "2026-12-02",
       "origen": "tendencia",
       "titulo": "The Back Alley Mage's Second Life"
+    },
+    "198931": {
+      "fecha": "2026-12-07",
+      "origen": "tendencia",
+      "titulo": "The Legend of Enxue"
     },
     "199222": {
       "fecha": "2026-11-27",
@@ -970,6 +1065,11 @@
       "fecha": "2026-11-27",
       "origen": "estreno",
       "titulo": "Na Honja EX-geup Sohwansu"
+    },
+    "211415": {
+      "fecha": "2026-12-07",
+      "origen": "estreno",
+      "titulo": "The Martial Genius Who Remembers Everything"
     },
     "211510": {
       "fecha": "2026-11-27",
