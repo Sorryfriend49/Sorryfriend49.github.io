@@ -20771,7 +20771,13 @@
         "lectores": 0.0014,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan el estilo artístico distintivo y la exploración de la moral de los personajes. Algunos aprecian la forma en que se desarrolla el poder y la atmósfera del mundo. Sin embargo, otros señalan que la trama pierde interés con el avance de la historia.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-08"
+      },
       "capitulos": {
         "ultimo": 85,
         "tomos": 10
@@ -32777,7 +32783,13 @@
         "lectores": 0.0005,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la calidad excepcional de los personajes, señalando que están muy bien desarrollados y que la protagonista es memorable. Además, el arte del manga es elogiado por ser expresivo y de gran calidad visual. Se menciona que la historia logra explorar temas profundos a través de la trama.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-08"
+      },
       "capitulos": {
         "ultimo": 123,
         "tomos": 12
@@ -36579,7 +36591,13 @@
         "lectores": 0.0014,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que la obra es muy entretenida y que los personajes se sienten muy reales. Aprecian el arte y el ambiente agradable que transmite la historia. Varios mencionan que, a pesar de la premisa, el enfoque se mantiene en la interacción entre los protagonistas.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-08"
+      },
       "capitulos": {
         "ultimo": 157,
         "tomos": 6
