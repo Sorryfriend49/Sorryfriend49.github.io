@@ -5460,7 +5460,13 @@
         "lectores": 0.002,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la calidad excepcional del arte y la escritura, señalando que la obra es una profunda reflexión sobre la condición humana en un entorno espacial. Varios mencionan que el manga aborda temas variados, desde lo filosófico hasta lo cotidiano, a través de personajes maduros. El consenso es que es una pieza de ciencia ficción muy bien lograda.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-09"
+      },
       "capitulos": {
         "ultimo": 27,
         "tomos": 4
@@ -46103,7 +46109,13 @@
         "lectores": 0.0047,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la profunda emotividad y la calidad artística de la obra, describiéndola como una historia conmovedora. Aprecian especialmente el desarrollo de los personajes y la fuerza del romance que presenta. Los lectores consideran que es una lectura muy recomendable por su excelente narrativa.",
+        "resenas": 9,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-09"
+      },
       "capitulos": {
         "ultimo": 36,
         "tomos": 6
