@@ -1,6 +1,6 @@
 {
   "esquema": 1,
-  "actualizado": "2026-12-08",
+  "actualizado": "2026-12-09",
   "fuente": "AniList (https://anilist.co): títulos, géneros, fechas, portadas, puntaje, popularidad, dónde leer, orden de lectura y anime. Este archivo se genera solo a partir de catalogo.json (scripts/catalogo.mjs): para agregar o quitar obras, edita catalogo.json.",
   "obras": [
     {
@@ -14491,7 +14491,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 31866
+          "popularidad": 31961
         }
       }
     },
@@ -20721,7 +20721,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 27155
+          "popularidad": 27450
         }
       }
     },
@@ -21248,6 +21248,12 @@
           "url": "https://tapas.io/series/roxana",
           "idioma": "en",
           "tipo": "leer"
+        },
+        {
+          "sitio": "Tappytoon",
+          "url": "https://www.tappytoon.com/en/book/1679?",
+          "idioma": "en",
+          "tipo": "leer"
         }
       ],
       "comunidad": {
@@ -21563,7 +21569,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 21527
+          "popularidad": 21690
         }
       },
       "lectura": {
@@ -21750,7 +21756,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 21501
+          "popularidad": 21744
         }
       }
     },
@@ -23410,7 +23416,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 5367
+          "popularidad": 5485
         }
       },
       "agregada": "2026-11-23"
@@ -23487,7 +23493,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 8035
+          "popularidad": 8173
         }
       },
       "agregada": "2026-11-23"
@@ -23545,7 +23551,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 7377
+          "popularidad": 7482
         }
       },
       "agregada": "2026-11-23"
@@ -23863,7 +23869,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 6373
+          "popularidad": 6446
         }
       },
       "agregada": "2026-11-23"
@@ -25376,7 +25382,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 7780
+          "popularidad": 7896
         }
       },
       "agregada": "2026-11-24"
@@ -25450,8 +25456,8 @@
       ],
       "comunidad": {
         "anilist": {
-          "puntaje": 76,
-          "popularidad": 6483
+          "puntaje": 77,
+          "popularidad": 6657
         }
       },
       "agregada": "2026-11-24"
@@ -25524,7 +25530,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 10119
+          "popularidad": 10247
         }
       },
       "agregada": "2026-11-24"
@@ -25764,7 +25770,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 6358
+          "popularidad": 6498
         }
       },
       "agregada": "2026-11-24"
@@ -25840,7 +25846,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 5081
+          "popularidad": 5124
         }
       },
       "agregada": "2026-11-24"
@@ -25963,7 +25969,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 66,
-          "popularidad": 5190
+          "popularidad": 5232
         }
       },
       "agregada": "2026-11-24"
@@ -27315,7 +27321,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 7895
+          "popularidad": 8037
         }
       },
       "agregada": "2026-11-25"
@@ -27391,7 +27397,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 3478
+          "popularidad": 3630
         }
       },
       "agregada": "2026-11-25"
@@ -27462,7 +27468,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 17748
+          "popularidad": 17869
         }
       },
       "agregada": "2026-11-25"
@@ -27516,7 +27522,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 5203
+          "popularidad": 5261
         }
       },
       "agregada": "2026-11-25"
@@ -27773,7 +27779,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 7462
+          "popularidad": 7672
         }
       },
       "agregada": "2026-11-25"
@@ -29401,7 +29407,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 35165
+          "popularidad": 35261
         }
       },
       "agregada": "2026-11-26",
@@ -29557,7 +29563,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 9977
+          "popularidad": 10116
         }
       },
       "agregada": "2026-11-26"
@@ -29687,7 +29693,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 6949
+          "popularidad": 7080
         }
       },
       "agregada": "2026-11-26"
@@ -29931,7 +29937,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 5533
+          "popularidad": 5620
         }
       },
       "agregada": "2026-11-26"
@@ -31223,7 +31229,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 9922
+          "popularidad": 10151
         }
       },
       "agregada": "2026-11-27"
@@ -31293,7 +31299,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 17268
+          "popularidad": 17448
         }
       },
       "agregada": "2026-11-27"
@@ -31373,7 +31379,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 5037
+          "popularidad": 5087
         }
       },
       "agregada": "2026-11-27"
@@ -31449,7 +31455,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 18059
+          "popularidad": 18352
         }
       },
       "agregada": "2026-11-27"
@@ -31523,7 +31529,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 12975
+          "popularidad": 13103
         }
       },
       "agregada": "2026-11-27"
@@ -31677,7 +31683,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 5064
+          "popularidad": 5137
         }
       },
       "agregada": "2026-11-27"
@@ -31749,7 +31755,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 2703
+          "popularidad": 2739
         }
       },
       "agregada": "2026-11-27"
@@ -31811,7 +31817,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 3541
+          "popularidad": 3572
         }
       },
       "agregada": "2026-11-27"
@@ -31866,7 +31872,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 7443
+          "popularidad": 7467
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg",
@@ -32990,7 +32996,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 18011
+          "popularidad": 18202
         }
       },
       "agregada": "2026-11-30"
@@ -33073,7 +33079,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 4331
+          "popularidad": 4410
         }
       },
       "agregada": "2026-11-30"
@@ -33569,7 +33575,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 9896
+          "popularidad": 9999
         }
       },
       "agregada": "2026-11-30"
@@ -33630,7 +33636,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 5315
+          "popularidad": 5383
         }
       },
       "agregada": "2026-11-30"
@@ -34841,7 +34847,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 8195
+          "popularidad": 8380
         }
       },
       "agregada": "2026-12-01"
@@ -34981,7 +34987,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 67,
-          "popularidad": 4226
+          "popularidad": 4274
         }
       },
       "agregada": "2026-12-01"
@@ -35219,7 +35225,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 3332
+          "popularidad": 3372
         }
       },
       "agregada": "2026-12-01"
@@ -36781,7 +36787,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 5212
+          "popularidad": 5271
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b188155-IcDNFLauYlWs.jpg",
@@ -36861,7 +36867,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 69,
-          "popularidad": 4856
+          "popularidad": 4960
         }
       },
       "agregada": "2026-12-02"
@@ -37175,7 +37181,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 7634
+          "popularidad": 7714
         }
       },
       "agregada": "2026-12-02"
@@ -37249,7 +37255,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 5133
+          "popularidad": 5240
         }
       },
       "agregada": "2026-12-02"
@@ -37332,7 +37338,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 14462
+          "popularidad": 14659
         }
       },
       "agregada": "2026-12-02"
@@ -37388,7 +37394,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 7914
+          "popularidad": 7987
         }
       },
       "agregada": "2026-12-02"
@@ -38618,7 +38624,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 8662
+          "popularidad": 8841
         }
       },
       "agregada": "2026-12-03"
@@ -38680,8 +38686,8 @@
       ],
       "comunidad": {
         "anilist": {
-          "puntaje": 80,
-          "popularidad": 23549
+          "puntaje": 79,
+          "popularidad": 23737
         }
       },
       "agregada": "2026-12-03"
@@ -38821,7 +38827,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 6059
+          "popularidad": 6129
         }
       },
       "agregada": "2026-12-03"
@@ -39056,7 +39062,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 7907
+          "popularidad": 8006
         }
       },
       "agregada": "2026-12-03"
@@ -39131,7 +39137,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 5409
+          "popularidad": 5483
         }
       },
       "agregada": "2026-12-03"
@@ -40260,7 +40266,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 8376
+          "popularidad": 8530
         }
       },
       "agregada": "2026-12-04"
@@ -40334,7 +40340,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 3637
+          "popularidad": 3672
         }
       },
       "agregada": "2026-12-04"
@@ -40635,7 +40641,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 8273
+          "popularidad": 8355
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182970-3sLzQWmIbbjz.jpg",
@@ -40709,7 +40715,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 4064
+          "popularidad": 4130
         }
       },
       "agregada": "2026-12-04"
@@ -40907,7 +40913,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 4079
+          "popularidad": 4109
         }
       },
       "agregada": "2026-12-04"
@@ -42096,7 +42102,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 3678
+          "popularidad": 3717
         }
       },
       "agregada": "2026-12-07"
@@ -42166,7 +42172,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 12144
+          "popularidad": 12348
         }
       },
       "agregada": "2026-12-07"
@@ -42245,7 +42251,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 4015
+          "popularidad": 4109
         }
       },
       "agregada": "2026-12-07"
@@ -42307,7 +42313,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 66,
-          "popularidad": 3270
+          "popularidad": 3301
         }
       },
       "agregada": "2026-12-07"
@@ -42447,7 +42453,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 6358
+          "popularidad": 6440
         }
       },
       "agregada": "2026-12-07"
@@ -42631,7 +42637,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 6240
+          "popularidad": 6284
         }
       },
       "agregada": "2026-12-07"
@@ -42777,7 +42783,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 8218
+          "popularidad": 8367
         }
       },
       "agregada": "2026-12-07"
@@ -43838,7 +43844,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 5164
+          "popularidad": 5235
         }
       },
       "agregada": "2026-12-08"
@@ -43902,7 +43908,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 7840
+          "popularidad": 7880
         }
       },
       "agregada": "2026-12-08"
@@ -43977,7 +43983,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 5915
+          "popularidad": 6069
         }
       },
       "agregada": "2026-12-08"
@@ -44115,7 +44121,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 16453
+          "popularidad": 16631
         }
       },
       "agregada": "2026-12-08"
@@ -45389,6 +45395,1757 @@
           {
             "sitio": "Prime Video",
             "url": "https://www.amazon.com/dp/B076DPVSW2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "backstabbed-in-a-backwater-dungeon-my-party-tried-to-kill-me-but-thanks-to-an-infinite-gacha-i-got-lvl-9999-friends-and-am-out-for-revenge",
+      "titulo": "Backstabbed in a Backwater Dungeon: My Party Tried to Kill Me, But Thanks to an Infinite Gacha I Got LVL 9999 Friends and Am Out For Revenge",
+      "titulos": {
+        "romaji": "Shinjiteita Nakamatachi ni Dungeon Okuchi de Korosarekaketa ga Gift \"Mugen Gacha\" de Level 9999 no Nakamatachi wo Te ni Irete Moto Party Member to Sekai ni Fukushuu & \"Zamaa!\" Shimasu!",
+        "ingles": "Backstabbed in a Backwater Dungeon: My Party Tried to Kill Me, But Thanks to an Infinite Gacha I Got LVL 9999 Friends and Am Out For Revenge",
+        "nativo": "信じていた仲間達にダンジョン奥地で殺されかけたがギフト『無限ガチャ』でレベル9999の仲間達を手に入れて元パーティーメンバーと世界に復讐＆『ざまぁ！』します！"
+      },
+      "sinonimos": [
+        "My Gift LVL 9999 Unlimited Gacha",
+        "มถูกเพื่อนที่เชื่อใจหลอกไปฆ่า เลยใช้กิฟต์สุ่มกาชาพาพวกพ้องเลเวล 9999 กลับมาล้างแค้น",
+        "Backstabbed in a Backwater Dungeon: My Trusted Companions Tried to Kill Me, but Thanks to the Gift of an Unlimited Gacha I Got LVL 9999 Friends and Am Out for Revenge on my Former Party Members and the World",
+        "My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2021-05-25",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Shisui Meikyou",
+          "rol": "historia original",
+          "nativo": "明鏡シスイ"
+        },
+        {
+          "nombre": "Takafumi Oomae",
+          "rol": "historia y arte",
+          "nativo": "大前貴史"
+        }
+      ],
+      "generos": [
+        "aventura",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx137513-jUK9JOgBQ6QP.jpg",
+      "color": "#f19350",
+      "ids": {
+        "anilist": 137513,
+        "mal": 136930
+      },
+      "enlaces": [
+        {
+          "sitio": "K MANGA",
+          "url": "https://s.kmanga.kodansha.com/ldg?t=10040",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Seven Seas Entertainment",
+          "url": "https://sevenseasentertainment.com/series/backstabbed-in-a-backwater-dungeon/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Pocket Magazine",
+          "url": "https://pocket.shonenmagazine.com/episode/3269754496314951723",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 67,
+          "popularidad": 14292
+        }
+      },
+      "agregada": "2026-12-09",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 184322,
+            "titulo": "My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!",
+            "formato": "serie",
+            "anio": 2025,
+            "episodios": 12
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "HIDIVE",
+            "url": "https://www.hidive.com/season/33099"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wistoria-wand-and-sword",
+      "titulo": "Wistoria: Wand and Sword",
+      "titulos": {
+        "romaji": "Tsue to Tsurugi no Wistoria",
+        "ingles": "Wistoria: Wand and Sword",
+        "nativo": "杖と剣のウィストリア"
+      },
+      "sinonimos": [
+        "The Wistoria of Staves and Swords",
+        "ดาบและคทาแห่งวิสตอเรีย",
+        "Wistoria – Zauberstab & Schwert"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2020-12-09",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Fujino Oomori",
+          "rol": "historia",
+          "nativo": "大森藤ノ"
+        },
+        {
+          "nombre": "Toshi Aoi",
+          "rol": "arte",
+          "nativo": "青井聖"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "comedia",
+        "drama",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx125116-ZfCpel1WOdmF.jpg",
+      "color": "#0daee4",
+      "ids": {
+        "anilist": 125116,
+        "mal": 131924
+      },
+      "enlaces": [
+        {
+          "sitio": "K MANGA",
+          "url": "https://kmanga.kodansha.com/title/10016/episode/322320",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Omoi",
+          "url": "https://www.omoi.com/series/wistoria-wand-and-sword",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Kodansha USA",
+          "url": "https://kodansha.us/series/wistoria-wand-and-sword/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Pocket Magazine",
+          "url": "https://pocket.shonenmagazine.com/episode/13933686331760224326",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Pixiv Comic",
+          "url": "https://comic.pixiv.net/works/7084",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Comic Days",
+          "url": "https://comic-days.com/episode/14079602755492034820",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Piccoma",
+          "url": "https://piccoma.com/web/product/61140?etype=episode",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 79,
+          "popularidad": 20222
+        }
+      },
+      "agregada": "2026-12-09",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 174576,
+            "titulo": "Wistoria: Wand and Sword",
+            "formato": "serie",
+            "anio": 2024,
+            "episodios": 12
+          },
+          {
+            "anilist": 182300,
+            "titulo": "Wistoria: Wand and Sword Season 2",
+            "formato": "serie",
+            "anio": 2026,
+            "episodios": 12
+          },
+          {
+            "anilist": 213656,
+            "titulo": "Tsue to Tsurugi no Wistoria Season 3",
+            "formato": "serie",
+            "estado": "por estrenar"
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/series/GW4HM7WK9/wistoria-wand-and-sword"
+          },
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/title/81900358"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i-was-reincarnated-as-the-7th-prince-so-i-can-take-my-time-perfecting-my-magical-ability",
+      "titulo": "I Was Reincarnated as the 7th Prince So I Can Take My Time Perfecting My Magical Ability",
+      "titulos": {
+        "romaji": "Tensei Shitara Dai Nana Ouji Datta node, Kimamani Majutsu wo Kiwamemasu",
+        "ingles": "I Was Reincarnated as the 7th Prince So I Can Take My Time Perfecting My Magical Ability",
+        "nativo": "転生したら第七王子だったので、気ままに魔術を極めます"
+      },
+      "sinonimos": [
+        "转生七王子的魔法全解",
+        "พอได้เกิดใหม่เป็นองค์ชายลำดับที่เจ็ด ก็เพื่อเรียนเวทให้สนุก",
+        "Dainanaoji"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2020-06-27",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Kenkyo na Circle",
+          "rol": "historia original",
+          "nativo": "謙虚なサークル"
+        },
+        {
+          "nombre": "Yousuke Kokuzawa",
+          "rol": "historia y arte",
+          "nativo": "石沢庸介"
+        }
+      ],
+      "generos": [
+        "aventura",
+        "comedia",
+        "fantasia",
+        "romance",
+        "recuentos-de-la-vida"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx123264-y6pceUf7DfkF.jpg",
+      "color": "#e45086",
+      "ids": {
+        "anilist": 123264,
+        "mal": 129631
+      },
+      "enlaces": [
+        {
+          "sitio": "K MANGA",
+          "url": "https://kmanga.kodansha.com/title/10026/episode/314613",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Kodansha USA",
+          "url": "https://kodansha.us/series/i-was-reincarnated-as-the-7th-prince-so-i-can-take-my-time-perfecting-my-magical-ability/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Pocket Magazine",
+          "url": "https://pocket.shonenmagazine.com/episode/13933686331666634438",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 72,
+          "popularidad": 16147
+        }
+      },
+      "agregada": "2026-12-09",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 156415,
+            "titulo": "I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability",
+            "formato": "serie",
+            "anio": 2024,
+            "episodios": 12
+          },
+          {
+            "anilist": 178090,
+            "titulo": "I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability Season 2",
+            "formato": "serie",
+            "anio": 2025,
+            "episodios": 12
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/series/GJ0H7QG4E/i-was-reincarnated-as-the-7th-prince-so-i-can-take-my-time-perfecting-my-magical-ability"
+          },
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/title/81769842"
+          }
+        ]
+      }
+    },
+    {
+      "id": "michin-billeoni-jeongsineul-doechajeum",
+      "titulo": "Michin Billeoni Jeongsineul Doechajeum",
+      "titulos": {
+        "romaji": "Michin Billeoni Jeongsineul Doechajeum",
+        "ingles": null,
+        "nativo": "미친 빌런이 정신을 되찾음"
+      },
+      "sinonimos": [
+        "The Crazy Villain Regains His Sanity"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2026-10-08",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Hyeon-Woo Kim",
+          "rol": "historia original",
+          "nativo": "김현우"
+        },
+        {
+          "nombre": "Next Level Studio",
+          "rol": "historia y arte",
+          "nativo": "넥스트레벨스튜디오"
+        }
+      ],
+      "generos": [
+        "sobrenatural"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx218041-GHsg9eaTZmEB.jpg",
+      "color": "#d61a1a",
+      "ids": {
+        "anilist": 218041,
+        "mal": 197040
+      },
+      "enlaces": [
+        {
+          "sitio": "KakaoPage",
+          "url": "https://page.kakao.com/content/70776768/",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 75,
+          "popularidad": 2745
+        }
+      },
+      "agregada": "2026-12-09"
+    },
+    {
+      "id": "rankers-return",
+      "titulo": "Ranker's Return",
+      "titulos": {
+        "romaji": "Ranker-ui Gwihwan",
+        "ingles": "Ranker's Return",
+        "nativo": "랭커의 귀환"
+      },
+      "sinonimos": [
+        "Ranker’s Return (Remake)",
+        "ランカーの帰還",
+        "การกลับมาของแรงเกอร์",
+        "榜上玩家的归还",
+        "戰神歸來"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2021-07-29",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Bi-Ram Young",
+          "rol": "historia original",
+          "nativo": "영비람"
+        },
+        {
+          "nombre": "San-Chaek Lee",
+          "rol": "historia",
+          "nativo": "이산책"
+        },
+        {
+          "nombre": "Jun-Ho Park",
+          "rol": "arte",
+          "nativo": "박준호"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx137969-3lgIaXzGgz65.png",
+      "color": "#f1a15d",
+      "ids": {
+        "anilist": 137969,
+        "mal": 184894
+      },
+      "enlaces": [
+        {
+          "sitio": "Tappytoon",
+          "url": "https://www.tappytoon.com/en/comics/rankers-return",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "KakaoPage",
+          "url": "https://page.kakao.com/home?seriesId=57552517",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=6433067",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 75,
+          "popularidad": 16039
+        }
+      },
+      "agregada": "2026-12-09"
+    },
+    {
+      "id": "starting-today-were-childhood-friends",
+      "titulo": "Starting Today, We’re Childhood Friends",
+      "titulos": {
+        "romaji": "Kyou kara Hajimeru Osananajimi",
+        "ingles": "Starting Today, We’re Childhood Friends",
+        "nativo": "今日から始める幼なじみ"
+      },
+      "sinonimos": [
+        "Starting Today She's My Childhood Friend",
+        "오늘부터 시작하는 소꿉친구"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2021-04-20",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Midori Obiya",
+          "rol": "historia y arte",
+          "nativo": "帯屋ミドリ"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "romance",
+        "recuentos-de-la-vida"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx134066-OF6MIZgWdL2i.png",
+      "color": "#fef128",
+      "ids": {
+        "anilist": 134066,
+        "mal": 136684
+      },
+      "enlaces": [
+        {
+          "sitio": "Comikey",
+          "url": "https://comikey.com/comics/starting-today-were-childhood-friends-manga/240/",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Kurage Bunch",
+          "url": "https://kuragebunch.com/episode/3269632237305143755",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Pixiv Comic",
+          "url": "https://comic.pixiv.net/works/9091",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Nico Nico Seiga",
+          "url": "https://manga.nicovideo.jp/comic/56405",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 71,
+          "popularidad": 4642
+        }
+      },
+      "agregada": "2026-12-09"
+    },
+    {
+      "id": "the-regressor-and-the-saintess",
+      "titulo": "The Regressor and the Saintess",
+      "titulos": {
+        "romaji": "Hoegwijawa Maengin Seongnyeo",
+        "ingles": "The Regressor and the Saintess",
+        "nativo": "회귀자와 맹인 성녀"
+      },
+      "sinonimos": [
+        "The Regressor and the Blind Saintess",
+        "The Regressionist and the Blind Saintess",
+        "Le Régresseur et la Sainte Aveugle",
+        "ย้อนเวลาพิทักษ์นักบุญตาบอด"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2026-10-06",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "papapa",
+          "rol": "historia original"
+        },
+        {
+          "nombre": "Badada",
+          "rol": "historia",
+          "nativo": "바다다"
+        },
+        {
+          "nombre": "Ugi",
+          "rol": "arte",
+          "nativo": "우기"
+        }
+      ],
+      "generos": [
+        "accion",
+        "fantasia",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx217902-arRt6KbtGQtP.png",
+      "color": "#e4c95d",
+      "ids": {
+        "anilist": 217902,
+        "mal": 197108
+      },
+      "enlaces": [
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/en/fantasy/the-regressor-and-the-saintess/list?title_no=11676",
+          "idioma": "en",
+          "tipo": "leer"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 79,
+          "popularidad": 3063
+        }
+      },
+      "agregada": "2026-12-09"
+    },
+    {
+      "id": "the-exiled-prince-of-auto-crafting",
+      "titulo": "The Exiled Prince of Auto-Crafting",
+      "titulos": {
+        "romaji": "Tsuihou Sareta Tensei Ouji, \"Auto Craft\" Skill de Ryouchi wo Bakusoku de Kaitakushi Saikyou no Mura wo Tsukutte Shimau: Saikyou Crafting Skill de Hajimeru, Rakuraku Ryouchi Kaitaku Slow Life",
+        "ingles": "The Exiled Prince of Auto-Crafting",
+        "nativo": "追放された転生王子、『自動製作（オートクラフト）』スキルで領地を爆速で開拓し最強の村を作ってしまう　〜最強クラフトスキルで始める、楽々領地開拓スローライフ〜"
+      },
+      "sinonimos": [
+        "追放された転生王子、『自動製作』スキルで領地を爆速で開拓し最強の村を作ってしまう　〜最強クラフトスキルで始める、楽々領地開拓スローライフ〜",
+        "Tsuihou Sareta Tensei Ouji, \"Jidou Seisaku\" Skill de Ryouchi wo Bakusoku de Kaitaku Shi Saikyou no Mura wo Tsukutte Shimau: Saikyou Craft Skill de Hajimeru, Rakuraku Ryouchi Kaitaku Slow Life"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2024-09-29",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Genkotsu Kumano",
+          "rol": "historia original",
+          "nativo": "熊乃げん骨"
+        },
+        {
+          "nombre": "Daichi",
+          "rol": "historia y arte",
+          "nativo": "ダイチ"
+        }
+      ],
+      "generos": [
+        "aventura",
+        "comedia",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b183574-sHCz781qUm65.jpg",
+      "color": "#f1e443",
+      "ids": {
+        "anilist": 183574,
+        "mal": 174870
+      },
+      "enlaces": [
+        {
+          "sitio": "K MANGA",
+          "url": "https://kmanga.kodansha.com/title/10628",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Pocket Magazine",
+          "url": "https://pocket.shonenmagazine.com/episode/2550912964642515802",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Comic Days",
+          "url": "https://comic-days.com/episode/2550912964940580014",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 64,
+          "popularidad": 2990
+        }
+      },
+      "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b183574-sHCz781qUm65.jpg",
+      "agregada": "2026-12-09"
+    },
+    {
+      "id": "wolf-chan-wa-sumashitai",
+      "titulo": "Wolf-chan wa Sumashitai",
+      "titulos": {
+        "romaji": "Wolf-chan wa Sumashitai",
+        "ingles": null,
+        "nativo": "ウルフちゃんは澄ましたい"
+      },
+      "sinonimos": [
+        "The Wolf Girl is Trying to Feign Indifference",
+        "Wolf-chan is Trying to be Clear"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2023-02-27",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Honno Shiori",
+          "rol": "historia y arte",
+          "nativo": "ホンノシオリ"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx162412-6Ygs5rs9Gr5A.jpg",
+      "color": "#35bbf1",
+      "ids": {
+        "anilist": 162412,
+        "mal": 156673
+      },
+      "enlaces": [
+        {
+          "sitio": "Ganma!",
+          "url": "https://ganma.jp/wolfchan",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Nico Nico Seiga",
+          "url": "https://manga.nicovideo.jp/comic/63483",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 73,
+          "popularidad": 7602
+        }
+      },
+      "agregada": "2026-12-09"
+    },
+    {
+      "id": "lets-take-a-walk-in-another-world",
+      "titulo": "Let’s Take a Walk in Another World",
+      "titulos": {
+        "romaji": "Isekai Walking",
+        "ingles": "Let’s Take a Walk in Another World",
+        "nativo": "異世界ウォーキング"
+      },
+      "sinonimos": [
+        "Walking in Another World",
+        "이세계 워킹"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2022-11-14",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Hito Aruku",
+          "rol": "historia original",
+          "nativo": "あるくひと"
+        },
+        {
+          "nombre": "Kei Ogawa",
+          "rol": "historia y arte",
+          "nativo": "小川慧"
+        }
+      ],
+      "generos": [
+        "aventura",
+        "comedia",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx158459-0emMfepzVo48.jpg",
+      "color": "#e45d86",
+      "ids": {
+        "anilist": 158459,
+        "mal": 153975
+      },
+      "enlaces": [
+        {
+          "sitio": "K MANGA",
+          "url": "https://kmanga.kodansha.com/title/10526",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Pocket Magazine",
+          "url": "https://pocket.shonenmagazine.com/episode/316190246913879211",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Comic Days",
+          "url": "https://comic-days.com/episode/14079602755480233124",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 67,
+          "popularidad": 6962
+        }
+      },
+      "agregada": "2026-12-09"
+    },
+    {
+      "id": "the-girl-i-like-forgot-her-glasses",
+      "titulo": "The Girl I Like Forgot Her Glasses",
+      "titulos": {
+        "romaji": "Suki na Ko ga Megane wo Wasureta",
+        "ingles": "The Girl I Like Forgot Her Glasses",
+        "nativo": "好きな子がめがねを忘れた"
+      },
+      "sinonimos": [
+        "Sukinako ga Megane wo Wasureta",
+        "Sukimega",
+        "สาวลืมแว่นแสนวุ่นละมุนรัก",
+        "Cô bạn tôi thầm thích lại quên mang kính rồi",
+        "Tellement flou d'elle"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2018-11-22",
+      "fin": "2024-04-22",
+      "capitulos": 120,
+      "tomos": 12,
+      "autores": [
+        {
+          "nombre": "Koume Fujichika",
+          "rol": "historia y arte",
+          "nativo": "藤近小梅"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx105641-17QzwtypyRxU.jpg",
+      "color": "#f1a15d",
+      "ids": {
+        "anilist": 105641,
+        "mal": 117332
+      },
+      "enlaces": [
+        {
+          "sitio": "Comikey",
+          "url": "https://comikey.com/comics/girl-i-like-forgot-her-glasses-manga/81/",
+          "idioma": "en",
+          "tipo": "leer"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 80,
+          "popularidad": 26794
+        }
+      },
+      "agregada": "2026-12-09",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 114452,
+            "titulo": "Suki na Ko ga Ie no Kagi wo Wasureta",
+            "tipo": "manga",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx114452-cVnw4hpJtP2S.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
+      },
+      "anime": {
+        "obras": [
+          {
+            "anilist": 160188,
+            "titulo": "The Girl I Like Forgot Her Glasses",
+            "formato": "serie",
+            "anio": 2023,
+            "episodios": 13
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/series/GNVHKN9DE/the-girl-i-like-forgot-her-glasses"
+          },
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/id-en/title/81705325"
+          }
+        ]
+      }
+    },
+    {
+      "id": "66-666-years-advent-of-the-dark-mage",
+      "titulo": "66,666 Years: Advent of the Dark Mage",
+      "titulos": {
+        "romaji": "66666-nyeonmane Hwansaenghan Heungmabeopsa",
+        "ingles": "66,666 Years: Advent of the Dark Mage",
+        "nativo": "66666년만에 환생한 흑마법사"
+      },
+      "sinonimos": [
+        "The Dark Magician Transmigrates After 66666 Years",
+        "66666年後轉生的黑魔法師",
+        "จอมเวทเกิดใหม่ในรอบ 66666 ปี"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2021-06-29",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Hwa-Bong",
+          "rol": "historia original",
+          "nativo": "화봉"
+        },
+        {
+          "nombre": "Ta-Ru",
+          "rol": "historia",
+          "nativo": "타루"
+        },
+        {
+          "nombre": "Team the J",
+          "rol": "historia",
+          "nativo": "팀 더 제이"
+        },
+        {
+          "nombre": "Se Baek",
+          "rol": "arte",
+          "nativo": "백세"
+        }
+      ],
+      "generos": [
+        "aventura",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx137595-1m3i7vxyOqXc.png",
+      "color": "#865df1",
+      "ids": {
+        "anilist": 137595,
+        "mal": 147337
+      },
+      "enlaces": [
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/en/fantasy/66666-years-advent-of-the-dark-mage/list?title_no=3441",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Naver Webtoon",
+          "url": "https://comic.naver.com/webtoon/list?titleId=775141",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=6321992",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 74,
+          "popularidad": 26777
+        }
+      },
+      "agregada": "2026-12-09"
+    },
+    {
+      "id": "planetes",
+      "titulo": "Planetes",
+      "titulos": {
+        "romaji": "Planetes",
+        "ingles": "Planetes",
+        "nativo": "プラネテス"
+      },
+      "sinonimos": [
+        "Red Star/White Ball",
+        "ΠΛΑΝΗΤΕΣ",
+        "Странники",
+        "Блукальці"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "1999-01-14",
+      "fin": "2004-01-08",
+      "capitulos": 28,
+      "tomos": 4,
+      "autores": [
+        {
+          "nombre": "Makoto Yukimura",
+          "rol": "historia y arte",
+          "nativo": "幸村誠"
+        }
+      ],
+      "generos": [
+        "drama",
+        "psicologico",
+        "ciencia-ficcion",
+        "recuentos-de-la-vida"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30481-kHrCeVC8e0wR.jpg",
+      "color": "#5daee4",
+      "ids": {
+        "anilist": 30481,
+        "mal": 481
+      },
+      "enlaces": [
+        {
+          "sitio": "Dark Horse",
+          "url": "https://www.darkhorse.com/books/27-831/planetes-omnibus-volume-1-tpb/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Piccoma",
+          "url": "https://piccoma.com/web/product/3389?etype=episode",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 81,
+          "popularidad": 26628
+        }
+      },
+      "agregada": "2026-12-09",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 329,
+            "titulo": "Planetes",
+            "formato": "serie",
+            "anio": 2003,
+            "episodios": 26
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/series/G9VHN9Q14/planetes?utm_source=editorial_cr&utm_medium=news&utm_campaign=article_driven&referrer=editorial_cr_news_article_driven"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-skeleton-soldier-failed-to-defend-the-dungeon",
+      "titulo": "The Skeleton Soldier Failed to Defend the Dungeon",
+      "titulos": {
+        "romaji": "Haegolbyeongsaneun Dungeon-eul Jikiji Motaetda",
+        "ingles": "The Skeleton Soldier Failed to Defend the Dungeon",
+        "nativo": "해골병사는 던전을 지키지 못했다"
+      },
+      "sinonimos": [
+        "Skeleton Soldier Couldn't Protect the Dungeon",
+        "骸骨兵士はダンジョンを守れなかった",
+        "骷髏士兵卷土重來",
+        "从1级开始的异世界骑士",
+        "พลทหารโครงกระดูกผู้มิอาจปกป้องดันเจี้ยน"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2018-06-11",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Sosori",
+          "rol": "historia",
+          "nativo": "소소리"
+        },
+        {
+          "nombre": "Ant Studio",
+          "rol": "arte",
+          "nativo": "앤트스튜디오"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "drama",
+        "fantasia",
+        "sobrenatural"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx103156-yTVWAW2N8uGi.jpg",
+      "color": "#e49343",
+      "ids": {
+        "anilist": 103156,
+        "mal": 146761
+      },
+      "enlaces": [
+        {
+          "sitio": "Tappytoon",
+          "url": "https://www.tappytoon.com/en/comics/skeleton-soldier-failed-defend-dungeon",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "KakaoPage",
+          "url": "https://page.kakao.com/home?seriesId=51328791",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Kakao Webtoon",
+          "url": "https://webtoon.kakao.com/content/해골병사는-던전을-지키지-못했다/2358?tab=episode",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 74,
+          "popularidad": 26541
+        }
+      },
+      "agregada": "2026-12-09"
+    },
+    {
+      "id": "medaka-kuroiwa-is-impervious-to-my-charms",
+      "titulo": "Medaka Kuroiwa is Impervious to My Charms",
+      "titulos": {
+        "romaji": "Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai",
+        "ingles": "Medaka Kuroiwa is Impervious to My Charms",
+        "nativo": "黒岩メダカに私の可愛いが通じない"
+      },
+      "sinonimos": [
+        "My Charms Are Wasted On Kuroiwa Medaka",
+        "คุโรอิวะ เมดากะ ไม่เข้าใจความน่ารักของฉันเลย",
+        "쿠로이와 메다카에게 내 귀여움이 통하지 않아",
+        "Craque pour moi, Medaka !"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2021-05-26",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Ran Kuze",
+          "rol": "historia y arte",
+          "nativo": "久世蘭"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx134369-1ccMwIqM23F7.jpg",
+      "color": "#f15d6b",
+      "ids": {
+        "anilist": 134369,
+        "mal": 136979
+      },
+      "enlaces": [
+        {
+          "sitio": "K MANGA",
+          "url": "https://kmanga.kodansha.com/title/10032/episode/312982",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Kodansha USA",
+          "url": "https://kodansha.us/series/medaka-kuroiwa-is-impervious-to-my-charms/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Pocket Magazine",
+          "url": "https://pocket.shonenmagazine.com/episode/3269754496328994763",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Pixiv Comic",
+          "url": "https://comic.pixiv.net/works/8170",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Comic Days",
+          "url": "https://comic-days.com/episode/14079602755430242194",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 68,
+          "popularidad": 26528
+        }
+      },
+      "agregada": "2026-12-09",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 177552,
+            "titulo": "Medaka Kuroiwa is Impervious to My Charms",
+            "formato": "serie",
+            "anio": 2025,
+            "episodios": 12
+          },
+          {
+            "anilist": 188892,
+            "titulo": "Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai 2nd Season",
+            "formato": "serie",
+            "anio": 2027,
+            "estado": "por estrenar"
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/series/G4PH0WJJG/medaka-kuroiwa-is-impervious-to-my-charms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "devilman",
+      "titulo": "Devilman",
+      "titulos": {
+        "romaji": "Devilman",
+        "ingles": "Devilman",
+        "nativo": "デビルマン"
+      },
+      "sinonimos": [
+        "Devil man",
+        "Debiruman",
+        "Devilman: The Classic Collection"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "1972-06-11",
+      "fin": "1973-06-24",
+      "capitulos": 53,
+      "tomos": 5,
+      "autores": [
+        {
+          "nombre": "Gou Nagai",
+          "rol": "historia y arte",
+          "nativo": "永井豪"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "drama",
+        "fantasia",
+        "terror"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx31474-R4x7qkjUfBw6.jpg",
+      "color": "#fe7828",
+      "ids": {
+        "anilist": 31474,
+        "mal": 1474
+      },
+      "enlaces": [
+        {
+          "sitio": "Seven Seas Entertainment",
+          "url": "https://sevenseasentertainment.com/series/devilman-the-classic-collection/",
+          "idioma": "en",
+          "tipo": "tomos"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 80,
+          "popularidad": 26510
+        }
+      },
+      "agregada": "2026-12-09",
+      "lectura": {
+        "orden": [
+          {
+            "anilist": 37757,
+            "titulo": "Akuma Kishi",
+            "tipo": "manga",
+            "anio": 2007,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx37757-uPPjAMR61ssF.jpg"
+          },
+          {
+            "anilist": 31474
+          },
+          {
+            "anilist": 31475,
+            "titulo": "Devilman Lady",
+            "tipo": "manga",
+            "anio": 1997,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx31475-k7wdaz27kqQs.jpg"
+          }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 43753,
+            "titulo": "New Devilman",
+            "tipo": "manga",
+            "anio": 1979,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/13753.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 34591,
+            "titulo": "Neo Devilman",
+            "tipo": "manga",
+            "anio": 1999,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx34591-ioSDdhA1IYFB.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 56751,
+            "titulo": "Devilman Tai Getter Robo",
+            "tipo": "manga",
+            "anio": 2010,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx56751-BWYQpf4TC33p.jpg",
+            "relacion": "spin-off"
+          },
+          {
+            "anilist": 92226,
+            "titulo": "Devilman VS. Hades",
+            "tipo": "manga",
+            "anio": 2012,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx92226-UPUgAfSy1vDs.jpg",
+            "relacion": "spin-off"
+          }
+        ],
+        "masRelacionadas": 4
+      },
+      "anime": {
+        "obras": [
+          {
+            "anilist": 2252,
+            "titulo": "Devilman",
+            "formato": "serie",
+            "anio": 1972,
+            "episodios": 39
+          },
+          {
+            "anilist": 2354,
+            "titulo": "Devilman: The Birth",
+            "formato": "OVA",
+            "anio": 1987
+          },
+          {
+            "anilist": 2355,
+            "titulo": "Devilman: The Demon Bird",
+            "formato": "OVA",
+            "anio": 1990
+          },
+          {
+            "anilist": 98460,
+            "titulo": "Devilman Crybaby",
+            "formato": "serie",
+            "anio": 2018,
+            "episodios": 10
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/mx/title/80174974"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-summer-you-were-there",
+      "titulo": "The Summer You Were There",
+      "titulos": {
+        "romaji": "Kimi to Tsuzuru Utakata",
+        "ingles": "The Summer You Were There",
+        "nativo": "君と綴るうたかた"
+      },
+      "sinonimos": [
+        "KimiTsuzu",
+        "きみつづ",
+        "ร้อยเรียงรักไปกับเธอ",
+        "Notre été éphémère",
+        "Der Sommer, als du da warst",
+        "Un amor de tinta y espuma",
+        "Áng phù du mùa hạ"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2020-05-18",
+      "fin": "2024-01-18",
+      "capitulos": 32,
+      "tomos": 6,
+      "autores": [
+        {
+          "nombre": "Yuama",
+          "rol": "historia y arte",
+          "nativo": "ゆあま"
+        }
+      ],
+      "generos": [
+        "drama",
+        "psicologico",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx117620-cyvy8nO9GLm8.jpg",
+      "color": null,
+      "ids": {
+        "anilist": 117620,
+        "mal": 128365
+      },
+      "enlaces": [
+        {
+          "sitio": "Seven Seas Entertainment",
+          "url": "https://sevenseasentertainment.com/series/the-summer-you-were-there/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Pixiv Comic",
+          "url": "https://comic.pixiv.net/works/7077",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Ichijin Plus",
+          "url": "https://ichijin-plus.com/comics/2416566452280",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Nico Nico Seiga",
+          "url": "https://seiga.nicovideo.jp/comic/56191",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Pocket Magazine",
+          "url": "https://pocket.shonenmagazine.com/episode/3269754496777327537",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Comic Days",
+          "url": "https://comic-days.com/episode/3269754496636469072",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 87,
+          "popularidad": 26492
+        }
+      },
+      "agregada": "2026-12-09",
+      "lectura": {
+        "orden": [
+          {
+            "anilist": 117620
+          },
+          {
+            "anilist": 174875,
+            "titulo": "Eternity for You",
+            "tipo": "manga",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx174875-4dU2x0Rmtwqa.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "monthly-girls-nozaki-kun",
+      "titulo": "Monthly Girls' Nozaki-kun",
+      "titulos": {
+        "romaji": "Gekkan Shoujo Nozaki-kun",
+        "ingles": "Monthly Girls' Nozaki-kun",
+        "nativo": "月刊少女野崎くん"
+      },
+      "sinonimos": [
+        "Gekkan Shoujo Nozaki Kun",
+        "Mistrz romansu Nozaki",
+        "Nozaki & Truyện tranh thiếu nữ",
+        "L'Assistente Del Mese",
+        "Nozaki y su revista mensual para chicas",
+        "Nozaki, mistr romantiky",
+        "月刊少女野崎同"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2011-08-25",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Izumi Tsubaki",
+          "rol": "historia y arte",
+          "nativo": "椿いづみ"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx59211-ltc4FW9inrms.jpg",
+      "color": "#86ff35",
+      "ids": {
+        "anilist": 59211,
+        "mal": 29211
+      },
+      "enlaces": [
+        {
+          "sitio": "Manga UP!",
+          "url": "https://global.manga-up.com/manga/125",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Yen Press",
+          "url": "https://yenpress.com/series/monthly-girls-nozaki-kun",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Gangan Online",
+          "url": "https://www.ganganonline.com/contents/nozaki/",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 83,
+          "popularidad": 26452
+        }
+      },
+      "agregada": "2026-12-09",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 152127,
+            "titulo": "Gekkan Shoujo Nozaki-san",
+            "tipo": "manga",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx152127-MYXCS0PqeSmB.jpg",
+            "relacion": "spin-off"
+          }
+        ]
+      },
+      "anime": {
+        "obras": [
+          {
+            "anilist": 20668,
+            "titulo": "Monthly Girls' Nozaki-kun",
+            "formato": "serie",
+            "anio": 2014,
+            "episodios": 12
+          },
+          {
+            "anilist": 20869,
+            "titulo": "Monthly Girls' Nozaki-kun Specials",
+            "formato": "especial",
+            "anio": 2014,
+            "episodios": 6
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/title/80081848"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gyo",
+      "titulo": "Gyo",
+      "titulos": {
+        "romaji": "Gyo",
+        "ingles": "Gyo",
+        "nativo": "ギョ"
+      },
+      "sinonimos": [
+        "The Sad Tale of the Principal Post",
+        "The Enigma of Amigara Fault",
+        "ปลามรณะ",
+        "Gjo",
+        "ギョうごめく不気味",
+        "Gyo: Ugomeku Bukimi"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2001-11-12",
+      "fin": "2002-04-15",
+      "capitulos": 21,
+      "tomos": 2,
+      "autores": [
+        {
+          "nombre": "Junji Itou",
+          "rol": "historia y arte",
+          "nativo": "伊藤潤二"
+        }
+      ],
+      "generos": [
+        "drama",
+        "terror",
+        "misterio",
+        "psicologico",
+        "ciencia-ficcion"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30909-B28a64isOJC2.jpg",
+      "color": "#e4bb5d",
+      "ids": {
+        "anilist": 30909,
+        "mal": 909
+      },
+      "enlaces": [
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/vizmanga/chapters/gyo",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/read/manga/gyo-2-in-1-deluxe-edition/product/3685",
+          "idioma": "en",
+          "tipo": "tomos"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 69,
+          "popularidad": 26188
+        }
+      },
+      "agregada": "2026-12-09",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 10417,
+            "titulo": "GYO: Tokyo Fish Attack",
+            "formato": "OVA",
+            "anio": 2012
+          }
+        ],
+        "estrenado": true
+      }
+    },
+    {
+      "id": "hokkaido-gals-are-super-adorable",
+      "titulo": "Hokkaido Gals Are Super Adorable!",
+      "titulos": {
+        "romaji": "Dosanko Gal wa Namara Menkoi",
+        "ingles": "Hokkaido Gals Are Super Adorable!",
+        "nativo": "道産子ギャルはなまらめんこい"
+      },
+      "sinonimos": [
+        "Dosanko Gyaru Is Mega Cute",
+        "Dosanko Gyaru wa Namaramenkoi",
+        "Dosanko Gyaru ha Namaramenkoi",
+        "สาวแกลเมืองเหนือน่าฮักขนาด",
+        "Esa gal de Hokkaido es demasiado linda",
+        "Dosakoi",
+        "どさこい",
+        "도산코 갸루는 참말로 귀여워"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2019-09-04",
+      "fin": "2024-09-11",
+      "capitulos": 123,
+      "tomos": 14,
+      "autores": [
+        {
+          "nombre": "Kai Ikada",
+          "rol": "historia y arte",
+          "nativo": "伊科田海"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "romance",
+        "recuentos-de-la-vida"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx111403-Dbes2Il844xa.jpg",
+      "color": "#f14378",
+      "ids": {
+        "anilist": 111403,
+        "mal": 121597
+      },
+      "enlaces": [
+        {
+          "sitio": "MANGA Plus",
+          "url": "https://mangaplus.shueisha.co.jp/titles/100116",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "MANGA MILLION",
+          "url": "https://mangamillion.shueisha.co.jp/en/title/1132",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Seven Seas Entertainment",
+          "url": "https://sevenseasentertainment.com/series/hokkaido-gals-are-super-adorable/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Shonen Jump Plus",
+          "url": "https://shonenjumpplus.com/episode/10834108156684177150",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 71,
+          "popularidad": 26089
+        }
+      },
+      "agregada": "2026-12-09",
+      "lectura": {
+        "orden": [
+          {
+            "anilist": 107411,
+            "titulo": "Hokkaido Gals Are Super Adorable!",
+            "tipo": "manga",
+            "formato": "one-shot",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx107411-Wpzw9zyHV4Jz.jpg"
+          },
+          {
+            "anilist": 111403
+          }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 188772,
+            "titulo": "Hokkaido Gals Are Super Adorable! Special oneshot with color feature",
+            "tipo": "manga",
+            "formato": "one-shot",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx188772-QSTASKhpB4jY.png",
+            "relacion": "historia paralela"
+          }
+        ]
+      },
+      "anime": {
+        "obras": [
+          {
+            "anilist": 155963,
+            "titulo": "Hokkaido Gals Are Super Adorable!",
+            "formato": "serie",
+            "anio": 2024,
+            "episodios": 12
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/series/GJ0H7QGPK/hokkaido-gals-are-super-adorable"
           }
         ]
       }
