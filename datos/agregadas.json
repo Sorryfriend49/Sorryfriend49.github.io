@@ -156,6 +156,11 @@
       "origen": "popular",
       "titulo": "Deadman Wonderland"
     },
+    "37519": {
+      "fecha": "2026-12-10",
+      "origen": "popular",
+      "titulo": "Kami nomi zo Shiru Sekai"
+    },
     "38848": {
       "fecha": "2026-11-27",
       "origen": "popular",
@@ -241,10 +246,20 @@
       "origen": "popular",
       "titulo": "JoJo’s Bizarre Adventure: Part 8—JoJolion"
     },
+    "56736": {
+      "fecha": "2026-12-10",
+      "origen": "popular",
+      "titulo": "House of the Sun"
+    },
     "59211": {
       "fecha": "2026-12-09",
       "origen": "popular",
       "titulo": "Monthly Girls' Nozaki-kun"
+    },
+    "60315": {
+      "fecha": "2026-12-10",
+      "origen": "popular",
+      "titulo": "Last Game"
     },
     "61499": {
       "fecha": "2026-11-24",
@@ -271,6 +286,16 @@
       "origen": "popular",
       "titulo": "Seraph of the End: Vampire Reign"
     },
+    "74929": {
+      "fecha": "2026-12-10",
+      "origen": "popular",
+      "titulo": "Scum's Wish"
+    },
+    "75143": {
+      "fecha": "2026-12-10",
+      "origen": "popular",
+      "titulo": "Kono Oto Tomare!"
+    },
     "75757": {
       "fecha": "2026-11-26",
       "origen": "popular",
@@ -290,6 +315,11 @@
       "fecha": "2026-12-03",
       "origen": "popular",
       "titulo": "Citrus"
+    },
+    "80217": {
+      "fecha": "2026-12-10",
+      "origen": "popular",
+      "titulo": "the gods lie."
     },
     "85165": {
       "fecha": "2026-12-02",
@@ -341,6 +371,11 @@
       "origen": "popular",
       "titulo": "Mushoku Tensei: Jobless Reincarnation"
     },
+    "85793": {
+      "fecha": "2026-12-10",
+      "origen": "popular",
+      "titulo": "Kakegurui - Compulsive Gambler -"
+    },
     "85802": {
       "fecha": "2026-11-27",
       "origen": "popular",
@@ -380,6 +415,11 @@
       "fecha": "2026-12-02",
       "origen": "popular",
       "titulo": "Dragon Ball Super"
+    },
+    "86526": {
+      "fecha": "2026-12-10",
+      "origen": "popular",
+      "titulo": "Platinum End"
     },
     "86568": {
       "fecha": "2026-12-01",
@@ -611,6 +651,11 @@
       "origen": "popular",
       "titulo": "Please Go Home, Miss Akutsu!"
     },
+    "113591": {
+      "fecha": "2026-12-10",
+      "origen": "tendencia",
+      "titulo": "Let's Buy the Land and Cultivate It in a Different World"
+    },
     "114416": {
       "fecha": "2026-11-30",
       "origen": "popular",
@@ -620,6 +665,11 @@
       "fecha": "2026-12-04",
       "origen": "popular",
       "titulo": "Death Note: a-Kira"
+    },
+    "116170": {
+      "fecha": "2026-12-10",
+      "origen": "popular",
+      "titulo": "Veil"
     },
     "116186": {
       "fecha": "2026-11-24",
@@ -635,6 +685,11 @@
       "fecha": "2026-12-09",
       "origen": "popular",
       "titulo": "The Summer You Were There"
+    },
+    "119276": {
+      "fecha": "2026-12-10",
+      "origen": "popular",
+      "titulo": "The Advanced Player of the Tutorial Tower"
     },
     "120945": {
       "fecha": "2026-12-03",
@@ -731,6 +786,11 @@
       "origen": "popular",
       "titulo": "JoJo no Kimyou na Bouken: The JOJOLands"
     },
+    "141007": {
+      "fecha": "2026-12-10",
+      "origen": "tendencia",
+      "titulo": "How to Use a Returner"
+    },
     "141705": {
       "fecha": "2026-11-25",
       "origen": "tendencia",
@@ -816,10 +876,20 @@
       "origen": "tendencia",
       "titulo": "Anta to Osananajimitte dake demo Iyananoni!: Zekkou kara Hajimaru S-kyuu Bishoujo to no Gakuen Nariagari Seikatsu"
     },
+    "153207": {
+      "fecha": "2026-12-10",
+      "origen": "tendencia",
+      "titulo": "Designated Bully"
+    },
     "153284": {
       "fecha": "2026-11-30",
       "origen": "tendencia",
       "titulo": "After Ten Millennia in Hell"
+    },
+    "154349": {
+      "fecha": "2026-12-10",
+      "origen": "tendencia",
+      "titulo": "Kindergarten Wars"
     },
     "154782": {
       "fecha": "2026-12-03",
@@ -830,6 +900,11 @@
       "fecha": "2026-12-01",
       "origen": "tendencia",
       "titulo": "Dungeon Odyssey"
+    },
+    "156867": {
+      "fecha": "2026-12-10",
+      "origen": "tendencia",
+      "titulo": "My Crush’s Crush"
     },
     "157391": {
       "fecha": "2026-12-07",
@@ -845,6 +920,11 @@
       "fecha": "2026-12-03",
       "origen": "tendencia",
       "titulo": "Reborn Rich"
+    },
+    "159436": {
+      "fecha": "2026-12-10",
+      "origen": "tendencia",
+      "titulo": "Mother's Contract Marriage"
     },
     "159655": {
       "fecha": "2026-11-27",
@@ -1181,6 +1261,11 @@
       "origen": "tendencia",
       "titulo": "FOG LAND"
     },
+    "200432": {
+      "fecha": "2026-12-10",
+      "origen": "estreno",
+      "titulo": "So you weren't into me?!"
+    },
     "201009": {
       "fecha": "2026-11-27",
       "origen": "tendencia",
@@ -1195,6 +1280,11 @@
       "fecha": "2026-11-25",
       "origen": "tendencia",
       "titulo": "Bus for Two"
+    },
+    "202332": {
+      "fecha": "2026-12-10",
+      "origen": "tendencia",
+      "titulo": "Nighthawk, Once Again"
     },
     "202549": {
       "fecha": "2026-12-04",
@@ -1271,6 +1361,11 @@
       "origen": "estreno",
       "titulo": "The Necromancer of the Renowned Swordmaster Family"
     },
+    "212181": {
+      "fecha": "2026-12-10",
+      "origen": "estreno",
+      "titulo": "Joahamyeon Meongcheonghaejinda"
+    },
     "214050": {
       "fecha": "2026-11-24",
       "origen": "estreno",
@@ -1290,6 +1385,11 @@
       "fecha": "2026-11-30",
       "origen": "estreno",
       "titulo": "The Warrior's Ballad"
+    },
+    "217515": {
+      "fecha": "2026-12-10",
+      "origen": "estreno",
+      "titulo": "My Girlfriend Returned as a Dragon"
     },
     "217902": {
       "fecha": "2026-12-09",
