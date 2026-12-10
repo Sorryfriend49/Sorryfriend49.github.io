@@ -27513,7 +27513,13 @@
         "lectores": 0.0017,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la impresionante calidad artística y la forma en que la obra equilibra elementos de juego y comedia. Sin embargo, varios expresan que el protagonista es tedioso o que la narrativa presenta fallas argumentales. Algunos consideran que el desarrollo de la historia es deficiente.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-10"
+      },
       "capitulos": {
         "ultimo": 58,
         "tomos": 14
