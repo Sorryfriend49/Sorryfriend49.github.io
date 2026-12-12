@@ -1,7 +1,7 @@
 {
   "esquema": 1,
   "metodo": "1.2",
-  "generado": "2026-12-12T13:09:25.638Z",
+  "generado": "2026-12-12T14:06:54.219Z",
   "fuentes": {
     "anilist": "2026-12-12",
     "kitsu": "2026-12-11",
@@ -4253,7 +4253,7 @@
         "fecha": "2026-11-17"
       },
       "capitulos": {
-        "ultimo": null,
+        "ultimo": 114,
         "tomos": 16
       },
       "evaluacion": [
@@ -9593,7 +9593,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": null,
+        "ultimo": 637,
         "tomos": 81
       },
       "evaluacion": [
@@ -25473,7 +25473,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": null,
+        "ultimo": 133,
         "tomos": 22
       },
       "evaluacion": [
@@ -30865,7 +30865,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": null,
+        "ultimo": 114,
         "tomos": 17
       },
       "evaluacion": [
@@ -38304,7 +38304,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": null,
+        "ultimo": 81,
         "tomos": 23
       },
       "evaluacion": [
@@ -49599,7 +49599,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": null,
+        "ultimo": 60,
         "tomos": 15
       },
       "evaluacion": [
@@ -54092,7 +54092,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": 48,
+        "ultimo": 49,
         "tomos": null
       },
       "evaluacion": [
@@ -55599,7 +55599,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": null,
+        "ultimo": 185,
         "tomos": 16
       },
       "evaluacion": [
@@ -56647,7 +56647,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": null,
+        "ultimo": 59,
         "tomos": 14
       },
       "evaluacion": [
@@ -57686,7 +57686,10 @@
         "dias": 7
       },
       "resumen": null,
-      "capitulos": null,
+      "capitulos": {
+        "ultimo": 42,
+        "tomos": null
+      },
       "evaluacion": [
         0,
         0,
@@ -63791,7 +63794,10 @@
         "dias": 7
       },
       "resumen": null,
-      "capitulos": null,
+      "capitulos": {
+        "ultimo": 104,
+        "tomos": null
+      },
       "evaluacion": [
         0,
         0,
@@ -73035,7 +73041,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": null,
+        "ultimo": 78,
         "tomos": 8
       },
       "evaluacion": [
@@ -74553,7 +74559,10 @@
         "dias": 7
       },
       "resumen": null,
-      "capitulos": null,
+      "capitulos": {
+        "ultimo": 49,
+        "tomos": null
+      },
       "evaluacion": [
         0,
         0,
