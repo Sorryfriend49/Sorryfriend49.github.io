@@ -747,6 +747,18 @@
         }
         const quien = estado.tipo ? `Ningún ${TIPOS[estado.tipo].toLowerCase()}` : 'Ninguna obra';
         // Con una colección elegida: se puede ver la colección completa (sin los demás filtros)
+        if (estado.col && !obras.some(o => cumpleColeccion(o, estado.col))){
+            li.append(crear('strong', null, `Por ahora ninguna obra está en «${COLECCIONES[estado.col].nombre}».`),
+                crear('span', null, COLECCIONES[estado.col].ayuda));
+            const todo = crear('button', 'boton-secundario', 'Ver todo el catálogo');
+            todo.type = 'button';
+            todo.addEventListener('click', () => {
+                cambiarEstado({ col: '' });
+                $('tituloCatalogo').focus();
+            });
+            li.append(document.createElement('br'), todo);
+            return li;
+        }
         if (estado.col){
             li.append(crear('strong', null, `${quien} de «${COLECCIONES[estado.col].nombre}» cumple esos filtros.`),
                 crear('span', null, 'Quita algún filtro o mira la colección completa.'));
@@ -1541,9 +1553,9 @@
         esperaFlotante = setTimeout(cerrarFlotante, deshacer ? 8000 : 4000);
     }
 
-    // Se va solo, pero no mientras tienes el mouse o el foco encima
-    function cerrarFlotante(){
-        if (avisoFlotante.matches(':hover') || avisoFlotante.contains(document.activeElement)){
+    // Se va solo, pero no mientras tienes el mouse o el foco encima (salvo con Esc: ya)
+    function cerrarFlotante({ ya = false } = {}){
+        if (!ya && (avisoFlotante.matches(':hover') || avisoFlotante.contains(document.activeElement))){
             esperaFlotante = setTimeout(cerrarFlotante, 2000);
             return;
         }
@@ -1568,6 +1580,19 @@
         if (boton) guardarRapido(boton.dataset.guardar);
     });
 
+    // El foco, al cerrar el aviso o tocar «Deshacer» (el botón desaparece): al «+» de esa portada, a la
+    // portada o, si no se ven (por ejemplo, si ya pasaste a Mi biblioteca), al título del apartado
+    function devolverFoco(id){
+        const t = id && tarjetas.get(id);
+        const visible = el => Boolean(el && el.isConnected && !el.hidden && el.offsetParent !== null);
+        if (t && visible(t.guardar)) t.guardar.focus();
+        else if (t && visible(t.a)) t.a.focus();
+        else {
+            const titulo = document.querySelector('.seccion:not([hidden]) h2[tabindex="-1"]');
+            if (titulo) titulo.focus({ preventScroll: true });
+        }
+    }
+
     deshacerFlotante.addEventListener('click', () => {
         if (!ultimaGuardada) return;
         const { id, cambiada } = ultimaGuardada;
@@ -1576,15 +1601,18 @@
         const quitar = Boolean(actual && actual.cambiada === cambiada);
         if (quitar) Biblioteca.quitar(id);
         ultimaGuardada = null;
-        avisarFlotante(quitar ? 'Listo: ya no está en tu biblioteca.' : 'No se quitó: ya la habías cambiado en su ficha.');
-        // El botón «Deshacer» desaparece: el foco vuelve al «+» de esa portada (o a la portada)
-        const t = tarjetas.get(id);
-        if (t && !t.guardar.hidden && t.guardar.offsetParent !== null) t.guardar.focus();
-        else if (t && t.a.offsetParent !== null) t.a.focus();
+        avisarFlotante(quitar ? 'Listo: ya no está en tu biblioteca.'
+            : actual ? 'No se quitó: ya la habías cambiado en su ficha.' : 'Ya no estaba en tu biblioteca.');
+        devolverFoco(id);
     });
 
+    // Esc cierra el aviso enseguida (y el foco no se pierde)
     avisoFlotante.addEventListener('keydown', e => {
-        if (e.key === 'Escape'){ clearTimeout(esperaFlotante); avisoFlotante.blur(); deshacerFlotante.blur(); cerrarFlotante(); }
+        if (e.key !== 'Escape') return;
+        e.preventDefault();
+        if (avisoFlotante.contains(document.activeElement)) devolverFoco(ultimaGuardada && ultimaGuardada.id);
+        clearTimeout(esperaFlotante);
+        cerrarFlotante({ ya: true });
     });
 
     // ---------- Tu perfil lector (arriba de Mi biblioteca, desde 5 obras) ----------
@@ -1780,9 +1808,11 @@
             const linea = crear('p', 'dato-opinion evolucion evolucion-' + (cambio.sube > 0 ? 'sube' : cambio.sube < 0 ? 'baja' : 'igual'));
             const icono = crear('span', 'evolucion-icono', cambio.sube > 0 ? '▲' : cambio.sube < 0 ? '▼' : '●');
             icono.setAttribute('aria-hidden', 'true');
+            // («también» solo si se ve el mismo número: 85,4 y 85,7 son «estable», pero se ven 8,5 y 8,6)
+            const igual = textoPuntaje(cambio.antes) === textoPuntaje(p);
             linea.append(icono, cambio.sube > 0 ? `Va mejorando: hace ${semanas} semanas tenía ${textoPuntaje(cambio.antes)}.`
                 : cambio.sube < 0 ? `Va empeorando: hace ${semanas} semanas tenía ${textoPuntaje(cambio.antes)}.`
-                    : `Estable: hace ${semanas} semanas también tenía ${textoPuntaje(cambio.antes)}.`);
+                    : `Estable: hace ${semanas} semanas ${igual ? 'también ' : ''}tenía ${textoPuntaje(cambio.antes)}.`);
             nodos.push(linea);
         }
 

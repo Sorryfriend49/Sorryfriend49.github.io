@@ -2607,6 +2607,11 @@ header{
     transform: translate(-50%, 0);
 }
 
+/* Si a la vez está el aviso de la cuenta (cuenta.js, abajo y encima de todo), este sube */
+body:has(#avisoGlobal:not([hidden])) .aviso-flotante{
+    margin-bottom: 72px;
+}
+
 .aviso-flotante:not(.visible){
     padding: 0;
     border: 0;
@@ -3229,6 +3234,14 @@ header{
         bottom: calc(max(18px, env(safe-area-inset-bottom)) + 60px);
     }
 
+    /* El «+» se toca con el dedo: 44 px */
+    .guardar-rapido{
+        width: 44px;
+        height: 44px;
+        top: 6px;
+        right: 6px;
+    }
+
     .tema{
         grid-template-columns: 1fr auto;
         gap: 4px 10px;
@@ -3324,6 +3337,9 @@ header{
     .quitar-generos,
     .obra,
     .mini-obra,
+    .vista-obra,
+    .guardar-rapido,
+    .boton-flotante,
     .boton-principal,
     .boton-secundario,
     .ficha-cerrar{
