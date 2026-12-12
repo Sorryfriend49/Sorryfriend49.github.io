@@ -4,7 +4,10 @@
    Cada día renueva por completo solo las obras que les toca (ver niveles.mjs: las que siguen
    saliendo, una vez por semana; las terminadas, una vez cada 4 semanas; las nuevas, apenas
    llegan) y, para todas, lo liviano de AniList (puntaje, reparto de votos y popularidad).
+   De las que siguen saliendo, además, todos los días pide a MangaUpdates el último capítulo
+   publicado (capítulos al día: así el aviso +N de Mi biblioteca llega al día hábil siguiente).
    Para renovarlas todas de una vez: TODAS=si node scripts/comunidad.mjs
+   Para saltarse los capítulos al día (por ejemplo, al probar): CAPITULOS_AL_DIA=no
    1. Lee el catálogo (obras.json).
    2. Trae puntajes y votos de AniList, Kitsu y MangaUpdates (y MyAnimeList si hay
       una clave en el secreto MAL_CLIENT_ID); de AniList, además, el reparto de votos,
@@ -27,7 +30,7 @@ import {
 } from './analisis.mjs';
 import { crearClasificador } from './tono.mjs';
 import { necesitaResumen, VERSION_RESUMEN, MIN_RESENAS_RESUMEN } from './resumenes.mjs';
-import { elegirDelDia } from './niveles.mjs';
+import { elegirDelDia, siguenSaliendo } from './niveles.mjs';
 
 const AGENTE = 'FrozenProject/1.0 (+https://sorryfriend49.github.io)';
 const ANILIST = 'https://graphql.anilist.co';
@@ -46,6 +49,9 @@ const EMPAREJADOR = 2;
 // El acierto del modelo de tono se calcula con lo guardado de cada obra; con menos obras
 // medidas que esto (los primeros días de los niveles), se mantiene el de la vez anterior
 const MIN_OBRAS_ACIERTO = 50;
+// Si MangaUpdates falla estas veces seguidas (sin red, 429 o 5xx; un 404 de una serie borrada no
+// cuenta), por hoy no se le pregunta más: se usan sus datos anteriores
+const MAX_FALLOS_MU = 5;
 
 export const dormir = ms => new Promise(r => setTimeout(r, ms));
 const hoy = fecha => fecha.toISOString().slice(0, 10);
@@ -89,7 +95,7 @@ export function crearCliente({ fetch, esperar, registro }){
             }
             if (respuesta.status === 429 || respuesta.status >= 500){
                 const segundos = Number(respuesta.headers.get('retry-after')) || 10 * intento;
-                if (intento === intentos) throw new Error(`${sitio} respondió ${respuesta.status}`);
+                if (intento === intentos) throw Object.assign(new Error(`${sitio} respondió ${respuesta.status}`), { status: respuesta.status });
                 registro(`  ${sitio} respondió ${respuesta.status}; espero ${segundos} s`);
                 await esperar(segundos * 1000);
                 continue;
@@ -210,7 +216,7 @@ async function traerMangaUpdates(pedir, obra, guardado, fecha){
             capitulos: capitulosDeMangaUpdates(serie), buscado: guardado.buscado };
     }
     if (guardado && guardado.buscado && diasEntre(guardado.buscado, fecha) < DIAS_PARA_REBUSCAR){
-        return { id: null, datos: null, buscado: guardado.buscado };   // ya se buscó hace poco y no estaba
+        return { id: null, datos: null, buscado: guardado.buscado, sinConsulta: true };   // ya se buscó hace poco y no estaba
     }
     // Se busca con el título en inglés, el principal, el romaji y hasta 3 sinónimos (p. ej. "19 Days"),
     // se juntan los resultados y se elige el mejor; se para antes si aparece el mismo título principal.
@@ -272,7 +278,8 @@ export async function ejecutar({
     registro = console.log,
     claveMAL = (process.env.MAL_CLIENT_ID || '').trim(),
     clasificador = null,           // tono de las frases; si no se pasa, se carga el modelo (tono.mjs)
-    todas = /^(si|sí|true|1)$/i.test((process.env.TODAS || '').trim())   // renovar todas, no solo las del día
+    todas = /^(si|sí|true|1)$/i.test((process.env.TODAS || '').trim()),  // renovar todas, no solo las del día
+    capitulosAlDia = !/^(no|false|0)$/i.test((process.env.CAPITULOS_AL_DIA || '').trim())   // último capítulo de las que siguen saliendo
 } = {}){
     const fecha = hoy(ahora);
     const pedir = crearCliente({ fetch, esperar, registro });
@@ -332,6 +339,20 @@ export async function ejecutar({
     let malActivo = Boolean(claveMAL);
     let malRespondio = false;
     let malRechazos = 0;
+    // MangaUpdates, para las renovaciones completas y los capítulos al día: si deja de responder,
+    // por hoy no se le pregunta más (una respuesta buena, de cualquiera de los dos, reinicia la cuenta)
+    const estadoMU = { activo: true, fallosSeguidos: 0 };
+    const muRespondio = () => { estadoMU.fallosSeguidos = 0; };
+    const muFallo = error => {
+        const status = error && error.status;
+        if (status && status < 500 && status !== 429) return;      // p. ej. un 404: es esa serie, no MangaUpdates
+        if (estadoMU.activo && ++estadoMU.fallosSeguidos >= MAX_FALLOS_MU){
+            estadoMU.activo = false;
+            registro(`  MangaUpdates falló ${MAX_FALLOS_MU} veces seguidas (${error.message}); por hoy no se le pregunta más y se usan sus datos anteriores.`);
+        }
+    };
+    // Capítulos al día (las que siguen saliendo y hoy no se renuevan por completo)
+    const capitulosHoy = { revisadas: 0, fallidas: 0, nuevos: [] };
 
     for (const obra of obras){
         const id = String(obra.ids.anilist);
@@ -352,11 +373,30 @@ export async function ejecutar({
         if (!eleccion.ids.has(id)){
             const otras = Object.fromEntries(Object.entries(fuentesConPuntaje(previo.fuentes)).filter(([nombre]) => nombre !== 'anilist'));
             const fuentesHoy = fuentes.anilist ? { anilist: fuentes.anilist, ...otras } : fuentesConPuntaje(previo.fuentes);
+            // Si sigue saliendo, su último capítulo sí se pregunta hoy (solo se suma: si MangaUpdates
+            // corrige a la baja, lo corrige la vuelta semanal, que no parte de lo guardado)
+            let capitulos = capitulosPlausibles(previo.capitulos);
+            // (no se pregunta otra vez si ya se renovó por completo hoy, en una vuelta anterior de la tarea)
+            const muGuardada = guardado.mangaupdates && (guardado.emparejador || 1) >= EMPAREJADOR ? guardado.mangaupdates : null;
+            if (capitulosAlDia && estadoMU.activo && siguenSaliendo(obra) && muGuardada && previo.revisada !== fecha){
+                try {
+                    const serie = await pedir(`${MANGAUPDATES}/series/${muGuardada}`, {}, 2);   // dos intentos: es lo de cada día
+                    muRespondio();
+                    capitulosHoy.revisadas++;
+                    const alDia = juntarCapitulos(capitulos, capitulosDeMangaUpdates(serie));
+                    const antes = (capitulos && capitulos.ultimo) || 0;
+                    if (alDia && alDia.ultimo > antes) capitulosHoy.nuevos.push(`${obra.titulo} (${antes || '?'} → ${alDia.ultimo})`);
+                    capitulos = alDia;
+                } catch (error){
+                    capitulosHoy.fallidas++;
+                    muFallo(error);
+                }
+            }
             resultado[id] = {
                 ...previo,
                 puntaje: combinarPuntajes(fuentesHoy, mediaCatalogo),
                 fuentes: fuentesHoy,
-                capitulos: capitulosPlausibles(previo.capitulos),
+                capitulos,
                 distribucion: distribucion || previo.distribucion || null,
                 popularidad: m.popularity || previo.popularidad || null,
                 favoritos: m.favourites || previo.favoritos || null,
@@ -395,7 +435,17 @@ export async function ejecutar({
         // Si la obra se emparejó con una regla vieja, se vuelve a buscar (y su dato anterior no se reusa)
         const emparejadaAlDia = (guardado.emparejador || 1) >= EMPAREJADOR && !cambioManual;
         if ((guardado.emparejador || 1) < EMPAREJADOR){ delete guardado.mangaupdates; delete guardado.mangaupdatesTitulo; delete guardado.buscado; }
-        const mu = await intentar('mangaupdates', () => traerMangaUpdates(pedir, obra, guardado, fecha));
+        let mu;
+        if (estadoMU.activo){
+            try {
+                mu = await traerMangaUpdates(pedir, obra, guardado, fecha);
+                fuentesUsadas.mangaupdates = true;
+                if (!mu.sinConsulta) muRespondio();
+            } catch (error){
+                registro(`  ${obra.titulo}: mangaupdates falló (${error.message}); se usa el dato anterior`);
+                muFallo(error);
+            }
+        }
         // Capítulos y tomos publicados hasta ahora (AniList no los da mientras la obra sigue saliendo):
         // los de MangaUpdates y, si los tiene, los de Kitsu (el mayor número creíble)
         let capitulos = (emparejadaAlDia && capitulosPlausibles(previo.capitulos)) || null;
@@ -488,6 +538,12 @@ export async function ejecutar({
         };
         const p = resultado[id].puntaje;
         registro(`  ${obra.titulo}: ${p ? (p.valor / 10).toFixed(1) : '?'} (${Object.keys(fuentes).join(', ')}), ${resenas.n || 0} reseñas`);
+    }
+
+    if (capitulosAlDia){
+        const { revisadas, fallidas, nuevos } = capitulosHoy;
+        registro(`Capítulos al día: ${revisadas} obras en publicación revisadas en MangaUpdates${fallidas ? ` (${fallidas} no respondieron)` : ''}; ` +
+            `${nuevos.length ? `${nuevos.length} con capítulos nuevos: ${nuevos.slice(0, 20).join(', ')}${nuevos.length > 20 ? '…' : ''}` : 'ninguna con capítulos nuevos'}.`);
     }
 
     // 2. Tendencia: con el registro diario de AniList (lectores de hace 7 días); si no lo hay,
