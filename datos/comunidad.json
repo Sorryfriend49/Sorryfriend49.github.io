@@ -1,23 +1,23 @@
 {
   "esquema": 1,
   "metodo": "1.2",
-  "generado": "2026-12-12T14:06:54.219Z",
+  "generado": "2026-12-12T16:16:58.691Z",
   "fuentes": {
     "anilist": "2026-12-12",
-    "kitsu": "2026-12-11",
-    "mangaupdates": "2026-12-11",
-    "myanimelist": "2026-12-11"
+    "kitsu": "2026-12-12",
+    "mangaupdates": "2026-12-12",
+    "myanimelist": "2026-12-12"
   },
   "mediaCatalogo": 78.4,
   "tono": {
     "metodo": "modelo",
-    "acierto": 0.81
+    "acierto": 0.807
   },
   "obras": {
     "30001": {
       "puntaje": {
         "valor": 88.8,
-        "votos": 162118,
+        "votos": 162419,
         "confianza": "media",
         "diferencia": 8.2,
         "comunidades": 4
@@ -29,15 +29,15 @@
         },
         "kitsu": {
           "puntaje": 83.4,
-          "votos": 6606
+          "votos": 6613
         },
         "mangaupdates": {
           "puntaje": 87.6,
-          "votos": 2034
+          "votos": 2035
         },
         "myanimelist": {
           "puntaje": 91.6,
-          "votos": 120302
+          "votos": 120595
         }
       },
       "distribucion": {
@@ -70,7 +70,39 @@
           "personajes",
           "final"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            14,
+            2
+          ],
+          [
+            "personajes",
+            12,
+            2
+          ],
+          [
+            "emocion",
+            6,
+            1
+          ],
+          [
+            "final",
+            5,
+            1
+          ],
+          [
+            "ritmo",
+            3,
+            1
+          ],
+          [
+            "arte",
+            4,
+            0
+          ]
+        ]
       },
       "popularidad": 110169,
       "favoritos": 11644,
@@ -131,21 +163,21 @@
           "anilist": 30003,
           "titulo": "20th Century Boys",
           "tipo": "manga",
-          "votos": 374,
+          "votos": 376,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30003-E84fwIh22LAQ.jpg"
         },
         {
           "anilist": 30745,
           "titulo": "Pluto",
           "tipo": "manga",
-          "votos": 254,
+          "votos": 256,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30745-kueBpwriQkvZ.jpg"
         },
         {
           "anilist": 41054,
           "titulo": "Billy Bat",
           "tipo": "manga",
-          "votos": 202,
+          "votos": 203,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx41054-zXqZzpwjJCCR.png"
         },
         {
@@ -159,7 +191,7 @@
           "anilist": 30936,
           "titulo": "Homunculus",
           "tipo": "manga",
-          "votos": 116,
+          "votos": 118,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30936-P55KMUW1sgLN.jpg"
         },
         {
@@ -171,9 +203,9 @@
         }
       ],
       "actividad": {
-        "semana": 410,
-        "leyendo": 13090,
-        "lectores": 0.002,
+        "semana": 529,
+        "leyendo": 13177,
+        "lectores": 0.0023,
         "dias": 7
       },
       "resumen": {
@@ -184,7 +216,7 @@
         "fecha": "2026-11-16"
       },
       "capitulos": {
-        "ultimo": null,
+        "ultimo": 162,
         "tomos": 18
       },
       "evaluacion": [
@@ -193,17 +225,17 @@
         1,
         1
       ],
-      "revisada": "2026-11-23",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0025,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0023,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30002": {
       "puntaje": {
         "valor": 90.4,
-        "votos": 525071,
+        "votos": 525231,
         "confianza": "media",
         "diferencia": 9.7,
         "comunidades": 4
@@ -215,7 +247,7 @@
         },
         "kitsu": {
           "puntaje": 84.9,
-          "votos": 25739
+          "votos": 25744
         },
         "mangaupdates": {
           "puntaje": 89.8,
@@ -223,7 +255,7 @@
         },
         "myanimelist": {
           "puntaje": 94.6,
-          "votos": 408464
+          "votos": 408619
         }
       },
       "distribucion": {
@@ -257,7 +289,40 @@
           "arte"
         ],
         "critican": [
-          "final"
+          "final",
+          "ritmo"
+        ],
+        "temas": [
+          [
+            "personajes",
+            13,
+            4
+          ],
+          [
+            "historia",
+            12,
+            4
+          ],
+          [
+            "arte",
+            14,
+            1
+          ],
+          [
+            "accion",
+            13,
+            1
+          ],
+          [
+            "final",
+            6,
+            4
+          ],
+          [
+            "humor",
+            4,
+            2
+          ]
         ]
       },
       "popularidad": 251041,
@@ -319,14 +384,14 @@
           "anilist": 30642,
           "titulo": "Vinland Saga",
           "tipo": "manga",
-          "votos": 1627,
+          "votos": 1628,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30642-0mjRDkf4THpo.jpg"
         },
         {
           "anilist": 30656,
           "titulo": "Vagabond",
           "tipo": "manga",
-          "votos": 1477,
+          "votos": 1478,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30656-9mW113O7rDnA.png"
         },
         {
@@ -359,9 +424,9 @@
         }
       ],
       "actividad": {
-        "semana": 1496,
-        "leyendo": 121344,
-        "lectores": 0.0017,
+        "semana": 1250,
+        "leyendo": 121491,
+        "lectores": 0.0022,
         "dias": 7
       },
       "resumen": {
@@ -376,22 +441,22 @@
         "tomos": 43
       },
       "evaluacion": [
-        16,
+        15,
         17,
         1,
         2
       ],
-      "revisada": "2026-12-09",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0024,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0022,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30003": {
       "puntaje": {
         "valor": 87.3,
-        "votos": 147293,
+        "votos": 147464,
         "confianza": "alta",
         "diferencia": 6.6,
         "comunidades": 4
@@ -403,15 +468,15 @@
         },
         "kitsu": {
           "puntaje": 82.7,
-          "votos": 6046
+          "votos": 6049
         },
         "mangaupdates": {
           "puntaje": 87.6,
-          "votos": 1861
+          "votos": 1862
         },
         "myanimelist": {
           "puntaje": 89.3,
-          "votos": 112822
+          "votos": 112989
         }
       },
       "distribucion": {
@@ -446,6 +511,38 @@
         ],
         "critican": [
           "final"
+        ],
+        "temas": [
+          [
+            "historia",
+            12,
+            2
+          ],
+          [
+            "personajes",
+            12,
+            0
+          ],
+          [
+            "arte",
+            8,
+            2
+          ],
+          [
+            "final",
+            3,
+            3
+          ],
+          [
+            "accion",
+            6,
+            0
+          ],
+          [
+            "ritmo",
+            3,
+            1
+          ]
         ]
       },
       "popularidad": 110548,
@@ -497,9 +594,10 @@
           "voto": 70
         },
         {
-          "id": "historico",
-          "nombre": "Histórico",
-          "voto": 62
+          "id": "musical-theater",
+          "nombre": "Musical Theater",
+          "voto": 62,
+          "en": true
         }
       ],
       "recomendaciones": [
@@ -507,14 +605,14 @@
           "anilist": 30001,
           "titulo": "Monster",
           "tipo": "manga",
-          "votos": 375,
+          "votos": 376,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30001-Knby7l1jevE7.jpg"
         },
         {
           "anilist": 30745,
           "titulo": "Pluto",
           "tipo": "manga",
-          "votos": 189,
+          "votos": 190,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30745-kueBpwriQkvZ.jpg"
         },
         {
@@ -547,9 +645,9 @@
         }
       ],
       "actividad": {
-        "semana": 627,
-        "leyendo": 14075,
-        "lectores": 0.002,
+        "semana": 506,
+        "leyendo": 14169,
+        "lectores": 0.0025,
         "dias": 7
       },
       "resumen": {
@@ -569,17 +667,17 @@
         0,
         0
       ],
-      "revisada": "2026-12-01",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0028,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0025,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30004": {
       "puntaje": {
         "valor": 86,
-        "votos": 32009,
+        "votos": 32018,
         "confianza": "alta",
         "diferencia": 4.5,
         "comunidades": 4
@@ -599,7 +697,7 @@
         },
         "myanimelist": {
           "puntaje": 86.5,
-          "votos": 21579
+          "votos": 21588
         }
       },
       "distribucion": {
@@ -632,7 +730,39 @@
           "personajes",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            10,
+            3
+          ],
+          [
+            "personajes",
+            10,
+            2
+          ],
+          [
+            "arte",
+            7,
+            1
+          ],
+          [
+            "ritmo",
+            5,
+            0
+          ],
+          [
+            "mundo",
+            4,
+            0
+          ],
+          [
+            "romance",
+            3,
+            0
+          ]
+        ]
       },
       "popularidad": 37618,
       "favoritos": 3390,
@@ -648,14 +778,14 @@
           "voto": 93
         },
         {
-          "id": "postapocaliptico",
-          "nombre": "Postapocalíptico",
-          "voto": 92
-        },
-        {
           "id": "costa",
           "nombre": "Costa",
-          "voto": 90
+          "voto": 91
+        },
+        {
+          "id": "postapocaliptico",
+          "nombre": "Postapocalíptico",
+          "voto": 91
         },
         {
           "id": "filosofia",
@@ -733,9 +863,9 @@
         }
       ],
       "actividad": {
-        "semana": 119,
+        "semana": 102,
         "leyendo": 3798,
-        "lectores": 0.0016,
+        "lectores": 0.0014,
         "dias": 7
       },
       "resumen": {
@@ -755,11 +885,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-09",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0017,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0014,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30007": {
@@ -1099,7 +1229,7 @@
     "30011": {
       "puntaje": {
         "valor": 80.4,
-        "votos": 365001,
+        "votos": 365318,
         "confianza": "alta",
         "diferencia": 5.5,
         "comunidades": 4
@@ -1111,15 +1241,15 @@
         },
         "kitsu": {
           "puntaje": 82.4,
-          "votos": 20417
+          "votos": 20430
         },
         "mangaupdates": {
           "puntaje": 76.9,
-          "votos": 5594
+          "votos": 5595
         },
         "myanimelist": {
           "puntaje": 80.9,
-          "votos": 291014
+          "votos": 291317
         }
       },
       "distribucion": {
@@ -1142,18 +1272,48 @@
         ]
       },
       "resenas": {
-        "n": 12,
+        "n": 13,
         "positivas": 7,
-        "negativas": 3,
+        "negativas": 4,
         "mixtas": 2,
-        "wilson": 0.397,
+        "wilson": 0.354,
         "elogian": [
           "accion",
           "personajes",
           "final"
         ],
-        "critican": [
-          "mundo"
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            7,
+            4
+          ],
+          [
+            "historia",
+            5,
+            5
+          ],
+          [
+            "accion",
+            8,
+            1
+          ],
+          [
+            "mundo",
+            4,
+            3
+          ],
+          [
+            "final",
+            5,
+            1
+          ],
+          [
+            "emocion",
+            4,
+            1
+          ]
         ]
       },
       "popularidad": 101674,
@@ -1175,13 +1335,13 @@
           "voto": 92
         },
         {
-          "id": "superpoderes",
-          "nombre": "Superpoderes",
+          "id": "familia-elegida",
+          "nombre": "Familia elegida",
           "voto": 86
         },
         {
-          "id": "familia-elegida",
-          "nombre": "Familia elegida",
+          "id": "superpoderes",
+          "nombre": "Superpoderes",
           "voto": 86
         },
         {
@@ -1215,14 +1375,14 @@
           "anilist": 30013,
           "titulo": "One Piece",
           "tipo": "manga",
-          "votos": 265,
+          "votos": 268,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30013-BeslEMqiPhlk.jpg"
         },
         {
           "anilist": 85486,
           "titulo": "My Hero Academia",
           "tipo": "manga",
-          "votos": 197,
+          "votos": 198,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85486-INqnYx8gL3eX.jpg"
         },
         {
@@ -1236,7 +1396,7 @@
           "anilist": 30012,
           "titulo": "Bleach",
           "tipo": "manga",
-          "votos": 154,
+          "votos": 156,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30012-1epmVfTSv2rr.png"
         },
         {
@@ -1255,9 +1415,9 @@
         }
       ],
       "actividad": {
-        "semana": 948,
-        "leyendo": 15244,
-        "lectores": 0.0016,
+        "semana": 785,
+        "leyendo": 15350,
+        "lectores": 0.0022,
         "dias": 7
       },
       "resumen": {
@@ -1271,17 +1431,23 @@
         "ultimo": 700,
         "tomos": 72
       },
+      "evaluacion": [
+        6,
+        6,
+        3,
+        4
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0025,
-        "puntaje": 0,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "lectores": 0.0022,
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "30012": {
       "puntaje": {
         "valor": 78.6,
-        "votos": 338614,
+        "votos": 338817,
         "confianza": "alta",
         "diferencia": 4.1,
         "comunidades": 4
@@ -1293,15 +1459,15 @@
         },
         "kitsu": {
           "puntaje": 77.9,
-          "votos": 13300
+          "votos": 13307
         },
         "mangaupdates": {
           "puntaje": 75.9,
-          "votos": 4899
+          "votos": 4901
         },
         "myanimelist": {
           "puntaje": 79.3,
-          "votos": 265003
+          "votos": 265197
         }
       },
       "distribucion": {
@@ -1330,12 +1496,44 @@
         "mixtas": 1,
         "wilson": 0.732,
         "elogian": [
-          "historia",
           "personajes",
-          "accion"
+          "accion",
+          "arte"
         ],
         "critican": [
           "humor"
+        ],
+        "temas": [
+          [
+            "personajes",
+            17,
+            4
+          ],
+          [
+            "historia",
+            12,
+            7
+          ],
+          [
+            "accion",
+            14,
+            3
+          ],
+          [
+            "arte",
+            14,
+            3
+          ],
+          [
+            "mundo",
+            9,
+            0
+          ],
+          [
+            "final",
+            7,
+            1
+          ]
         ]
       },
       "popularidad": 124440,
@@ -1397,14 +1595,14 @@
           "anilist": 101517,
           "titulo": "Jujutsu Kaisen",
           "tipo": "manga",
-          "votos": 553,
+          "votos": 555,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx101517-H3TdM3g5ZUe9.jpg"
         },
         {
           "anilist": 30013,
           "titulo": "One Piece",
           "tipo": "manga",
-          "votos": 170,
+          "votos": 172,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30013-BeslEMqiPhlk.jpg"
         },
         {
@@ -1437,9 +1635,9 @@
         }
       ],
       "actividad": {
-        "semana": 1131,
-        "leyendo": 24477,
-        "lectores": 0.0015,
+        "semana": 865,
+        "leyendo": 24546,
+        "lectores": 0.0025,
         "dias": 7
       },
       "resumen": {
@@ -1454,22 +1652,22 @@
         "tomos": 74
       },
       "evaluacion": [
-        18,
+        17,
         21,
         1,
         2
       ],
-      "revisada": "2026-12-03",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0027,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0025,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30013": {
       "puntaje": {
         "valor": 89.3,
-        "votos": 629004,
+        "votos": 629115,
         "confianza": "alta",
         "diferencia": 6.9,
         "comunidades": 4
@@ -1481,7 +1679,7 @@
         },
         "kitsu": {
           "puntaje": 85.1,
-          "votos": 95728
+          "votos": 95740
         },
         "mangaupdates": {
           "puntaje": 88.9,
@@ -1489,7 +1687,7 @@
         },
         "myanimelist": {
           "puntaje": 92,
-          "votos": 429220
+          "votos": 429319
         }
       },
       "distribucion": {
@@ -1524,6 +1722,38 @@
         ],
         "critican": [
           "ritmo"
+        ],
+        "temas": [
+          [
+            "personajes",
+            11,
+            4
+          ],
+          [
+            "historia",
+            11,
+            3
+          ],
+          [
+            "arte",
+            13,
+            0
+          ],
+          [
+            "mundo",
+            11,
+            1
+          ],
+          [
+            "accion",
+            9,
+            2
+          ],
+          [
+            "humor",
+            6,
+            2
+          ]
         ]
       },
       "popularidad": 239125,
@@ -1585,7 +1815,7 @@
           "anilist": 30026,
           "titulo": "Hunter x Hunter",
           "tipo": "manga",
-          "votos": 700,
+          "votos": 701,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30026-uCvXMudMzmwI.jpg"
         },
         {
@@ -1625,9 +1855,9 @@
         }
       ],
       "actividad": {
-        "semana": 11402,
-        "leyendo": 172970,
-        "lectores": 0.002,
+        "semana": 6461,
+        "leyendo": 173231,
+        "lectores": 0.0025,
         "dias": 7
       },
       "resumen": {
@@ -1647,11 +1877,11 @@
         1,
         2
       ],
-      "revisada": "2026-12-09",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0028,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0025,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30021": {
@@ -2340,7 +2570,7 @@
     "30026": {
       "puntaje": {
         "valor": 86.7,
-        "votos": 219707,
+        "votos": 219739,
         "confianza": "alta",
         "diferencia": 3.6,
         "comunidades": 4
@@ -2352,7 +2582,7 @@
         },
         "kitsu": {
           "puntaje": 84.4,
-          "votos": 36259
+          "votos": 36260
         },
         "mangaupdates": {
           "puntaje": 86.7,
@@ -2360,7 +2590,7 @@
         },
         "myanimelist": {
           "puntaje": 87.9,
-          "votos": 146307
+          "votos": 146338
         }
       },
       "distribucion": {
@@ -2393,7 +2623,39 @@
           "personajes",
           "mundo"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            9,
+            0
+          ],
+          [
+            "personajes",
+            8,
+            1
+          ],
+          [
+            "mundo",
+            8,
+            0
+          ],
+          [
+            "arte",
+            7,
+            1
+          ],
+          [
+            "accion",
+            7,
+            0
+          ],
+          [
+            "ritmo",
+            2,
+            0
+          ]
+        ]
       },
       "popularidad": 112185,
       "favoritos": 12360,
@@ -2454,14 +2716,14 @@
           "anilist": 30013,
           "titulo": "One Piece",
           "tipo": "manga",
-          "votos": 700,
+          "votos": 701,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30013-BeslEMqiPhlk.jpg"
         },
         {
           "anilist": 30053,
           "titulo": "Yu Yu Hakusho",
           "tipo": "manga",
-          "votos": 356,
+          "votos": 357,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30053-wCR6xyGzeUYo.png"
         },
         {
@@ -2482,7 +2744,7 @@
           "anilist": 30025,
           "titulo": "Fullmetal Alchemist",
           "tipo": "manga",
-          "votos": 167,
+          "votos": 168,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30025-mpPVpCKFTowt.png"
         },
         {
@@ -2494,8 +2756,8 @@
         }
       ],
       "actividad": {
-        "semana": 851,
-        "leyendo": 52289,
+        "semana": 756,
+        "leyendo": 52326,
         "lectores": 0.0023,
         "dias": 7
       },
@@ -2516,11 +2778,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-11",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0026,
-        "puntaje": -0.1,
-        "dias": 8
+        "lectores": 0.0023,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30028": {
@@ -2875,7 +3137,7 @@
     "30042": {
       "puntaje": {
         "valor": 84.1,
-        "votos": 159494,
+        "votos": 159554,
         "confianza": "alta",
         "diferencia": 2.2,
         "comunidades": 4
@@ -2895,7 +3157,7 @@
         },
         "myanimelist": {
           "puntaje": 84.6,
-          "votos": 113087
+          "votos": 113147
         }
       },
       "distribucion": {
@@ -2928,7 +3190,39 @@
           "accion",
           "personajes"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            7,
+            1
+          ],
+          [
+            "accion",
+            7,
+            1
+          ],
+          [
+            "personajes",
+            6,
+            1
+          ],
+          [
+            "arte",
+            6,
+            0
+          ],
+          [
+            "humor",
+            4,
+            2
+          ],
+          [
+            "final",
+            3,
+            2
+          ]
+        ]
       },
       "popularidad": 55460,
       "favoritos": 6305,
@@ -2979,7 +3273,7 @@
           "anilist": 30013,
           "titulo": "One Piece",
           "tipo": "manga",
-          "votos": 351,
+          "votos": 353,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30013-BeslEMqiPhlk.jpg"
         },
         {
@@ -3019,9 +3313,9 @@
         }
       ],
       "actividad": {
-        "semana": 316,
-        "leyendo": 7800,
-        "lectores": 0.0017,
+        "semana": 335,
+        "leyendo": 7816,
+        "lectores": 0.0021,
         "dias": 7
       },
       "resumen": {
@@ -3041,11 +3335,11 @@
         1,
         1
       ],
-      "revisada": "2026-12-07",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0023,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0021,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30043": {
@@ -3554,7 +3848,7 @@
     "30051": {
       "puntaje": {
         "valor": 89,
-        "votos": 122736,
+        "votos": 122805,
         "confianza": "alta",
         "diferencia": 7.7,
         "comunidades": 4
@@ -3574,7 +3868,7 @@
         },
         "myanimelist": {
           "puntaje": 90.9,
-          "votos": 91140
+          "votos": 91209
         }
       },
       "distribucion": {
@@ -3607,7 +3901,39 @@
           "historia",
           "final"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            15,
+            0
+          ],
+          [
+            "historia",
+            14,
+            0
+          ],
+          [
+            "arte",
+            10,
+            0
+          ],
+          [
+            "final",
+            8,
+            1
+          ],
+          [
+            "humor",
+            6,
+            1
+          ],
+          [
+            "accion",
+            6,
+            1
+          ]
+        ]
       },
       "popularidad": 75935,
       "favoritos": 8919,
@@ -3708,9 +4034,9 @@
         }
       ],
       "actividad": {
-        "semana": 361,
-        "leyendo": 9421,
-        "lectores": 0.0016,
+        "semana": 334,
+        "leyendo": 9443,
+        "lectores": 0.0022,
         "dias": 7
       },
       "resumen": {
@@ -3730,17 +4056,17 @@
         0,
         0
       ],
-      "revisada": "2026-12-07",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0023,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0022,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30053": {
       "puntaje": {
         "valor": 81,
-        "votos": 48071,
+        "votos": 48133,
         "confianza": "alta",
         "diferencia": 1.8,
         "comunidades": 4
@@ -3752,7 +4078,7 @@
         },
         "kitsu": {
           "puntaje": 81.3,
-          "votos": 2169
+          "votos": 2170
         },
         "mangaupdates": {
           "puntaje": 81.5,
@@ -3760,7 +4086,7 @@
         },
         "myanimelist": {
           "puntaje": 81.8,
-          "votos": 35966
+          "votos": 36027
         }
       },
       "distribucion": {
@@ -3793,19 +4119,51 @@
           "historia",
           "personajes"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "accion",
+            8,
+            0
+          ],
+          [
+            "personajes",
+            8,
+            0
+          ],
+          [
+            "historia",
+            7,
+            0
+          ],
+          [
+            "arte",
+            4,
+            1
+          ],
+          [
+            "mundo",
+            3,
+            1
+          ],
+          [
+            "humor",
+            2,
+            1
+          ]
+        ]
       },
       "popularidad": 27974,
       "favoritos": 1481,
       "etiquetas": [
         {
-          "id": "shonen",
-          "nombre": "Shōnen",
+          "id": "superpoderes",
+          "nombre": "Superpoderes",
           "voto": 96
         },
         {
-          "id": "superpoderes",
-          "nombre": "Superpoderes",
+          "id": "shonen",
+          "nombre": "Shōnen",
           "voto": 96
         },
         {
@@ -3834,11 +4192,6 @@
           "voto": 79
         },
         {
-          "id": "fantasia-urbana",
-          "nombre": "Fantasía urbana",
-          "voto": 73
-        },
-        {
           "id": "delincuentes",
           "nombre": "Delincuentes",
           "voto": 73
@@ -3847,6 +4200,11 @@
           "id": "filosofia",
           "nombre": "Filosofía",
           "voto": 73
+        },
+        {
+          "id": "fantasia-urbana",
+          "nombre": "Fantasía urbana",
+          "voto": 73
         }
       ],
       "recomendaciones": [
@@ -3854,7 +4212,7 @@
           "anilist": 30026,
           "titulo": "Hunter x Hunter",
           "tipo": "manga",
-          "votos": 352,
+          "votos": 357,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30026-uCvXMudMzmwI.jpg"
         },
         {
@@ -3868,7 +4226,7 @@
           "anilist": 30012,
           "titulo": "Bleach",
           "tipo": "manga",
-          "votos": 141,
+          "votos": 143,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30012-1epmVfTSv2rr.png"
         },
         {
@@ -3894,9 +4252,9 @@
         }
       ],
       "actividad": {
-        "semana": 93,
-        "leyendo": 2942,
-        "lectores": 0.0012,
+        "semana": 118,
+        "leyendo": 2968,
+        "lectores": 0.002,
         "dias": 7
       },
       "resumen": {
@@ -3910,12 +4268,18 @@
         "ultimo": 175,
         "tomos": 19
       },
+      "evaluacion": [
+        7,
+        8,
+        0,
+        0
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0022,
-        "puntaje": 0,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "lectores": 0.002,
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "30102": {
       "puntaje": {
@@ -4433,7 +4797,7 @@
     "30149": {
       "puntaje": {
         "valor": 81.9,
-        "votos": 73868,
+        "votos": 74007,
         "confianza": "alta",
         "diferencia": 2,
         "comunidades": 4
@@ -4445,15 +4809,15 @@
         },
         "kitsu": {
           "puntaje": 81.4,
-          "votos": 3063
+          "votos": 3067
         },
         "mangaupdates": {
           "puntaje": 82.5,
-          "votos": 1065
+          "votos": 1066
         },
         "myanimelist": {
           "puntaje": 83,
-          "votos": 54619
+          "votos": 54753
         }
       },
       "distribucion": {
@@ -4483,10 +4847,42 @@
         "wilson": 0.505,
         "elogian": [
           "personajes",
-          "historia",
-          "arte"
+          "arte",
+          "accion"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "arte",
+            8,
+            5
+          ],
+          [
+            "personajes",
+            7,
+            4
+          ],
+          [
+            "historia",
+            6,
+            5
+          ],
+          [
+            "accion",
+            7,
+            1
+          ],
+          [
+            "mundo",
+            8,
+            0
+          ],
+          [
+            "final",
+            1,
+            1
+          ]
+        ]
       },
       "popularidad": 67762,
       "favoritos": 4495,
@@ -4502,13 +4898,13 @@
           "voto": 96
         },
         {
-          "id": "postapocaliptico",
-          "nombre": "Postapocalíptico",
+          "id": "cyberpunk",
+          "nombre": "Cyberpunk",
           "voto": 95
         },
         {
-          "id": "cyberpunk",
-          "nombre": "Cyberpunk",
+          "id": "postapocaliptico",
+          "nombre": "Postapocalíptico",
           "voto": 95
         },
         {
@@ -4537,8 +4933,8 @@
           "voto": 87
         },
         {
-          "id": "armas-de-fuego",
-          "nombre": "Armas de fuego",
+          "id": "horror-cosmico",
+          "nombre": "Horror cósmico",
           "voto": 82
         }
       ],
@@ -4547,7 +4943,7 @@
           "anilist": 85412,
           "titulo": "Girls' Last Tour",
           "tipo": "manga",
-          "votos": 172,
+          "votos": 173,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85412-wzZ2QFwbZJED.jpg"
         },
         {
@@ -4587,9 +4983,9 @@
         }
       ],
       "actividad": {
-        "semana": 263,
-        "leyendo": 6992,
-        "lectores": 0.0024,
+        "semana": 291,
+        "leyendo": 7062,
+        "lectores": 0.0032,
         "dias": 7
       },
       "resumen": {
@@ -4609,11 +5005,11 @@
         2,
         4
       ],
-      "revisada": "2026-11-26",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0035,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0032,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30267": {
@@ -5313,7 +5709,7 @@
     "30436": {
       "puntaje": {
         "valor": 79.9,
-        "votos": 193782,
+        "votos": 193836,
         "confianza": "alta",
         "diferencia": 2.9,
         "comunidades": 4
@@ -5325,7 +5721,7 @@
         },
         "kitsu": {
           "puntaje": 79.1,
-          "votos": 7759
+          "votos": 7762
         },
         "mangaupdates": {
           "puntaje": 78.6,
@@ -5333,7 +5729,7 @@
         },
         "myanimelist": {
           "puntaje": 81.5,
-          "votos": 145464
+          "votos": 145515
         }
       },
       "distribucion": {
@@ -5366,6 +5762,38 @@
         ],
         "critican": [
           "historia"
+        ],
+        "temas": [
+          [
+            "arte",
+            6,
+            1
+          ],
+          [
+            "historia",
+            2,
+            3
+          ],
+          [
+            "personajes",
+            3,
+            2
+          ],
+          [
+            "accion",
+            2,
+            1
+          ],
+          [
+            "romance",
+            2,
+            0
+          ],
+          [
+            "final",
+            1,
+            0
+          ]
         ]
       },
       "popularidad": 89035,
@@ -5462,9 +5890,9 @@
         }
       ],
       "actividad": {
-        "semana": 126,
-        "leyendo": 5159,
-        "lectores": 0.0014,
+        "semana": 121,
+        "leyendo": 5165,
+        "lectores": 0.0015,
         "dias": 7
       },
       "resumen": {
@@ -5484,11 +5912,11 @@
         2,
         2
       ],
-      "revisada": "2026-12-07",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0017,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0015,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30481": {
@@ -5676,7 +6104,7 @@
     "30564": {
       "puntaje": {
         "valor": 79.5,
-        "votos": 158793,
+        "votos": 158984,
         "confianza": "alta",
         "diferencia": 2.8,
         "comunidades": 4
@@ -5688,15 +6116,15 @@
         },
         "kitsu": {
           "puntaje": 79.4,
-          "votos": 6275
+          "votos": 6279
         },
         "mangaupdates": {
           "puntaje": 80.8,
-          "votos": 2963
+          "votos": 2965
         },
         "myanimelist": {
           "puntaje": 80.8,
-          "votos": 126167
+          "votos": 126352
         }
       },
       "distribucion": {
@@ -5719,11 +6147,11 @@
         ]
       },
       "resenas": {
-        "n": 9,
-        "positivas": 5,
+        "n": 10,
+        "positivas": 6,
         "negativas": 1,
         "mixtas": 3,
-        "wilson": 0.436,
+        "wilson": 0.487,
         "elogian": [
           "arte",
           "accion",
@@ -5733,6 +6161,38 @@
           "personajes",
           "historia",
           "final"
+        ],
+        "temas": [
+          [
+            "personajes",
+            5,
+            5
+          ],
+          [
+            "historia",
+            5,
+            4
+          ],
+          [
+            "arte",
+            7,
+            0
+          ],
+          [
+            "accion",
+            6,
+            1
+          ],
+          [
+            "ritmo",
+            5,
+            1
+          ],
+          [
+            "final",
+            1,
+            3
+          ]
         ]
       },
       "popularidad": 72236,
@@ -5749,13 +6209,13 @@
           "voto": 93
         },
         {
-          "id": "gore",
-          "nombre": "Gore",
+          "id": "extraterrestres",
+          "nombre": "Extraterrestres",
           "voto": 91
         },
         {
-          "id": "extraterrestres",
-          "nombre": "Extraterrestres",
+          "id": "gore",
+          "nombre": "Gore",
           "voto": 91
         },
         {
@@ -5779,13 +6239,13 @@
           "voto": 79
         },
         {
-          "id": "filosofia",
-          "nombre": "Filosofía",
+          "id": "horror-cosmico",
+          "nombre": "Horror cósmico",
           "voto": 78
         },
         {
-          "id": "horror-cosmico",
-          "nombre": "Horror cósmico",
+          "id": "filosofia",
+          "nombre": "Filosofía",
           "voto": 78
         }
       ],
@@ -5834,9 +6294,9 @@
         }
       ],
       "actividad": {
-        "semana": 292,
-        "leyendo": 7400,
-        "lectores": 0.0019,
+        "semana": 375,
+        "leyendo": 7443,
+        "lectores": 0.0025,
         "dias": 7
       },
       "resumen": {
@@ -5851,22 +6311,22 @@
         "tomos": 37
       },
       "evaluacion": [
-        3,
-        5,
+        4,
+        6,
         1,
         1
       ],
-      "revisada": "2026-11-23",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0027,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0025,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30583": {
       "puntaje": {
         "valor": 82.4,
-        "votos": 125517,
+        "votos": 125634,
         "confianza": "alta",
         "diferencia": 4.8,
         "comunidades": 4
@@ -5882,11 +6342,11 @@
         },
         "mangaupdates": {
           "puntaje": 85.8,
-          "votos": 3342
+          "votos": 3343
         },
         "myanimelist": {
           "puntaje": 82.9,
-          "votos": 97932
+          "votos": 98048
         }
       },
       "distribucion": {
@@ -5919,7 +6379,39 @@
           "personajes",
           "accion"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            9,
+            0
+          ],
+          [
+            "personajes",
+            8,
+            1
+          ],
+          [
+            "accion",
+            6,
+            0
+          ],
+          [
+            "arte",
+            4,
+            0
+          ],
+          [
+            "mundo",
+            4,
+            0
+          ],
+          [
+            "romance",
+            3,
+            0
+          ]
+        ]
       },
       "popularidad": 68224,
       "favoritos": 3833,
@@ -5965,13 +6457,13 @@
           "voto": 83
         },
         {
-          "id": "horror-corporal",
-          "nombre": "Horror corporal",
+          "id": "huerfanos",
+          "nombre": "Huérfanos",
           "voto": 80
         },
         {
-          "id": "huerfanos",
-          "nombre": "Huérfanos",
+          "id": "horror-corporal",
+          "nombre": "Horror corporal",
           "voto": 80
         }
       ],
@@ -6020,9 +6512,9 @@
         }
       ],
       "actividad": {
-        "semana": 385,
-        "leyendo": 7508,
-        "lectores": 0.0022,
+        "semana": 357,
+        "leyendo": 7552,
+        "lectores": 0.0029,
         "dias": 7
       },
       "resumen": {
@@ -6042,11 +6534,11 @@
         0,
         1
       ],
-      "revisada": "2026-12-02",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0032,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0029,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30598": {
@@ -6234,7 +6726,7 @@
     "30642": {
       "puntaje": {
         "valor": 88.5,
-        "votos": 222263,
+        "votos": 222411,
         "confianza": "alta",
         "diferencia": 7.1,
         "comunidades": 4
@@ -6250,11 +6742,11 @@
         },
         "mangaupdates": {
           "puntaje": 87.7,
-          "votos": 2119
+          "votos": 2120
         },
         "myanimelist": {
           "puntaje": 90.9,
-          "votos": 165444
+          "votos": 165591
         }
       },
       "distribucion": {
@@ -6289,6 +6781,38 @@
         ],
         "critican": [
           "ritmo"
+        ],
+        "temas": [
+          [
+            "personajes",
+            10,
+            4
+          ],
+          [
+            "historia",
+            11,
+            3
+          ],
+          [
+            "accion",
+            7,
+            1
+          ],
+          [
+            "final",
+            5,
+            2
+          ],
+          [
+            "arte",
+            6,
+            1
+          ],
+          [
+            "emocion",
+            4,
+            1
+          ]
         ]
       },
       "popularidad": 141879,
@@ -6350,14 +6874,14 @@
           "anilist": 30002,
           "titulo": "Berserk",
           "tipo": "manga",
-          "votos": 1626,
+          "votos": 1628,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30002-Cul4OeN7bYtn.jpg"
         },
         {
           "anilist": 30656,
           "titulo": "Vagabond",
           "tipo": "manga",
-          "votos": 803,
+          "votos": 804,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30656-9mW113O7rDnA.png"
         },
         {
@@ -6390,9 +6914,9 @@
         }
       ],
       "actividad": {
-        "semana": 789,
-        "leyendo": 51002,
-        "lectores": 0.0018,
+        "semana": 689,
+        "leyendo": 51066,
+        "lectores": 0.0024,
         "dias": 7
       },
       "resumen": {
@@ -6412,17 +6936,17 @@
         0,
         0
       ],
-      "revisada": "2026-12-07",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0027,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0024,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30656": {
       "puntaje": {
         "valor": 89.6,
-        "votos": 236380,
+        "votos": 236480,
         "confianza": "media",
         "diferencia": 8.4,
         "comunidades": 4
@@ -6434,7 +6958,7 @@
         },
         "kitsu": {
           "puntaje": 84.3,
-          "votos": 8112
+          "votos": 8114
         },
         "mangaupdates": {
           "puntaje": 89.6,
@@ -6442,7 +6966,7 @@
         },
         "myanimelist": {
           "puntaje": 92.7,
-          "votos": 181501
+          "votos": 181599
         }
       },
       "distribucion": {
@@ -6475,7 +6999,39 @@
           "personajes",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            14,
+            2
+          ],
+          [
+            "personajes",
+            14,
+            2
+          ],
+          [
+            "accion",
+            15,
+            0
+          ],
+          [
+            "arte",
+            14,
+            0
+          ],
+          [
+            "emocion",
+            4,
+            0
+          ],
+          [
+            "romance",
+            4,
+            0
+          ]
+        ]
       },
       "popularidad": 167436,
       "favoritos": 20812,
@@ -6536,14 +7092,14 @@
           "anilist": 30002,
           "titulo": "Berserk",
           "tipo": "manga",
-          "votos": 1477,
+          "votos": 1478,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30002-Cul4OeN7bYtn.jpg"
         },
         {
           "anilist": 30642,
           "titulo": "Vinland Saga",
           "tipo": "manga",
-          "votos": 803,
+          "votos": 804,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30642-0mjRDkf4THpo.jpg"
         },
         {
@@ -6576,9 +7132,9 @@
         }
       ],
       "actividad": {
-        "semana": 1020,
-        "leyendo": 47644,
-        "lectores": 0.002,
+        "semana": 981,
+        "leyendo": 47748,
+        "lectores": 0.0027,
         "dias": 7
       },
       "resumen": {
@@ -6598,11 +7154,11 @@
         0,
         1
       ],
-      "revisada": "2026-12-08",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0029,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0027,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30657": {
@@ -7464,9 +8020,9 @@
     "30745": {
       "puntaje": {
         "valor": 85.3,
-        "votos": 73602,
+        "votos": 73665,
         "confianza": "alta",
-        "diferencia": 3.7,
+        "diferencia": 3.6,
         "comunidades": 4
       },
       "fuentes": {
@@ -7475,8 +8031,8 @@
           "votos": 16267
         },
         "kitsu": {
-          "puntaje": 82.8,
-          "votos": 3076
+          "puntaje": 82.9,
+          "votos": 3078
         },
         "mangaupdates": {
           "puntaje": 86.5,
@@ -7484,7 +8040,7 @@
         },
         "myanimelist": {
           "puntaje": 86.2,
-          "votos": 52977
+          "votos": 53038
         }
       },
       "distribucion": {
@@ -7519,6 +8075,38 @@
         ],
         "critican": [
           "ritmo"
+        ],
+        "temas": [
+          [
+            "personajes",
+            8,
+            0
+          ],
+          [
+            "historia",
+            6,
+            0
+          ],
+          [
+            "ritmo",
+            3,
+            2
+          ],
+          [
+            "arte",
+            5,
+            0
+          ],
+          [
+            "emocion",
+            3,
+            1
+          ],
+          [
+            "accion",
+            3,
+            1
+          ]
         ]
       },
       "popularidad": 54521,
@@ -7565,13 +8153,13 @@
           "voto": 80
         },
         {
-          "id": "reparto-coral",
-          "nombre": "Reparto coral",
+          "id": "robots-realistas",
+          "nombre": "Robots realistas",
           "voto": 79
         },
         {
-          "id": "robots-realistas",
-          "nombre": "Robots realistas",
+          "id": "reparto-coral",
+          "nombre": "Reparto coral",
           "voto": 79
         }
       ],
@@ -7580,14 +8168,14 @@
           "anilist": 30001,
           "titulo": "Monster",
           "tipo": "manga",
-          "votos": 255,
+          "votos": 256,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30001-Knby7l1jevE7.jpg"
         },
         {
           "anilist": 30003,
           "titulo": "20th Century Boys",
           "tipo": "manga",
-          "votos": 189,
+          "votos": 190,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30003-E84fwIh22LAQ.jpg"
         },
         {
@@ -7620,9 +8208,9 @@
         }
       ],
       "actividad": {
-        "semana": 119,
-        "leyendo": 3407,
-        "lectores": 0.0014,
+        "semana": 113,
+        "leyendo": 3437,
+        "lectores": 0.0022,
         "dias": 7
       },
       "resumen": {
@@ -7642,11 +8230,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-01",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0023,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0022,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "30756": {
@@ -8707,9 +9295,9 @@
     "30936": {
       "puntaje": {
         "valor": 82.9,
-        "votos": 88786,
+        "votos": 89020,
         "confianza": "alta",
-        "diferencia": 1.5,
+        "diferencia": 1.6,
         "comunidades": 4
       },
       "fuentes": {
@@ -8718,16 +9306,16 @@
           "votos": 19234
         },
         "kitsu": {
-          "puntaje": 81.8,
-          "votos": 2868
+          "puntaje": 81.7,
+          "votos": 2870
         },
         "mangaupdates": {
           "puntaje": 82.5,
-          "votos": 1081
+          "votos": 1084
         },
         "myanimelist": {
           "puntaje": 83.3,
-          "votos": 65603
+          "votos": 65832
         }
       },
       "distribucion": {
@@ -8760,7 +9348,34 @@
           "historia",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            7,
+            1
+          ],
+          [
+            "historia",
+            6,
+            0
+          ],
+          [
+            "arte",
+            5,
+            0
+          ],
+          [
+            "final",
+            2,
+            1
+          ],
+          [
+            "emocion",
+            0,
+            1
+          ]
+        ]
       },
       "popularidad": 74842,
       "favoritos": 5052,
@@ -8776,13 +9391,13 @@
           "voto": 95
         },
         {
-          "id": "personajes-adultos",
-          "nombre": "Personajes adultos",
+          "id": "denpa",
+          "nombre": "Denpa",
           "voto": 87
         },
         {
-          "id": "denpa",
-          "nombre": "Denpa",
+          "id": "personajes-adultos",
+          "nombre": "Personajes adultos",
           "voto": 87
         },
         {
@@ -8816,14 +9431,14 @@
           "anilist": 34632,
           "titulo": "Goodnight Punpun",
           "tipo": "manga",
-          "votos": 177,
+          "votos": 180,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx34632-5xMDkx3pXsEh.png"
         },
         {
           "anilist": 30001,
           "titulo": "Monster",
           "tipo": "manga",
-          "votos": 116,
+          "votos": 118,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30001-Knby7l1jevE7.jpg"
         },
         {
@@ -8844,7 +9459,7 @@
           "anilist": 43290,
           "titulo": "No Longer Human",
           "tipo": "manga",
-          "votos": 59,
+          "votos": 60,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx43290-Xcx293VdnG8d.jpg"
         },
         {
@@ -8856,9 +9471,9 @@
         }
       ],
       "actividad": {
-        "semana": 162,
-        "leyendo": 6910,
-        "lectores": 0.0021,
+        "semana": 248,
+        "leyendo": 6964,
+        "lectores": 0.0027,
         "dias": 7
       },
       "resumen": {
@@ -8869,20 +9484,26 @@
         "fecha": "2026-11-17"
       },
       "capitulos": {
-        "ultimo": 106,
+        "ultimo": 166,
         "tomos": 15
       },
+      "evaluacion": [
+        8,
+        10,
+        0,
+        0
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0029,
-        "puntaje": -0.1,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "lectores": 0.0027,
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "31133": {
       "puntaje": {
         "valor": 85.9,
-        "votos": 95530,
+        "votos": 95669,
         "confianza": "alta",
         "diferencia": 4,
         "comunidades": 4
@@ -8894,7 +9515,7 @@
         },
         "kitsu": {
           "puntaje": 82.8,
-          "votos": 3339
+          "votos": 3341
         },
         "mangaupdates": {
           "puntaje": 86.4,
@@ -8902,7 +9523,7 @@
         },
         "myanimelist": {
           "puntaje": 86.8,
-          "votos": 69480
+          "votos": 69617
         }
       },
       "distribucion": {
@@ -8935,7 +9556,39 @@
           "historia",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            10,
+            1
+          ],
+          [
+            "arte",
+            8,
+            2
+          ],
+          [
+            "historia",
+            8,
+            1
+          ],
+          [
+            "mundo",
+            7,
+            0
+          ],
+          [
+            "humor",
+            6,
+            0
+          ],
+          [
+            "accion",
+            4,
+            1
+          ]
+        ]
       },
       "popularidad": 90230,
       "favoritos": 9045,
@@ -8996,14 +9649,14 @@
           "anilist": 105778,
           "titulo": "Chainsaw Man",
           "tipo": "manga",
-          "votos": 1308,
+          "votos": 1309,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx105778-euxXZEIfDY2u.png"
         },
         {
           "anilist": 105263,
           "titulo": "Dai Dark",
           "tipo": "manga",
-          "votos": 484,
+          "votos": 485,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx105263-r8PwuxORXWFP.png"
         },
         {
@@ -9036,9 +9689,9 @@
         }
       ],
       "actividad": {
-        "semana": 336,
-        "leyendo": 13608,
-        "lectores": 0.0016,
+        "semana": 359,
+        "leyendo": 13654,
+        "lectores": 0.0021,
         "dias": 7
       },
       "resumen": {
@@ -9058,11 +9711,11 @@
         0,
         0
       ],
-      "revisada": "2026-11-25",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0022,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0021,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "31224": {
@@ -9249,10 +9902,10 @@
     },
     "31303": {
       "puntaje": {
-        "valor": 88.8,
-        "votos": 30950,
+        "valor": 88.9,
+        "votos": 30971,
         "confianza": "alta",
-        "diferencia": 6.8,
+        "diferencia": 6.9,
         "comunidades": 4
       },
       "fuentes": {
@@ -9262,15 +9915,15 @@
         },
         "kitsu": {
           "puntaje": 82.7,
-          "votos": 1101
+          "votos": 1102
         },
         "mangaupdates": {
           "puntaje": 86.7,
           "votos": 299
         },
         "myanimelist": {
-          "puntaje": 89.5,
-          "votos": 21234
+          "puntaje": 89.6,
+          "votos": 21254
         }
       },
       "distribucion": {
@@ -9303,7 +9956,39 @@
           "accion",
           "historia"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            8,
+            1
+          ],
+          [
+            "accion",
+            8,
+            1
+          ],
+          [
+            "historia",
+            7,
+            2
+          ],
+          [
+            "arte",
+            6,
+            1
+          ],
+          [
+            "final",
+            4,
+            1
+          ],
+          [
+            "romance",
+            3,
+            0
+          ]
+        ]
       },
       "popularidad": 29898,
       "favoritos": 3465,
@@ -9404,9 +10089,9 @@
         }
       ],
       "actividad": {
-        "semana": 96,
-        "leyendo": 2639,
-        "lectores": 0.0024,
+        "semana": 88,
+        "leyendo": 2642,
+        "lectores": 0.0022,
         "dias": 7
       },
       "resumen": {
@@ -9426,9 +10111,9 @@
         0,
         0
       ],
-      "revisada": "2026-12-07",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0024,
+        "lectores": 0.0022,
         "puntaje": null,
         "dias": 7
       }
@@ -9773,7 +10458,7 @@
     "31517": {
       "puntaje": {
         "valor": 72,
-        "votos": 118321,
+        "votos": 118383,
         "confianza": "alta",
         "diferencia": 4.4,
         "comunidades": 4
@@ -9785,7 +10470,7 @@
         },
         "kitsu": {
           "puntaje": 73.8,
-          "votos": 5447
+          "votos": 5449
         },
         "mangaupdates": {
           "puntaje": 74.4,
@@ -9793,7 +10478,7 @@
         },
         "myanimelist": {
           "puntaje": 72.8,
-          "votos": 87604
+          "votos": 87664
         }
       },
       "distribucion": {
@@ -9826,7 +10511,39 @@
           "historia",
           "accion"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            7,
+            3
+          ],
+          [
+            "accion",
+            10,
+            0
+          ],
+          [
+            "historia",
+            8,
+            0
+          ],
+          [
+            "arte",
+            8,
+            0
+          ],
+          [
+            "romance",
+            4,
+            2
+          ],
+          [
+            "mundo",
+            4,
+            0
+          ]
+        ]
       },
       "popularidad": 49256,
       "favoritos": 1389,
@@ -9852,13 +10569,13 @@
           "voto": 76
         },
         {
-          "id": "historico",
-          "nombre": "Histórico",
+          "id": "gore",
+          "nombre": "Gore",
           "voto": 75
         },
         {
-          "id": "gore",
-          "nombre": "Gore",
+          "id": "historico",
+          "nombre": "Histórico",
           "voto": 75
         },
         {
@@ -9879,42 +10596,42 @@
           "anilist": 31515,
           "titulo": "Baoh",
           "tipo": "manga",
-          "votos": 37,
+          "votos": 38,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx31515-aTY8JOcI2MGI.jpg"
         },
         {
           "anilist": 30872,
           "titulo": "JoJo's Bizarre Adventure Part 3: Stardust Crusaders",
           "tipo": "manga",
-          "votos": 28,
+          "votos": 29,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx30872-BZM8n264VdlV.png"
         },
         {
           "anilist": 138072,
           "titulo": "JoJo no Kimyou na Bouken: The JOJOLands",
           "tipo": "manga",
-          "votos": 14,
+          "votos": 15,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx138072-G9PrTnqb8CRI.jpg"
         },
         {
           "anilist": 31706,
           "titulo": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run",
           "tipo": "manga",
-          "votos": 13,
+          "votos": 14,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx31706-lRncu9VbcBB7.png"
         },
         {
-          "anilist": 87216,
-          "titulo": "Demon Slayer: Kimetsu no Yaiba",
+          "anilist": 31148,
+          "titulo": "Fist of the Blue Sky",
           "tipo": "manga",
-          "votos": 10,
-          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87216-c9bSNVD10UuD.png"
+          "votos": 9,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx31148-nD6p8ZOEYaOq.png"
         }
       ],
       "actividad": {
-        "semana": 215,
-        "leyendo": 3855,
-        "lectores": 0.0017,
+        "semana": 195,
+        "leyendo": 3887,
+        "lectores": 0.0025,
         "dias": 7
       },
       "resumen": {
@@ -9934,17 +10651,17 @@
         0,
         0
       ],
-      "revisada": "2026-12-04",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0027,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0025,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "31630": {
       "puntaje": {
         "valor": 80,
-        "votos": 99497,
+        "votos": 99563,
         "confianza": "alta",
         "diferencia": 3.5,
         "comunidades": 4
@@ -9956,7 +10673,7 @@
         },
         "kitsu": {
           "puntaje": 81.5,
-          "votos": 4800
+          "votos": 4802
         },
         "mangaupdates": {
           "puntaje": 80,
@@ -9964,7 +10681,7 @@
         },
         "myanimelist": {
           "puntaje": 81.4,
-          "votos": 74115
+          "votos": 74179
         }
       },
       "distribucion": {
@@ -9997,7 +10714,39 @@
           "historia",
           "personajes"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "accion",
+            9,
+            1
+          ],
+          [
+            "historia",
+            8,
+            1
+          ],
+          [
+            "personajes",
+            9,
+            0
+          ],
+          [
+            "mundo",
+            4,
+            1
+          ],
+          [
+            "final",
+            3,
+            0
+          ],
+          [
+            "arte",
+            2,
+            1
+          ]
+        ]
       },
       "popularidad": 38455,
       "favoritos": 1528,
@@ -10043,13 +10792,13 @@
           "voto": 60
         },
         {
-          "id": "historico",
-          "nombre": "Histórico",
+          "id": "comedia-absurda",
+          "nombre": "Comedia absurda",
           "voto": 60
         },
         {
-          "id": "comedia-absurda",
-          "nombre": "Comedia absurda",
+          "id": "historico",
+          "nombre": "Histórico",
           "voto": 60
         }
       ],
@@ -10098,9 +10847,9 @@
         }
       ],
       "actividad": {
-        "semana": 221,
-        "leyendo": 2006,
-        "lectores": 0.0018,
+        "semana": 156,
+        "leyendo": 2017,
+        "lectores": 0.0024,
         "dias": 7
       },
       "resumen": {
@@ -10120,11 +10869,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-04",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0027,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0024,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "31649": {
@@ -10287,7 +11036,7 @@
     "31706": {
       "puntaje": {
         "valor": 89.9,
-        "votos": 272324,
+        "votos": 272947,
         "confianza": "media",
         "diferencia": 9.3,
         "comunidades": 4
@@ -10299,7 +11048,7 @@
         },
         "kitsu": {
           "puntaje": 84.1,
-          "votos": 9508
+          "votos": 9515
         },
         "mangaupdates": {
           "puntaje": 89,
@@ -10307,7 +11056,7 @@
         },
         "myanimelist": {
           "puntaje": 93.4,
-          "votos": 208754
+          "votos": 209370
         }
       },
       "distribucion": {
@@ -10340,7 +11089,39 @@
           "personajes",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            17,
+            0
+          ],
+          [
+            "historia",
+            15,
+            1
+          ],
+          [
+            "arte",
+            13,
+            1
+          ],
+          [
+            "accion",
+            11,
+            0
+          ],
+          [
+            "humor",
+            10,
+            0
+          ],
+          [
+            "mundo",
+            7,
+            1
+          ]
+        ]
       },
       "popularidad": 108000,
       "favoritos": 22071,
@@ -10441,9 +11222,9 @@
         }
       ],
       "actividad": {
-        "semana": 669,
-        "leyendo": 14342,
-        "lectores": 0.0019,
+        "semana": 922,
+        "leyendo": 14495,
+        "lectores": 0.0029,
         "dias": 7
       },
       "resumen": {
@@ -10463,11 +11244,11 @@
         0,
         0
       ],
-      "revisada": "2026-11-27",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0033,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0029,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "32921": {
@@ -11166,7 +11947,7 @@
     "33031": {
       "puntaje": {
         "valor": 84.8,
-        "votos": 88080,
+        "votos": 88102,
         "confianza": "alta",
         "diferencia": 4,
         "comunidades": 4
@@ -11186,7 +11967,7 @@
         },
         "myanimelist": {
           "puntaje": 85.6,
-          "votos": 67149
+          "votos": 67171
         }
       },
       "distribucion": {
@@ -11219,7 +12000,39 @@
           "arte",
           "personajes"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            7,
+            0
+          ],
+          [
+            "arte",
+            5,
+            1
+          ],
+          [
+            "personajes",
+            6,
+            0
+          ],
+          [
+            "emocion",
+            4,
+            0
+          ],
+          [
+            "mundo",
+            4,
+            0
+          ],
+          [
+            "accion",
+            4,
+            0
+          ]
+        ]
       },
       "popularidad": 58891,
       "favoritos": 5423,
@@ -11305,14 +12118,14 @@
           "anilist": 64053,
           "titulo": "Umineko When They Cry Episode 8: Twilight of the Golden Witch",
           "tipo": "manga",
-          "votos": 62,
+          "votos": 63,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx64053-tHJHWLRrWbeA.png"
         }
       ],
       "actividad": {
-        "semana": 292,
-        "leyendo": 7511,
-        "lectores": 0.0023,
+        "semana": 269,
+        "leyendo": 7551,
+        "lectores": 0.003,
         "dias": 7
       },
       "resumen": {
@@ -11332,11 +12145,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-08",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0032,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.003,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "33285": {
@@ -11695,7 +12508,7 @@
     "33731": {
       "puntaje": {
         "valor": 81.6,
-        "votos": 79901,
+        "votos": 79974,
         "confianza": "alta",
         "diferencia": 2.5,
         "comunidades": 4
@@ -11707,7 +12520,7 @@
         },
         "kitsu": {
           "puntaje": 81.2,
-          "votos": 3368
+          "votos": 3370
         },
         "mangaupdates": {
           "puntaje": 83.5,
@@ -11715,7 +12528,7 @@
         },
         "myanimelist": {
           "puntaje": 82.1,
-          "votos": 57792
+          "votos": 57863
         }
       },
       "distribucion": {
@@ -11748,7 +12561,39 @@
           "personajes",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            9,
+            0
+          ],
+          [
+            "historia",
+            6,
+            2
+          ],
+          [
+            "arte",
+            8,
+            0
+          ],
+          [
+            "emocion",
+            6,
+            0
+          ],
+          [
+            "romance",
+            5,
+            0
+          ],
+          [
+            "ritmo",
+            2,
+            1
+          ]
+        ]
       },
       "popularidad": 55768,
       "favoritos": 3161,
@@ -11789,13 +12634,13 @@
           "voto": 70
         },
         {
-          "id": "urbano",
-          "nombre": "Urbano",
+          "id": "rock",
+          "nombre": "Rock",
           "voto": 66
         },
         {
-          "id": "rock",
-          "nombre": "Rock",
+          "id": "urbano",
+          "nombre": "Urbano",
           "voto": 66
         },
         {
@@ -11816,7 +12661,7 @@
           "anilist": 85316,
           "titulo": "Dead Dead Demon's Dededede Destruction",
           "tipo": "manga",
-          "votos": 43,
+          "votos": 44,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85316-EGrSrwSMeOxd.jpg"
         },
         {
@@ -11849,9 +12694,9 @@
         }
       ],
       "actividad": {
-        "semana": 134,
-        "leyendo": 3038,
-        "lectores": 0.0017,
+        "semana": 132,
+        "leyendo": 3044,
+        "lectores": 0.0022,
         "dias": 7
       },
       "resumen": {
@@ -11871,11 +12716,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-03",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0024,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0022,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "33866": {
@@ -12219,7 +13064,7 @@
     "34632": {
       "puntaje": {
         "valor": 86.9,
-        "votos": 302735,
+        "votos": 303308,
         "confianza": "alta",
         "diferencia": 6.6,
         "comunidades": 4
@@ -12231,15 +13076,15 @@
         },
         "kitsu": {
           "puntaje": 83.1,
-          "votos": 12658
+          "votos": 12667
         },
         "mangaupdates": {
           "puntaje": 86.6,
-          "votos": 1552
+          "votos": 1553
         },
         "myanimelist": {
           "puntaje": 89.7,
-          "votos": 225529
+          "votos": 226092
         }
       },
       "distribucion": {
@@ -12274,6 +13119,38 @@
         ],
         "critican": [
           "final"
+        ],
+        "temas": [
+          [
+            "historia",
+            24,
+            8
+          ],
+          [
+            "personajes",
+            17,
+            12
+          ],
+          [
+            "arte",
+            21,
+            0
+          ],
+          [
+            "final",
+            8,
+            10
+          ],
+          [
+            "romance",
+            11,
+            5
+          ],
+          [
+            "emocion",
+            11,
+            3
+          ]
         ]
       },
       "popularidad": 190550,
@@ -12342,21 +13219,21 @@
           "anilist": 98397,
           "titulo": "Blood on the Tracks",
           "tipo": "manga",
-          "votos": 295,
+          "votos": 296,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx98397-5b3kSYyw7ykd.jpg"
         },
         {
           "anilist": 33731,
           "titulo": "Solanin",
           "tipo": "manga",
-          "votos": 271,
+          "votos": 272,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx33731-AnTmPqTS2W8C.jpg"
         },
         {
           "anilist": 85316,
           "titulo": "Dead Dead Demon's Dededede Destruction",
           "tipo": "manga",
-          "votos": 196,
+          "votos": 197,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85316-EGrSrwSMeOxd.jpg"
         },
         {
@@ -12370,14 +13247,14 @@
           "anilist": 30936,
           "titulo": "Homunculus",
           "tipo": "manga",
-          "votos": 177,
+          "votos": 180,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30936-P55KMUW1sgLN.jpg"
         }
       ],
       "actividad": {
-        "semana": 689,
-        "leyendo": 30009,
-        "lectores": 0.0016,
+        "semana": 757,
+        "leyendo": 30189,
+        "lectores": 0.0024,
         "dias": 7
       },
       "resumen": {
@@ -12391,19 +13268,25 @@
         "ultimo": 147,
         "tomos": 13
       },
+      "evaluacion": [
+        27,
+        34,
+        3,
+        5
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0025,
-        "puntaje": 0,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "lectores": 0.0024,
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "37375": {
       "puntaje": {
         "valor": 87.2,
-        "votos": 77885,
+        "votos": 78307,
         "confianza": "alta",
-        "diferencia": 5.2,
+        "diferencia": 5.3,
         "comunidades": 4
       },
       "fuentes": {
@@ -12412,16 +13295,16 @@
           "votos": 19215
         },
         "kitsu": {
-          "puntaje": 83.2,
-          "votos": 1980
+          "puntaje": 83.1,
+          "votos": 1983
         },
         "mangaupdates": {
           "puntaje": 85.2,
-          "votos": 804
+          "votos": 805
         },
         "myanimelist": {
           "puntaje": 88.4,
-          "votos": 55886
+          "votos": 56304
         }
       },
       "distribucion": {
@@ -12454,7 +13337,39 @@
           "personajes",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            10,
+            0
+          ],
+          [
+            "historia",
+            8,
+            0
+          ],
+          [
+            "arte",
+            7,
+            0
+          ],
+          [
+            "emocion",
+            4,
+            0
+          ],
+          [
+            "final",
+            3,
+            0
+          ],
+          [
+            "ritmo",
+            3,
+            0
+          ]
+        ]
       },
       "popularidad": 76112,
       "favoritos": 6424,
@@ -12467,16 +13382,16 @@
         {
           "id": "paso-a-la-madurez",
           "nombre": "Paso a la madurez",
-          "voto": 95
-        },
-        {
-          "id": "seinen",
-          "nombre": "Seinen",
-          "voto": 93
+          "voto": 94
         },
         {
           "id": "filosofia",
           "nombre": "Filosofía",
+          "voto": 93
+        },
+        {
+          "id": "seinen",
+          "nombre": "Seinen",
           "voto": 93
         },
         {
@@ -12515,14 +13430,14 @@
           "anilist": 30656,
           "titulo": "Vagabond",
           "tipo": "manga",
-          "votos": 172,
+          "votos": 174,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30656-9mW113O7rDnA.png"
         },
         {
           "anilist": 30657,
           "titulo": "Real",
           "tipo": "manga",
-          "votos": 170,
+          "votos": 171,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30657-AzyyUOWMJ6fd.png"
         },
         {
@@ -12536,7 +13451,7 @@
           "anilist": 85165,
           "titulo": "Innocent",
           "tipo": "manga",
-          "votos": 77,
+          "votos": 78,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85165-owwLAkh5RdBr.png"
         },
         {
@@ -12555,9 +13470,9 @@
         }
       ],
       "actividad": {
-        "semana": 655,
-        "leyendo": 10699,
-        "lectores": 0.004,
+        "semana": 727,
+        "leyendo": 10903,
+        "lectores": 0.0055,
         "dias": 7
       },
       "resumen": {
@@ -12577,11 +13492,11 @@
         0,
         0
       ],
-      "revisada": "2026-11-25",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.006,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0055,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "37519": {
@@ -13234,7 +14149,7 @@
     "38967": {
       "puntaje": {
         "valor": 82.7,
-        "votos": 121529,
+        "votos": 121773,
         "confianza": "alta",
         "diferencia": 5.8,
         "comunidades": 4
@@ -13246,15 +14161,15 @@
         },
         "kitsu": {
           "puntaje": 81.6,
-          "votos": 6240
+          "votos": 6243
         },
         "mangaupdates": {
           "puntaje": 86.8,
-          "votos": 2987
+          "votos": 2988
         },
         "myanimelist": {
           "puntaje": 84,
-          "votos": 88683
+          "votos": 88923
         }
       },
       "distribucion": {
@@ -13287,7 +14202,39 @@
           "historia",
           "romance"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            11,
+            3
+          ],
+          [
+            "historia",
+            8,
+            1
+          ],
+          [
+            "romance",
+            3,
+            1
+          ],
+          [
+            "arte",
+            3,
+            0
+          ],
+          [
+            "final",
+            3,
+            0
+          ],
+          [
+            "ritmo",
+            1,
+            0
+          ]
+        ]
       },
       "popularidad": 51446,
       "favoritos": 3841,
@@ -13323,7 +14270,7 @@
           "anilist": 54705,
           "titulo": "The Flowers of Evil",
           "tipo": "manga",
-          "votos": 215,
+          "votos": 218,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx54705-78Th5SRaL0Ns.png"
         },
         {
@@ -13363,9 +14310,9 @@
         }
       ],
       "actividad": {
-        "semana": 330,
-        "leyendo": 2865,
-        "lectores": 0.0046,
+        "semana": 177,
+        "leyendo": 2913,
+        "lectores": 0.0031,
         "dias": 7
       },
       "resumen": {
@@ -13385,11 +14332,11 @@
         3,
         3
       ],
-      "revisada": "2026-11-26",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0035,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0031,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "39711": {
@@ -13561,7 +14508,7 @@
     "39982": {
       "puntaje": {
         "valor": 86.9,
-        "votos": 19994,
+        "votos": 20017,
         "confianza": "alta",
         "diferencia": 5.1,
         "comunidades": 4
@@ -13573,7 +14520,7 @@
         },
         "kitsu": {
           "puntaje": 82.9,
-          "votos": 373
+          "votos": 374
         },
         "mangaupdates": {
           "puntaje": 82,
@@ -13581,7 +14528,7 @@
         },
         "myanimelist": {
           "puntaje": 87.1,
-          "votos": 13240
+          "votos": 13262
         }
       },
       "distribucion": {
@@ -13614,7 +14561,39 @@
           "historia",
           "accion"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            8,
+            1
+          ],
+          [
+            "historia",
+            8,
+            0
+          ],
+          [
+            "accion",
+            7,
+            1
+          ],
+          [
+            "arte",
+            6,
+            1
+          ],
+          [
+            "final",
+            5,
+            0
+          ],
+          [
+            "emocion",
+            4,
+            0
+          ]
+        ]
       },
       "popularidad": 34935,
       "favoritos": 2728,
@@ -13690,7 +14669,7 @@
           "anilist": 33572,
           "titulo": "Gambling Apocalypse Kaiji",
           "tipo": "manga",
-          "votos": 55,
+          "votos": 54,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx33572-3M5IvzI17oEm.png"
         },
         {
@@ -13716,9 +14695,9 @@
         }
       ],
       "actividad": {
-        "semana": 584,
-        "leyendo": 5605,
-        "lectores": 0.004,
+        "semana": 613,
+        "leyendo": 5635,
+        "lectores": 0.0049,
         "dias": 7
       },
       "resumen": {
@@ -13738,11 +14717,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-09",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0054,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0049,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "41054": {
@@ -15478,7 +16457,7 @@
     "46765": {
       "puntaje": {
         "valor": 88.4,
-        "votos": 97428,
+        "votos": 97468,
         "confianza": "alta",
         "diferencia": 7.3,
         "comunidades": 4
@@ -15498,7 +16477,7 @@
         },
         "myanimelist": {
           "puntaje": 90.2,
-          "votos": 73759
+          "votos": 73799
         }
       },
       "distribucion": {
@@ -15531,7 +16510,39 @@
           "accion",
           "personajes"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            6,
+            2
+          ],
+          [
+            "personajes",
+            6,
+            2
+          ],
+          [
+            "accion",
+            5,
+            1
+          ],
+          [
+            "arte",
+            6,
+            0
+          ],
+          [
+            "ritmo",
+            2,
+            2
+          ],
+          [
+            "mundo",
+            4,
+            0
+          ]
+        ]
       },
       "popularidad": 78354,
       "favoritos": 7530,
@@ -15632,9 +16643,9 @@
         }
       ],
       "actividad": {
-        "semana": 2017,
-        "leyendo": 30337,
-        "lectores": 0.0019,
+        "semana": 1903,
+        "leyendo": 30447,
+        "lectores": 0.0031,
         "dias": 7
       },
       "resumen": {
@@ -15654,19 +16665,19 @@
         1,
         2
       ],
-      "revisada": "2026-12-07",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0034,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0031,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "47465": {
       "puntaje": {
-        "valor": 79,
-        "votos": 46004,
+        "valor": 79.1,
+        "votos": 46043,
         "confianza": "alta",
-        "diferencia": 2,
+        "diferencia": 2.1,
         "comunidades": 3
       },
       "fuentes": {
@@ -15679,8 +16690,8 @@
           "votos": 2266
         },
         "myanimelist": {
-          "puntaje": 80,
-          "votos": 30740
+          "puntaje": 80.1,
+          "votos": 30779
         }
       },
       "distribucion": {
@@ -15713,7 +16724,29 @@
           "personajes",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            6,
+            1
+          ],
+          [
+            "arte",
+            5,
+            1
+          ],
+          [
+            "personajes",
+            5,
+            0
+          ],
+          [
+            "final",
+            0,
+            1
+          ]
+        ]
       },
       "popularidad": 35449,
       "favoritos": 1721,
@@ -15789,9 +16822,9 @@
         }
       ],
       "actividad": {
-        "semana": 59,
-        "leyendo": 1041,
-        "lectores": 0.0014,
+        "semana": 53,
+        "leyendo": 1040,
+        "lectores": 0.0021,
         "dias": 7
       },
       "resumen": {
@@ -15811,11 +16844,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-02",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0023,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0021,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "51525": {
@@ -15997,7 +17030,7 @@
     "53390": {
       "puntaje": {
         "valor": 84.5,
-        "votos": 638250,
+        "votos": 638623,
         "confianza": "alta",
         "diferencia": 1.8,
         "comunidades": 4
@@ -16009,15 +17042,15 @@
         },
         "kitsu": {
           "puntaje": 84.1,
-          "votos": 83615
+          "votos": 83667
         },
         "mangaupdates": {
           "puntaje": 83.8,
-          "votos": 2935
+          "votos": 2936
         },
         "myanimelist": {
           "puntaje": 85.6,
-          "votos": 435193
+          "votos": 435513
         }
       },
       "distribucion": {
@@ -16052,6 +17085,38 @@
         ],
         "critican": [
           "final"
+        ],
+        "temas": [
+          [
+            "historia",
+            17,
+            11
+          ],
+          [
+            "personajes",
+            15,
+            8
+          ],
+          [
+            "final",
+            9,
+            8
+          ],
+          [
+            "accion",
+            11,
+            2
+          ],
+          [
+            "emocion",
+            11,
+            2
+          ],
+          [
+            "arte",
+            10,
+            3
+          ]
         ]
       },
       "popularidad": 229941,
@@ -16120,7 +17185,7 @@
           "anilist": 120760,
           "titulo": "Kaiju No.8",
           "tipo": "manga",
-          "votos": 178,
+          "votos": 177,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx120760-MtXvMgujLBpe.jpg"
         },
         {
@@ -16134,28 +17199,28 @@
           "anilist": 30583,
           "titulo": "Claymore",
           "tipo": "manga",
-          "votos": 130,
+          "votos": 131,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30583-Ysqwu8uryIUX.png"
         },
         {
           "anilist": 74489,
           "titulo": "Land of the Lustrous",
           "tipo": "manga",
-          "votos": 102,
+          "votos": 103,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx74489-5HtDCFfut8Be.jpg"
         },
         {
           "anilist": 30642,
           "titulo": "Vinland Saga",
           "tipo": "manga",
-          "votos": 54,
+          "votos": 55,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30642-0mjRDkf4THpo.jpg"
         }
       ],
       "actividad": {
-        "semana": 433,
-        "leyendo": 46423,
-        "lectores": 0.001,
+        "semana": 335,
+        "leyendo": 46496,
+        "lectores": 0.0012,
         "dias": 7
       },
       "resumen": {
@@ -16166,15 +17231,21 @@
         "fecha": "2026-11-16"
       },
       "capitulos": {
-        "ultimo": 139,
+        "ultimo": 141,
         "tomos": 34
       },
+      "evaluacion": [
+        17,
+        18,
+        8,
+        10
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0013,
-        "puntaje": 0,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "lectores": 0.0012,
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "54294": {
       "puntaje": {
@@ -16532,7 +17603,7 @@
     "54705": {
       "puntaje": {
         "valor": 81.4,
-        "votos": 126703,
+        "votos": 126996,
         "confianza": "alta",
         "diferencia": 3.5,
         "comunidades": 4
@@ -16544,15 +17615,15 @@
         },
         "kitsu": {
           "puntaje": 81.3,
-          "votos": 4865
+          "votos": 4869
         },
         "mangaupdates": {
           "puntaje": 78.6,
-          "votos": 1150
+          "votos": 1151
         },
         "myanimelist": {
           "puntaje": 82.1,
-          "votos": 92174
+          "votos": 92462
         }
       },
       "distribucion": {
@@ -16575,17 +17646,49 @@
         ]
       },
       "resenas": {
-        "n": 15,
-        "positivas": 15,
+        "n": 16,
+        "positivas": 16,
         "negativas": 0,
         "mixtas": 0,
-        "wilson": 0.796,
+        "wilson": 0.806,
         "elogian": [
           "historia",
           "personajes",
           "final"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            11,
+            0
+          ],
+          [
+            "personajes",
+            9,
+            1
+          ],
+          [
+            "final",
+            4,
+            1
+          ],
+          [
+            "emocion",
+            3,
+            2
+          ],
+          [
+            "arte",
+            4,
+            0
+          ],
+          [
+            "romance",
+            3,
+            0
+          ]
+        ]
       },
       "popularidad": 75610,
       "favoritos": 6606,
@@ -16654,14 +17757,14 @@
           "anilist": 98397,
           "titulo": "Blood on the Tracks",
           "tipo": "manga",
-          "votos": 313,
+          "votos": 316,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx98397-5b3kSYyw7ykd.jpg"
         },
         {
           "anilist": 38967,
           "titulo": "Onani Master Kurosawa",
           "tipo": "manga",
-          "votos": 215,
+          "votos": 218,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx38967-OudN4nABIzKF.jpg"
         },
         {
@@ -16682,14 +17785,14 @@
           "anilist": 66267,
           "titulo": "Inside Mari",
           "tipo": "manga",
-          "votos": 85,
+          "votos": 84,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx66267-2SiL38NU4RFj.jpg"
         }
       ],
       "actividad": {
-        "semana": 302,
-        "leyendo": 4668,
-        "lectores": 0.0021,
+        "semana": 262,
+        "leyendo": 4707,
+        "lectores": 0.0028,
         "dias": 7
       },
       "resumen": {
@@ -16700,7 +17803,7 @@
         "fecha": "2026-11-23"
       },
       "capitulos": {
-        "ultimo": 57,
+        "ultimo": 58,
         "tomos": 11
       },
       "evaluacion": [
@@ -16709,11 +17812,11 @@
         0,
         0
       ],
-      "revisada": "2026-11-23",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0031,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0028,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "55132": {
@@ -17073,7 +18176,7 @@
     "55515": {
       "puntaje": {
         "valor": 84.7,
-        "votos": 120021,
+        "votos": 120335,
         "confianza": "alta",
         "diferencia": 3.8,
         "comunidades": 4
@@ -17085,7 +18188,7 @@
         },
         "kitsu": {
           "puntaje": 82.7,
-          "votos": 3202
+          "votos": 3204
         },
         "mangaupdates": {
           "puntaje": 86.5,
@@ -17093,7 +18196,7 @@
         },
         "myanimelist": {
           "puntaje": 85,
-          "votos": 90190
+          "votos": 90502
         }
       },
       "distribucion": {
@@ -17116,11 +18219,11 @@
         ]
       },
       "resenas": {
-        "n": 14,
+        "n": 15,
         "positivas": 13,
-        "negativas": 1,
+        "negativas": 2,
         "mixtas": 0,
-        "wilson": 0.685,
+        "wilson": 0.621,
         "elogian": [
           "personajes",
           "historia",
@@ -17128,6 +18231,38 @@
         ],
         "critican": [
           "final"
+        ],
+        "temas": [
+          [
+            "personajes",
+            12,
+            3
+          ],
+          [
+            "historia",
+            11,
+            1
+          ],
+          [
+            "accion",
+            8,
+            2
+          ],
+          [
+            "romance",
+            5,
+            1
+          ],
+          [
+            "arte",
+            6,
+            0
+          ],
+          [
+            "mundo",
+            4,
+            1
+          ]
         ]
       },
       "popularidad": 64152,
@@ -17198,7 +18333,7 @@
           "anilist": 33009,
           "titulo": "JoJo's Bizarre Adventure Part 6: Stone Ocean",
           "tipo": "manga",
-          "votos": 85,
+          "votos": 86,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx33009-jF9dqLJcZC4n.png"
         },
         {
@@ -17224,9 +18359,9 @@
         }
       ],
       "actividad": {
-        "semana": 728,
-        "leyendo": 12543,
-        "lectores": 0.0024,
+        "semana": 640,
+        "leyendo": 12619,
+        "lectores": 0.003,
         "dias": 7
       },
       "resumen": {
@@ -17243,14 +18378,14 @@
       "evaluacion": [
         13,
         13,
-        0,
-        1
+        1,
+        2
       ],
-      "revisada": "2026-11-26",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0033,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.003,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "56736": {
@@ -18395,7 +19530,7 @@
     "63327": {
       "puntaje": {
         "valor": 84.8,
-        "votos": 498749,
+        "votos": 499105,
         "confianza": "alta",
         "diferencia": 2.9,
         "comunidades": 4
@@ -18407,15 +19542,15 @@
         },
         "kitsu": {
           "puntaje": 84.2,
-          "votos": 95131
+          "votos": 95160
         },
         "mangaupdates": {
           "puntaje": 82.7,
-          "votos": 1788
+          "votos": 1789
         },
         "myanimelist": {
           "puntaje": 85.6,
-          "votos": 318339
+          "votos": 318665
         }
       },
       "distribucion": {
@@ -18448,7 +19583,39 @@
           "arte",
           "accion"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            7,
+            0
+          ],
+          [
+            "accion",
+            5,
+            1
+          ],
+          [
+            "historia",
+            6,
+            0
+          ],
+          [
+            "arte",
+            4,
+            1
+          ],
+          [
+            "final",
+            2,
+            1
+          ],
+          [
+            "emocion",
+            3,
+            0
+          ]
+        ]
       },
       "popularidad": 201885,
       "favoritos": 19060,
@@ -18516,7 +19683,7 @@
           "anilist": 79865,
           "titulo": "Ajin: Demi-Human",
           "tipo": "manga",
-          "votos": 227,
+          "votos": 228,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b79865-rwKmISrhJJyP.jpg"
         },
         {
@@ -18549,9 +19716,9 @@
         }
       ],
       "actividad": {
-        "semana": 1233,
-        "leyendo": 30227,
-        "lectores": 0.0022,
+        "semana": 1136,
+        "leyendo": 30344,
+        "lectores": 0.0027,
         "dias": 7
       },
       "resumen": {
@@ -18571,11 +19738,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-04",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.003,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0027,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "65003": {
@@ -18758,7 +19925,7 @@
     "65243": {
       "puntaje": {
         "valor": 87,
-        "votos": 190925,
+        "votos": 190957,
         "confianza": "alta",
         "diferencia": 4.3,
         "comunidades": 4
@@ -18770,7 +19937,7 @@
         },
         "kitsu": {
           "puntaje": 84.4,
-          "votos": 31801
+          "votos": 31804
         },
         "mangaupdates": {
           "puntaje": 87.2,
@@ -18778,7 +19945,7 @@
         },
         "myanimelist": {
           "puntaje": 88.7,
-          "votos": 120920
+          "votos": 120949
         }
       },
       "distribucion": {
@@ -18811,7 +19978,39 @@
           "historia",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            9,
+            0
+          ],
+          [
+            "historia",
+            8,
+            0
+          ],
+          [
+            "arte",
+            7,
+            0
+          ],
+          [
+            "romance",
+            5,
+            0
+          ],
+          [
+            "emocion",
+            4,
+            0
+          ],
+          [
+            "final",
+            1,
+            0
+          ]
+        ]
       },
       "popularidad": 103620,
       "favoritos": 12174,
@@ -18907,9 +20106,9 @@
         }
       ],
       "actividad": {
-        "semana": 550,
-        "leyendo": 22190,
-        "lectores": 0.0013,
+        "semana": 476,
+        "leyendo": 22203,
+        "lectores": 0.0016,
         "dias": 7
       },
       "resumen": {
@@ -18929,11 +20128,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-09",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0018,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0016,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "65573": {
@@ -20451,7 +21650,7 @@
     "74489": {
       "puntaje": {
         "valor": 88.7,
-        "votos": 92456,
+        "votos": 92609,
         "confianza": "alta",
         "diferencia": 6.6,
         "comunidades": 4
@@ -20467,11 +21666,11 @@
         },
         "mangaupdates": {
           "puntaje": 84.5,
-          "votos": 424
+          "votos": 425
         },
         "myanimelist": {
           "puntaje": 90.1,
-          "votos": 63320
+          "votos": 63472
         }
       },
       "distribucion": {
@@ -20504,7 +21703,39 @@
           "historia",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            19,
+            2
+          ],
+          [
+            "personajes",
+            16,
+            1
+          ],
+          [
+            "arte",
+            15,
+            2
+          ],
+          [
+            "accion",
+            9,
+            2
+          ],
+          [
+            "emocion",
+            7,
+            3
+          ],
+          [
+            "final",
+            8,
+            2
+          ]
+        ]
       },
       "popularidad": 85867,
       "favoritos": 13339,
@@ -20605,9 +21836,9 @@
         }
       ],
       "actividad": {
-        "semana": 561,
-        "leyendo": 17337,
-        "lectores": 0.0025,
+        "semana": 479,
+        "leyendo": 17355,
+        "lectores": 0.0029,
         "dias": 7
       },
       "resumen": {
@@ -20627,11 +21858,11 @@
         1,
         2
       ],
-      "revisada": "2026-12-04",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0032,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0029,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "74929": {
@@ -23198,7 +24429,7 @@
     "85316": {
       "puntaje": {
         "valor": 81.9,
-        "votos": 27685,
+        "votos": 27691,
         "confianza": "alta",
         "diferencia": 5.8,
         "comunidades": 4
@@ -23218,7 +24449,7 @@
         },
         "myanimelist": {
           "puntaje": 82.1,
-          "votos": 18853
+          "votos": 18859
         }
       },
       "distribucion": {
@@ -23251,7 +24482,39 @@
           "personajes",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            6,
+            3
+          ],
+          [
+            "personajes",
+            7,
+            2
+          ],
+          [
+            "arte",
+            9,
+            0
+          ],
+          [
+            "humor",
+            6,
+            0
+          ],
+          [
+            "mundo",
+            3,
+            1
+          ],
+          [
+            "final",
+            3,
+            1
+          ]
+        ]
       },
       "popularidad": 41998,
       "favoritos": 1963,
@@ -23352,9 +24615,9 @@
         }
       ],
       "actividad": {
-        "semana": 111,
-        "leyendo": 6244,
-        "lectores": 0.0012,
+        "semana": 87,
+        "leyendo": 6246,
+        "lectores": 0.0016,
         "dias": 7
       },
       "resumen": {
@@ -23374,11 +24637,11 @@
         1,
         1
       ],
-      "revisada": "2026-12-09",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0017,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0016,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "85388": {
@@ -23715,7 +24978,7 @@
     "85412": {
       "puntaje": {
         "valor": 86.3,
-        "votos": 57107,
+        "votos": 57151,
         "confianza": "alta",
         "diferencia": 4.4,
         "comunidades": 4
@@ -23735,7 +24998,7 @@
         },
         "myanimelist": {
           "puntaje": 87.5,
-          "votos": 37879
+          "votos": 37923
         }
       },
       "distribucion": {
@@ -23768,7 +25031,39 @@
           "arte",
           "historia"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            12,
+            2
+          ],
+          [
+            "arte",
+            13,
+            1
+          ],
+          [
+            "historia",
+            10,
+            1
+          ],
+          [
+            "final",
+            8,
+            0
+          ],
+          [
+            "mundo",
+            4,
+            1
+          ],
+          [
+            "accion",
+            3,
+            0
+          ]
+        ]
       },
       "popularidad": 51941,
       "favoritos": 6075,
@@ -23869,9 +25164,9 @@
         }
       ],
       "actividad": {
-        "semana": 228,
-        "leyendo": 4534,
-        "lectores": 0.0021,
+        "semana": 247,
+        "leyendo": 4555,
+        "lectores": 0.0033,
         "dias": 7
       },
       "resumen": {
@@ -23886,16 +25181,16 @@
         "tomos": 6
       },
       "evaluacion": [
-        20,
+        19,
         23,
         0,
         0
       ],
-      "revisada": "2026-12-08",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0035,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0033,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "85435": {
@@ -24463,7 +25758,7 @@
     "85486": {
       "puntaje": {
         "valor": 80.3,
-        "votos": 420761,
+        "votos": 420933,
         "confianza": "alta",
         "diferencia": 7.6,
         "comunidades": 4
@@ -24475,7 +25770,7 @@
         },
         "kitsu": {
           "puntaje": 84.6,
-          "votos": 105037
+          "votos": 105061
         },
         "mangaupdates": {
           "puntaje": 78.7,
@@ -24483,7 +25778,7 @@
         },
         "myanimelist": {
           "puntaje": 79.4,
-          "votos": 245225
+          "votos": 245373
         }
       },
       "distribucion": {
@@ -24516,7 +25811,39 @@
           "historia",
           "accion"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            6,
+            2
+          ],
+          [
+            "accion",
+            6,
+            1
+          ],
+          [
+            "historia",
+            6,
+            0
+          ],
+          [
+            "arte",
+            6,
+            0
+          ],
+          [
+            "ritmo",
+            3,
+            1
+          ],
+          [
+            "mundo",
+            4,
+            0
+          ]
+        ]
       },
       "popularidad": 180447,
       "favoritos": 11002,
@@ -24527,13 +25854,13 @@
           "voto": 98
         },
         {
-          "id": "superpoderes",
-          "nombre": "Superpoderes",
+          "id": "fantasia-urbana",
+          "nombre": "Fantasía urbana",
           "voto": 96
         },
         {
-          "id": "fantasia-urbana",
-          "nombre": "Fantasía urbana",
+          "id": "superpoderes",
+          "nombre": "Superpoderes",
           "voto": 96
         },
         {
@@ -24557,13 +25884,13 @@
           "voto": 83
         },
         {
-          "id": "escuela",
-          "nombre": "Escuela",
+          "id": "organizacion-criminal",
+          "nombre": "Organización criminal",
           "voto": 82
         },
         {
-          "id": "organizacion-criminal",
-          "nombre": "Organización criminal",
+          "id": "escuela",
+          "nombre": "Escuela",
           "voto": 82
         },
         {
@@ -24617,9 +25944,9 @@
         }
       ],
       "actividad": {
-        "semana": 372,
-        "leyendo": 83183,
-        "lectores": 0.0009,
+        "semana": 391,
+        "leyendo": 83209,
+        "lectores": 0.0013,
         "dias": 7
       },
       "resumen": {
@@ -24639,11 +25966,11 @@
         0,
         1
       ],
-      "revisada": "2026-11-30",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0014,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0013,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "85533": {
@@ -24951,7 +26278,7 @@
     "85611": {
       "puntaje": {
         "valor": 83.6,
-        "votos": 260365,
+        "votos": 260571,
         "confianza": "alta",
         "diferencia": 3.6,
         "comunidades": 4
@@ -24963,7 +26290,7 @@
         },
         "kitsu": {
           "puntaje": 83.5,
-          "votos": 37369
+          "votos": 37376
         },
         "mangaupdates": {
           "puntaje": 80.4,
@@ -24971,7 +26298,7 @@
         },
         "myanimelist": {
           "puntaje": 83.7,
-          "votos": 175254
+          "votos": 175453
         }
       },
       "distribucion": {
@@ -25006,14 +26333,46 @@
           "personajes",
           "historia",
           "accion"
+        ],
+        "temas": [
+          [
+            "personajes",
+            3,
+            7
+          ],
+          [
+            "historia",
+            4,
+            5
+          ],
+          [
+            "accion",
+            4,
+            4
+          ],
+          [
+            "arte",
+            4,
+            3
+          ],
+          [
+            "final",
+            4,
+            1
+          ],
+          [
+            "emocion",
+            2,
+            1
+          ]
         ]
       },
       "popularidad": 107064,
       "favoritos": 10367,
       "etiquetas": [
         {
-          "id": "seinen",
-          "nombre": "Seinen",
+          "id": "filosofia",
+          "nombre": "Filosofía",
           "voto": 88
         },
         {
@@ -25022,8 +26381,8 @@
           "voto": 88
         },
         {
-          "id": "filosofia",
-          "nombre": "Filosofía",
+          "id": "seinen",
+          "nombre": "Seinen",
           "voto": 88
         },
         {
@@ -25107,9 +26466,9 @@
         }
       ],
       "actividad": {
-        "semana": 665,
-        "leyendo": 14031,
-        "lectores": 0.0022,
+        "semana": 721,
+        "leyendo": 14113,
+        "lectores": 0.003,
         "dias": 7
       },
       "resumen": {
@@ -25129,11 +26488,11 @@
         3,
         3
       ],
-      "revisada": "2026-12-04",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0032,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.003,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "85734": {
@@ -25492,7 +26851,7 @@
     "85802": {
       "puntaje": {
         "valor": 70.1,
-        "votos": 92762,
+        "votos": 92812,
         "confianza": "alta",
         "diferencia": 3.9,
         "comunidades": 4
@@ -25504,15 +26863,15 @@
         },
         "kitsu": {
           "puntaje": 71.1,
-          "votos": 3432
+          "votos": 3434
         },
         "mangaupdates": {
           "puntaje": 70.6,
-          "votos": 576
+          "votos": 577
         },
         "myanimelist": {
           "puntaje": 71.9,
-          "votos": 70243
+          "votos": 70290
         }
       },
       "distribucion": {
@@ -25541,13 +26900,46 @@
         "mixtas": 1,
         "wilson": 0.531,
         "elogian": [
+          "personajes",
           "romance",
           "emocion"
         ],
         "critican": [
           "final",
           "historia",
-          "humor"
+          "arte"
+        ],
+        "temas": [
+          [
+            "personajes",
+            13,
+            4
+          ],
+          [
+            "historia",
+            8,
+            5
+          ],
+          [
+            "romance",
+            12,
+            1
+          ],
+          [
+            "final",
+            3,
+            9
+          ],
+          [
+            "emocion",
+            5,
+            1
+          ],
+          [
+            "arte",
+            2,
+            3
+          ]
         ]
       },
       "popularidad": 43584,
@@ -25645,9 +27037,9 @@
         }
       ],
       "actividad": {
-        "semana": 71,
-        "leyendo": 7900,
-        "lectores": 0.0007,
+        "semana": 145,
+        "leyendo": 7926,
+        "lectores": 0.0018,
         "dias": 7
       },
       "resumen": {
@@ -25662,16 +27054,16 @@
         "tomos": 28
       },
       "evaluacion": [
-        10,
+        9,
         14,
-        3,
+        2,
         5
       ],
-      "revisada": "2026-11-27",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.002,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0018,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "85849": {
@@ -26848,7 +28240,7 @@
     "86218": {
       "puntaje": {
         "valor": 85.7,
-        "votos": 88150,
+        "votos": 88163,
         "confianza": "alta",
         "diferencia": 3.8,
         "comunidades": 4
@@ -26868,7 +28260,7 @@
         },
         "myanimelist": {
           "puntaje": 86.5,
-          "votos": 58496
+          "votos": 58509
         }
       },
       "distribucion": {
@@ -26901,7 +28293,39 @@
           "historia",
           "personajes"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            20,
+            4
+          ],
+          [
+            "personajes",
+            20,
+            1
+          ],
+          [
+            "romance",
+            18,
+            2
+          ],
+          [
+            "final",
+            9,
+            1
+          ],
+          [
+            "arte",
+            9,
+            0
+          ],
+          [
+            "emocion",
+            7,
+            1
+          ]
+        ]
       },
       "popularidad": 67639,
       "favoritos": 7337,
@@ -26976,7 +28400,7 @@
           "anilist": 112621,
           "titulo": "I Can't Say No to the Lonely Girl",
           "tipo": "manga",
-          "votos": 147,
+          "votos": 148,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx112621-0YZhPSwgfLPm.jpg"
         },
         {
@@ -27002,7 +28426,7 @@
         }
       ],
       "actividad": {
-        "semana": 214,
+        "semana": 219,
         "leyendo": 6781,
         "lectores": 0.0022,
         "dias": 7
@@ -27024,11 +28448,11 @@
         1,
         1
       ],
-      "revisada": "2026-12-11",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0024,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0022,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "86265": {
@@ -28422,7 +29846,7 @@
     "86559": {
       "puntaje": {
         "valor": 85.9,
-        "votos": 44372,
+        "votos": 44412,
         "confianza": "alta",
         "diferencia": 4.1,
         "comunidades": 4
@@ -28438,11 +29862,11 @@
         },
         "mangaupdates": {
           "puntaje": 83.7,
-          "votos": 465
+          "votos": 467
         },
         "myanimelist": {
           "puntaje": 86.6,
-          "votos": 31222
+          "votos": 31260
         }
       },
       "distribucion": {
@@ -28475,7 +29899,39 @@
           "personajes",
           "accion"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            8,
+            1
+          ],
+          [
+            "personajes",
+            8,
+            0
+          ],
+          [
+            "accion",
+            8,
+            0
+          ],
+          [
+            "humor",
+            6,
+            0
+          ],
+          [
+            "arte",
+            4,
+            0
+          ],
+          [
+            "ritmo",
+            4,
+            0
+          ]
+        ]
       },
       "popularidad": 52425,
       "favoritos": 4360,
@@ -28516,8 +29972,8 @@
           "voto": 82
         },
         {
-          "id": "educativo",
-          "nombre": "Educativo",
+          "id": "comedia-absurda",
+          "nombre": "Comedia absurda",
           "voto": 81
         },
         {
@@ -28526,8 +29982,8 @@
           "voto": 81
         },
         {
-          "id": "comedia-absurda",
-          "nombre": "Comedia absurda",
+          "id": "educativo",
+          "nombre": "Educativo",
           "voto": 81
         }
       ],
@@ -28576,9 +30032,9 @@
         }
       ],
       "actividad": {
-        "semana": 200,
-        "leyendo": 10653,
-        "lectores": 0.0012,
+        "semana": 180,
+        "leyendo": 10661,
+        "lectores": 0.002,
         "dias": 7
       },
       "resumen": {
@@ -28598,11 +30054,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-02",
+      "revisada": "2026-12-12",
       "tendencia": {
         "lectores": 0.002,
-        "puntaje": 0,
-        "dias": 8
+        "puntaje": null,
+        "dias": 7
       }
     },
     "86568": {
@@ -28784,7 +30240,7 @@
     "86635": {
       "puntaje": {
         "valor": 86.4,
-        "votos": 210092,
+        "votos": 210327,
         "confianza": "alta",
         "diferencia": 5.5,
         "comunidades": 4
@@ -28796,7 +30252,7 @@
         },
         "kitsu": {
           "puntaje": 83.3,
-          "votos": 10013
+          "votos": 10022
         },
         "mangaupdates": {
           "puntaje": 86.3,
@@ -28804,7 +30260,7 @@
         },
         "myanimelist": {
           "puntaje": 88.8,
-          "votos": 152864
+          "votos": 153090
         }
       },
       "distribucion": {
@@ -28838,7 +30294,40 @@
           "personajes"
         ],
         "critican": [
-          "emocion"
+          "emocion",
+          "ritmo"
+        ],
+        "temas": [
+          [
+            "personajes",
+            19,
+            0
+          ],
+          [
+            "historia",
+            18,
+            0
+          ],
+          [
+            "humor",
+            15,
+            0
+          ],
+          [
+            "romance",
+            13,
+            0
+          ],
+          [
+            "accion",
+            7,
+            1
+          ],
+          [
+            "final",
+            4,
+            1
+          ]
         ]
       },
       "popularidad": 121439,
@@ -28865,13 +30354,13 @@
           "voto": 86
         },
         {
-          "id": "seinen",
-          "nombre": "Seinen",
+          "id": "club-escolar",
+          "nombre": "Club escolar",
           "voto": 85
         },
         {
-          "id": "club-escolar",
-          "nombre": "Club escolar",
+          "id": "seinen",
+          "nombre": "Seinen",
           "voto": 85
         },
         {
@@ -28900,7 +30389,7 @@
           "anilist": 108556,
           "titulo": "SPY x FAMILY",
           "tipo": "manga",
-          "votos": 638,
+          "votos": 639,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx108556-NHjkz0BNJhLx.jpg"
         },
         {
@@ -28914,7 +30403,7 @@
           "anilist": 72451,
           "titulo": "Horimiya",
           "tipo": "manga",
-          "votos": 333,
+          "votos": 334,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx72451-vVXtRwyttjGG.png"
         },
         {
@@ -28940,9 +30429,9 @@
         }
       ],
       "actividad": {
-        "semana": 531,
-        "leyendo": 35992,
-        "lectores": 0.0013,
+        "semana": 323,
+        "leyendo": 36018,
+        "lectores": 0.0017,
         "dias": 7
       },
       "resumen": {
@@ -28962,11 +30451,11 @@
         0,
         0
       ],
-      "revisada": "2026-11-27",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0018,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0017,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "86707": {
@@ -30021,7 +31510,7 @@
     "87170": {
       "puntaje": {
         "valor": 78.9,
-        "votos": 159271,
+        "votos": 159573,
         "confianza": "alta",
         "diferencia": 3,
         "comunidades": 4
@@ -30033,7 +31522,7 @@
         },
         "kitsu": {
           "puntaje": 77.4,
-          "votos": 3812
+          "votos": 3816
         },
         "mangaupdates": {
           "puntaje": 76.5,
@@ -30041,7 +31530,7 @@
         },
         "myanimelist": {
           "puntaje": 79.5,
-          "votos": 114564
+          "votos": 114862
         }
       },
       "distribucion": {
@@ -30076,6 +31565,38 @@
         ],
         "critican": [
           "romance"
+        ],
+        "temas": [
+          [
+            "personajes",
+            16,
+            5
+          ],
+          [
+            "historia",
+            11,
+            5
+          ],
+          [
+            "arte",
+            8,
+            2
+          ],
+          [
+            "final",
+            6,
+            2
+          ],
+          [
+            "accion",
+            8,
+            0
+          ],
+          [
+            "emocion",
+            6,
+            0
+          ]
         ]
       },
       "popularidad": 107796,
@@ -30137,21 +31658,21 @@
           "anilist": 105778,
           "titulo": "Chainsaw Man",
           "tipo": "manga",
-          "votos": 1606,
+          "votos": 1608,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx105778-euxXZEIfDY2u.png"
         },
         {
           "anilist": 146983,
           "titulo": "Goodbye, Eri",
           "tipo": "manga",
-          "votos": 313,
+          "votos": 314,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx146983-pLf4apCkFwKL.jpg"
         },
         {
           "anilist": 30002,
           "titulo": "Berserk",
           "tipo": "manga",
-          "votos": 248,
+          "votos": 249,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30002-Cul4OeN7bYtn.jpg"
         },
         {
@@ -30172,14 +31693,14 @@
           "anilist": 31474,
           "titulo": "Devilman",
           "tipo": "manga",
-          "votos": 95,
+          "votos": 94,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx31474-R4x7qkjUfBw6.jpg"
         }
       ],
       "actividad": {
-        "semana": 284,
-        "leyendo": 11851,
-        "lectores": 0.002,
+        "semana": 399,
+        "leyendo": 11936,
+        "lectores": 0.003,
         "dias": 7
       },
       "resumen": {
@@ -30199,11 +31720,11 @@
         2,
         2
       ],
-      "revisada": "2026-11-25",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0032,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.003,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "87178": {
@@ -30563,7 +32084,7 @@
     "87216": {
       "puntaje": {
         "valor": 81.4,
-        "votos": 485820,
+        "votos": 486112,
         "confianza": "alta",
         "diferencia": 5.5,
         "comunidades": 4
@@ -30575,15 +32096,15 @@
         },
         "kitsu": {
           "puntaje": 84.5,
-          "votos": 57965
+          "votos": 57984
         },
         "mangaupdates": {
           "puntaje": 80.5,
-          "votos": 1039
+          "votos": 1040
         },
         "myanimelist": {
           "puntaje": 80.9,
-          "votos": 324361
+          "votos": 324633
         }
       },
       "distribucion": {
@@ -30619,6 +32140,38 @@
         "critican": [
           "historia",
           "ritmo"
+        ],
+        "temas": [
+          [
+            "personajes",
+            14,
+            4
+          ],
+          [
+            "historia",
+            10,
+            7
+          ],
+          [
+            "accion",
+            11,
+            4
+          ],
+          [
+            "arte",
+            11,
+            1
+          ],
+          [
+            "mundo",
+            6,
+            3
+          ],
+          [
+            "final",
+            5,
+            3
+          ]
         ]
       },
       "popularidad": 213866,
@@ -30695,9 +32248,9 @@
         }
       ],
       "actividad": {
-        "semana": 309,
-        "leyendo": 36378,
-        "lectores": 0.0011,
+        "semana": 368,
+        "leyendo": 36431,
+        "lectores": 0.0018,
         "dias": 7
       },
       "resumen": {
@@ -30712,16 +32265,16 @@
         "tomos": 23
       },
       "evaluacion": [
-        11,
+        12,
         13,
         5,
         6
       ],
-      "revisada": "2026-12-02",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0019,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0018,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "87321": {
@@ -31242,7 +32795,7 @@
     "87423": {
       "puntaje": {
         "valor": 81.2,
-        "votos": 253041,
+        "votos": 253265,
         "confianza": "alta",
         "diferencia": 4.4,
         "comunidades": 4
@@ -31254,15 +32807,15 @@
         },
         "kitsu": {
           "puntaje": 83.4,
-          "votos": 25637
+          "votos": 25651
         },
         "mangaupdates": {
           "puntaje": 79.4,
-          "votos": 879
+          "votos": 881
         },
         "myanimelist": {
           "puntaje": 81.4,
-          "votos": 174084
+          "votos": 174292
         }
       },
       "distribucion": {
@@ -31297,6 +32850,33 @@
         ],
         "critican": [
           "final"
+        ],
+        "temas": [
+          [
+            "personajes",
+            7,
+            2
+          ],
+          [
+            "historia",
+            5,
+            2
+          ],
+          [
+            "final",
+            1,
+            4
+          ],
+          [
+            "accion",
+            5,
+            0
+          ],
+          [
+            "arte",
+            3,
+            1
+          ]
         ]
       },
       "popularidad": 135713,
@@ -31328,13 +32908,13 @@
           "voto": 78
         },
         {
-          "id": "shonen",
-          "nombre": "Shōnen",
+          "id": "viajes",
+          "nombre": "Viajes",
           "voto": 76
         },
         {
-          "id": "viajes",
-          "nombre": "Viajes",
+          "id": "shonen",
+          "nombre": "Shōnen",
           "voto": 76
         },
         {
@@ -31343,13 +32923,13 @@
           "voto": 72
         },
         {
-          "id": "gore",
-          "nombre": "Gore",
+          "id": "filosofia",
+          "nombre": "Filosofía",
           "voto": 64
         },
         {
-          "id": "filosofia",
-          "nombre": "Filosofía",
+          "id": "gore",
+          "nombre": "Gore",
           "voto": 64
         }
       ],
@@ -31365,7 +32945,7 @@
           "anilist": 86551,
           "titulo": "Made in Abyss",
           "tipo": "manga",
-          "votos": 208,
+          "votos": 207,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx86551-0EzmsMZiPSu9.jpg"
         },
         {
@@ -31379,7 +32959,7 @@
           "anilist": 101942,
           "titulo": "Heavenly Delusion",
           "tipo": "manga",
-          "votos": 97,
+          "votos": 99,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx101942-yjslDpT6XcpK.jpg"
         },
         {
@@ -31398,9 +32978,9 @@
         }
       ],
       "actividad": {
-        "semana": 273,
-        "leyendo": 26670,
-        "lectores": 0.0012,
+        "semana": 233,
+        "leyendo": 26715,
+        "lectores": 0.0014,
         "dias": 7
       },
       "resumen": {
@@ -31420,11 +33000,11 @@
         0,
         0
       ],
-      "revisada": "2026-11-26",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0016,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0014,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "87459": {
@@ -31789,7 +33369,7 @@
     "97553": {
       "puntaje": {
         "valor": 86,
-        "votos": 149887,
+        "votos": 150139,
         "confianza": "alta",
         "diferencia": 4.6,
         "comunidades": 4
@@ -31801,7 +33381,7 @@
         },
         "kitsu": {
           "puntaje": 83.1,
-          "votos": 5878
+          "votos": 5884
         },
         "mangaupdates": {
           "puntaje": 85,
@@ -31809,7 +33389,7 @@
         },
         "myanimelist": {
           "puntaje": 87.7,
-          "votos": 107084
+          "votos": 107330
         }
       },
       "distribucion": {
@@ -31844,6 +33424,38 @@
         ],
         "critican": [
           "final"
+        ],
+        "temas": [
+          [
+            "personajes",
+            7,
+            4
+          ],
+          [
+            "historia",
+            5,
+            3
+          ],
+          [
+            "arte",
+            6,
+            1
+          ],
+          [
+            "romance",
+            5,
+            1
+          ],
+          [
+            "final",
+            2,
+            3
+          ],
+          [
+            "emocion",
+            4,
+            1
+          ]
         ]
       },
       "popularidad": 86840,
@@ -31860,13 +33472,13 @@
           "voto": 91
         },
         {
-          "id": "kuudere",
-          "nombre": "Kuudere",
+          "id": "convivencia",
+          "nombre": "Convivencia",
           "voto": 79
         },
         {
-          "id": "convivencia",
-          "nombre": "Convivencia",
+          "id": "kuudere",
+          "nombre": "Kuudere",
           "voto": 79
         },
         {
@@ -31885,14 +33497,14 @@
           "anilist": 97812,
           "titulo": "Toki Doki",
           "tipo": "manga",
-          "votos": 148,
+          "votos": 149,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx97812-ApW0c5hDLFvX.png"
         },
         {
           "anilist": 146983,
           "titulo": "Goodbye, Eri",
           "tipo": "manga",
-          "votos": 104,
+          "votos": 105,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx146983-pLf4apCkFwKL.jpg"
         },
         {
@@ -31906,7 +33518,7 @@
           "anilist": 34632,
           "titulo": "Goodnight Punpun",
           "tipo": "manga",
-          "votos": 87,
+          "votos": 88,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx34632-5xMDkx3pXsEh.png"
         },
         {
@@ -31920,14 +33532,14 @@
           "anilist": 105768,
           "titulo": "Koisuru Kiseichuu",
           "tipo": "manga",
-          "votos": 68,
+          "votos": 69,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx105768-Vh1iegsU5tJq.jpg"
         }
       ],
       "actividad": {
-        "semana": 167,
-        "leyendo": 4554,
-        "lectores": 0.0017,
+        "semana": 221,
+        "leyendo": 4594,
+        "lectores": 0.0029,
         "dias": 7
       },
       "resumen": {
@@ -31947,11 +33559,11 @@
         2,
         2
       ],
-      "revisada": "2026-11-26",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0031,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0029,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "97830": {
@@ -32122,7 +33734,7 @@
     "97852": {
       "puntaje": {
         "valor": 79.1,
-        "votos": 150277,
+        "votos": 150364,
         "confianza": "alta",
         "diferencia": 4.2,
         "comunidades": 4
@@ -32134,7 +33746,7 @@
         },
         "kitsu": {
           "puntaje": 81.2,
-          "votos": 6083
+          "votos": 6088
         },
         "mangaupdates": {
           "puntaje": 79.3,
@@ -32142,7 +33754,7 @@
         },
         "myanimelist": {
           "puntaje": 79.9,
-          "votos": 112062
+          "votos": 112144
         }
       },
       "distribucion": {
@@ -32177,6 +33789,38 @@
         ],
         "critican": [
           "historia"
+        ],
+        "temas": [
+          [
+            "historia",
+            4,
+            3
+          ],
+          [
+            "personajes",
+            6,
+            0
+          ],
+          [
+            "humor",
+            4,
+            2
+          ],
+          [
+            "romance",
+            5,
+            1
+          ],
+          [
+            "ritmo",
+            3,
+            1
+          ],
+          [
+            "arte",
+            3,
+            0
+          ]
         ]
       },
       "popularidad": 108520,
@@ -32254,7 +33898,7 @@
           "anilist": 106434,
           "titulo": "Hitomi-chan is Shy With Strangers",
           "tipo": "manga",
-          "votos": 86,
+          "votos": 87,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx106434-0XVrugvoaYNG.jpg"
         },
         {
@@ -32273,9 +33917,9 @@
         }
       ],
       "actividad": {
-        "semana": 527,
-        "leyendo": 45699,
-        "lectores": 0.0011,
+        "semana": 365,
+        "leyendo": 45746,
+        "lectores": 0.0018,
         "dias": 7
       },
       "resumen": {
@@ -32295,11 +33939,11 @@
         1,
         1
       ],
-      "revisada": "2026-12-01",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0019,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0018,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "98235": {
@@ -32477,7 +34121,7 @@
     "98263": {
       "puntaje": {
         "valor": 86.9,
-        "votos": 59010,
+        "votos": 59063,
         "confianza": "alta",
         "diferencia": 5.1,
         "comunidades": 4
@@ -32493,11 +34137,11 @@
         },
         "mangaupdates": {
           "puntaje": 82.5,
-          "votos": 396
+          "votos": 397
         },
         "myanimelist": {
           "puntaje": 87.6,
-          "votos": 40478
+          "votos": 40530
         }
       },
       "distribucion": {
@@ -32530,7 +34174,39 @@
           "personajes",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "personajes",
+            8,
+            0
+          ],
+          [
+            "historia",
+            6,
+            1
+          ],
+          [
+            "arte",
+            6,
+            0
+          ],
+          [
+            "mundo",
+            5,
+            0
+          ],
+          [
+            "accion",
+            4,
+            0
+          ],
+          [
+            "emocion",
+            2,
+            0
+          ]
+        ]
       },
       "popularidad": 86498,
       "favoritos": 9582,
@@ -32591,7 +34267,7 @@
           "anilist": 118586,
           "titulo": "Frieren: Beyond Journey’s End",
           "tipo": "manga",
-          "votos": 404,
+          "votos": 405,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx118586-CXKgWikBFQgS.jpg"
         },
         {
@@ -32631,9 +34307,9 @@
         }
       ],
       "actividad": {
-        "semana": 940,
-        "leyendo": 41539,
-        "lectores": 0.0044,
+        "semana": 923,
+        "leyendo": 41618,
+        "lectores": 0.0052,
         "dias": 7
       },
       "resumen": {
@@ -32653,11 +34329,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-10",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0055,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0052,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "98328": {
@@ -33017,9 +34693,9 @@
     "98397": {
       "puntaje": {
         "valor": 80.2,
-        "votos": 72044,
+        "votos": 72323,
         "confianza": "alta",
-        "diferencia": 3.9,
+        "diferencia": 3.8,
         "comunidades": 4
       },
       "fuentes": {
@@ -33029,15 +34705,15 @@
         },
         "kitsu": {
           "puntaje": 79.8,
-          "votos": 1691
+          "votos": 1695
         },
         "mangaupdates": {
-          "puntaje": 76.8,
-          "votos": 362
+          "puntaje": 76.9,
+          "votos": 363
         },
         "myanimelist": {
           "puntaje": 80.7,
-          "votos": 50942
+          "votos": 51216
         }
       },
       "distribucion": {
@@ -33070,7 +34746,39 @@
           "personajes",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            7,
+            2
+          ],
+          [
+            "personajes",
+            6,
+            1
+          ],
+          [
+            "arte",
+            5,
+            1
+          ],
+          [
+            "final",
+            3,
+            0
+          ],
+          [
+            "romance",
+            1,
+            1
+          ],
+          [
+            "emocion",
+            2,
+            0
+          ]
+        ]
       },
       "popularidad": 68036,
       "favoritos": 3826,
@@ -33096,13 +34804,13 @@
           "voto": 85
         },
         {
-          "id": "acoso-escolar",
-          "nombre": "Acoso escolar",
+          "id": "filosofia",
+          "nombre": "Filosofía",
           "voto": 62
         },
         {
-          "id": "filosofia",
-          "nombre": "Filosofía",
+          "id": "acoso-escolar",
+          "nombre": "Acoso escolar",
           "voto": 62
         }
       ],
@@ -33111,21 +34819,21 @@
           "anilist": 54705,
           "titulo": "The Flowers of Evil",
           "tipo": "manga",
-          "votos": 313,
+          "votos": 316,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx54705-78Th5SRaL0Ns.png"
         },
         {
           "anilist": 34632,
           "titulo": "Goodnight Punpun",
           "tipo": "manga",
-          "votos": 295,
+          "votos": 296,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx34632-5xMDkx3pXsEh.png"
         },
         {
           "anilist": 116186,
           "titulo": "Boy's Abyss",
           "tipo": "manga",
-          "votos": 94,
+          "votos": 95,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx116186-V270SY9BukUE.jpg"
         },
         {
@@ -33139,7 +34847,7 @@
           "anilist": 106867,
           "titulo": "My Dearest Self With Malice Aforethought",
           "tipo": "manga",
-          "votos": 52,
+          "votos": 54,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx106867-exeApKyXHJNH.jpg"
         },
         {
@@ -33151,9 +34859,9 @@
         }
       ],
       "actividad": {
-        "semana": 283,
-        "leyendo": 14061,
-        "lectores": 0.0023,
+        "semana": 369,
+        "leyendo": 14143,
+        "lectores": 0.0034,
         "dias": 7
       },
       "resumen": {
@@ -33167,12 +34875,18 @@
         "ultimo": 153,
         "tomos": 17
       },
+      "evaluacion": [
+        8,
+        8,
+        0,
+        0
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0037,
-        "puntaje": 0,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "lectores": 0.0034,
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "98416": {
       "puntaje": {
@@ -33359,7 +35073,7 @@
     "98587": {
       "puntaje": {
         "valor": 81.6,
-        "votos": 78609,
+        "votos": 78646,
         "confianza": "alta",
         "diferencia": 2.3,
         "comunidades": 4
@@ -33379,7 +35093,7 @@
         },
         "myanimelist": {
           "puntaje": 82.2,
-          "votos": 57813
+          "votos": 57850
         }
       },
       "distribucion": {
@@ -33409,12 +35123,44 @@
         "wilson": 0.646,
         "elogian": [
           "historia",
-          "arte",
-          "final"
+          "personajes",
+          "arte"
         ],
         "critican": [
-          "mundo",
+          "accion",
           "romance"
+        ],
+        "temas": [
+          [
+            "historia",
+            10,
+            1
+          ],
+          [
+            "personajes",
+            6,
+            2
+          ],
+          [
+            "arte",
+            6,
+            0
+          ],
+          [
+            "accion",
+            3,
+            2
+          ],
+          [
+            "final",
+            4,
+            1
+          ],
+          [
+            "emocion",
+            3,
+            1
+          ]
         ]
       },
       "popularidad": 49640,
@@ -33436,6 +35182,11 @@
           "voto": 95
         },
         {
+          "id": "canibalismo",
+          "nombre": "Canibalismo",
+          "voto": 85
+        },
+        {
           "id": "reparto-coral",
           "nombre": "Reparto coral",
           "voto": 85
@@ -33446,23 +35197,18 @@
           "voto": 85
         },
         {
-          "id": "canibalismo",
-          "nombre": "Canibalismo",
-          "voto": 85
-        },
-        {
           "id": "filosofia",
           "nombre": "Filosofía",
           "voto": 81
         },
         {
-          "id": "urbano",
-          "nombre": "Urbano",
+          "id": "crimen",
+          "nombre": "Crimen",
           "voto": 80
         },
         {
-          "id": "crimen",
-          "nombre": "Crimen",
+          "id": "urbano",
+          "nombre": "Urbano",
           "voto": 80
         },
         {
@@ -33516,9 +35262,9 @@
         }
       ],
       "actividad": {
-        "semana": 59,
-        "leyendo": 8830,
-        "lectores": 0.0011,
+        "semana": 80,
+        "leyendo": 8845,
+        "lectores": 0.0013,
         "dias": 7
       },
       "resumen": {
@@ -33533,16 +35279,16 @@
         "tomos": 22
       },
       "evaluacion": [
-        7,
+        9,
         11,
         0,
         1
       ],
-      "revisada": "2026-12-02",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0015,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0013,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "98842": {
@@ -34206,7 +35952,7 @@
     "99943": {
       "puntaje": {
         "valor": 60.1,
-        "votos": 93551,
+        "votos": 93558,
         "confianza": "media",
         "diferencia": 13.3,
         "comunidades": 4
@@ -34226,7 +35972,7 @@
         },
         "myanimelist": {
           "puntaje": 61,
-          "votos": 68968
+          "votos": 68975
         }
       },
       "distribucion": {
@@ -34259,6 +36005,38 @@
           "personajes",
           "historia",
           "romance"
+        ],
+        "temas": [
+          [
+            "historia",
+            2,
+            7
+          ],
+          [
+            "personajes",
+            1,
+            7
+          ],
+          [
+            "romance",
+            3,
+            4
+          ],
+          [
+            "humor",
+            1,
+            3
+          ],
+          [
+            "emocion",
+            1,
+            2
+          ],
+          [
+            "arte",
+            2,
+            0
+          ]
         ]
       },
       "popularidad": 63024,
@@ -34360,9 +36138,9 @@
         }
       ],
       "actividad": {
-        "semana": 1029,
-        "leyendo": 31587,
-        "lectores": 0.0012,
+        "semana": 1090,
+        "leyendo": 31607,
+        "lectores": 0.0014,
         "dias": 7
       },
       "resumen": {
@@ -34382,17 +36160,17 @@
         7,
         7
       ],
-      "revisada": "2026-12-10",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0015,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0014,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "100230": {
       "puntaje": {
         "valor": 78.1,
-        "votos": 148826,
+        "votos": 148835,
         "confianza": "alta",
         "diferencia": 2.6,
         "comunidades": 4
@@ -34412,7 +36190,7 @@
         },
         "myanimelist": {
           "puntaje": 79,
-          "votos": 108901
+          "votos": 108910
         }
       },
       "distribucion": {
@@ -34447,6 +36225,38 @@
         ],
         "critican": [
           "final"
+        ],
+        "temas": [
+          [
+            "personajes",
+            9,
+            1
+          ],
+          [
+            "romance",
+            9,
+            1
+          ],
+          [
+            "historia",
+            6,
+            3
+          ],
+          [
+            "final",
+            3,
+            3
+          ],
+          [
+            "arte",
+            5,
+            0
+          ],
+          [
+            "ritmo",
+            3,
+            2
+          ]
         ]
       },
       "popularidad": 71012,
@@ -34548,8 +36358,8 @@
         }
       ],
       "actividad": {
-        "semana": 113,
-        "leyendo": 9845,
+        "semana": 121,
+        "leyendo": 9844,
         "lectores": 0.0013,
         "dias": 7
       },
@@ -34570,11 +36380,11 @@
         1,
         1
       ],
-      "revisada": "2026-12-11",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0014,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0013,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "100557": {
@@ -34736,10 +36546,10 @@
     },
     "100568": {
       "puntaje": {
-        "valor": 85.6,
-        "votos": 82157,
+        "valor": 85.5,
+        "votos": 82336,
         "confianza": "alta",
-        "diferencia": 3.4,
+        "diferencia": 3.7,
         "comunidades": 4
       },
       "fuentes": {
@@ -34749,15 +36559,15 @@
         },
         "kitsu": {
           "puntaje": 83.3,
-          "votos": 2204
+          "votos": 2212
         },
         "mangaupdates": {
-          "puntaje": 83.8,
-          "votos": 287
+          "puntaje": 83,
+          "votos": 289
         },
         "myanimelist": {
           "puntaje": 86.7,
-          "votos": 55047
+          "votos": 55216
         }
       },
       "distribucion": {
@@ -34793,6 +36603,38 @@
         "critican": [
           "accion",
           "final"
+        ],
+        "temas": [
+          [
+            "arte",
+            13,
+            2
+          ],
+          [
+            "historia",
+            12,
+            2
+          ],
+          [
+            "personajes",
+            9,
+            1
+          ],
+          [
+            "emocion",
+            6,
+            1
+          ],
+          [
+            "accion",
+            2,
+            4
+          ],
+          [
+            "final",
+            3,
+            2
+          ]
         ]
       },
       "popularidad": 66388,
@@ -34801,7 +36643,7 @@
         {
           "id": "supervivencia",
           "nombre": "Supervivencia",
-          "voto": 98
+          "voto": 96
         },
         {
           "id": "filosofia",
@@ -34829,13 +36671,13 @@
           "voto": 80
         },
         {
-          "id": "crimen",
-          "nombre": "Crimen",
+          "id": "viajes",
+          "nombre": "Viajes",
           "voto": 79
         },
         {
-          "id": "viajes",
-          "nombre": "Viajes",
+          "id": "crimen",
+          "nombre": "Crimen",
           "voto": 79
         },
         {
@@ -34894,9 +36736,9 @@
         }
       ],
       "actividad": {
-        "semana": 140,
-        "leyendo": 3402,
-        "lectores": 0.0019,
+        "semana": 157,
+        "leyendo": 3439,
+        "lectores": 0.0031,
         "dias": 7
       },
       "resumen": {
@@ -34910,12 +36752,18 @@
         "ultimo": 21,
         "tomos": 3
       },
+      "evaluacion": [
+        13,
+        16,
+        1,
+        1
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0033,
-        "puntaje": 0,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "lectores": 0.0031,
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "100664": {
       "puntaje": {
@@ -36250,7 +38098,7 @@
     "101517": {
       "puntaje": {
         "valor": 81.9,
-        "votos": 407383,
+        "votos": 408228,
         "confianza": "alta",
         "diferencia": 8,
         "comunidades": 4
@@ -36262,15 +38110,15 @@
         },
         "kitsu": {
           "puntaje": 84.5,
-          "votos": 34572
+          "votos": 34609
         },
         "mangaupdates": {
           "puntaje": 76.5,
-          "votos": 759
+          "votos": 762
         },
         "myanimelist": {
           "puntaje": 81.7,
-          "votos": 274599
+          "votos": 275404
         }
       },
       "distribucion": {
@@ -36307,6 +38155,38 @@
           "historia",
           "ritmo",
           "final"
+        ],
+        "temas": [
+          [
+            "historia",
+            8,
+            6
+          ],
+          [
+            "personajes",
+            9,
+            4
+          ],
+          [
+            "accion",
+            11,
+            2
+          ],
+          [
+            "ritmo",
+            2,
+            6
+          ],
+          [
+            "mundo",
+            6,
+            2
+          ],
+          [
+            "final",
+            0,
+            6
+          ]
         ]
       },
       "popularidad": 258938,
@@ -36318,23 +38198,23 @@
           "voto": 97
         },
         {
-          "id": "demonios",
-          "nombre": "Demonios",
-          "voto": 93
-        },
-        {
           "id": "superpoderes",
           "nombre": "Superpoderes",
           "voto": 93
         },
         {
-          "id": "shonen",
-          "nombre": "Shōnen",
-          "voto": 91
+          "id": "demonios",
+          "nombre": "Demonios",
+          "voto": 93
         },
         {
           "id": "maldiciones",
           "nombre": "Maldiciones",
+          "voto": 91
+        },
+        {
+          "id": "shonen",
+          "nombre": "Shōnen",
           "voto": 91
         },
         {
@@ -36368,14 +38248,14 @@
           "anilist": 105778,
           "titulo": "Chainsaw Man",
           "tipo": "manga",
-          "votos": 3072,
+          "votos": 3081,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx105778-euxXZEIfDY2u.png"
         },
         {
           "anilist": 30012,
           "titulo": "Bleach",
           "tipo": "manga",
-          "votos": 553,
+          "votos": 555,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30012-1epmVfTSv2rr.png"
         },
         {
@@ -36389,7 +38269,7 @@
           "anilist": 30026,
           "titulo": "Hunter x Hunter",
           "tipo": "manga",
-          "votos": 320,
+          "votos": 318,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30026-uCvXMudMzmwI.jpg"
         },
         {
@@ -36408,9 +38288,9 @@
         }
       ],
       "actividad": {
-        "semana": 867,
-        "leyendo": 113184,
-        "lectores": 0.0016,
+        "semana": 942,
+        "leyendo": 113378,
+        "lectores": 0.0023,
         "dias": 7
       },
       "resumen": {
@@ -36421,15 +38301,21 @@
         "fecha": "2026-11-16"
       },
       "capitulos": {
-        "ultimo": 271,
+        "ultimo": 272,
         "tomos": 30
       },
+      "evaluacion": [
+        8,
+        9,
+        1,
+        2
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0025,
-        "puntaje": 0,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "lectores": 0.0023,
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "101557": {
       "puntaje": {
@@ -37252,7 +39138,7 @@
     "102988": {
       "puntaje": {
         "valor": 77.2,
-        "votos": 202598,
+        "votos": 202893,
         "confianza": "media",
         "diferencia": 9.8,
         "comunidades": 4
@@ -37264,15 +39150,15 @@
         },
         "kitsu": {
           "puntaje": 81.1,
-          "votos": 9465
+          "votos": 9474
         },
         "mangaupdates": {
           "puntaje": 71.3,
           "votos": 346
         },
         "myanimelist": {
-          "puntaje": 76.9,
-          "votos": 143951
+          "puntaje": 76.8,
+          "votos": 144237
         }
       },
       "distribucion": {
@@ -37305,6 +39191,38 @@
           "historia",
           "personajes",
           "accion"
+        ],
+        "temas": [
+          [
+            "historia",
+            9,
+            6
+          ],
+          [
+            "personajes",
+            8,
+            6
+          ],
+          [
+            "final",
+            7,
+            4
+          ],
+          [
+            "accion",
+            6,
+            4
+          ],
+          [
+            "arte",
+            4,
+            4
+          ],
+          [
+            "emocion",
+            2,
+            2
+          ]
         ]
       },
       "popularidad": 119607,
@@ -37361,21 +39279,21 @@
           "anilist": 69325,
           "titulo": "Erased",
           "tipo": "manga",
-          "votos": 161,
+          "votos": 162,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx69325-17ud19Cg0xIO.jpg"
         },
         {
           "anilist": 135083,
           "titulo": "WIND BREAKER",
           "tipo": "manga",
-          "votos": 57,
+          "votos": 59,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx135083-TQbNFWKGJJHW.jpg"
         },
         {
           "anilist": 102989,
           "titulo": "Summertime Rendering",
           "tipo": "manga",
-          "votos": 49,
+          "votos": 48,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx102989-m8Dy8aSLcHLS.png"
         },
         {
@@ -37401,9 +39319,9 @@
         }
       ],
       "actividad": {
-        "semana": 168,
-        "leyendo": 39412,
-        "lectores": 0.001,
+        "semana": 206,
+        "leyendo": 39469,
+        "lectores": 0.0016,
         "dias": 7
       },
       "resumen": {
@@ -37414,15 +39332,21 @@
         "fecha": "2026-11-16"
       },
       "capitulos": {
-        "ultimo": 157,
+        "ultimo": 278,
         "tomos": 31
       },
+      "evaluacion": [
+        5,
+        8,
+        5,
+        9
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0018,
-        "puntaje": 0,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "lectores": 0.0016,
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "103156": {
       "puntaje": {
@@ -39326,7 +41250,7 @@
     "105398": {
       "puntaje": {
         "valor": 84.6,
-        "votos": 535656,
+        "votos": 536353,
         "confianza": "alta",
         "diferencia": 1.4,
         "comunidades": 4
@@ -39338,15 +41262,15 @@
         },
         "kitsu": {
           "puntaje": 84.5,
-          "votos": 29516
+          "votos": 29555
         },
         "mangaupdates": {
           "puntaje": 84.7,
-          "votos": 2328
+          "votos": 2332
         },
         "myanimelist": {
           "puntaje": 85.4,
-          "votos": 377791
+          "votos": 378445
         }
       },
       "distribucion": {
@@ -39383,6 +41307,38 @@
           "historia",
           "personajes",
           "mundo"
+        ],
+        "temas": [
+          [
+            "historia",
+            15,
+            12
+          ],
+          [
+            "personajes",
+            15,
+            9
+          ],
+          [
+            "accion",
+            20,
+            3
+          ],
+          [
+            "arte",
+            20,
+            0
+          ],
+          [
+            "final",
+            6,
+            4
+          ],
+          [
+            "mundo",
+            4,
+            5
+          ]
         ]
       },
       "popularidad": 291238,
@@ -39444,14 +41400,14 @@
           "anilist": 119257,
           "titulo": "Omniscient Reader",
           "tipo": "manhwa",
-          "votos": 1381,
+          "votos": 1383,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx119257-Pi21aq3ey9GG.jpg"
         },
         {
           "anilist": 85143,
           "titulo": "Tower of God",
           "tipo": "manhwa",
-          "votos": 775,
+          "votos": 776,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85143-23oup3ETbFJk.jpg"
         },
         {
@@ -39484,9 +41440,9 @@
         }
       ],
       "actividad": {
-        "semana": 919,
-        "leyendo": 84323,
-        "lectores": 0.0014,
+        "semana": 948,
+        "leyendo": 84556,
+        "lectores": 0.0026,
         "dias": 7
       },
       "resumen": {
@@ -39503,14 +41459,14 @@
       "evaluacion": [
         17,
         18,
-        4,
+        5,
         7
       ],
-      "revisada": "2026-11-25",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0027,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0026,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "105469": {
@@ -39995,7 +41951,7 @@
     "105778": {
       "puntaje": {
         "valor": 84.8,
-        "votos": 639867,
+        "votos": 640854,
         "confianza": "alta",
         "diferencia": 4.5,
         "comunidades": 4
@@ -40007,15 +41963,15 @@
         },
         "kitsu": {
           "puntaje": 84.8,
-          "votos": 22984
+          "votos": 23006
         },
         "mangaupdates": {
           "puntaje": 81.6,
-          "votos": 1344
+          "votos": 1347
         },
         "myanimelist": {
           "puntaje": 86.1,
-          "votos": 460313
+          "votos": 461275
         }
       },
       "distribucion": {
@@ -40044,12 +42000,44 @@
         "mixtas": 7,
         "wilson": 0.694,
         "elogian": [
+          "personajes",
           "historia",
-          "accion",
-          "arte"
+          "accion"
         ],
         "critican": [
           "final"
+        ],
+        "temas": [
+          [
+            "personajes",
+            26,
+            13
+          ],
+          [
+            "historia",
+            25,
+            9
+          ],
+          [
+            "arte",
+            22,
+            4
+          ],
+          [
+            "accion",
+            17,
+            5
+          ],
+          [
+            "emocion",
+            13,
+            4
+          ],
+          [
+            "final",
+            7,
+            9
+          ]
         ]
       },
       "popularidad": 339860,
@@ -40071,13 +42059,13 @@
           "voto": 90
         },
         {
-          "id": "gore",
-          "nombre": "Gore",
+          "id": "horror-corporal",
+          "nombre": "Horror corporal",
           "voto": 88
         },
         {
-          "id": "horror-corporal",
-          "nombre": "Horror corporal",
+          "id": "gore",
+          "nombre": "Gore",
           "voto": 88
         },
         {
@@ -40086,23 +42074,23 @@
           "voto": 85
         },
         {
-          "id": "urbano",
-          "nombre": "Urbano",
-          "voto": 84
-        },
-        {
           "id": "chico-monstruo",
           "nombre": "Chico monstruo",
           "voto": 84
         },
         {
-          "id": "supervivencia",
-          "nombre": "Supervivencia",
-          "voto": 82
+          "id": "urbano",
+          "nombre": "Urbano",
+          "voto": 84
         },
         {
           "id": "familia-elegida",
           "nombre": "Familia elegida",
+          "voto": 82
+        },
+        {
+          "id": "supervivencia",
+          "nombre": "Supervivencia",
           "voto": 82
         }
       ],
@@ -40111,35 +42099,35 @@
           "anilist": 101517,
           "titulo": "Jujutsu Kaisen",
           "tipo": "manga",
-          "votos": 3075,
+          "votos": 3081,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx101517-H3TdM3g5ZUe9.jpg"
         },
         {
           "anilist": 87170,
           "titulo": "Fire Punch",
           "tipo": "manga",
-          "votos": 1605,
+          "votos": 1608,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87170-nyuwcN7rU4pc.jpg"
         },
         {
           "anilist": 31133,
           "titulo": "Dorohedoro",
           "tipo": "manga",
-          "votos": 1308,
+          "votos": 1309,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx31133-Jx6map3Oidz1.png"
         },
         {
           "anilist": 132029,
           "titulo": "Dandadan",
           "tipo": "manga",
-          "votos": 836,
+          "votos": 842,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx132029-prGF4gePdSKv.jpg"
         },
         {
           "anilist": 100994,
           "titulo": "Hell’s Paradise: Jigokuraku",
           "tipo": "manga",
-          "votos": 661,
+          "votos": 664,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx100994-f6CMjiQQNVeS.png"
         },
         {
@@ -40151,9 +42139,9 @@
         }
       ],
       "actividad": {
-        "semana": 1337,
-        "leyendo": 135011,
-        "lectores": 0.0016,
+        "semana": 1200,
+        "leyendo": 135169,
+        "lectores": 0.0021,
         "dias": 7
       },
       "resumen": {
@@ -40168,16 +42156,16 @@
         "tomos": 24
       },
       "evaluacion": [
-        28,
+        29,
         34,
         5,
         7
       ],
-      "revisada": "2026-11-27",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0024,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0021,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "105791": {
@@ -44772,7 +46760,7 @@
     "111233": {
       "puntaje": {
         "valor": 81.5,
-        "votos": 69218,
+        "votos": 69364,
         "confianza": "alta",
         "diferencia": 5.4,
         "comunidades": 4
@@ -44783,16 +46771,16 @@
           "votos": 18995
         },
         "kitsu": {
-          "puntaje": 81.1,
-          "votos": 1567
+          "puntaje": 81.2,
+          "votos": 1570
         },
         "mangaupdates": {
           "puntaje": 76.8,
-          "votos": 355
+          "votos": 356
         },
         "myanimelist": {
           "puntaje": 82.2,
-          "votos": 48301
+          "votos": 48443
         }
       },
       "distribucion": {
@@ -44827,6 +46815,38 @@
         ],
         "critican": [
           "final"
+        ],
+        "temas": [
+          [
+            "personajes",
+            9,
+            1
+          ],
+          [
+            "historia",
+            7,
+            1
+          ],
+          [
+            "romance",
+            6,
+            0
+          ],
+          [
+            "humor",
+            3,
+            1
+          ],
+          [
+            "emocion",
+            4,
+            0
+          ],
+          [
+            "arte",
+            4,
+            0
+          ]
         ]
       },
       "popularidad": 67654,
@@ -44863,13 +46883,13 @@
           "voto": 79
         },
         {
-          "id": "comedia-absurda",
-          "nombre": "Comedia absurda",
+          "id": "personajes-adolescentes",
+          "nombre": "Personajes adolescentes",
           "voto": 77
         },
         {
-          "id": "personajes-adolescentes",
-          "nombre": "Personajes adolescentes",
+          "id": "comedia-absurda",
+          "nombre": "Comedia absurda",
           "voto": 77
         },
         {
@@ -44895,7 +46915,7 @@
           "anilist": 147149,
           "titulo": "Smoking Behind the Supermarket with You",
           "tipo": "manga",
-          "votos": 97,
+          "votos": 98,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx147149-9DQ4upJAV2kQ.jpg"
         },
         {
@@ -44928,9 +46948,9 @@
         }
       ],
       "actividad": {
-        "semana": 351,
-        "leyendo": 19452,
-        "lectores": 0.0021,
+        "semana": 276,
+        "leyendo": 19517,
+        "lectores": 0.0031,
         "dias": 7
       },
       "resumen": {
@@ -44950,11 +46970,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-01",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0033,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0031,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "111403": {
@@ -45595,9 +47615,9 @@
     "112579": {
       "puntaje": {
         "valor": 77.7,
-        "votos": 37116,
+        "votos": 37209,
         "confianza": "alta",
-        "diferencia": 0.8,
+        "diferencia": 0.6,
         "comunidades": 4
       },
       "fuentes": {
@@ -45607,15 +47627,15 @@
         },
         "kitsu": {
           "puntaje": 77.5,
-          "votos": 838
+          "votos": 840
         },
         "mangaupdates": {
-          "puntaje": 77.2,
-          "votos": 242
+          "puntaje": 78.1,
+          "votos": 243
         },
         "myanimelist": {
           "puntaje": 77.5,
-          "votos": 22601
+          "votos": 22691
         }
       },
       "distribucion": {
@@ -45648,7 +47668,41 @@
           "personajes",
           "emocion"
         ],
-        "critican": []
+        "critican": [
+          "final"
+        ],
+        "temas": [
+          [
+            "historia",
+            6,
+            1
+          ],
+          [
+            "emocion",
+            4,
+            2
+          ],
+          [
+            "personajes",
+            4,
+            1
+          ],
+          [
+            "arte",
+            5,
+            0
+          ],
+          [
+            "final",
+            3,
+            2
+          ],
+          [
+            "romance",
+            2,
+            1
+          ]
+        ]
       },
       "popularidad": 34562,
       "favoritos": 2044,
@@ -45689,13 +47743,13 @@
           "voto": 61
         },
         {
-          "id": "filosofia",
-          "nombre": "Filosofía",
+          "id": "tomboy",
+          "nombre": "Tomboy",
           "voto": 60
         },
         {
-          "id": "tomboy",
-          "nombre": "Tomboy",
+          "id": "filosofia",
+          "nombre": "Filosofía",
           "voto": 60
         }
       ],
@@ -45708,18 +47762,18 @@
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx136807-KNfQQTRD4HUK.jpg"
         },
         {
+          "anilist": 115790,
+          "titulo": "Adabana",
+          "tipo": "manga",
+          "votos": 52,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx115790-o3WXe8Rbd2T7.jpg"
+        },
+        {
           "anilist": 87459,
           "titulo": "My Lesbian Experience With Loneliness",
           "tipo": "manga",
           "votos": 51,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87459-KE9nHgcJhtgU.png"
-        },
-        {
-          "anilist": 115790,
-          "titulo": "Adabana",
-          "tipo": "manga",
-          "votos": 51,
-          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx115790-o3WXe8Rbd2T7.jpg"
         },
         {
           "anilist": 124382,
@@ -45744,9 +47798,9 @@
         }
       ],
       "actividad": {
-        "semana": 104,
-        "leyendo": 951,
-        "lectores": 0.0034,
+        "semana": 130,
+        "leyendo": 967,
+        "lectores": 0.0042,
         "dias": 7
       },
       "resumen": {
@@ -45766,11 +47820,11 @@
         1,
         1
       ],
-      "revisada": "2026-12-03",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0046,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0042,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "112981": {
@@ -47185,7 +49239,7 @@
     "114791": {
       "puntaje": {
         "valor": 77,
-        "votos": 27466,
+        "votos": 27530,
         "confianza": "alta",
         "diferencia": 4.7,
         "comunidades": 4
@@ -47201,11 +49255,11 @@
         },
         "mangaupdates": {
           "puntaje": 72.5,
-          "votos": 195
+          "votos": 196
         },
         "myanimelist": {
           "puntaje": 77.2,
-          "votos": 18874
+          "votos": 18937
         }
       },
       "distribucion": {
@@ -47238,7 +49292,39 @@
           "mundo",
           "historia"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            6,
+            1
+          ],
+          [
+            "personajes",
+            6,
+            0
+          ],
+          [
+            "mundo",
+            4,
+            1
+          ],
+          [
+            "accion",
+            5,
+            0
+          ],
+          [
+            "arte",
+            3,
+            0
+          ],
+          [
+            "romance",
+            3,
+            0
+          ]
+        ]
       },
       "popularidad": 30140,
       "favoritos": 1520,
@@ -47334,9 +49420,9 @@
         }
       ],
       "actividad": {
-        "semana": 98,
-        "leyendo": 9249,
-        "lectores": 0.0018,
+        "semana": 119,
+        "leyendo": 9291,
+        "lectores": 0.003,
         "dias": 7
       },
       "resumen": {
@@ -47347,15 +49433,21 @@
         "fecha": "2026-11-17"
       },
       "capitulos": {
-        "ultimo": 239,
+        "ultimo": 244,
         "tomos": 27
       },
+      "evaluacion": [
+        7,
+        8,
+        0,
+        0
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
         "lectores": 0.003,
-        "puntaje": 0,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "114960": {
       "puntaje": {
@@ -47978,7 +50070,7 @@
     "116186": {
       "puntaje": {
         "valor": 69.8,
-        "votos": 53842,
+        "votos": 53848,
         "confianza": "alta",
         "diferencia": 4.3,
         "comunidades": 4
@@ -47998,7 +50090,7 @@
         },
         "myanimelist": {
           "puntaje": 71.3,
-          "votos": 37265
+          "votos": 37271
         }
       },
       "distribucion": {
@@ -48031,8 +50123,40 @@
         ],
         "critican": [
           "historia",
-          "personajes",
-          "final"
+          "final",
+          "romance"
+        ],
+        "temas": [
+          [
+            "historia",
+            6,
+            5
+          ],
+          [
+            "personajes",
+            7,
+            4
+          ],
+          [
+            "arte",
+            5,
+            0
+          ],
+          [
+            "final",
+            2,
+            2
+          ],
+          [
+            "romance",
+            1,
+            2
+          ],
+          [
+            "emocion",
+            2,
+            1
+          ]
         ]
       },
       "popularidad": 59385,
@@ -48098,7 +50222,7 @@
           "anilist": 74929,
           "titulo": "Scum's Wish",
           "tipo": "manga",
-          "votos": 105,
+          "votos": 106,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx74929-xuO2cAsBiTZS.png"
         },
         {
@@ -48124,9 +50248,9 @@
         }
       ],
       "actividad": {
-        "semana": 232,
-        "leyendo": 17072,
-        "lectores": 0.0023,
+        "semana": 203,
+        "leyendo": 17078,
+        "lectores": 0.0025,
         "dias": 7
       },
       "resumen": {
@@ -48146,11 +50270,11 @@
         7,
         7
       ],
-      "revisada": "2026-12-11",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0026,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0025,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "116353": {
@@ -48468,7 +50592,7 @@
     "117195": {
       "puntaje": {
         "valor": 79.1,
-        "votos": 150828,
+        "votos": 151141,
         "confianza": "alta",
         "diferencia": 6.2,
         "comunidades": 4
@@ -48480,15 +50604,15 @@
         },
         "kitsu": {
           "puntaje": 81.6,
-          "votos": 3255
+          "votos": 3269
         },
         "mangaupdates": {
           "puntaje": 75.4,
-          "votos": 602
+          "votos": 603
         },
         "myanimelist": {
           "puntaje": 80.5,
-          "votos": 107499
+          "votos": 107797
         }
       },
       "distribucion": {
@@ -48524,6 +50648,38 @@
         "critican": [
           "final",
           "ritmo"
+        ],
+        "temas": [
+          [
+            "personajes",
+            10,
+            6
+          ],
+          [
+            "historia",
+            11,
+            4
+          ],
+          [
+            "arte",
+            10,
+            1
+          ],
+          [
+            "final",
+            1,
+            8
+          ],
+          [
+            "romance",
+            4,
+            2
+          ],
+          [
+            "ritmo",
+            1,
+            3
+          ]
         ]
       },
       "popularidad": 108676,
@@ -48537,7 +50693,7 @@
         {
           "id": "idolos",
           "nombre": "Ídolos",
-          "voto": 92
+          "voto": 93
         },
         {
           "id": "seinen",
@@ -48550,14 +50706,14 @@
           "voto": 83
         },
         {
+          "id": "trabajo",
+          "nombre": "Trabajo",
+          "voto": 83
+        },
+        {
           "id": "protagonista-femenina",
           "nombre": "Protagonista femenina",
           "voto": 82
-        },
-        {
-          "id": "trabajo",
-          "nombre": "Trabajo",
-          "voto": 81
         },
         {
           "id": "cultura-otaku",
@@ -48570,13 +50726,13 @@
           "voto": 67
         },
         {
-          "id": "antiheroe",
-          "nombre": "Antihéroe",
+          "id": "personajes-adolescentes",
+          "nombre": "Personajes adolescentes",
           "voto": 66
         },
         {
-          "id": "personajes-adolescentes",
-          "nombre": "Personajes adolescentes",
+          "id": "antiheroe",
+          "nombre": "Antihéroe",
           "voto": 66
         }
       ],
@@ -48585,14 +50741,14 @@
           "anilist": 86635,
           "titulo": "Kaguya-sama: Love is War",
           "tipo": "manga",
-          "votos": 536,
+          "votos": 535,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx86635-EdaLQmsn86Fy.png"
         },
         {
           "anilist": 100991,
           "titulo": "ACT-AGE",
           "tipo": "manga",
-          "votos": 386,
+          "votos": 385,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx100991-E044nvi94bWW.png"
         },
         {
@@ -48610,24 +50766,24 @@
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx116186-V270SY9BukUE.jpg"
         },
         {
+          "anilist": 163754,
+          "titulo": "Love Agency",
+          "tipo": "manga",
+          "votos": 46,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx163754-eVp3Nal8rAjZ.png"
+        },
+        {
           "anilist": 85198,
           "titulo": "Kasane",
           "tipo": "manga",
           "votos": 45,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx85198-OB2axp07LQJd.jpg"
-        },
-        {
-          "anilist": 163754,
-          "titulo": "Love Agency",
-          "tipo": "manga",
-          "votos": 45,
-          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx163754-eVp3Nal8rAjZ.png"
         }
       ],
       "actividad": {
-        "semana": 213,
-        "leyendo": 36044,
-        "lectores": 0.0011,
+        "semana": 243,
+        "leyendo": 36125,
+        "lectores": 0.0021,
         "dias": 7
       },
       "resumen": {
@@ -48638,15 +50794,21 @@
         "fecha": "2026-11-16"
       },
       "capitulos": {
-        "ultimo": 166,
+        "ultimo": 168,
         "tomos": 16
       },
+      "evaluacion": [
+        10,
+        11,
+        5,
+        6
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0023,
-        "puntaje": -0.4,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "lectores": 0.0021,
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "117324": {
       "puntaje": {
@@ -49134,7 +51296,7 @@
     "117620": {
       "puntaje": {
         "valor": 87.1,
-        "votos": 22862,
+        "votos": 22880,
         "confianza": "media",
         "diferencia": 8.3,
         "comunidades": 4
@@ -49154,7 +51316,7 @@
         },
         "myanimelist": {
           "puntaje": 87.4,
-          "votos": 14039
+          "votos": 14057
         }
       },
       "distribucion": {
@@ -49187,7 +51349,39 @@
           "personajes",
           "romance"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            8,
+            1
+          ],
+          [
+            "personajes",
+            7,
+            0
+          ],
+          [
+            "romance",
+            4,
+            0
+          ],
+          [
+            "final",
+            3,
+            1
+          ],
+          [
+            "emocion",
+            4,
+            0
+          ],
+          [
+            "arte",
+            4,
+            0
+          ]
+        ]
       },
       "popularidad": 26592,
       "favoritos": 2543,
@@ -49283,9 +51477,9 @@
         }
       ],
       "actividad": {
-        "semana": 270,
-        "leyendo": 3264,
-        "lectores": 0.0047,
+        "semana": 257,
+        "leyendo": 3277,
+        "lectores": 0.0059,
         "dias": 7
       },
       "resumen": {
@@ -49305,9 +51499,9 @@
         0,
         0
       ],
-      "revisada": "2026-12-09",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0047,
+        "lectores": 0.0059,
         "puntaje": null,
         "dias": 7
       }
@@ -56349,9 +58543,9 @@
     "136807": {
       "puntaje": {
         "valor": 83.6,
-        "votos": 123366,
+        "votos": 123748,
         "confianza": "alta",
-        "diferencia": 1.8,
+        "diferencia": 1.9,
         "comunidades": 4
       },
       "fuentes": {
@@ -56361,15 +58555,15 @@
         },
         "kitsu": {
           "puntaje": 83,
-          "votos": 2466
+          "votos": 2473
         },
         "mangaupdates": {
           "puntaje": 82.6,
           "votos": 413
         },
         "myanimelist": {
-          "puntaje": 84.4,
-          "votos": 87189
+          "puntaje": 84.5,
+          "votos": 87564
         }
       },
       "distribucion": {
@@ -56404,6 +58598,38 @@
         ],
         "critican": [
           "final"
+        ],
+        "temas": [
+          [
+            "personajes",
+            12,
+            2
+          ],
+          [
+            "arte",
+            9,
+            4
+          ],
+          [
+            "historia",
+            10,
+            0
+          ],
+          [
+            "romance",
+            6,
+            1
+          ],
+          [
+            "final",
+            1,
+            2
+          ],
+          [
+            "emocion",
+            3,
+            0
+          ]
         ]
       },
       "popularidad": 66406,
@@ -56465,14 +58691,14 @@
           "anilist": 146983,
           "titulo": "Goodbye, Eri",
           "tipo": "manga",
-          "votos": 566,
+          "votos": 567,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx146983-pLf4apCkFwKL.jpg"
         },
         {
           "anilist": 107237,
           "titulo": "Blue Period",
           "tipo": "manga",
-          "votos": 337,
+          "votos": 338,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx107237-tyQXghsKmE0t.jpg"
         },
         {
@@ -56486,7 +58712,7 @@
           "anilist": 112579,
           "titulo": "My Broken Mariko",
           "tipo": "manga",
-          "votos": 152,
+          "votos": 153,
           "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx112579-STxOi2dwQmTZ.png"
         },
         {
@@ -56505,9 +58731,9 @@
         }
       ],
       "actividad": {
-        "semana": 132,
-        "leyendo": 1076,
-        "lectores": 0.0024,
+        "semana": 148,
+        "leyendo": 1094,
+        "lectores": 0.0027,
         "dias": 7
       },
       "resumen": {
@@ -56518,15 +58744,21 @@
         "fecha": "2026-11-17"
       },
       "capitulos": {
-        "ultimo": null,
+        "ultimo": 1,
         "tomos": 1
       },
+      "evaluacion": [
+        13,
+        16,
+        0,
+        0
+      ],
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0031,
-        "puntaje": 0,
-        "dias": 8
-      },
-      "revisada": "2026-11-22"
+        "lectores": 0.0027,
+        "puntaje": null,
+        "dias": 7
+      }
     },
     "136899": {
       "puntaje": {
@@ -58653,7 +60885,7 @@
     "140475": {
       "puntaje": {
         "valor": 86.5,
-        "votos": 77108,
+        "votos": 77154,
         "confianza": "media",
         "diferencia": 9,
         "comunidades": 4
@@ -58673,7 +60905,7 @@
         },
         "myanimelist": {
           "puntaje": 87.5,
-          "votos": 54834
+          "votos": 54880
         }
       },
       "distribucion": {
@@ -58706,7 +60938,34 @@
           "historia",
           "personajes"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "romance",
+            7,
+            0
+          ],
+          [
+            "historia",
+            5,
+            1
+          ],
+          [
+            "personajes",
+            4,
+            1
+          ],
+          [
+            "arte",
+            3,
+            0
+          ],
+          [
+            "ritmo",
+            2,
+            1
+          ]
+        ]
       },
       "popularidad": 83475,
       "favoritos": 8547,
@@ -58807,9 +61066,9 @@
         }
       ],
       "actividad": {
-        "semana": 2467,
-        "leyendo": 48559,
-        "lectores": 0.0064,
+        "semana": 1531,
+        "leyendo": 48673,
+        "lectores": 0.0069,
         "dias": 7
       },
       "resumen": {
@@ -58829,11 +61088,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-10",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0072,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0069,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "141007": {
@@ -61408,7 +63667,7 @@
     "146983": {
       "puntaje": {
         "valor": 85.3,
-        "votos": 165135,
+        "votos": 165440,
         "confianza": "alta",
         "diferencia": 2.9,
         "comunidades": 4
@@ -61420,7 +63679,7 @@
         },
         "kitsu": {
           "puntaje": 83.4,
-          "votos": 2966
+          "votos": 2969
         },
         "mangaupdates": {
           "puntaje": 83.7,
@@ -61428,7 +63687,7 @@
         },
         "myanimelist": {
           "puntaje": 86.3,
-          "votos": 115741
+          "votos": 116043
         }
       },
       "distribucion": {
@@ -61461,7 +63720,39 @@
           "personajes",
           "arte"
         ],
-        "critican": []
+        "critican": [],
+        "temas": [
+          [
+            "historia",
+            13,
+            2
+          ],
+          [
+            "arte",
+            13,
+            0
+          ],
+          [
+            "personajes",
+            11,
+            1
+          ],
+          [
+            "emocion",
+            7,
+            1
+          ],
+          [
+            "romance",
+            7,
+            0
+          ],
+          [
+            "final",
+            5,
+            0
+          ]
+        ]
       },
       "popularidad": 88656,
       "favoritos": 8258,
@@ -61552,9 +63843,9 @@
         }
       ],
       "actividad": {
-        "semana": 243,
-        "leyendo": 1788,
-        "lectores": 0.0029,
+        "semana": 257,
+        "leyendo": 1804,
+        "lectores": 0.0038,
         "dias": 7
       },
       "resumen": {
@@ -61574,11 +63865,11 @@
         0,
         0
       ],
-      "revisada": "2026-12-03",
+      "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0041,
-        "puntaje": 0,
-        "dias": 8
+        "lectores": 0.0038,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "147149": {
