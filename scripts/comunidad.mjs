@@ -6,6 +6,8 @@
    llegan) y, para todas, lo liviano de AniList (puntaje, reparto de votos y popularidad).
    De las que siguen saliendo, además, todos los días pide a MangaUpdates el último capítulo
    publicado (capítulos al día: así el aviso +N de Mi biblioteca llega al día hábil siguiente).
+   Si MangaUpdates y Kitsu solo la cuentan por tomos (o no está en MangaUpdates), los capítulos
+   vienen de MangaDex.
    Para renovarlas todas de una vez: TODAS=si node scripts/comunidad.mjs
    Para saltarse los capítulos al día (por ejemplo, al probar): CAPITULOS_AL_DIA=no
    1. Lee el catálogo (obras.json).
@@ -26,7 +28,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
     METODO, combinarPuntajes, analizarDistribucion, analizarResenas, calcularTendencia, coincidencia, elegirSerie,
     normalizarTitulo, redondear, capitulosDeMangaUpdates, frasesConTemas, tonosConPalabras, evaluarTono, sumarEvaluaciones, aciertoEquilibrado,
-    analizarActividad, prepararEtiquetas, prepararRecomendaciones, capitulosPlausibles, juntarCapitulos, fuentesConPuntaje
+    analizarActividad, prepararEtiquetas, prepararRecomendaciones, capitulosPlausibles, juntarCapitulos, fuentesConPuntaje,
+    capitulosDeMangaDex, elegirMangaDex
 } from './analisis.mjs';
 import { crearClasificador } from './tono.mjs';
 import { necesitaResumen, VERSION_RESUMEN, MIN_RESENAS_RESUMEN } from './resumenes.mjs';
@@ -37,11 +40,13 @@ const ANILIST = 'https://graphql.anilist.co';
 const KITSU = 'https://kitsu.io/api/edge';
 const MANGAUPDATES = 'https://api.mangaupdates.com/v1';
 const MAL = 'https://api.myanimelist.net/v2';
+const MANGADEX = 'https://api.mangadex.org';
+const CLASIFICACIONES_MANGADEX = ['safe', 'suggestive', 'erotica'];
 
-// Tiempo mínimo entre consultas a cada sitio (AniList hoy permite 30 por minuto)
-const PAUSA = { 'graphql.anilist.co': 2200, 'kitsu.io': 400, 'api.mangaupdates.com': 1100, 'api.myanimelist.net': 700 };
+// Tiempo mínimo entre consultas a cada sitio (AniList hoy permite 30 por minuto; MangaDex, unas 5 por segundo)
+const PAUSA = { 'graphql.anilist.co': 2200, 'kitsu.io': 400, 'api.mangaupdates.com': 1100, 'api.myanimelist.net': 700, 'api.mangadex.org': 400 };
 const RESENAS_POR_OBRA = 50;            // las más útiles según los lectores de AniList
-const DIAS_PARA_REBUSCAR = 30;          // si una obra no apareció en MangaUpdates, se vuelve a buscar al mes
+const DIAS_PARA_REBUSCAR = 30;          // si una obra no apareció en MangaUpdates (o MangaDex), se vuelve a buscar al mes
 const SEMANAS_DE_HISTORIAL = 12;
 // Versión de la forma de emparejar obras con MangaUpdates. Al subirla, todas las obras
 // se vuelven a buscar una vez con la regla nueva (la 2 evita antologías y extras).
@@ -49,9 +54,9 @@ const EMPAREJADOR = 2;
 // El acierto del modelo de tono se calcula con lo guardado de cada obra; con menos obras
 // medidas que esto (los primeros días de los niveles), se mantiene el de la vez anterior
 const MIN_OBRAS_ACIERTO = 50;
-// Si MangaUpdates falla estas veces seguidas (sin red, 429 o 5xx; un 404 de una serie borrada no
-// cuenta), por hoy no se le pregunta más: se usan sus datos anteriores
-const MAX_FALLOS_MU = 5;
+// Si MangaUpdates o MangaDex fallan estas veces seguidas (sin red, 429 o 5xx; un 404 de una serie
+// borrada no cuenta), por hoy no se les pregunta más: se usan sus datos anteriores
+const MAX_FALLOS_SEGUIDOS = 5;
 
 export const dormir = ms => new Promise(r => setTimeout(r, ms));
 const hoy = fecha => fecha.toISOString().slice(0, 10);
@@ -108,6 +113,32 @@ export function crearCliente({ fetch, esperar, registro }){
             return respuesta.json();
         }
     };
+}
+
+// Vigila que un sitio (MangaUpdates o MangaDex) siga respondiendo: si falla MAX_FALLOS_SEGUIDOS veces
+// seguidas, por hoy no se le pregunta más. Una respuesta buena reinicia la cuenta.
+function vigilarSitio(nombre, registro){
+    let fallosSeguidos = 0;
+    const sitio = {
+        activo: true,
+        respondio(){ fallosSeguidos = 0; },
+        fallo(error){
+            const status = error && error.status;
+            // Un 403 es un bloqueo (MangaDex lo da a quien se pasa de consultas, y alarga el castigo si
+            // se insiste): por hoy no se le pregunta más, sin esperar a que se repita
+            if (status === 403){
+                if (sitio.activo) registro(`  ${nombre} respondió 403 (${error.message}): parece un bloqueo, así que por hoy no se le pregunta más y se usan sus datos anteriores.`);
+                sitio.activo = false;
+                return;
+            }
+            if (status && status < 500 && status !== 429) return;      // p. ej. un 404: es esa serie, no el sitio
+            if (sitio.activo && ++fallosSeguidos >= MAX_FALLOS_SEGUIDOS){
+                sitio.activo = false;
+                registro(`  ${nombre} falló ${MAX_FALLOS_SEGUIDOS} veces seguidas (${error.message}); por hoy no se le pregunta más y se usan sus datos anteriores.`);
+            }
+        }
+    };
+    return sitio;
 }
 
 /* ---------- AniList ---------- */
@@ -243,6 +274,42 @@ async function traerMangaUpdates(pedir, obra, guardado, fecha){
     return { id: null, datos: null, buscado: fecha };
 }
 
+/* ---------- MangaDex: solo los capítulos ----------
+   De las obras que MangaUpdates y Kitsu cuentan solo por tomos (o que no están en MangaUpdates).
+   La primera vez se busca por sus títulos (por relevancia: sin eso, MangaDex ordena por el último
+   capítulo subido y «Monster» ni siquiera trae a Monster) y se elige la que enlaza a la misma obra de
+   AniList; si en ningún título aparece, la que enlaza a la de MyAnimeList. Después solo se pide su
+   lista de capítulos. Si no está, se vuelve a buscar al mes. «tomos»: los publicados, si se saben. */
+async function traerMangaDex(pedir, obra, guardado, fecha, { intentos = 4, tomos = null } = {}){
+    let id = guardado.mangadex || null;
+    let nueva = false;
+    if (!id){
+        if (guardado.mangadexBuscado && diasEntre(guardado.mangadexBuscado, fecha) < DIAS_PARA_REBUSCAR){
+            return { id: null, buscado: guardado.mangadexBuscado, sinConsulta: true };   // ya se buscó hace poco y no estaba
+        }
+        const vistos = new Set();
+        const titulos = [obra.titulos && obra.titulos.ingles, obra.titulo, obra.titulos && obra.titulos.romaji, ...(obra.sinonimos || []).slice(0, 2)]
+            .filter(t => t && !vistos.has(normalizarTitulo(t)) && vistos.add(normalizarTitulo(t)));
+        const encontradas = [];
+        let elegida = null;
+        for (const titulo of titulos){
+            const consulta = new URLSearchParams([['title', titulo], ['limit', '25'], ['order[relevance]', 'desc'],
+                ...CLASIFICACIONES_MANGADEX.map(c => ['contentRating[]', c])]);
+            const r = await pedir(`${MANGADEX}/manga?${consulta}`, {}, intentos);
+            const datos = r && Array.isArray(r.data) ? r.data : [];
+            encontradas.push(...datos);
+            elegida = elegirMangaDex({ ids: { anilist: obra.ids.anilist } }, datos);
+            if (elegida) break;
+        }
+        if (!elegida) elegida = elegirMangaDex(obra, encontradas);
+        if (!elegida) return { id: null, buscado: fecha };
+        id = elegida.id;
+        nueva = true;
+    }
+    const agregado = await pedir(`${MANGADEX}/manga/${encodeURIComponent(id)}/aggregate`, {}, intentos);
+    return { id, nueva, capitulos: capitulosDeMangaDex(agregado, tomos) };
+}
+
 /* ---------- MyAnimeList (opcional: necesita una clave gratis en el secreto MAL_CLIENT_ID) ---------- */
 async function traerMAL(pedir, obra, clave){
     if (!clave || !obra.ids.mal) return null;
@@ -339,20 +406,37 @@ export async function ejecutar({
     let malActivo = Boolean(claveMAL);
     let malRespondio = false;
     let malRechazos = 0;
-    // MangaUpdates, para las renovaciones completas y los capítulos al día: si deja de responder,
-    // por hoy no se le pregunta más (una respuesta buena, de cualquiera de los dos, reinicia la cuenta)
-    const estadoMU = { activo: true, fallosSeguidos: 0 };
-    const muRespondio = () => { estadoMU.fallosSeguidos = 0; };
-    const muFallo = error => {
-        const status = error && error.status;
-        if (status && status < 500 && status !== 429) return;      // p. ej. un 404: es esa serie, no MangaUpdates
-        if (estadoMU.activo && ++estadoMU.fallosSeguidos >= MAX_FALLOS_MU){
-            estadoMU.activo = false;
-            registro(`  MangaUpdates falló ${MAX_FALLOS_MU} veces seguidas (${error.message}); por hoy no se le pregunta más y se usan sus datos anteriores.`);
+    // MangaUpdates y MangaDex, para las renovaciones completas y los capítulos al día: si uno deja de
+    // responder, por hoy no se le pregunta más (una respuesta buena, de cualquiera de los dos caminos, reinicia la cuenta)
+    const sitioMU = vigilarSitio('MangaUpdates', registro);
+    const sitioMD = vigilarSitio('MangaDex', registro);
+    // Capítulos de MangaDex (guarda en «guardado» su código o la fecha en que se buscó y no estaba);
+    // null si no respondió
+    const preguntarMangaDex = async (obra, guardado, opciones) => {
+        try {
+            const md = await traerMangaDex(pedir, obra, guardado, fecha, opciones);
+            if (md.sinConsulta) return md;
+            sitioMD.respondio();
+            if (md.id){ guardado.mangadex = md.id; delete guardado.mangadexBuscado; }
+            else { delete guardado.mangadex; guardado.mangadexBuscado = md.buscado; }
+            if (md.nueva) registro(`  ${obra.titulo} → MangaDex: ${md.capitulos && md.capitulos.ultimo ? `va en el capítulo ${md.capitulos.ultimo}` : 'sin capítulos con número'}`);
+            else if (!md.id) registro(`  ${obra.titulo} → no está en MangaDex`);
+            return md;
+        } catch (error){
+            // Si la borraron de MangaDex, se olvida su código (se vuelve a buscar) y se queda con su último capítulo
+            if (error.status === 404 && guardado.mangadex){
+                registro(`  ${obra.titulo}: ya no está en MangaDex; se vuelve a buscar y se usa el dato anterior`);
+                delete guardado.mangadex;
+                return { id: null, borrada: true };
+            }
+            registro(`  ${obra.titulo}: MangaDex falló (${error.message}); se usa el dato anterior`);
+            sitioMD.fallo(error);
+            return null;
         }
     };
-    // Capítulos al día (las que siguen saliendo y hoy no se renuevan por completo)
-    const capitulosHoy = { revisadas: 0, fallidas: 0, nuevos: [] };
+    // Capítulos al día (las que siguen saliendo y hoy no se renuevan por completo): cuántas se revisaron
+    // en cada sitio (cada obra cuenta una vez, en el que dio sus capítulos)
+    const capitulosHoy = { mangaupdates: 0, mangadex: 0, fallidas: 0, nuevos: [] };
 
     for (const obra of obras){
         const id = String(obra.ids.anilist);
@@ -377,20 +461,41 @@ export async function ejecutar({
             // corrige a la baja, lo corrige la vuelta semanal, que no parte de lo guardado)
             let capitulos = capitulosPlausibles(previo.capitulos);
             // (no se pregunta otra vez si ya se renovó por completo hoy, en una vuelta anterior de la tarea)
-            const muGuardada = guardado.mangaupdates && (guardado.emparejador || 1) >= EMPAREJADOR ? guardado.mangaupdates : null;
-            if (capitulosAlDia && estadoMU.activo && siguenSaliendo(obra) && muGuardada && previo.revisada !== fecha){
-                try {
-                    const serie = await pedir(`${MANGAUPDATES}/series/${muGuardada}`, {}, 2);   // dos intentos: es lo de cada día
-                    muRespondio();
-                    capitulosHoy.revisadas++;
-                    const alDia = juntarCapitulos(capitulos, capitulosDeMangaUpdates(serie));
-                    const antes = (capitulos && capitulos.ultimo) || 0;
-                    if (alDia && alDia.ultimo > antes) capitulosHoy.nuevos.push(`${obra.titulo} (${antes || '?'} → ${alDia.ultimo})`);
-                    capitulos = alDia;
-                } catch (error){
-                    capitulosHoy.fallidas++;
-                    muFallo(error);
+            if (capitulosAlDia && siguenSaliendo(obra) && previo.revisada !== fecha){
+                const antes = (capitulos && capitulos.ultimo) || 0;
+                const muGuardada = guardado.mangaupdates && (guardado.emparejador || 1) >= EMPAREJADOR ? guardado.mangaupdates : null;
+                // Cómo le fue a cada sitio con esta obra: 'respondio', 'fallo' o null (no se le preguntó,
+                // o MangaDex no la tiene); cada obra cuenta una vez: en MangaDex si se revisó ahí
+                let deMU = null, conMU = null, conMD = null;
+                if (muGuardada && sitioMU.activo){
+                    try {
+                        const serie = await pedir(`${MANGAUPDATES}/series/${muGuardada}`, {}, 2);   // dos intentos: es lo de cada día
+                        sitioMU.respondio();
+                        conMU = 'respondio';
+                        deMU = capitulosDeMangaUpdates(serie);
+                        capitulos = juntarCapitulos(capitulos, deMU);
+                    } catch (error){
+                        conMU = 'fallo';
+                        sitioMU.fallo(error);
+                    }
                 }
+                // Si MangaUpdates la cuenta solo por tomos (o no está ahí), sus capítulos vienen de MangaDex. La
+                // que ya tiene su MangaDex se revisa ahí siempre (su «último capítulo» de MangaUpdates, el de la
+                // edición en inglés, puede volverse creíble y quedarse muy atrás); si no lo tiene, se busca
+                // solo si no se sabe ningún capítulo suyo
+                const sinCapitulos = !(deMU && deMU.ultimo) && !(capitulos && capitulos.ultimo);
+                if (sitioMD.activo && (guardado.mangadex || sinCapitulos)){
+                    const md = await preguntarMangaDex(obra, guardado, { intentos: 2, tomos: capitulos && capitulos.tomos });
+                    if (!md) conMD = 'fallo';
+                    else if (!md.sinConsulta){
+                        ids.obras[id] = guardado;
+                        if (md.id){ conMD = 'respondio'; capitulos = juntarCapitulos(capitulos, md.capitulos); }
+                    }
+                }
+                const resultadoHoy = conMD || conMU;
+                if (resultadoHoy === 'fallo') capitulosHoy.fallidas++;
+                else if (resultadoHoy) capitulosHoy[conMD ? 'mangadex' : 'mangaupdates']++;
+                if (capitulos && capitulos.ultimo > antes) capitulosHoy.nuevos.push(`${obra.titulo} (${antes || '?'} → ${capitulos.ultimo})`);
             }
             resultado[id] = {
                 ...previo,
@@ -436,14 +541,14 @@ export async function ejecutar({
         const emparejadaAlDia = (guardado.emparejador || 1) >= EMPAREJADOR && !cambioManual;
         if ((guardado.emparejador || 1) < EMPAREJADOR){ delete guardado.mangaupdates; delete guardado.mangaupdatesTitulo; delete guardado.buscado; }
         let mu;
-        if (estadoMU.activo){
+        if (sitioMU.activo){
             try {
                 mu = await traerMangaUpdates(pedir, obra, guardado, fecha);
                 fuentesUsadas.mangaupdates = true;
-                if (!mu.sinConsulta) muRespondio();
+                if (!mu.sinConsulta) sitioMU.respondio();
             } catch (error){
                 registro(`  ${obra.titulo}: mangaupdates falló (${error.message}); se usa el dato anterior`);
-                muFallo(error);
+                sitioMU.fallo(error);
             }
         }
         // Capítulos y tomos publicados hasta ahora (AniList no los da mientras la obra sigue saliendo):
@@ -451,6 +556,19 @@ export async function ejecutar({
         let capitulos = (emparejadaAlDia && capitulosPlausibles(previo.capitulos)) || null;
         if (mu) capitulos = mu.capitulos || (mu.id ? capitulos : null);
         capitulos = juntarCapitulos(capitulos, kitsu && kitsu.capitulos);
+        // Si sigue saliendo y los dos la cuentan solo por tomos (o no está en MangaUpdates), los capítulos
+        // vienen de MangaDex; la que ya tiene su MangaDex se revisa ahí siempre y se queda con el mayor.
+        // Si MangaUpdates no respondió, no se busca en MangaDex (solo se revisan las que ya tienen su
+        // código), y si MangaDex no da un capítulo (no responde, la borraron o vació su lista), se queda
+        // el último que tenía
+        const frescos = juntarCapitulos(mu && mu.capitulos, kitsu && kitsu.capitulos);
+        if (siguenSaliendo(obra) && (guardado.mangadex || (mu && !(frescos && frescos.ultimo)))){
+            const teniaMangaDex = Boolean(guardado.mangadex);
+            const md = sitioMD.activo ? await preguntarMangaDex(obra, guardado, { intentos: 4, tomos: capitulos && capitulos.tomos }) : null;
+            const deMD = md && !md.borrada ? md.capitulos : null;
+            if (deMD && deMD.ultimo) capitulos = juntarCapitulos(capitulos, deMD);
+            else if (teniaMangaDex && previo.capitulos) capitulos = juntarCapitulos(capitulos, { ultimo: previo.capitulos.ultimo, tomos: null });
+        }
         if (mu){
             if (mu.id){ guardado.mangaupdates = mu.id; guardado.mangaupdatesTitulo = mu.titulo; }
             guardado.buscado = mu.buscado;
@@ -541,8 +659,9 @@ export async function ejecutar({
     }
 
     if (capitulosAlDia){
-        const { revisadas, fallidas, nuevos } = capitulosHoy;
-        registro(`Capítulos al día: ${revisadas} obras en publicación revisadas en MangaUpdates${fallidas ? ` (${fallidas} no respondieron)` : ''}; ` +
+        const { mangaupdates, mangadex, fallidas, nuevos } = capitulosHoy;
+        const donde = mangadex ? `, ${mangaupdates} en MangaUpdates y ${mangadex} en MangaDex` : ' en MangaUpdates';
+        registro(`Capítulos al día: ${mangaupdates + mangadex} obras en publicación revisadas${donde}${fallidas ? ` (${fallidas} no respondieron)` : ''}; ` +
             `${nuevos.length ? `${nuevos.length} con capítulos nuevos: ${nuevos.slice(0, 20).join(', ')}${nuevos.length > 20 ? '…' : ''}` : 'ninguna con capítulos nuevos'}.`);
     }
 

@@ -28,7 +28,7 @@ La página es un sitio estático (HTML, CSS y JavaScript, sin frameworks ni paso
 
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
-| `comunidad.yml` | De lunes a viernes, 4:17 a. m. | Trae el catálogo de AniList (con el orden de lectura y el anime), suma hasta 20 obras nuevas, calcula lo que opina la comunidad, revisa el último capítulo de las que siguen saliendo, escribe los resúmenes y arma la lista, las fichas, la página de cada obra y el mapa del sitio |
+| `comunidad.yml` | De lunes a viernes, 4:17 a. m. | Trae el catálogo de AniList (con el orden de lectura y el anime), suma hasta 20 obras nuevas, calcula lo que opina la comunidad, revisa el último capítulo de las que siguen saliendo (en MangaUpdates o, si allí solo se cuentan por tomos, en MangaDex), escribe los resúmenes y arma la lista, las fichas, la página de cada obra y el mapa del sitio |
 | `populares.yml` | Todos los días, 5:41 a. m. y 5:41 p. m. | Actualiza la popularidad y la actividad de cada obra |
 | `mantener-supabase.yml` | Todos los días, 9:23 a. m. | Evita que la base de datos gratuita se pause |
 | `medir-gemma.yml` | A mano | Mide qué tan rápido se escriben los resúmenes |
@@ -89,7 +89,7 @@ node scripts/lista.mjs
 
 ## Créditos
 
-- **Datos:** [AniList](https://anilist.co), [MyAnimeList](https://myanimelist.net), [Kitsu](https://kitsu.app) y [MangaUpdates](https://www.mangaupdates.com). Las obras y sus portadas pertenecen a sus autores y editoriales.
+- **Datos:** [AniList](https://anilist.co), [MyAnimeList](https://myanimelist.net), [Kitsu](https://kitsu.app), [MangaUpdates](https://www.mangaupdates.com) y [MangaDex](https://mangadex.org) (solo los capítulos de las obras que MangaUpdates cuenta por tomos). Las obras y sus portadas pertenecen a sus autores y editoriales.
 - **Modelo de sentimiento:** [BERT multilingüe de NLP Town](https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment) (licencia MIT).
 - **Resúmenes:** [Gemma 4](https://ai.google.dev/gemma) de Google (licencia Apache 2.0).
 - **Fondo animado:** Blind Angel, de [MoeWalls](https://moewalls.com).

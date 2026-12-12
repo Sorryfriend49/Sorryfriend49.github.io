@@ -479,9 +479,49 @@ export function capitulosPlausibles(c){
     return ultimo || tomos ? { ultimo, tomos } : null;
 }
 
-// Capítulos y tomos de varias fuentes (MangaUpdates y Kitsu): el mayor número creíble de cada uno
+// Capítulos y tomos de varias fuentes (MangaUpdates, Kitsu y MangaDex): el mayor número creíble de cada uno
 export function juntarCapitulos(...fuentes){
     const validas = fuentes.map(capitulosPlausibles).filter(Boolean);
     const mayor = clave => Math.max(0, ...validas.map(c => c[clave] || 0)) || null;
     return capitulosPlausibles({ ultimo: mayor('ultimo'), tomos: mayor('tomos') });
+}
+
+/* ---------- Capítulos según MangaDex ----------
+   Para las obras que MangaUpdates y Kitsu cuentan solo por tomos (varios manga con licencia, como
+   Zom 100 o Medalist, salen en inglés por tomos y su «último capítulo» queda viejo) o que no están
+   en MangaUpdates. Su lista de capítulos (aggregate) trae los que tiene, en cualquier idioma: se usa
+   el número más alto, sin partes (el 104.2 cuenta como el 104). Como a veces borran los de en medio
+   (Zom 100 tiene del 1 al 3 y del 63 al 81), un salto no basta para descartarlo; solo se descarta uno
+   suelto que es más del triple del siguiente y lo pasa por más de 100 (un especial numerado 999),
+   salvo que cuadre con los tomos publicados (hasta 15 capítulos por tomo).
+   Los tomos no se toman de aquí: van atrasados. */
+const SALTO_MANGADEX = 100;
+const CAPITULOS_POR_TOMO = 15;
+export function capitulosDeMangaDex(agregado, tomos = null){
+    const numeros = new Set();
+    for (const tomo of Object.values((agregado && agregado.volumes) || {})){
+        for (const capitulo of Object.values((tomo && tomo.chapters) || {})){
+            const n = Math.floor(Number(capitulo && capitulo.chapter));   // «none» (sin número) no cuenta
+            if (Number.isFinite(n) && n > 0 && n < 100000) numeros.add(n);
+        }
+    }
+    const orden = [...numeros].sort((a, b) => b - a);
+    const cuadraConTomos = n => Number(tomos) > 0 && n <= Number(tomos) * CAPITULOS_POR_TOMO;
+    while (orden.length >= 2 && orden[0] - orden[1] > SALTO_MANGADEX && orden[0] > orden[1] * 3 && !cuadraConTomos(orden[0])) orden.shift();
+    return capitulosPlausibles({ ultimo: orden[0] || null, tomos: null });
+}
+
+// La obra de MangaDex que es esta: la que enlaza a la misma obra de AniList o, si no, a la de MyAnimeList
+// (ojo: las versiones a color o de fans pueden enlazar al mismo MyAnimeList, como JOJOLands; por eso
+// traerMangaDex prueba todos los títulos buscando su AniList antes de conformarse con MyAnimeList)
+export function elegirMangaDex(obra, resultados){
+    const lista = Array.isArray(resultados) ? resultados : [];
+    const ids = (obra && obra.ids) || {};
+    const enlace = (m, sitio) => {
+        const valor = m && m.attributes && m.attributes.links && m.attributes.links[sitio];
+        return valor === undefined || valor === null ? null : String(valor);
+    };
+    return (ids.anilist && lista.find(m => enlace(m, 'al') === String(ids.anilist)))
+        || (ids.mal && lista.find(m => enlace(m, 'mal') === String(ids.mal)))
+        || null;
 }

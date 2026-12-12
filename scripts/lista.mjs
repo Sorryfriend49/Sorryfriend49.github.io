@@ -103,7 +103,7 @@ export function armarLista(catalogo, comunidad){
         const deLaObra = (c && Array.isArray(c.etiquetas)) ? c.etiquetas : [];
         deLaObra.forEach(e => { if (e && e.id && !etiquetas[e.id]) etiquetas[e.id] = sinVacios({ nombre: e.nombre, en: e.en ? true : null }); });
         const actividad = (c && c.actividad) || {};
-        // Capítulos publicados hasta ahora (MangaUpdates o Kitsu), sin los imposibles
+        // Capítulos publicados hasta ahora (MangaUpdates, Kitsu o MangaDex), sin los imposibles
         const publicados = capitulosPlausibles(c && c.capitulos);
         const fuentes = fuentesConPuntaje(c && c.fuentes);
         // Lo que la página necesita sin abrir la ficha (los géneros van siempre, aunque estén vacíos)
@@ -120,7 +120,7 @@ export function armarLista(catalogo, comunidad){
             // Tiene al menos un anime ya estrenado (ver relaciones.mjs): filtro «Con anime»
             anime: o.anime && o.anime.estrenado ? 1 : null,
             // Capítulos (filtro «Extensión»): los de AniList si ya terminó; si sigue saliendo, los
-            // publicados hasta ahora según MangaUpdates (lo mismo que dice la ficha)
+            // publicados hasta ahora según MangaUpdates, Kitsu o MangaDex (lo mismo que dice la ficha)
             cap: o.capitulos || (publicados && publicados.ultimo) || null,
             generos: o.generos,
             portada: typeof o.portada === 'string' && o.portada.startsWith(PORTADAS) ? o.portada.slice(PORTADAS.length) : o.portada,

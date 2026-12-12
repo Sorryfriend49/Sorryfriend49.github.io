@@ -121,7 +121,7 @@
     // Tu nota del 1 al 10, con palabras como las de MyAnimeList
     const NOTAS = { 10: 'Obra maestra', 9: 'Excelente', 8: 'Muy buena', 7: 'Buena', 6: 'Pasable', 5: 'Regular', 4: 'Mala', 3: 'Muy mala', 2: 'Horrible', 1: 'Pésima' };
     // Capítulos publicados después del tuyo, si la estás leyendo o la pausaste (o.cap: los de AniList
-    // si ya terminó; si sigue saliendo, los publicados hasta ahora según MangaUpdates o Kitsu)
+    // si ya terminó; si sigue saliendo, los publicados hasta ahora según MangaUpdates, Kitsu o MangaDex)
     const capitulosSinLeer = (o, e) => e && e.capitulo && (e.estado === 'leyendo' || e.estado === 'en-pausa')
         && Number.isFinite(o.cap) && o.cap > e.capitulo ? o.cap - e.capitulo : 0;
     const ORDENES_BIB = {
@@ -2017,7 +2017,7 @@
         // Si ya tiene fecha para su final (Seraph of the End: 4 de diciembre de 2026), «Termina»
         if (f && f.fin) fila(dl, String(f.fin) > new Date().toISOString().slice(0, 10) ? 'Termina' : 'Terminó', textoFecha(f.fin));
         // Capítulos y tomos: los de AniList si ya terminó; si sigue saliendo, los publicados
-        // hasta ahora según MangaUpdates (los actualiza la tarea de lunes a viernes)
+        // hasta ahora según MangaUpdates, Kitsu o MangaDex (los actualiza la tarea de lunes a viernes)
         const c = (f && f.comunidad) || {};
         const publicados = c.publicados || {};
         const hastaAhora = o.estado === 'terminado' ? '' : ' hasta ahora';
