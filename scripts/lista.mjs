@@ -86,8 +86,35 @@ export function relacionadasDe(o, { enCatalogo, anilistDe, grupos = [], recomend
 
 /* La lista y las fichas, sin tocar archivos.
    catalogo: obras.json; comunidad: datos/comunidad.json (puede faltar o no tener alguna obra). */
-export function armarLista(catalogo, comunidad){
+/* Colecciones del catálogo que necesitan datos de la ficha (la página no los tiene sin abrirla):
+   - «Aclamadas en todas partes»: AniList, MyAnimeList, Kitsu y MangaUpdates le ponen 8,3 o más, cada
+     una con al menos 50 votos (es también el sello «Aclamada en las 4 comunidades» de la ficha).
+   - «Dividen opiniones»: votos muy repartidos y al menos 1 de cada 10 le pone 4 o menos (con 500
+     votos o más; con datos del 12-dic-2026, 20 obras como Fairy Tail o Rent-A-Girlfriend). */
+const COMUNIDADES = ['anilist', 'myanimelist', 'kitsu', 'mangaupdates'];
+export const esAclamada = fuentes => COMUNIDADES.every(k => fuentes && fuentes[k] && fuentes[k].puntaje >= 83 && fuentes[k].votos >= 50);
+export const divideOpiniones = d => Boolean(d && d.division === 'divididas' && d.noGusta >= 0.1 && d.votos >= 500);
+
+/* «Va mejorando o empeorando»: el puntaje de hace un mes, más o menos (la medición del historial
+   semanal más cercana a 28 días atrás, y de al menos 14), para compararlo con el de hoy.
+   Devuelve [puntaje, días] o null. */
+export const DIAS_EVOLUCION = 28;
+export const DIAS_MINIMOS_EVOLUCION = 14;
+export function puntajeDeAntes(historial, idAniList, hoy){
+    const semanas = (historial && Array.isArray(historial.semanas)) ? historial.semanas : [];
+    const dias = fecha => Math.round((Date.parse(hoy) - Date.parse(fecha)) / 86400000);
+    const candidatas = semanas
+        .filter(s => s && typeof s.fecha === 'string' && s.obras && dias(s.fecha) >= DIAS_MINIMOS_EVOLUCION)
+        .map(s => ({ dias: dias(s.fecha), valor: Array.isArray(s.obras[idAniList]) ? s.obras[idAniList][1] : null }))
+        .filter(s => Number.isFinite(s.valor))
+        .sort((a, b) => Math.abs(a.dias - DIAS_EVOLUCION) - Math.abs(b.dias - DIAS_EVOLUCION) || a.dias - b.dias);
+    return candidatas.length ? [candidatas[0].valor, candidatas[0].dias] : null;
+}
+
+export function armarLista(catalogo, comunidad, historial = null){
     const porAniList = (comunidad && comunidad.obras) || {};
+    // «Hoy» para la evolución del puntaje: cuándo se generó la opinión de la comunidad
+    const hoy = comunidad && typeof comunidad.generado === 'string' ? comunidad.generado.slice(0, 10) : null;
     const etiquetas = {};
     const obras = [];
     const fichas = new Map();
@@ -137,7 +164,11 @@ export function armarLista(catalogo, comunidad){
                 semana: Number.isFinite(actividad.semana) ? actividad.semana : null,
                 leyendo: actividad.leyendo || null,
                 tendencia: c && c.tendencia && Number.isFinite(c.tendencia.lectores) ? [c.tendencia.lectores, c.tendencia.dias || 7] : null,
-                etiquetas: deLaObra.map(e => e.id).filter(Boolean)
+                etiquetas: deLaObra.map(e => e.id).filter(Boolean),
+                // Colecciones del catálogo (ver esAclamada y divideOpiniones) y el puntaje de hace un mes
+                acl: c && esAclamada(fuentes) ? 1 : null,
+                div: c && divideOpiniones(c.distribucion) ? 1 : null,
+                antes: c && c.puntaje && hoy ? puntajeDeAntes(historial, String(o.ids.anilist), hoy) : null
             }),
             // Pistas para «Para ti» en Inicio (ver relacionadasDe)
             rel: relacionadasDe(o, { enCatalogo, anilistDe, grupos, recomendaciones: c && c.recomendaciones })
@@ -199,7 +230,8 @@ export async function escribirLista({ raiz, registro = console.log } = {}){
     const ruta = nombre => join(raiz, nombre);
     const catalogo = await leer(ruta('obras.json'), { obras: [] });
     const comunidad = await leer(ruta('datos/comunidad.json'), null);
-    const { lista, fichas } = armarLista(catalogo, comunidad);
+    const historial = await leer(ruta('datos/historial.json'), null);
+    const { lista, fichas } = armarLista(catalogo, comunidad, historial);
 
     await mkdir(ruta(CARPETA_FICHAS), { recursive: true });
     await writeFile(ruta('datos/lista.json'), textoLista(lista));

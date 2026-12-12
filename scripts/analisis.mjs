@@ -22,6 +22,8 @@ export const PESO_PREVIO = 50;
 
 // Mínimo de reseñas para decir qué temas se elogian o critican
 export const MIN_RESENAS_TEMAS = 8;
+// Temas en las barras de elogios y críticas de la ficha, como mucho
+export const MAX_TEMAS_BARRAS = 6;
 
 export const redondear = (n, decimales = 0) => {
     const f = 10 ** decimales;
@@ -266,6 +268,15 @@ export function analizarResenas(resenas, frases = frasesConTemas(resenas), tonos
         .sort((x, y) => y[1].resenas - x[1].resenas);
     const elogian = candidatos.filter(([, a]) => a.resenasAFavor >= minimoAFavor && a.a_favor / (a.a_favor + a.en_contra) >= 0.7).slice(0, 3).map(([t]) => t);
     const critican = candidatos.filter(([, a]) => a.resenasEnContra >= minimoEnContra && a.en_contra / (a.a_favor + a.en_contra) >= 0.4).slice(0, 3).map(([t]) => t);
+    // Para las barras de la ficha: de cada tema que tocan varias reseñas, cuántas lo elogian y cuántas
+    // lo critican (cada reseña cuenta una vez por tema), los más comentados primero:
+    // [['historia', 9, 2], …]. Con menos de 8 reseñas no va (y con 8 o más va siempre, aunque vacío).
+    const conTono = a => a.resenasAFavor + a.resenasEnContra;
+    const temasBarras = n < MIN_RESENAS_TEMAS ? null : candidatos
+        .filter(([, a]) => conTono(a) > 0)
+        .sort((x, y) => conTono(y[1]) - conTono(x[1]) || y[1].resenas - x[1].resenas)
+        .slice(0, MAX_TEMAS_BARRAS)
+        .map(([t, a]) => [t, a.resenasAFavor, a.resenasEnContra]);
 
     return {
         n,
@@ -274,7 +285,8 @@ export function analizarResenas(resenas, frases = frasesConTemas(resenas), tonos
         mixtas: n - positivas - negativas,
         wilson: redondear(wilson(positivas, positivas + negativas), 3),
         elogian,
-        critican
+        critican,
+        ...(temasBarras ? { temas: temasBarras } : {})
     };
 }
 

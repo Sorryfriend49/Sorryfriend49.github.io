@@ -98,7 +98,7 @@
          Si editas styles.css, sitio.js, biblioteca.js, catalogo.js o cuenta.js, sube ese número (v=3, v=4...).
          Las páginas de cada obra (obra/<id>/) usan el mismo número de styles.css: se ponen al día
          solas con la tarea de lunes a viernes, o al momento con node scripts/paginas.mjs. -->
-    <link rel="stylesheet" href="styles.css?v=24">
+    <link rel="stylesheet" href="styles.css?v=25">
 </head>
 
 <body>
@@ -173,6 +173,13 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Colecciones temáticas: un atajo a un grupo de obras con algo en común (ver catalogo.js) -->
+            <div class="colecciones" id="colecciones" role="group" aria-labelledby="tituloColecciones" hidden>
+                <span class="colecciones-titulo" id="tituloColecciones">Colecciones</span>
+                <div class="colecciones-botones" id="botonesColecciones"></div>
+            </div>
+            <p class="ayuda-coleccion" id="ayudaColeccion" hidden></p>
 
             <div class="filtros" id="filtros">
                 <div class="fila-filtros">
@@ -270,6 +277,15 @@
                 </div>
             </div>
 
+            <!-- Vistas hace poco: las últimas fichas que abriste, guardadas solo en este navegador (ver catalogo.js) -->
+            <section class="vistas-recientes" id="vistasRecientes" aria-labelledby="tituloVistas" hidden>
+                <div class="vistas-cabecera">
+                    <h3 id="tituloVistas">Vistas hace poco</h3>
+                    <button class="quitar-generos" id="borrarVistas" type="button">Borrar</button>
+                </div>
+                <ul class="vistas-lista" id="listaVistas"></ul>
+            </section>
+
             <ul class="rejilla" id="rejilla" aria-label="Obras">
                 <li class="estado-lista">Cargando el catálogo…</li>
             </ul>
@@ -283,8 +299,14 @@
                 <h2 id="tituloBiblioteca" tabindex="-1">Mi biblioteca</h2>
                 <p class="conteo" id="conteoBiblioteca" aria-live="polite"></p>
             </div>
-            <p class="biblioteca-intro">Guarda obras desde su ficha con una etiqueta (Leyendo, Por leer, Leído, En pausa o Abandonado), marca tus favoritas y anota por qué capítulo vas y tu nota del 1 al 10. Si en una que lees ya salieron capítulos después del tuyo, su portada te avisa cuántos (+3).</p>
+            <p class="biblioteca-intro">Guarda obras desde su ficha con una etiqueta (Leyendo, Por leer, Leído, En pausa o Abandonado), o con el «+» de su portada en el catálogo (queda en «Por leer»); marca tus favoritas y anota por qué capítulo vas y tu nota del 1 al 10. Si en una que lees ya salieron capítulos después del tuyo, su portada te avisa cuántos (+3).</p>
             <p class="aviso-almacenamiento" id="avisoAlmacenamiento" hidden>Este navegador no deja guardar datos de la página (pasa, por ejemplo, en modo incógnito). Lo que agregues se borrará al cerrarla.</p>
+
+            <!-- Tu perfil lector: aparece desde 5 obras guardadas y se puede plegar (ver catalogo.js) -->
+            <details class="perfil-lector" id="perfilLector" open hidden>
+                <summary>Tu perfil lector</summary>
+                <div class="perfil-contenido" id="perfilContenido"></div>
+            </details>
 
             <div class="filtros">
                 <div class="fila-filtros">
@@ -370,17 +392,20 @@
                     <li>El puntaje combinado pesa a cada comunidad según sus votos, con un tope de 10.000 para que ninguna tape a las demás. Las obras con pocos votos se acercan al promedio del catálogo hasta reunir más opiniones.</li>
                     <li>La confianza es alta cuando hay muchos votos y las comunidades coinciden, y baja cuando hay pocos o no coinciden.</li>
                     <li>El reparto de votos muestra cuánta gente le puso cada nota en AniList y si las opiniones están divididas.</li>
-                    <li>De las reseñas de AniList (hasta 50, las que sus lectores marcaron como más útiles) se cuenta cuántas son positivas. Para saber qué temas se elogian o critican, un modelo de lenguaje gratuito que entiende español e inglés lee cada frase que habla de un tema (el arte, la historia, el ritmo…) y dice si lo elogia o lo critica. Un tema solo aparece si varias reseñas coinciden, y con menos de 8 reseñas no se sacan temas. No se guarda el texto de las reseñas ni quién las escribió.</li>
+                    <li>De las reseñas de AniList (hasta 50, las que sus lectores marcaron como más útiles) se cuenta cuántas son positivas. Para saber qué temas se elogian o critican, un modelo de lenguaje gratuito que entiende español e inglés lee cada frase que habla de un tema (el arte, la historia, el ritmo…) y dice si lo elogia o lo critica. Un tema solo aparece si varias reseñas coinciden, y con menos de 8 reseñas no se sacan temas. En la ficha, «Qué elogian y qué critican» muestra cuántas reseñas elogian y cuántas critican cada tema (cada reseña cuenta una vez por tema). No se guarda el texto de las reseñas ni quién las escribió.</li>
                     <li>Si la obra tiene 5 reseñas o más, Gemma 4 (el modelo abierto de Google) lee las 8 más útiles y escribe un resumen corto de lo que opinan. De cada reseña lee sus frases clave: las que opinan de un tema y que el modelo de sentimiento marca como elogio o crítica, sin las partes marcadas como spoiler. Corre dentro de la misma tarea de GitHub, así que las reseñas no se mandan a ningún otro servicio. El resumen se rehace cuando llegan reseñas nuevas, y en la ficha siempre se avisa que lo hizo una IA.</li>
                     <li>La tendencia usa el registro diario de AniList: cuántos lectores sumó la obra en los últimos 7 días, cuántos la están leyendo y cuánta actividad tuvo (gente que la agrega o avanza capítulos). “En tendencia esta semana” ordena por esa actividad, y “Lo más popular” de Inicio muestra las obras con más actividad en el último día, los últimos 7 días y los últimos 30, con cuántos lectores sumaron en ese tiempo. Estos números se actualizan dos veces al día.</li>
                     <li>Las etiquetas y las recomendaciones (“si te gustó…”) también las votan los lectores de AniList. El porcentaje de cada etiqueta es qué tan de acuerdo están con ella. No se muestran etiquetas que cuentan la historia, ni recomendaciones de novelas u obras para adultos.</li>
                     <li>Los sellos de la ficha: «Aclamada en las 4 comunidades» si AniList, MyAnimeList, Kitsu y MangaUpdates le ponen 8,3 o más (cada una con al menos 50 votos), y «Joya poco conocida» si su puntaje combinado es de 8,2 o más, con confianza media o alta, y está entre el tercio menos leído del catálogo.</li>
+                    <li>«Va mejorando» o «Va empeorando», bajo el puntaje de la ficha, compara el puntaje de hoy con el de hace unas 4 semanas (la tarea guarda uno por semana). Cuenta si se movió al menos medio punto de 100 y cambia el número que se ve; si no, dice «Estable».</li>
+                    <li>Las colecciones del catálogo son atajos: «Aclamadas en todas partes» (las del sello), «Joyas poco conocidas» (las del otro sello), «Cortas y terminadas» (ya terminaron y tienen menos de 60 capítulos), «Dividen opiniones» (al menos 1 de cada 10 lectores de AniList les pone 4 o menos, con 500 votos o más) y «Van mejorando» (aparece cuando hay 3 o más).</li>
                 </ol>
                 <p class="nota-datos" id="fechaDatos"></p>
 
                 <h3>Tu biblioteca y tu cuenta</h3>
                 <p>“Mi biblioteca” funciona sin cuenta: se guarda en tu navegador y nadie más la ve. Si quieres tenerla en todos tus dispositivos, entra con Google o Discord (botón “Entrar”, arriba): se guarda también en tu cuenta y se sincroniza sola. Entrar es opcional y gratis; solo se guarda tu nombre, tu correo, tu foto de perfil y tu biblioteca, y puedes borrar tu cuenta cuando quieras. Más detalles en la <a href="privacidad.html">política de privacidad</a> y los <a href="terminos.html">términos</a>.</p>
                 <p>En la ficha de cada obra de tu biblioteca puedes anotar por qué capítulo vas (con − y +, o escribiendo el número) y tu nota del 1 al 10. Si la estás leyendo o la pausaste y ya salieron capítulos después del tuyo, su portada en «Mi biblioteca» muestra cuántos (+3), y puedes ordenarla por «Capítulos sin leer». Los capítulos publicados de las obras que siguen saliendo se revisan en MangaUpdates (o en MangaDex, si MangaUpdates solo las cuenta por tomos) cada mañana de lunes a viernes, así que el aviso llega al día hábil siguiente. Al traer tu lista de AniList o MyAnimeList también llegan tu capítulo y tu nota.</p>
+                <p>Con el «+» de cada portada del catálogo, la obra queda en «Por leer» sin abrir su ficha (abajo aparece «Deshacer», por si fue sin querer). Desde 5 obras, arriba de «Mi biblioteca» está «Tu perfil lector»: cuántas leíste y vas leyendo, unos cuántos capítulos, tus géneros, qué tipo lees más y tu nota media contra la de la comunidad; se puede plegar. «Vistas hace poco», en el catálogo, muestra las últimas fichas que abriste para volver a una; se guarda solo en este navegador y «Borrar» la vacía.</p>
                 <p>Si tienes favoritas u obras leídas o que estás leyendo, en Inicio aparece «Para ti»: obras de la misma historia, del mismo autor, las que recomiendan los lectores de AniList y las parecidas por etiquetas y géneros, primero las mejor valoradas. Se calcula en tu navegador con lo que ya tienes guardado, y nunca te recomienda una obra que ya está en tu biblioteca.</p>
 
                 <h3>Compartir una obra</h3>
@@ -397,6 +422,12 @@
     <button class="boton-subir" id="botonSubir" type="button" aria-label="Volver arriba" hidden>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
+
+    <!-- Aviso abajo al guardar con el «+» de una portada, con «Deshacer» (ver catalogo.js) -->
+    <div class="aviso-flotante" id="avisoFlotante">
+        <p id="textoFlotante" role="status" aria-live="polite"></p>
+        <button class="boton-flotante" id="deshacerFlotante" type="button" hidden>Deshacer</button>
+    </div>
 
     <!-- FICHA DE UNA OBRA: se llena con catalogo.js -->
     <dialog class="ficha" id="ficha" aria-labelledby="fichaTitulo">
@@ -524,7 +555,7 @@
 
     <script src="sitio.js?v=5" defer></script>
     <script src="biblioteca.js?v=5" defer></script>
-    <script src="catalogo.js?v=27" defer></script>
+    <script src="catalogo.js?v=28" defer></script>
     <script src="cuenta.js?v=5" defer></script>
     <script src="importar.js?v=4" defer></script>
 

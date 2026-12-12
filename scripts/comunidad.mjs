@@ -29,7 +29,7 @@ import {
     METODO, combinarPuntajes, analizarDistribucion, analizarResenas, calcularTendencia, coincidencia, elegirSerie,
     normalizarTitulo, redondear, capitulosDeMangaUpdates, frasesConTemas, tonosConPalabras, evaluarTono, sumarEvaluaciones, aciertoEquilibrado,
     analizarActividad, prepararEtiquetas, prepararRecomendaciones, capitulosPlausibles, juntarCapitulos, fuentesConPuntaje,
-    capitulosDeMangaDex, elegirMangaDex
+    capitulosDeMangaDex, elegirMangaDex, MIN_RESENAS_TEMAS
 } from './analisis.mjs';
 import { crearClasificador } from './tono.mjs';
 import { necesitaResumen, VERSION_RESUMEN, MIN_RESENAS_RESUMEN } from './resumenes.mjs';
@@ -378,7 +378,8 @@ export async function ejecutar({
         faltaResumen: previo => necesitaResumen(previo.resenas, previo.resumen && previo.resumen.version === VERSION_RESUMEN ? previo.resumen : null, fecha)
     });
     // También hoy, aunque no les toque: las que tienen algo por corregir (una MangaUpdates fijada a
-    // mano en catalogo.json distinta de la guardada, o un número de capítulos imposible)
+    // mano en catalogo.json distinta de la guardada, un número de capítulos imposible, o reseñas
+    // suficientes sin el detalle de temas que usan las barras de elogios y críticas de la ficha)
     const porCorregir = obras.filter(o => {
         const id = String(o.ids.anilist);
         if (eleccion.ids.has(id)) return false;
@@ -388,7 +389,9 @@ export async function ejecutar({
         const manual = Boolean(fijada) && String(guardado.mangaupdates) !== String(fijada);
         const capitulos = previo && previo.capitulos;
         const imposibles = Boolean(capitulos && capitulos.ultimo && !(capitulosPlausibles(capitulos) || {}).ultimo);
-        return manual || imposibles;
+        const resenas = previo && previo.resenas;
+        const sinTemas = Boolean(resenas && resenas.n >= MIN_RESENAS_TEMAS && !Array.isArray(resenas.temas));
+        return manual || imposibles || sinTemas;
     });
     porCorregir.forEach(o => eleccion.ids.add(String(o.ids.anilist)));
     if (porCorregir.length) registro(`Además se renuevan ${porCorregir.length} para corregir sus datos: ${porCorregir.map(o => o.titulo).join(', ')}.`);

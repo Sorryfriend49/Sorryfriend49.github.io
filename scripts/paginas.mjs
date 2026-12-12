@@ -56,7 +56,6 @@ export const NOMBRES_TEMAS = {
     accion: 'la acción', mundo: 'el mundo y su sistema', romance: 'el romance', humor: 'el humor', emocion: 'lo emotivo'
 };
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const COMUNIDADES = ['anilist', 'myanimelist', 'kitsu', 'mangaupdates'];
 const ICONO_ESTRELLA = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
 const ICONO_JOYA = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M2.5 9h19M9 3.5L12 9l3-5.5M12 9v12" fill="none" stroke="rgba(3,10,19,.55)" stroke-width="1.2"/></svg>';
 const ICONO_COMPARTIR = '<svg class="chip-icono" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
@@ -249,13 +248,13 @@ function datosDeLaObra(o, f, contexto){
 
 /* Sellos (como en catalogo.js):
    - «Aclamada en las 4 comunidades»: AniList, MyAnimeList, Kitsu y MangaUpdates le ponen 8,3 o más
-     (cada una con al menos 50 votos).
+     (cada una con al menos 50 votos). Lo marca lista.mjs en la lista (o.op.acl, ver esAclamada), igual
+     que la colección «Aclamadas en todas partes» del catálogo.
    - «Joya poco conocida»: puntaje combinado de 8,2 o más, con confianza media o alta, y entre el
      tercio menos leído del catálogo (por lectores de AniList). */
 export function sellosDe(o, c, contexto){
     const sellos = [];
-    const fuentes = c && c.fuentes;
-    if (fuentes && COMUNIDADES.every(k => fuentes[k] && fuentes[k].puntaje >= 83 && fuentes[k].votos >= 50)){
+    if (op(o).acl === 1){
         sellos.push({ clave: 'aclamada', icono: ICONO_ESTRELLA, texto: 'Aclamada en las 4 comunidades',
             ayuda: 'AniList, MyAnimeList, Kitsu y MangaUpdates le ponen 8,3 o más.' });
     }
@@ -266,6 +265,23 @@ export function sellosDe(o, c, contexto){
             ayuda: 'Muy bien valorada (8,2 o más) y entre el tercio menos leído del catálogo.' });
     }
     return sellos;
+}
+
+/* Qué elogian y qué critican las reseñas: una barra por tema con las que lo elogian y las que lo
+   critican; el tema más comentado llena su barra (igual que barrasTemas de catalogo.js) */
+export function barrasTemas(temas, total){
+    const maximo = Math.max(1, ...temas.map(([, aFavor, enContra]) => aFavor + enContra));
+    const ancho = n => Math.round(1000 * n / maximo) / 10 + '%';
+    const filas = temas.map(([tema, aFavor, enContra]) => {
+        const nombre = NOMBRES_TEMAS[tema];
+        const cifras = [
+            aFavor ? html`<span class="cifra-elogio">${aFavor} ${aFavor === 1 ? 'elogio' : 'elogios'}</span>` : '',
+            aFavor && enContra ? html`<span class="separador"> · </span>` : '',
+            enContra ? html`<span class="cifra-critica">${enContra} ${enContra === 1 ? 'crítica' : 'críticas'}</span>` : ''
+        ];
+        return html`<li class="tema"><span class="tema-nombre">${nombre.charAt(0).toUpperCase() + nombre.slice(1)}</span><span class="tema-barra" aria-hidden="true"><span class="tema-elogio" style="width:${ancho(aFavor)}"></span><span class="tema-critica" style="width:${ancho(enContra)}"></span></span><span class="tema-cifras">${cifras}</span></li>`;
+    });
+    return html`<div class="temas-resenas"><p class="temas-titulo">Qué elogian y qué critican</p><ul class="temas-lista">${filas}</ul><p class="nota-ia">De ${total} reseñas de AniList: cada una cuenta una vez por tema.</p></div>`;
 }
 
 function opinion(o, f, contexto){
@@ -311,8 +327,13 @@ function opinion(o, f, contexto){
             const tipos = [[r.positivas, 'positiva', 'positivas'], [r.negativas, 'negativa', 'negativas'], [r.mixtas, 'mixta', 'mixtas']]
                 .filter(([x]) => x > 0).map(([x, una, varias]) => `${x} ${x === 1 ? una : varias}`);
             partes.push(html`<p class="dato-opinion">${r.n === 1 ? 'Una reseña' : r.n + ' reseñas'} en AniList: ${enumerar(tipos)}.</p>`);
-            if (Array.isArray(r.elogian) && r.elogian.length) partes.push(html`<p class="dato-opinion">Lo más elogiado: ${enumerar(r.elogian.map(t => NOMBRES_TEMAS[t] || t))}.</p>`);
-            if (Array.isArray(r.critican) && r.critican.length) partes.push(html`<p class="dato-opinion">Lo más criticado: ${enumerar(r.critican.map(t => NOMBRES_TEMAS[t] || t))}.</p>`);
+            // Qué elogian y qué critican, en barras (como barrasTemas de catalogo.js); sin el detalle, en texto
+            const temas = Array.isArray(r.temas) ? r.temas.filter(t => Array.isArray(t) && NOMBRES_TEMAS[t[0]]) : [];
+            if (temas.length) partes.push(barrasTemas(temas, r.n));
+            else {
+                if (Array.isArray(r.elogian) && r.elogian.length) partes.push(html`<p class="dato-opinion">Lo más elogiado: ${enumerar(r.elogian.map(t => NOMBRES_TEMAS[t] || t))}.</p>`);
+                if (Array.isArray(r.critican) && r.critican.length) partes.push(html`<p class="dato-opinion">Lo más criticado: ${enumerar(r.critican.map(t => NOMBRES_TEMAS[t] || t))}.</p>`);
+            }
         }
 
         // Puntaje en cada comunidad (de la última vez que se renovó la obra)
