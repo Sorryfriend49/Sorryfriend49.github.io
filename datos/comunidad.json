@@ -8029,7 +8029,13 @@
         "lectores": 0.002,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la calidad del desarrollo de personajes y la profundidad de sus conceptos futuristas. Se menciona que la obra aborda temas complejos, incluyendo la representación de personajes LGBTQ+. Varios consideran que el manga presenta una visión detallada de un futuro cercano.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-14"
+      },
       "capitulos": {
         "ultimo": 127,
         "tomos": 18
@@ -53968,7 +53974,13 @@
         "lectores": 0.008,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que la obra es una celebración profunda de la narrativa y la condición humana. Señalan que la trama presenta personajes complejos y una evolución constante que desafía las expectativas del género. Además, algunos aprecian el arte y la forma en que la historia explora la psicología humana.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-14"
+      },
       "capitulos": {
         "ultimo": 319,
         "tomos": 20
