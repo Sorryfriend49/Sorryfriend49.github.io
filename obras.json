@@ -1,6 +1,6 @@
 {
   "esquema": 1,
-  "actualizado": "2026-12-12",
+  "actualizado": "2026-12-14",
   "fuente": "AniList (https://anilist.co): títulos, géneros, fechas, portadas, puntaje, popularidad, dónde leer, orden de lectura y anime. Este archivo se genera solo a partir de catalogo.json (scripts/catalogo.mjs): para agregar o quitar obras, edita catalogo.json.",
   "obras": [
     {
@@ -100,7 +100,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 339860
+          "popularidad": 339940
         }
       },
       "anime": {
@@ -245,7 +245,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 258938
+          "popularidad": 259019
         }
       },
       "lectura": {
@@ -412,7 +412,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 92,
-          "popularidad": 251041
+          "popularidad": 251143
         }
       },
       "anime": {
@@ -552,7 +552,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 91,
-          "popularidad": 239125
+          "popularidad": 239187
         }
       },
       "lectura": {
@@ -753,7 +753,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 229941
+          "popularidad": 229985
         }
       },
       "lectura": {
@@ -936,7 +936,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 213866
+          "popularidad": 213913
         }
       },
       "lectura": {
@@ -1113,7 +1113,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 201885
+          "popularidad": 201948
         }
       },
       "lectura": {
@@ -1241,7 +1241,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 190550
+          "popularidad": 190608
         }
       }
     },
@@ -1338,7 +1338,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 180447
+          "popularidad": 180473
         }
       },
       "lectura": {
@@ -1516,7 +1516,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 176954
+          "popularidad": 177010
         }
       },
       "anime": {
@@ -1625,7 +1625,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 91,
-          "popularidad": 167436
+          "popularidad": 167496
         }
       },
       "lectura": {
@@ -1736,7 +1736,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 162352
+          "popularidad": 162389
         }
       },
       "lectura": {
@@ -1905,7 +1905,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 90,
-          "popularidad": 141879
+          "popularidad": 141928
         }
       },
       "lectura": {
@@ -2075,7 +2075,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 135713
+          "popularidad": 135739
         }
       },
       "lectura": {
@@ -2252,7 +2252,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 128423
+          "popularidad": 128458
         }
       },
       "lectura": {
@@ -2362,7 +2362,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 125131
+          "popularidad": 125144
         }
       },
       "lectura": {
@@ -2516,7 +2516,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 291238
+          "popularidad": 291313
         }
       },
       "lectura": {
@@ -2667,7 +2667,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 137698
+          "popularidad": 137789
         }
       },
       "anime": {
@@ -2752,7 +2752,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 101920
+          "popularidad": 101939
         }
       },
       "lectura": {
@@ -2880,7 +2880,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 78536
+          "popularidad": 78554
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b86964-vTdn1Esqw3va.jpg"
@@ -2966,7 +2966,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 90,
-          "popularidad": 74901
+          "popularidad": 74995
         }
       }
     },
@@ -3049,7 +3049,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 72605
+          "popularidad": 72676
         }
       },
       "anime": {
@@ -3145,7 +3145,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 66388
+          "popularidad": 66403
         }
       },
       "anime": {
@@ -3234,7 +3234,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 58220
+          "popularidad": 58244
         }
       },
       "anime": {
@@ -3314,7 +3314,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 57308
+          "popularidad": 57320
         }
       },
       "lectura": {
@@ -3398,7 +3398,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 56360
+          "popularidad": 56375
         }
       },
       "anime": {
@@ -3497,7 +3497,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 53256
+          "popularidad": 53299
         }
       }
     },
@@ -3576,7 +3576,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 51875
+          "popularidad": 51894
         }
       },
       "anime": {
@@ -3679,7 +3679,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 50871
+          "popularidad": 50906
         }
       }
     },
@@ -3746,7 +3746,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 49083
+          "popularidad": 49115
         }
       }
     },
@@ -3821,7 +3821,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 48932
+          "popularidad": 48965
         }
       },
       "anime": {
@@ -3902,7 +3902,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 47847
+          "popularidad": 47878
         }
       },
       "lectura": {
@@ -3995,7 +3995,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 39469
+          "popularidad": 39478
         }
       }
     },
@@ -4093,7 +4093,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 32608
+          "popularidad": 32615
         }
       },
       "anime": {
@@ -4204,7 +4204,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 30963
+          "popularidad": 30969
         }
       },
       "anime": {
@@ -4298,7 +4298,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 28954
+          "popularidad": 28978
         }
       }
     },
@@ -4349,7 +4349,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 26510
+          "popularidad": 26516
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b85850-C9jxTZSRutBw.png",
@@ -4415,7 +4415,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 26582
+          "popularidad": 26598
         }
       }
     },
@@ -4487,7 +4487,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 20500
+          "popularidad": 20509
         }
       },
       "mangaupdates": "lzjwjkf",
@@ -4613,7 +4613,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 16674
+          "popularidad": 16692
         }
       }
     },
@@ -4703,7 +4703,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 124440
+          "popularidad": 124474
         }
       },
       "lectura": {
@@ -4885,7 +4885,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 121439
+          "popularidad": 121473
         }
       },
       "lectura": {
@@ -5087,7 +5087,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 119607
+          "popularidad": 119622
         }
       },
       "lectura": {
@@ -5260,7 +5260,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 120026
+          "popularidad": 120063
         }
       },
       "lectura": {
@@ -5393,7 +5393,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 112185
+          "popularidad": 112231
         }
       },
       "lectura": {
@@ -5535,7 +5535,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 110548
+          "popularidad": 110587
         }
       },
       "lectura": {
@@ -5646,7 +5646,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 110407
+          "popularidad": 110439
         }
       },
       "lectura": {
@@ -5752,7 +5752,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 90,
-          "popularidad": 110169
+          "popularidad": 110207
         }
       },
       "anime": {
@@ -5863,7 +5863,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 108676
+          "popularidad": 108695
         }
       },
       "lectura": {
@@ -6017,7 +6017,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 108520
+          "popularidad": 108534
         }
       },
       "anime": {
@@ -6140,7 +6140,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 108619
+          "popularidad": 108640
         }
       },
       "lectura": {
@@ -6268,7 +6268,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 92,
-          "popularidad": 108000
+          "popularidad": 108044
         }
       },
       "lectura": {
@@ -6440,7 +6440,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 107796
+          "popularidad": 107836
         }
       }
     },
@@ -6544,7 +6544,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 103620
+          "popularidad": 103646
         }
       },
       "lectura": {
@@ -6732,7 +6732,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 102014
+          "popularidad": 102050
         }
       },
       "lectura": {
@@ -6898,7 +6898,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 101674
+          "popularidad": 101703
         }
       },
       "lectura": {
@@ -7091,7 +7091,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 100008
+          "popularidad": 100042
         }
       },
       "lectura": {
@@ -7267,7 +7267,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 92322
+          "popularidad": 92349
         }
       },
       "lectura": {
@@ -7390,7 +7390,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 91466
+          "popularidad": 91503
         }
       },
       "lectura": {
@@ -7530,7 +7530,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 90277
+          "popularidad": 90294
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b98416-L44f4idEGMAX.jpg",
@@ -7682,7 +7682,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 90230
+          "popularidad": 90255
         }
       },
       "anime": {
@@ -7801,7 +7801,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 88656
+          "popularidad": 88700
         }
       }
     },
@@ -7883,7 +7883,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 87908
+          "popularidad": 87940
         }
       },
       "lectura": {
@@ -8036,7 +8036,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 86498
+          "popularidad": 86548
         }
       },
       "lectura": {
@@ -8179,7 +8179,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 89,
-          "popularidad": 82047
+          "popularidad": 82068
         }
       },
       "lectura": {
@@ -8307,7 +8307,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 89,
-          "popularidad": 78354
+          "popularidad": 78375
         }
       },
       "lectura": {
@@ -8428,7 +8428,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 90,
-          "popularidad": 75935
+          "popularidad": 75957
         }
       },
       "lectura": {
@@ -8571,7 +8571,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 74285
+          "popularidad": 74332
         }
       },
       "lectura": {
@@ -8688,7 +8688,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 55460
+          "popularidad": 55489
         }
       },
       "lectura": {
@@ -8890,7 +8890,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 57278
+          "popularidad": 57302
         }
       },
       "lectura": {
@@ -9009,7 +9009,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 57510
+          "popularidad": 57537
         }
       },
       "lectura": {
@@ -9158,7 +9158,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 69914
+          "popularidad": 69954
         }
       },
       "anime": {
@@ -9256,7 +9256,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 48585
+          "popularidad": 48639
         }
       }
     },
@@ -9338,7 +9338,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 48203
+          "popularidad": 48245
         }
       }
     },
@@ -9416,7 +9416,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 48019
+          "popularidad": 48063
         }
       }
     },
@@ -9521,7 +9521,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 47722
+          "popularidad": 47760
         }
       }
     },
@@ -9598,7 +9598,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 47186
+          "popularidad": 47212
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b119174-nFMZSHbrDDbt.png",
@@ -9696,7 +9696,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 46919
+          "popularidad": 46945
         }
       }
     },
@@ -9761,7 +9761,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 46458
+          "popularidad": 46478
         }
       }
     },
@@ -9841,7 +9841,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 46578
+          "popularidad": 46667
         }
       }
     },
@@ -9936,7 +9936,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 45653
+          "popularidad": 45690
         }
       },
       "anime": {
@@ -10019,7 +10019,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 44143
+          "popularidad": 44191
         }
       }
     },
@@ -10090,7 +10090,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 43028
+          "popularidad": 43157
         }
       },
       "anime": {
@@ -10206,7 +10206,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 43187
+          "popularidad": 43260
         }
       },
       "anime": {
@@ -10216,8 +10216,7 @@
             "titulo": "Overgeared",
             "formato": "serie",
             "anio": 2026,
-            "episodios": 12,
-            "estado": "en emisión"
+            "episodios": 12
           }
         ],
         "estrenado": true,
@@ -10325,7 +10324,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 41623
+          "popularidad": 41638
         }
       },
       "anime": {
@@ -10418,7 +10417,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 35927
+          "popularidad": 35935
         }
       },
       "lectura": {
@@ -10557,7 +10556,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 36053
+          "popularidad": 36110
         }
       }
     },
@@ -10623,7 +10622,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 34941
+          "popularidad": 35009
         }
       }
     },
@@ -10711,7 +10710,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 30362
+          "popularidad": 30379
         }
       },
       "anime": {
@@ -10810,7 +10809,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 29815
+          "popularidad": 29828
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b121991-hwrVszteyodi.jpg",
@@ -10910,7 +10909,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 30320
+          "popularidad": 30517
         }
       }
     },
@@ -11016,7 +11015,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 38465
+          "popularidad": 38489
         }
       },
       "lectura": {
@@ -11116,7 +11115,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 16037
+          "popularidad": 16043
         }
       }
     },
@@ -11209,7 +11208,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 16007
+          "popularidad": 16026
         }
       }
     },
@@ -11281,7 +11280,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 15437
+          "popularidad": 15442
         }
       },
       "anime": {
@@ -11387,7 +11386,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 14449
+          "popularidad": 14456
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b108152-QG8LtVNX5ox2.png",
@@ -11493,7 +11492,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 12309
+          "popularidad": 12314
         }
       }
     },
@@ -11585,7 +11584,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 12320
+          "popularidad": 12338
         }
       }
     },
@@ -11681,7 +11680,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 12200
+          "popularidad": 12221
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b167372-zfQUGcQMWiAI.png"
@@ -11751,7 +11750,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 10737
+          "popularidad": 10743
         }
       },
       "lectura": {
@@ -11890,8 +11889,8 @@
       ],
       "comunidad": {
         "anilist": {
-          "puntaje": 83,
-          "popularidad": 6995
+          "puntaje": 82,
+          "popularidad": 6999
         }
       }
     },
@@ -11951,7 +11950,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 8350
+          "popularidad": 8358
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b125291-5UbQcPd0JwiV.png",
@@ -12062,7 +12061,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 107064
+          "popularidad": 107094
         }
       },
       "lectura": {
@@ -12185,7 +12184,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 70982
+          "popularidad": 70997
         }
       },
       "lectura": {
@@ -12300,7 +12299,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 69561
+          "popularidad": 69575
         }
       },
       "lectura": {
@@ -12466,7 +12465,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 67296
+          "popularidad": 67304
         }
       },
       "anime": {
@@ -12596,7 +12595,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 63706
+          "popularidad": 63716
         }
       },
       "lectura": {
@@ -12762,7 +12761,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 63583
+          "popularidad": 63606
         }
       },
       "anime": {
@@ -12919,7 +12918,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 61232
+          "popularidad": 61250
         }
       },
       "lectura": {
@@ -13060,7 +13059,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 55611
+          "popularidad": 55628
         }
       },
       "lectura": {
@@ -13216,7 +13215,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 58048
+          "popularidad": 58055
         }
       },
       "lectura": {
@@ -13420,7 +13419,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 69,
-          "popularidad": 55845
+          "popularidad": 55848
         }
       },
       "lectura": {
@@ -13591,7 +13590,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 50233
+          "popularidad": 50252
         }
       },
       "lectura": {
@@ -13717,7 +13716,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 43588
+          "popularidad": 43598
         }
       },
       "anime": {
@@ -13829,7 +13828,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 27974
+          "popularidad": 27981
         }
       },
       "anime": {
@@ -13951,7 +13950,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 26462
+          "popularidad": 26467
         }
       },
       "lectura": {
@@ -14138,7 +14137,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 32436
+          "popularidad": 32442
         }
       },
       "lectura": {
@@ -14288,7 +14287,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 30140
+          "popularidad": 30146
         }
       },
       "anime": {
@@ -14395,7 +14394,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 31163
+          "popularidad": 31176
         }
       },
       "anime": {
@@ -14512,7 +14511,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 32072
+          "popularidad": 32211
         }
       }
     },
@@ -14610,7 +14609,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 89,
-          "popularidad": 85867
+          "popularidad": 85902
         }
       },
       "anime": {
@@ -14701,7 +14700,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 76112
+          "popularidad": 76166
         }
       }
     },
@@ -14753,7 +14752,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 74842
+          "popularidad": 74875
         }
       }
     },
@@ -14832,7 +14831,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 89035
+          "popularidad": 89056
         }
       },
       "anime": {
@@ -14922,7 +14921,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 68036
+          "popularidad": 68062
         }
       }
     },
@@ -15005,7 +15004,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 52425
+          "popularidad": 52447
         }
       },
       "lectura": {
@@ -15151,7 +15150,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 51810
+          "popularidad": 51818
         }
       },
       "anime": {
@@ -15256,7 +15255,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 51941
+          "popularidad": 51969
         }
       },
       "lectura": {
@@ -15334,7 +15333,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 89,
-          "popularidad": 51819
+          "popularidad": 51844
         }
       }
     },
@@ -15385,7 +15384,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 48273
+          "popularidad": 48291
         }
       },
       "anime": {
@@ -15492,7 +15491,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 54521
+          "popularidad": 54530
         }
       },
       "lectura": {
@@ -15603,7 +15602,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 42510
+          "popularidad": 42521
         }
       },
       "lectura": {
@@ -15730,7 +15729,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 44169
+          "popularidad": 44191
         }
       },
       "anime": {
@@ -15829,7 +15828,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 59005
+          "popularidad": 59026
         }
       },
       "anime": {
@@ -15968,7 +15967,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 48701
+          "popularidad": 48783
         }
       },
       "anime": {
@@ -16075,7 +16074,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 39896
+          "popularidad": 39915
         }
       },
       "lectura": {
@@ -16190,7 +16189,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 31122
+          "popularidad": 31133
         }
       },
       "lectura": {
@@ -16315,7 +16314,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 33633
+          "popularidad": 33644
         }
       },
       "lectura": {
@@ -16438,7 +16437,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 30052
+          "popularidad": 30058
         }
       },
       "anime": {
@@ -16524,7 +16523,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 27797
+          "popularidad": 27815
         }
       },
       "anime": {
@@ -16611,7 +16610,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 35221
+          "popularidad": 35238
         }
       },
       "lectura": {
@@ -16762,7 +16761,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 30108
+          "popularidad": 30114
         }
       },
       "lectura": {
@@ -16918,7 +16917,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 66406
+          "popularidad": 66429
         }
       },
       "anime": {
@@ -17012,7 +17011,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 32732
+          "popularidad": 32752
         }
       },
       "anime": {
@@ -17123,7 +17122,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 78362
+          "popularidad": 78373
         }
       },
       "lectura": {
@@ -17214,7 +17213,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 89,
-          "popularidad": 65194
+          "popularidad": 65217
         }
       }
     },
@@ -17297,7 +17296,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 103119
+          "popularidad": 103155
         }
       },
       "lectura": {
@@ -17451,7 +17450,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 83475
+          "popularidad": 83510
         }
       },
       "anime": {
@@ -17546,7 +17545,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 89,
-          "popularidad": 69987
+          "popularidad": 70004
         }
       },
       "anime": {
@@ -17668,7 +17667,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 68996
+          "popularidad": 69004
         }
       },
       "lectura": {
@@ -17800,7 +17799,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 60271
+          "popularidad": 60294
         }
       },
       "anime": {
@@ -17900,7 +17899,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 35674
+          "popularidad": 35684
         }
       },
       "lectura": {
@@ -18066,7 +18065,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 34126
+          "popularidad": 34139
         }
       },
       "anime": {
@@ -18185,7 +18184,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 37432
+          "popularidad": 37445
         }
       },
       "anime": {
@@ -18275,7 +18274,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 37291
+          "popularidad": 37301
         }
       },
       "lectura": {
@@ -18448,7 +18447,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 71012
+          "popularidad": 71022
         }
       },
       "lectura": {
@@ -18597,7 +18596,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 67654
+          "popularidad": 67677
         }
       },
       "lectura": {
@@ -18722,7 +18721,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 55497
+          "popularidad": 55515
         }
       },
       "anime": {
@@ -18827,7 +18826,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 67639
+          "popularidad": 67655
         }
       },
       "anime": {
@@ -18920,7 +18919,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 57,
-          "popularidad": 63024
+          "popularidad": 63028
         }
       },
       "lectura": {
@@ -19059,7 +19058,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 36520
+          "popularidad": 36536
         }
       },
       "anime": {
@@ -19168,7 +19167,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 26705
+          "popularidad": 26718
         }
       },
       "lectura": {
@@ -19340,7 +19339,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 23840
+          "popularidad": 23851
         }
       },
       "lectura": {
@@ -19468,7 +19467,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 14196
+          "popularidad": 14204
         }
       },
       "anime": {
@@ -19596,7 +19595,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 17673
+          "popularidad": 17676
         }
       },
       "lectura": {
@@ -19718,7 +19717,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 23022
+          "popularidad": 23027
         }
       },
       "lectura": {
@@ -19799,7 +19798,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 43265
+          "popularidad": 43280
         }
       }
     },
@@ -19845,7 +19844,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 40451
+          "popularidad": 40459
         }
       },
       "lectura": {
@@ -19951,7 +19950,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 40535
+          "popularidad": 40568
         }
       },
       "lectura": {
@@ -20047,7 +20046,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 39614
+          "popularidad": 39629
         }
       }
     },
@@ -20120,7 +20119,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 37909
+          "popularidad": 37923
         }
       },
       "anime": {
@@ -20204,7 +20203,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 36784
+          "popularidad": 36795
         }
       }
     },
@@ -20278,7 +20277,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 36911
+          "popularidad": 36965
         }
       }
     },
@@ -20356,7 +20355,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 32141
+          "popularidad": 32178
         }
       }
     },
@@ -20431,7 +20430,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 30136
+          "popularidad": 30160
         }
       }
     },
@@ -20504,7 +20503,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 29458
+          "popularidad": 29492
         }
       }
     },
@@ -20580,7 +20579,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 29095
+          "popularidad": 29108
         }
       }
     },
@@ -20665,7 +20664,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 28033
+          "popularidad": 28054
         }
       }
     },
@@ -20742,7 +20741,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 27730
+          "popularidad": 27827
         }
       }
     },
@@ -20823,7 +20822,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 26563
+          "popularidad": 26577
         }
       }
     },
@@ -20904,7 +20903,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 26752
+          "popularidad": 26780
         }
       }
     },
@@ -20968,7 +20967,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 26260
+          "popularidad": 26304
         }
       }
     },
@@ -21060,7 +21059,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 23567
+          "popularidad": 23604
         }
       }
     },
@@ -21133,7 +21132,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 23006
+          "popularidad": 23026
         }
       }
     },
@@ -21207,7 +21206,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 22669
+          "popularidad": 22670
         }
       }
     },
@@ -21280,7 +21279,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 22703
+          "popularidad": 22729
         }
       }
     },
@@ -21344,7 +21343,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 21717
+          "popularidad": 21719
         }
       }
     },
@@ -21437,7 +21436,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 22108
+          "popularidad": 22122
         }
       },
       "anime": {
@@ -21521,7 +21520,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 22515
+          "popularidad": 22539
         }
       }
     },
@@ -21590,7 +21589,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 21851
+          "popularidad": 21916
         }
       },
       "lectura": {
@@ -21679,7 +21678,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 21204
+          "popularidad": 21224
         }
       },
       "lectura": {
@@ -21777,7 +21776,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 22138
+          "popularidad": 22265
         }
       }
     },
@@ -21854,7 +21853,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 18812
+          "popularidad": 18821
         }
       }
     },
@@ -21931,7 +21930,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 22662
+          "popularidad": 22664
         }
       },
       "lectura": {
@@ -22013,7 +22012,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 19061
+          "popularidad": 19075
         }
       }
     },
@@ -22089,7 +22088,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 62,
-          "popularidad": 16149
+          "popularidad": 16154
         }
       },
       "anime": {
@@ -22178,7 +22177,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 26185
+          "popularidad": 26192
         }
       },
       "anime": {
@@ -22274,7 +22273,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 15067
+          "popularidad": 15075
         }
       }
     },
@@ -22345,7 +22344,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 12829
+          "popularidad": 12840
         }
       },
       "lectura": {
@@ -22435,7 +22434,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 11793
+          "popularidad": 11868
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b154258-UirlUQqaOwVR.jpg"
@@ -22527,7 +22526,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 11392
+          "popularidad": 11402
         }
       }
     },
@@ -22589,7 +22588,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 11174
+          "popularidad": 11177
         }
       }
     },
@@ -22654,7 +22653,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 10439
+          "popularidad": 10447
         }
       }
     },
@@ -22713,7 +22712,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 9704
+          "popularidad": 9707
         }
       },
       "lectura": {
@@ -22789,7 +22788,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 9580
+          "popularidad": 9587
         }
       },
       "anime": {
@@ -22869,7 +22868,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 9120
+          "popularidad": 9122
         }
       },
       "lectura": {
@@ -23010,7 +23009,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 9118
+          "popularidad": 9132
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b108050-ZGWnOokjiHG7.jpg"
@@ -23071,7 +23070,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 8594
+          "popularidad": 8596
         }
       }
     },
@@ -23133,7 +23132,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 7178
+          "popularidad": 7181
         }
       },
       "anime": {
@@ -23213,7 +23212,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 4349
+          "popularidad": 4356
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b168843-k8r2I9zLc9ks.jpg"
@@ -23289,7 +23288,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 6672
+          "popularidad": 6677
         }
       }
     },
@@ -23364,7 +23363,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 18686
+          "popularidad": 18710
         }
       },
       "agregada": "2026-11-23"
@@ -23437,7 +23436,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 5587
+          "popularidad": 5728
         }
       },
       "agregada": "2026-11-23"
@@ -23514,7 +23513,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 8255
+          "popularidad": 8362
         }
       },
       "agregada": "2026-11-23"
@@ -23572,7 +23571,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 7585
+          "popularidad": 7631
         }
       },
       "agregada": "2026-11-23"
@@ -23638,7 +23637,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 38568
+          "popularidad": 38698
         }
       },
       "agregada": "2026-11-23",
@@ -23727,7 +23726,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 21372
+          "popularidad": 21384
         }
       },
       "agregada": "2026-11-23"
@@ -23806,7 +23805,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 46662
+          "popularidad": 46673
         }
       },
       "agregada": "2026-11-23",
@@ -23890,7 +23889,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 6562
+          "popularidad": 6801
         }
       },
       "agregada": "2026-11-23"
@@ -23962,7 +23961,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 31555
+          "popularidad": 31611
         }
       },
       "agregada": "2026-11-23"
@@ -24036,7 +24035,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 32795
+          "popularidad": 32802
         }
       },
       "agregada": "2026-11-23"
@@ -24101,7 +24100,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 86840
+          "popularidad": 86863
         }
       },
       "agregada": "2026-11-23"
@@ -24185,7 +24184,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 76784
+          "popularidad": 76797
         }
       },
       "agregada": "2026-11-23",
@@ -24349,7 +24348,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 75610
+          "popularidad": 75637
         }
       },
       "agregada": "2026-11-23",
@@ -24427,7 +24426,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 73908
+          "popularidad": 73921
         }
       },
       "agregada": "2026-11-23",
@@ -24597,7 +24596,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 73303
+          "popularidad": 73314
         }
       },
       "agregada": "2026-11-23",
@@ -24728,7 +24727,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 73234
+          "popularidad": 73243
         }
       },
       "agregada": "2026-11-23",
@@ -24852,7 +24851,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 72236
+          "popularidad": 72267
         }
       },
       "agregada": "2026-11-23",
@@ -25004,7 +25003,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 68224
+          "popularidad": 68248
         }
       },
       "agregada": "2026-11-23",
@@ -25133,7 +25132,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 67762
+          "popularidad": 67794
         }
       },
       "agregada": "2026-11-23",
@@ -25306,7 +25305,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 66123
+          "popularidad": 66135
         }
       },
       "agregada": "2026-11-23",
@@ -25405,7 +25404,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 8001
+          "popularidad": 8133
         }
       },
       "agregada": "2026-11-24"
@@ -25479,8 +25478,8 @@
       ],
       "comunidad": {
         "anilist": {
-          "puntaje": 77,
-          "popularidad": 7063
+          "puntaje": 76,
+          "popularidad": 7130
         }
       },
       "agregada": "2026-11-24"
@@ -25553,7 +25552,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 10335
+          "popularidad": 10366
         }
       },
       "agregada": "2026-11-24"
@@ -25635,7 +25634,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 22070
+          "popularidad": 22095
         }
       },
       "agregada": "2026-11-24"
@@ -25700,7 +25699,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 21147
+          "popularidad": 21156
         }
       },
       "agregada": "2026-11-24",
@@ -25793,7 +25792,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 6655
+          "popularidad": 6699
         }
       },
       "agregada": "2026-11-24"
@@ -25869,7 +25868,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 5306
+          "popularidad": 5361
         }
       },
       "agregada": "2026-11-24"
@@ -25931,7 +25930,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 69,
-          "popularidad": 10973
+          "popularidad": 10982
         }
       },
       "agregada": "2026-11-24"
@@ -25992,7 +25991,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 66,
-          "popularidad": 5259
+          "popularidad": 5276
         }
       },
       "agregada": "2026-11-24"
@@ -26068,7 +26067,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 9846
+          "popularidad": 9865
         }
       },
       "agregada": "2026-11-24"
@@ -26173,7 +26172,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 65331
+          "popularidad": 65352
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b79865-rwKmISrhJJyP.jpg",
@@ -26274,7 +26273,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 64152
+          "popularidad": 64171
         }
       },
       "agregada": "2026-11-24",
@@ -26433,7 +26432,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 62506
+          "popularidad": 62523
         }
       },
       "agregada": "2026-11-24",
@@ -26550,7 +26549,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 68,
-          "popularidad": 59385
+          "popularidad": 59403
         }
       },
       "agregada": "2026-11-24",
@@ -26646,7 +26645,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 58891
+          "popularidad": 58911
         }
       },
       "agregada": "2026-11-24",
@@ -26761,7 +26760,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 57570
+          "popularidad": 57575
         }
       },
       "agregada": "2026-11-24",
@@ -26906,7 +26905,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 57249
+          "popularidad": 57265
         }
       },
       "agregada": "2026-11-24",
@@ -27068,7 +27067,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 56864
+          "popularidad": 56960
         }
       },
       "agregada": "2026-11-24",
@@ -27187,7 +27186,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 56110
+          "popularidad": 56122
         }
       },
       "agregada": "2026-11-24",
@@ -27271,7 +27270,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 55768
+          "popularidad": 55785
         }
       },
       "agregada": "2026-11-24"
@@ -27344,7 +27343,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 8219
+          "popularidad": 8304
         }
       },
       "agregada": "2026-11-25"
@@ -27420,7 +27419,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 3864
+          "popularidad": 3916
         }
       },
       "agregada": "2026-11-25"
@@ -27491,7 +27490,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 17985
+          "popularidad": 18020
         }
       },
       "agregada": "2026-11-25"
@@ -27545,7 +27544,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 5316
+          "popularidad": 5336
         }
       },
       "agregada": "2026-11-25"
@@ -27647,7 +27646,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 46665
+          "popularidad": 46691
         }
       },
       "agregada": "2026-11-25",
@@ -27726,7 +27725,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 67,
-          "popularidad": 9615
+          "popularidad": 9628
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b152913-5EzfZeXchiSO.jpg",
@@ -27802,7 +27801,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 7850
+          "popularidad": 7911
         }
       },
       "agregada": "2026-11-25"
@@ -27871,7 +27870,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 19611
+          "popularidad": 19624
         }
       },
       "agregada": "2026-11-25"
@@ -27929,7 +27928,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 14137
+          "popularidad": 14149
         }
       },
       "agregada": "2026-11-25",
@@ -28023,7 +28022,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 20222
+          "popularidad": 20232
         }
       },
       "agregada": "2026-11-25",
@@ -28113,7 +28112,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 55972
+          "popularidad": 56004
         }
       },
       "agregada": "2026-11-25",
@@ -28188,7 +28187,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 52626
+          "popularidad": 52637
         }
       },
       "agregada": "2026-11-25",
@@ -28296,7 +28295,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 51895
+          "popularidad": 51923
         }
       },
       "agregada": "2026-11-25"
@@ -28353,7 +28352,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 51446
+          "popularidad": 51464
         }
       },
       "agregada": "2026-11-25"
@@ -28434,7 +28433,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 51238
+          "popularidad": 51252
         }
       },
       "agregada": "2026-11-25",
@@ -28583,7 +28582,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 66,
-          "popularidad": 50706
+          "popularidad": 50719
         }
       },
       "agregada": "2026-11-25",
@@ -28728,7 +28727,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 49640
+          "popularidad": 49651
         }
       },
       "agregada": "2026-11-25",
@@ -28853,7 +28852,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 49262
+          "popularidad": 49273
         }
       },
       "agregada": "2026-11-25",
@@ -28982,7 +28981,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 49256
+          "popularidad": 49271
         }
       },
       "agregada": "2026-11-25",
@@ -29144,7 +29143,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 48957
+          "popularidad": 48975
         }
       },
       "agregada": "2026-11-25",
@@ -29247,7 +29246,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 39440
+          "popularidad": 39450
         }
       },
       "agregada": "2026-11-26",
@@ -29430,7 +29429,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 35441
+          "popularidad": 35510
         }
       },
       "agregada": "2026-11-26",
@@ -29514,7 +29513,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 15268
+          "popularidad": 15295
         }
       },
       "agregada": "2026-11-26"
@@ -29586,7 +29585,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 10283
+          "popularidad": 10344
         }
       },
       "agregada": "2026-11-26"
@@ -29642,7 +29641,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 69,
-          "popularidad": 11728
+          "popularidad": 11743
         }
       },
       "agregada": "2026-11-26"
@@ -29716,7 +29715,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 7232
+          "popularidad": 7277
         }
       },
       "agregada": "2026-11-26"
@@ -29790,7 +29789,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 15837
+          "popularidad": 15854
         }
       },
       "agregada": "2026-11-26",
@@ -29883,7 +29882,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 23449
+          "popularidad": 23470
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b130149-y63hveWF28Sb.jpg",
@@ -29960,7 +29959,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 5727
+          "popularidad": 5759
         }
       },
       "agregada": "2026-11-26"
@@ -30018,7 +30017,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 67,
-          "popularidad": 9718
+          "popularidad": 9722
         }
       },
       "agregada": "2026-11-26"
@@ -30102,7 +30101,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 48471
+          "popularidad": 48477
         }
       },
       "agregada": "2026-11-26",
@@ -30253,7 +30252,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 48478
+          "popularidad": 48492
         }
       },
       "agregada": "2026-11-26",
@@ -30402,7 +30401,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 47659
+          "popularidad": 47670
         }
       },
       "agregada": "2026-11-26",
@@ -30491,7 +30490,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 47481
+          "popularidad": 47492
         }
       },
       "agregada": "2026-11-26",
@@ -30610,7 +30609,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 47364
+          "popularidad": 47375
         }
       },
       "agregada": "2026-11-26",
@@ -30740,7 +30739,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 47087
+          "popularidad": 47096
         }
       },
       "agregada": "2026-11-26",
@@ -30828,7 +30827,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 46194
+          "popularidad": 46211
         }
       },
       "agregada": "2026-11-26"
@@ -30898,7 +30897,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 45909
+          "popularidad": 45931
         }
       },
       "agregada": "2026-11-26"
@@ -30989,7 +30988,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 45544
+          "popularidad": 45559
         }
       },
       "agregada": "2026-11-26",
@@ -31122,7 +31121,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 45221
+          "popularidad": 45233
         }
       },
       "agregada": "2026-11-26",
@@ -31252,7 +31251,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 10516
+          "popularidad": 10618
         }
       },
       "agregada": "2026-11-27"
@@ -31322,7 +31321,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 17716
+          "popularidad": 17799
         }
       },
       "agregada": "2026-11-27"
@@ -31402,7 +31401,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 5343
+          "popularidad": 5391
         }
       },
       "agregada": "2026-11-27"
@@ -31478,7 +31477,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 18824
+          "popularidad": 18954
         }
       },
       "agregada": "2026-11-27"
@@ -31552,7 +31551,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 13221
+          "popularidad": 13265
         }
       },
       "agregada": "2026-11-27"
@@ -31628,7 +31627,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 69,
-          "popularidad": 11974
+          "popularidad": 11985
         }
       },
       "agregada": "2026-11-27",
@@ -31706,7 +31705,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 5199
+          "popularidad": 5217
         }
       },
       "agregada": "2026-11-27"
@@ -31778,7 +31777,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 2794
+          "popularidad": 2807
         }
       },
       "agregada": "2026-11-27"
@@ -31840,7 +31839,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 3736
+          "popularidad": 3773
         }
       },
       "agregada": "2026-11-27"
@@ -31895,7 +31894,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 7624
+          "popularidad": 7654
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg",
@@ -31965,7 +31964,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 43819
+          "popularidad": 43837
         }
       },
       "agregada": "2026-11-27"
@@ -32050,7 +32049,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 68,
-          "popularidad": 43584
+          "popularidad": 43594
         }
       },
       "agregada": "2026-11-27",
@@ -32171,7 +32170,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 43518
+          "popularidad": 43521
         }
       },
       "agregada": "2026-11-27",
@@ -32312,7 +32311,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 43596
+          "popularidad": 43613
         }
       },
       "agregada": "2026-11-27",
@@ -32386,7 +32385,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 43467
+          "popularidad": 43477
         }
       },
       "agregada": "2026-11-27",
@@ -32459,7 +32458,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 43521
+          "popularidad": 43544
         }
       },
       "agregada": "2026-11-27",
@@ -32561,7 +32560,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 43439
+          "popularidad": 43453
         }
       },
       "agregada": "2026-11-27",
@@ -32644,7 +32643,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 43005
+          "popularidad": 43013
         }
       },
       "agregada": "2026-11-27",
@@ -32798,7 +32797,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 42535
+          "popularidad": 42543
         }
       },
       "agregada": "2026-11-27",
@@ -32912,7 +32911,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 41998
+          "popularidad": 42007
         }
       },
       "agregada": "2026-11-27",
@@ -33019,7 +33018,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 18372
+          "popularidad": 18530
         }
       },
       "agregada": "2026-11-30"
@@ -33102,7 +33101,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 4514
+          "popularidad": 4718
         }
       },
       "agregada": "2026-11-30"
@@ -33177,7 +33176,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 34470
+          "popularidad": 34502
         }
       },
       "agregada": "2026-11-30"
@@ -33248,7 +33247,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 24217
+          "popularidad": 24387
         }
       },
       "agregada": "2026-11-30"
@@ -33307,7 +33306,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 12817
+          "popularidad": 12831
         }
       },
       "agregada": "2026-11-30",
@@ -33380,7 +33379,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 13539
+          "popularidad": 13557
         }
       },
       "agregada": "2026-11-30"
@@ -33444,7 +33443,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 64,
-          "popularidad": 7469
+          "popularidad": 7472
         }
       },
       "agregada": "2026-11-30"
@@ -33523,7 +33522,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 16684
+          "popularidad": 16706
         }
       },
       "agregada": "2026-11-30"
@@ -33598,7 +33597,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 10094
+          "popularidad": 10166
         }
       },
       "agregada": "2026-11-30"
@@ -33659,7 +33658,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 5431
+          "popularidad": 5460
         }
       },
       "agregada": "2026-11-30"
@@ -33737,7 +33736,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 41903
+          "popularidad": 41912
         }
       },
       "agregada": "2026-11-30",
@@ -33808,7 +33807,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 41573
+          "popularidad": 41584
         }
       },
       "agregada": "2026-11-30",
@@ -33948,7 +33947,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 41393
+          "popularidad": 41400
         }
       },
       "agregada": "2026-11-30"
@@ -34005,7 +34004,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 41170
+          "popularidad": 41183
         }
       },
       "agregada": "2026-11-30"
@@ -34069,7 +34068,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 40422
+          "popularidad": 40433
         }
       },
       "agregada": "2026-11-30",
@@ -34241,7 +34240,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 40407
+          "popularidad": 40419
         }
       },
       "agregada": "2026-11-30",
@@ -34364,7 +34363,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 39856
+          "popularidad": 39865
         }
       },
       "agregada": "2026-11-30",
@@ -34463,7 +34462,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 40120
+          "popularidad": 40131
         }
       },
       "agregada": "2026-11-30",
@@ -34570,7 +34569,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 39519
+          "popularidad": 39533
         }
       },
       "agregada": "2026-11-30",
@@ -34679,7 +34678,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 38798
+          "popularidad": 38810
         }
       },
       "agregada": "2026-11-30",
@@ -34792,7 +34791,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 19139
+          "popularidad": 19153
         }
       },
       "agregada": "2026-12-01"
@@ -34870,7 +34869,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 8535
+          "popularidad": 8733
         }
       },
       "agregada": "2026-12-01"
@@ -34937,7 +34936,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 13653
+          "popularidad": 13667
         }
       },
       "agregada": "2026-12-01"
@@ -35010,7 +35009,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 67,
-          "popularidad": 4357
+          "popularidad": 4388
         }
       },
       "agregada": "2026-12-01"
@@ -35086,7 +35085,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 25864
+          "popularidad": 25890
         }
       },
       "agregada": "2026-12-01"
@@ -35174,7 +35173,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 68,
-          "popularidad": 4479
+          "popularidad": 4492
         }
       },
       "agregada": "2026-12-01"
@@ -35248,7 +35247,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 3407
+          "popularidad": 3422
         }
       },
       "agregada": "2026-12-01"
@@ -35316,7 +35315,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 15000
+          "popularidad": 15038
         }
       },
       "agregada": "2026-12-01",
@@ -35396,7 +35395,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 23449
+          "popularidad": 23497
         }
       },
       "agregada": "2026-12-01"
@@ -35464,7 +35463,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 15839
+          "popularidad": 15865
         }
       },
       "agregada": "2026-12-01"
@@ -35526,7 +35525,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 38935
+          "popularidad": 38950
         }
       },
       "agregada": "2026-12-01",
@@ -35632,7 +35631,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 38598
+          "popularidad": 38612
         }
       },
       "agregada": "2026-12-01",
@@ -35738,7 +35737,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 38595
+          "popularidad": 38608
         }
       },
       "agregada": "2026-12-01",
@@ -35817,7 +35816,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 38455
+          "popularidad": 38467
         }
       },
       "agregada": "2026-12-01",
@@ -35978,7 +35977,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 38055
+          "popularidad": 38062
         }
       },
       "agregada": "2026-12-01"
@@ -36038,7 +36037,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 37951
+          "popularidad": 37958
         }
       },
       "agregada": "2026-12-01",
@@ -36158,7 +36157,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 37707
+          "popularidad": 37717
         }
       },
       "agregada": "2026-12-01",
@@ -36272,7 +36271,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 37618
+          "popularidad": 37619
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b30004-k0YUnO94IB4x.jpg",
@@ -36365,7 +36364,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 37263
+          "popularidad": 37270
         }
       },
       "agregada": "2026-12-01",
@@ -36565,7 +36564,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 36716
+          "popularidad": 36729
         }
       },
       "agregada": "2026-12-01",
@@ -36667,7 +36666,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 13182
+          "popularidad": 13209
         }
       },
       "agregada": "2026-12-02"
@@ -36737,7 +36736,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 16242
+          "popularidad": 16260
         }
       },
       "agregada": "2026-12-02",
@@ -36821,7 +36820,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 5315
+          "popularidad": 5336
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b188155-IcDNFLauYlWs.jpg",
@@ -36901,7 +36900,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 69,
-          "popularidad": 5033
+          "popularidad": 5140
         }
       },
       "agregada": "2026-12-02"
@@ -36993,7 +36992,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 24345
+          "popularidad": 24360
         }
       },
       "agregada": "2026-12-02",
@@ -37116,7 +37115,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 11375
+          "popularidad": 11401
         }
       },
       "agregada": "2026-12-02",
@@ -37215,7 +37214,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 7835
+          "popularidad": 7859
         }
       },
       "agregada": "2026-12-02"
@@ -37289,7 +37288,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 5342
+          "popularidad": 5400
         }
       },
       "agregada": "2026-12-02"
@@ -37372,7 +37371,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 14810
+          "popularidad": 14881
         }
       },
       "agregada": "2026-12-02"
@@ -37428,7 +37427,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 8050
+          "popularidad": 8071
         }
       },
       "agregada": "2026-12-02"
@@ -37497,7 +37496,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 36558
+          "popularidad": 36566
         }
       },
       "agregada": "2026-12-02",
@@ -37681,7 +37680,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 36511
+          "popularidad": 36516
         }
       },
       "agregada": "2026-12-02",
@@ -37771,7 +37770,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 36078
+          "popularidad": 36083
         }
       },
       "agregada": "2026-12-02",
@@ -37914,7 +37913,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 36019
+          "popularidad": 36031
         }
       },
       "agregada": "2026-12-02",
@@ -38086,7 +38085,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 35802
+          "popularidad": 35810
         }
       },
       "agregada": "2026-12-02",
@@ -38157,7 +38156,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 35449
+          "popularidad": 35462
         }
       },
       "agregada": "2026-12-02",
@@ -38350,7 +38349,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 34935
+          "popularidad": 34957
         }
       },
       "agregada": "2026-12-02",
@@ -38443,7 +38442,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 34765
+          "popularidad": 34777
         }
       },
       "agregada": "2026-12-02"
@@ -38542,7 +38541,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 34606
+          "popularidad": 34615
         }
       },
       "agregada": "2026-12-02",
@@ -38658,7 +38657,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 9126
+          "popularidad": 9192
         }
       },
       "agregada": "2026-12-03"
@@ -38721,7 +38720,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 24060
+          "popularidad": 24193
         }
       },
       "agregada": "2026-12-03"
@@ -38800,7 +38799,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 6911
+          "popularidad": 6923
         }
       },
       "agregada": "2026-12-03"
@@ -38861,7 +38860,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 6183
+          "popularidad": 6204
         }
       },
       "agregada": "2026-12-03"
@@ -38936,7 +38935,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 9839
+          "popularidad": 9850
         }
       },
       "agregada": "2026-12-03"
@@ -39009,7 +39008,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 5618
+          "popularidad": 5622
         }
       },
       "agregada": "2026-12-03",
@@ -39096,7 +39095,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 8103
+          "popularidad": 8176
         }
       },
       "agregada": "2026-12-03"
@@ -39171,7 +39170,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 5558
+          "popularidad": 5574
         }
       },
       "agregada": "2026-12-03"
@@ -39246,7 +39245,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 16392
+          "popularidad": 16422
         }
       },
       "agregada": "2026-12-03"
@@ -39320,7 +39319,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 11373
+          "popularidad": 11388
         }
       },
       "agregada": "2026-12-03"
@@ -39385,7 +39384,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 34562
+          "popularidad": 34581
         }
       },
       "agregada": "2026-12-03"
@@ -39449,7 +39448,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 34429
+          "popularidad": 34440
         }
       },
       "agregada": "2026-12-03",
@@ -39593,7 +39592,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 86,
-          "popularidad": 34118
+          "popularidad": 34133
         }
       },
       "agregada": "2026-12-03",
@@ -39677,7 +39676,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 33709
+          "popularidad": 33716
         }
       },
       "agregada": "2026-12-03",
@@ -39825,7 +39824,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 33223
+          "popularidad": 33229
         }
       },
       "agregada": "2026-12-03",
@@ -39937,7 +39936,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 33175
+          "popularidad": 33190
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b30658-4KzCEiCDN7Yq.jpg",
@@ -40053,7 +40052,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 33154
+          "popularidad": 33168
         }
       },
       "agregada": "2026-12-03"
@@ -40116,7 +40115,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 33086
+          "popularidad": 33099
         }
       },
       "agregada": "2026-12-03",
@@ -40187,7 +40186,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 32991
+          "popularidad": 33000
         }
       },
       "agregada": "2026-12-03"
@@ -40234,7 +40233,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 32978
+          "popularidad": 32986
         }
       },
       "agregada": "2026-12-03"
@@ -40300,7 +40299,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 8776
+          "popularidad": 8846
         }
       },
       "agregada": "2026-12-04"
@@ -40374,7 +40373,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 3837
+          "popularidad": 3891
         }
       },
       "agregada": "2026-12-04"
@@ -40447,7 +40446,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 17684
+          "popularidad": 17699
         }
       },
       "agregada": "2026-12-04"
@@ -40523,7 +40522,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 20871
+          "popularidad": 20900
         }
       },
       "agregada": "2026-12-04",
@@ -40614,7 +40613,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 15565
+          "popularidad": 15597
         }
       },
       "agregada": "2026-12-04"
@@ -40675,7 +40674,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 8443
+          "popularidad": 8467
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182970-3sLzQWmIbbjz.jpg",
@@ -40749,7 +40748,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 4225
+          "popularidad": 4252
         }
       },
       "agregada": "2026-12-04"
@@ -40809,7 +40808,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 7851
+          "popularidad": 7859
         }
       },
       "agregada": "2026-12-04"
@@ -40861,7 +40860,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 64,
-          "popularidad": 15371
+          "popularidad": 15377
         }
       },
       "agregada": "2026-12-04",
@@ -40947,7 +40946,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 4153
+          "popularidad": 4185
         }
       },
       "agregada": "2026-12-04"
@@ -41017,7 +41016,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 32106
+          "popularidad": 32121
         }
       },
       "agregada": "2026-12-04",
@@ -41148,7 +41147,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 31933
+          "popularidad": 31940
         }
       },
       "agregada": "2026-12-04",
@@ -41243,7 +41242,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 31913
+          "popularidad": 31939
         }
       },
       "agregada": "2026-12-04",
@@ -41431,7 +41430,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 31823
+          "popularidad": 31844
         }
       },
       "agregada": "2026-12-04",
@@ -41559,7 +41558,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 31689
+          "popularidad": 31694
         }
       },
       "agregada": "2026-12-04",
@@ -41633,7 +41632,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 31506
+          "popularidad": 31516
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/11734.jpg",
@@ -41698,7 +41697,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 31373
+          "popularidad": 31376
         }
       },
       "agregada": "2026-12-04",
@@ -41865,7 +41864,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 85,
-          "popularidad": 31269
+          "popularidad": 31281
         }
       },
       "agregada": "2026-12-04"
@@ -41931,7 +41930,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 30908
+          "popularidad": 30918
         }
       },
       "agregada": "2026-12-04",
@@ -42019,7 +42018,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 30590
+          "popularidad": 30598
         }
       },
       "agregada": "2026-12-04",
@@ -42136,7 +42135,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 3775
+          "popularidad": 3889
         }
       },
       "agregada": "2026-12-07"
@@ -42206,7 +42205,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 12530
+          "popularidad": 12689
         }
       },
       "agregada": "2026-12-07"
@@ -42285,7 +42284,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 4180
+          "popularidad": 4241
         }
       },
       "agregada": "2026-12-07"
@@ -42347,7 +42346,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 66,
-          "popularidad": 3328
+          "popularidad": 3340
         }
       },
       "agregada": "2026-12-07"
@@ -42418,7 +42417,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 23757
+          "popularidad": 23774
         }
       },
       "agregada": "2026-12-07"
@@ -42487,7 +42486,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 6502
+          "popularidad": 6569
         }
       },
       "agregada": "2026-12-07"
@@ -42573,7 +42572,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 25998
+          "popularidad": 26003
         }
       },
       "agregada": "2026-12-07",
@@ -42671,7 +42670,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 6332
+          "popularidad": 6367
         }
       },
       "agregada": "2026-12-07"
@@ -42735,7 +42734,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 68,
-          "popularidad": 8741
+          "popularidad": 8754
         }
       },
       "agregada": "2026-12-07",
@@ -42817,7 +42816,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 8594
+          "popularidad": 8705
         }
       },
       "agregada": "2026-12-07"
@@ -42868,7 +42867,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 30637
+          "popularidad": 30647
         }
       },
       "agregada": "2026-12-07",
@@ -42999,7 +42998,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 30573
+          "popularidad": 30586
         }
       },
       "agregada": "2026-12-07",
@@ -43107,7 +43106,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 30300
+          "popularidad": 30311
         }
       },
       "agregada": "2026-12-07",
@@ -43198,7 +43197,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 89,
-          "popularidad": 29898
+          "popularidad": 29908
         }
       },
       "agregada": "2026-12-07",
@@ -43308,7 +43307,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 29524
+          "popularidad": 29533
         }
       },
       "agregada": "2026-12-07",
@@ -43445,7 +43444,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 29295
+          "popularidad": 29303
         }
       },
       "agregada": "2026-12-07",
@@ -43524,7 +43523,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 64,
-          "popularidad": 28922
+          "popularidad": 28929
         }
       },
       "agregada": "2026-12-07",
@@ -43606,7 +43605,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 28627
+          "popularidad": 28641
         }
       },
       "agregada": "2026-12-07"
@@ -43672,7 +43671,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 28439
+          "popularidad": 28446
         }
       },
       "agregada": "2026-12-07",
@@ -43770,7 +43769,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 28317
+          "popularidad": 28325
         }
       },
       "agregada": "2026-12-07",
@@ -43887,7 +43886,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 5293
+          "popularidad": 5346
         }
       },
       "agregada": "2026-12-08"
@@ -43951,7 +43950,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 7917
+          "popularidad": 7947
         }
       },
       "agregada": "2026-12-08"
@@ -44026,7 +44025,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 6202
+          "popularidad": 6249
         }
       },
       "agregada": "2026-12-08"
@@ -44098,7 +44097,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 21023
+          "popularidad": 21051
         }
       },
       "agregada": "2026-12-08"
@@ -44164,7 +44163,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 16787
+          "popularidad": 16869
         }
       },
       "agregada": "2026-12-08"
@@ -44252,7 +44251,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 23216
+          "popularidad": 23266
         }
       },
       "agregada": "2026-12-08"
@@ -44328,7 +44327,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 18990
+          "popularidad": 18998
         }
       },
       "agregada": "2026-12-08"
@@ -44403,7 +44402,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 18507
+          "popularidad": 18550
         }
       },
       "agregada": "2026-12-08"
@@ -44471,7 +44470,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 7810
+          "popularidad": 7821
         }
       },
       "agregada": "2026-12-08"
@@ -44528,7 +44527,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 67,
-          "popularidad": 7203
+          "popularidad": 7204
         }
       },
       "agregada": "2026-12-08"
@@ -44625,7 +44624,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 28122
+          "popularidad": 28133
         }
       },
       "agregada": "2026-12-08",
@@ -44689,7 +44688,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 28008
+          "popularidad": 28021
         }
       },
       "agregada": "2026-12-08"
@@ -44750,7 +44749,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 27866
+          "popularidad": 27874
         }
       },
       "agregada": "2026-12-08",
@@ -44882,7 +44881,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 27819
+          "popularidad": 27831
         }
       },
       "agregada": "2026-12-08",
@@ -44972,7 +44971,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 28015
+          "popularidad": 28036
         }
       },
       "agregada": "2026-12-08"
@@ -45057,7 +45056,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 27724
+          "popularidad": 27731
         }
       },
       "agregada": "2026-12-08",
@@ -45120,7 +45119,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 78,
-          "popularidad": 27315
+          "popularidad": 27320
         }
       },
       "agregada": "2026-12-08",
@@ -45216,7 +45215,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 27337
+          "popularidad": 27356
         }
       },
       "agregada": "2026-12-08"
@@ -45282,7 +45281,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 27033
+          "popularidad": 27044
         }
       },
       "agregada": "2026-12-08",
@@ -45411,7 +45410,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 26900
+          "popularidad": 26908
         }
       },
       "agregada": "2026-12-08",
@@ -45507,7 +45506,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 67,
-          "popularidad": 14474
+          "popularidad": 14493
         }
       },
       "agregada": "2026-12-09",
@@ -45621,7 +45620,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 20440
+          "popularidad": 20460
         }
       },
       "agregada": "2026-12-09",
@@ -45728,7 +45727,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 16285
+          "popularidad": 16298
         }
       },
       "agregada": "2026-12-09",
@@ -45811,7 +45810,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 3035
+          "popularidad": 3121
         }
       },
       "agregada": "2026-12-09"
@@ -45888,7 +45887,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 16219
+          "popularidad": 16239
         }
       },
       "agregada": "2026-12-09"
@@ -45958,7 +45957,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 4688
+          "popularidad": 4691
         }
       },
       "agregada": "2026-12-09"
@@ -46021,7 +46020,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 3216
+          "popularidad": 3260
         }
       },
       "agregada": "2026-12-09"
@@ -46090,7 +46089,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 64,
-          "popularidad": 3056
+          "popularidad": 3068
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b183574-sHCz781qUm65.jpg",
@@ -46148,7 +46147,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 73,
-          "popularidad": 7718
+          "popularidad": 7726
         }
       },
       "agregada": "2026-12-09"
@@ -46217,7 +46216,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 67,
-          "popularidad": 7067
+          "popularidad": 7075
         }
       },
       "agregada": "2026-12-09"
@@ -46271,7 +46270,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 26871
+          "popularidad": 26880
         }
       },
       "agregada": "2026-12-09",
@@ -46384,7 +46383,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 26938
+          "popularidad": 26952
         }
       },
       "agregada": "2026-12-09"
@@ -46445,7 +46444,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 26679
+          "popularidad": 26690
         }
       },
       "agregada": "2026-12-09",
@@ -46537,7 +46536,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 26668
+          "popularidad": 26680
         }
       },
       "agregada": "2026-12-09"
@@ -46616,7 +46615,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 68,
-          "popularidad": 26617
+          "popularidad": 26626
         }
       },
       "agregada": "2026-12-09",
@@ -46696,7 +46695,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 80,
-          "popularidad": 26548
+          "popularidad": 26552
         }
       },
       "agregada": "2026-12-09",
@@ -46876,7 +46875,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 26592
+          "popularidad": 26600
         }
       },
       "agregada": "2026-12-09",
@@ -46958,7 +46957,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 26484
+          "popularidad": 26488
         }
       },
       "agregada": "2026-12-09",
@@ -47059,7 +47058,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 69,
-          "popularidad": 26218
+          "popularidad": 26226
         }
       },
       "agregada": "2026-12-09",
@@ -47146,7 +47145,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 26150
+          "popularidad": 26161
         }
       },
       "agregada": "2026-12-09",
@@ -47264,8 +47263,8 @@
       ],
       "comunidad": {
         "anilist": {
-          "puntaje": 71,
-          "popularidad": 3136
+          "puntaje": 70,
+          "popularidad": 3230
         }
       },
       "agregada": "2026-12-10"
@@ -47322,7 +47321,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 2829
+          "popularidad": 2892
         }
       },
       "agregada": "2026-12-10"
@@ -47379,7 +47378,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 63,
-          "popularidad": 4811
+          "popularidad": 4844
         }
       },
       "agregada": "2026-12-10"
@@ -47452,7 +47451,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 81,
-          "popularidad": 8876
+          "popularidad": 8895
         }
       },
       "agregada": "2026-12-10"
@@ -47515,7 +47514,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 12770
+          "popularidad": 12786
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b153207-Jps2rCfCgWtP.jpg",
@@ -47578,7 +47577,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 6824
+          "popularidad": 6837
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b156867-h4fzUwVpiy6i.jpg",
@@ -47646,7 +47645,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 4568
+          "popularidad": 4580
         }
       },
       "agregada": "2026-12-10"
@@ -47724,7 +47723,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 17558
+          "popularidad": 17571
         }
       },
       "agregada": "2026-12-10",
@@ -47839,7 +47838,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 26227
+          "popularidad": 26240
         }
       },
       "agregada": "2026-12-10"
@@ -47893,7 +47892,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 68,
-          "popularidad": 9608
+          "popularidad": 9616
         }
       },
       "agregada": "2026-12-10"
@@ -47949,7 +47948,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 82,
-          "popularidad": 26055
+          "popularidad": 26058
         }
       },
       "agregada": "2026-12-10",
@@ -48106,7 +48105,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 68,
-          "popularidad": 26001
+          "popularidad": 26012
         }
       },
       "agregada": "2026-12-10"
@@ -48162,7 +48161,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 87,
-          "popularidad": 25815
+          "popularidad": 25841
         }
       },
       "agregada": "2026-12-10"
@@ -48251,7 +48250,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 25597
+          "popularidad": 25603
         }
       },
       "agregada": "2026-12-10"
@@ -48302,7 +48301,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 69,
-          "popularidad": 25572
+          "popularidad": 25579
         }
       },
       "agregada": "2026-12-10",
@@ -48421,7 +48420,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 61,
-          "popularidad": 25519
+          "popularidad": 25527
         }
       },
       "agregada": "2026-12-10",
@@ -48499,7 +48498,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 88,
-          "popularidad": 25548
+          "popularidad": 25563
         }
       },
       "agregada": "2026-12-10",
@@ -48582,7 +48581,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 25451
+          "popularidad": 25457
         }
       },
       "agregada": "2026-12-10"
@@ -48660,7 +48659,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 25380
+          "popularidad": 25388
         }
       },
       "agregada": "2026-12-10",
@@ -48791,7 +48790,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 79,
-          "popularidad": 25366
+          "popularidad": 25373
         }
       },
       "agregada": "2026-12-10"
@@ -48868,7 +48867,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 8190
+          "popularidad": 8252
         }
       },
       "agregada": "2026-12-11"
@@ -48935,7 +48934,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 74,
-          "popularidad": 21188
+          "popularidad": 21224
         }
       },
       "agregada": "2026-12-11"
@@ -48999,7 +48998,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 16074
+          "popularidad": 16097
         }
       },
       "agregada": "2026-12-11",
@@ -49108,7 +49107,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 15658
+          "popularidad": 15669
         }
       },
       "agregada": "2026-12-11",
@@ -49187,7 +49186,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 3994
+          "popularidad": 4003
         }
       },
       "agregada": "2026-12-11"
@@ -49242,7 +49241,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 70,
-          "popularidad": 8800
+          "popularidad": 8816
         }
       },
       "agregada": "2026-12-11"
@@ -49318,7 +49317,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 3347
+          "popularidad": 3375
         }
       },
       "agregada": "2026-12-11"
@@ -49386,7 +49385,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 24343
+          "popularidad": 24349
         }
       },
       "agregada": "2026-12-11",
@@ -49480,7 +49479,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 75,
-          "popularidad": 7749
+          "popularidad": 7785
         }
       },
       "agregada": "2026-12-11"
@@ -49541,7 +49540,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 61,
-          "popularidad": 5200
+          "popularidad": 5207
         }
       },
       "agregada": "2026-12-11"
@@ -49630,7 +49629,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 25282
+          "popularidad": 25286
         }
       },
       "agregada": "2026-12-11"
@@ -49695,7 +49694,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 71,
-          "popularidad": 25213
+          "popularidad": 25222
         }
       },
       "agregada": "2026-12-11",
@@ -49781,7 +49780,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 77,
-          "popularidad": 25171
+          "popularidad": 25179
         }
       },
       "agregada": "2026-12-11",
@@ -49889,7 +49888,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 72,
-          "popularidad": 25151
+          "popularidad": 25186
         }
       },
       "agregada": "2026-12-11",
@@ -50003,7 +50002,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 76,
-          "popularidad": 25086
+          "popularidad": 25092
         }
       },
       "agregada": "2026-12-11",
@@ -50103,8 +50102,8 @@
       ],
       "comunidad": {
         "anilist": {
-          "puntaje": 75,
-          "popularidad": 25097
+          "puntaje": 76,
+          "popularidad": 25129
         }
       },
       "agregada": "2026-12-11"
@@ -50168,7 +50167,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 69,
-          "popularidad": 25005
+          "popularidad": 25008
         }
       },
       "agregada": "2026-12-11",
@@ -50262,7 +50261,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 68,
-          "popularidad": 24744
+          "popularidad": 24749
         }
       },
       "agregada": "2026-12-11",
@@ -50380,7 +50379,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 83,
-          "popularidad": 24709
+          "popularidad": 24715
         }
       },
       "agregada": "2026-12-11",
@@ -50505,7 +50504,7 @@
       "comunidad": {
         "anilist": {
           "puntaje": 84,
-          "popularidad": 24699
+          "popularidad": 24702
         }
       },
       "agregada": "2026-12-11",
@@ -50582,6 +50581,1584 @@
           }
         ]
       }
+    },
+    {
+      "id": "the-sword-eating-swordmaster",
+      "titulo": "The Sword-Eating Swordmaster",
+      "titulos": {
+        "romaji": "Geom Meongneun Swordmaster",
+        "ingles": "The Sword-Eating Swordmaster",
+        "nativo": "검 먹는 소드마스터"
+      },
+      "sinonimos": [
+        "Sword-Devouring Swordmaster",
+        "噬劍劍聖",
+        "ซอร์ดมาสเตอร์ผู้กลืนดาบ"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2025-12-21",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Jinbeom",
+          "rol": "historia original",
+          "nativo": "진범"
+        },
+        {
+          "nombre": "Yangmyeong",
+          "rol": "historia y arte",
+          "nativo": "양명"
+        }
+      ],
+      "generos": [
+        "accion",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx204435-Y2uhnmv1Z8Fk.jpg",
+      "color": "#5dbbe4",
+      "ids": {
+        "anilist": 204435,
+        "mal": 192641
+      },
+      "enlaces": [
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/en/action/the-sword-eating-swordmaster/list?title_no=9841",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=13493972",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Webtoon",
+          "url": "https://comic.naver.com/webtoon/list?titleId=845918",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 72,
+          "popularidad": 4983
+        }
+      },
+      "agregada": "2026-12-14"
+    },
+    {
+      "id": "serims-golden-rule",
+      "titulo": "Serim's Golden Rule",
+      "titulos": {
+        "romaji": "Se-Rim-ui Cheolchik",
+        "ingles": "Serim's Golden Rule",
+        "nativo": "세림의 철칙"
+      },
+      "sinonimos": [
+        "Serim’s Iron Rule",
+        "Les Règles d'Or de Serim",
+        "กฎเหล็กของเซริม",
+        "世琳的鐵則"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2026-07-12",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Seyun",
+          "rol": "historia",
+          "nativo": "세윤"
+        },
+        {
+          "nombre": "Sseona",
+          "rol": "arte",
+          "nativo": "써나"
+        }
+      ],
+      "generos": [
+        "drama",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx214029-aEupEazRMPw9.jpg",
+      "color": null,
+      "ids": {
+        "anilist": 214029,
+        "mal": 194835
+      },
+      "enlaces": [
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/en/romance/serims-golden-rule/list?title_no=11436",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Naver Webtoon",
+          "url": "https://comic.naver.com/webtoon/list?titleId=852516",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=14431553",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 80,
+          "popularidad": 2709
+        }
+      },
+      "agregada": "2026-12-14",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 219307,
+            "titulo": "Geu Yeoja, Geu Namja, Tto Dareun Jinsim",
+            "tipo": "manhwa",
+            "anio": 2026,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx219307-G6PJyv3ip8LJ.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yasaengeseo-gallery-reul-eodeotda",
+      "titulo": "Yasaengeseo Gallery-reul Eodeotda",
+      "titulos": {
+        "romaji": "Yasaengeseo Gallery-reul Eodeotda",
+        "ingles": null,
+        "nativo": "야생에서 갤러리를 얻었다"
+      },
+      "sinonimos": [
+        "Got a Gallery in the Wild"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2026-09-20",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Dubudubu",
+          "rol": "historia original",
+          "nativo": "두부두부"
+        },
+        {
+          "nombre": "Dal-A",
+          "rol": "historia",
+          "nativo": "달아"
+        },
+        {
+          "nombre": "Easter Egg",
+          "rol": "arte",
+          "nativo": "이스터에그"
+        }
+      ],
+      "generos": [
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx217098-qAJnZ4NDiMLu.jpg",
+      "color": "#d6e45d",
+      "ids": {
+        "anilist": 217098,
+        "mal": 197315
+      },
+      "enlaces": [
+        {
+          "sitio": "Naver Webtoon",
+          "url": "https://comic.naver.com/webtoon/list?titleId=855027",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=14728275",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 74,
+          "popularidad": 2613
+        }
+      },
+      "agregada": "2026-12-14"
+    },
+    {
+      "id": "game-chuuban-de-shinu-akuyaku-kizoku-ni-tensei-shita-node-hazure-skill-tame-wo-kushi-shite-saikyou-wo-mezashite-mita",
+      "titulo": "Game Chuuban de Shinu Akuyaku Kizoku ni Tensei Shita node, Hazure Skill [Tame] wo Kushi Shite Saikyou wo Mezashite Mita",
+      "titulos": {
+        "romaji": "Game Chuuban de Shinu Akuyaku Kizoku ni Tensei Shita node, Hazure Skill [Tame] wo Kushi Shite Saikyou wo Mezashite Mita",
+        "ingles": null,
+        "nativo": "ゲーム中盤で死ぬ悪役貴族に転生したので、外れスキル【テイム】を駆使して最強を目指してみた"
+      },
+      "sinonimos": [],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2025-02-17",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Nagato Yamata",
+          "rol": "historia original",
+          "nativo": "八又ナガト"
+        },
+        {
+          "nombre": "Kaya Tsukiyama",
+          "rol": "historia y arte",
+          "nativo": "月山可也"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "comedia",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx187659-MTR90BtOqMfY.jpg",
+      "color": "#e4436b",
+      "ids": {
+        "anilist": 187659,
+        "mal": 180363
+      },
+      "enlaces": [
+        {
+          "sitio": "Yanmaga",
+          "url": "https://yanmaga.jp/comics/ゲーム中盤で死ぬ悪役貴族に転生したので、外れスキルテイムを駆使して最強を目指してみた",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Nico Nico Seiga",
+          "url": "https://manga.nicovideo.jp/comic/72383",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Comic Days",
+          "url": "https://comic-days.com/episode/2550912965753469235",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Pocket Magazine",
+          "url": "https://pocket.shonenmagazine.com/title/02855/episode/417016",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 64,
+          "popularidad": 2738
+        }
+      },
+      "agregada": "2026-12-14"
+    },
+    {
+      "id": "another-typical-fantasy-romance",
+      "titulo": "Another Typical Fantasy Romance",
+      "titulos": {
+        "romaji": "Amuteun Ropan Matseumnida",
+        "ingles": "Another Typical Fantasy Romance",
+        "nativo": "아무튼 로판 맞습니다"
+      },
+      "sinonimos": [
+        "Noch eine typische Fantasy Romanze",
+        "反正是欧风小甜漫",
+        "とにかく私達って最高！"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2021-11-23",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Wolhet",
+          "rol": "historia y arte",
+          "nativo": "월헤트"
+        }
+      ],
+      "generos": [
+        "fantasia",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx142254-4aYei7ziogt9.jpg",
+      "color": "#5d93e4",
+      "ids": {
+        "anilist": 142254,
+        "mal": null
+      },
+      "enlaces": [
+        {
+          "sitio": "Tapas",
+          "url": "https://tapas.io/series/another-typical-fantasy-romance/info",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Tappytoon",
+          "url": "https://www.tappytoon.com/en/book/1201?",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/en/romance/another-typical-fantasy-romance/list?title_no=9363",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Manta",
+          "url": "https://manta.net/en/series/another-typical-fantasy-romance?seriesId=4431",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "KakaoPage",
+          "url": "https://page.kakao.com/content/62323050",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=9651168",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 80,
+          "popularidad": 7008
+        }
+      },
+      "agregada": "2026-12-14"
+    },
+    {
+      "id": "the-fed-up-office-lady-wants-to-serve-the-villainess",
+      "titulo": "The Fed-Up Office Lady Wants to Serve the Villainess",
+      "titulos": {
+        "romaji": "Genkai OL-san wa Akuyaku Reijou-sama ni Tsukaetai",
+        "ingles": "The Fed-Up Office Lady Wants to Serve the Villainess",
+        "nativo": "限界OLさんは悪役令嬢さまに仕えたい"
+      },
+      "sinonimos": [],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2022-08-23",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Nekotarou",
+          "rol": "historia y arte",
+          "nativo": "ネコ太郎"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "fantasia",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx154008-8ePItZG91GWX.jpg",
+      "color": "#5daef1",
+      "ids": {
+        "anilist": 154008,
+        "mal": 150884
+      },
+      "enlaces": [
+        {
+          "sitio": "Seven Seas Entertainment",
+          "url": "https://sevenseasentertainment.com/series/the-fed-up-office-lady-wants-to-serve-the-villainess/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Nico Nico Seiga",
+          "url": "https://seiga.nicovideo.jp/comic/60556",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Pixiv Comic",
+          "url": "https://comic.pixiv.net/works/8722",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 77,
+          "popularidad": 6971
+        }
+      },
+      "agregada": "2026-12-14"
+    },
+    {
+      "id": "aridorok",
+      "titulo": "Aridorok",
+      "titulos": {
+        "romaji": "Aridorok",
+        "ingles": null,
+        "nativo": "아리도록"
+      },
+      "sinonimos": [
+        "Lingering Pain",
+        "Heart-Aching"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2026-04-25",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Jandirolppang",
+          "rol": "historia y arte",
+          "nativo": "잔디롤빵"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "drama",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx211413-m8Ht9WXUW3SG.jpg",
+      "color": "#e4e45d",
+      "ids": {
+        "anilist": 211413,
+        "mal": 193028
+      },
+      "enlaces": [
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=14024712",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Webtoon",
+          "url": "https://comic.naver.com/webtoon/list?titleId=849736",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 81,
+          "popularidad": 4656
+        }
+      },
+      "agregada": "2026-12-14",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 219307,
+            "titulo": "Geu Yeoja, Geu Namja, Tto Dareun Jinsim",
+            "tipo": "manhwa",
+            "anio": 2026,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx219307-G6PJyv3ip8LJ.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
+      }
+    },
+    {
+      "id": "osananajimi-wo-miru-me-ga-kawatte-shimatta",
+      "titulo": "Osananajimi wo Miru Me ga Kawatte Shimatta",
+      "titulos": {
+        "romaji": "Osananajimi wo Miru Me ga Kawatte Shimatta",
+        "ingles": null,
+        "nativo": "幼なじみを見る目が変わってしまった"
+      },
+      "sinonimos": [
+        "The Way I Look at My Childhood Friend Has Changed",
+        "幼馴染を見る目が変わってしまった"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2026-03-09",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Komekura",
+          "rol": "historia y arte",
+          "nativo": "米蔵"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "romance",
+        "recuentos-de-la-vida"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx208851-4Vyo69ZhHbzZ.jpg",
+      "color": "#aeaee4",
+      "ids": {
+        "anilist": 208851,
+        "mal": 191645
+      },
+      "enlaces": [
+        {
+          "sitio": "Ganma!",
+          "url": "https://ganma.jp/web/magazine/osananajimi",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 71,
+          "popularidad": 2663
+        }
+      },
+      "agregada": "2026-12-14"
+    },
+    {
+      "id": "trapped-at-home-with-the-male-leads",
+      "titulo": "Trapped at Home With the Male Leads",
+      "titulos": {
+        "romaji": "Uri Jibe Gatyeobeorin Namjudeul",
+        "ingles": "Trapped at Home With the Male Leads",
+        "nativo": "우리 집에 갇혀버린 남주들"
+      },
+      "sinonimos": [
+        "The Male Leads Trapped in My House",
+        "うちに閉じ込められた男主人公たち"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2024-12-20",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Ji-A Kim",
+          "rol": "historia original",
+          "nativo": "김지아"
+        },
+        {
+          "nombre": "Choba",
+          "rol": "historia",
+          "nativo": "초바"
+        },
+        {
+          "nombre": "ROSAC",
+          "rol": "arte"
+        }
+      ],
+      "generos": [
+        "fantasia",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx186610-yRydagMJBlRa.png",
+      "color": "#d6e450",
+      "ids": {
+        "anilist": 186610,
+        "mal": 177473
+      },
+      "enlaces": [
+        {
+          "sitio": "Tapas",
+          "url": "https://tapas.io/series/trapped-at-home-with-the-male-leads/info",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "KakaoPage",
+          "url": "https://page.kakao.com/content/65666806",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Kakao Webtoon",
+          "url": "https://webtoon.kakao.com/content/우리-집에-갇혀버린-남주들/4346?tab=episode",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 80,
+          "popularidad": 4300
+        }
+      },
+      "agregada": "2026-12-14"
+    },
+    {
+      "id": "ultimate-shut-in",
+      "titulo": "Ultimate Shut-in",
+      "titulos": {
+        "romaji": "Jipguseok Jeoldaeja",
+        "ingles": "Ultimate Shut-in",
+        "nativo": "집구석 절대자"
+      },
+      "sinonimos": [
+        "Le Roi de la Maison",
+        "家之王者",
+        "โทษที พื้นที่นี้ห้ามออก!",
+        "El recluso absoluto"
+      ],
+      "tipo": "manhwa",
+      "estado": "en-publicacion",
+      "inicio": "2024-11-29",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Araman",
+          "rol": "historia original",
+          "nativo": "아라만"
+        },
+        {
+          "nombre": "Ju-Gyeong Maeng",
+          "rol": "historia",
+          "nativo": "맹주경"
+        },
+        {
+          "nombre": "Fantera",
+          "rol": "historia",
+          "nativo": "판테라"
+        },
+        {
+          "nombre": "Bihyen",
+          "rol": "arte",
+          "nativo": "비혠"
+        }
+      ],
+      "generos": [
+        "accion",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx186019-IPT6Xoej9pgt.jpg",
+      "color": "#5093e4",
+      "ids": {
+        "anilist": 186019,
+        "mal": 176736
+      },
+      "enlaces": [
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/es/fantasy/ultimate-shut-in/list?title_no=9005",
+          "idioma": "es",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/en/action/ultimate-shut-in/list?title_no=7457",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=11866526",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Webtoon",
+          "url": "https://comic.naver.com/webtoon/list?titleId=834351",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 76,
+          "popularidad": 11258
+        }
+      },
+      "agregada": "2026-12-14"
+    },
+    {
+      "id": "twin-star-exorcists",
+      "titulo": "Twin Star Exorcists",
+      "titulos": {
+        "romaji": "Sousei no Onmyouji",
+        "ingles": "Twin Star Exorcists",
+        "nativo": "双星の陰陽師"
+      },
+      "sinonimos": [
+        "Sousei no Onmyouji Adashino Benio-hen",
+        "双星の陰陽師 化野紅緒編",
+        "ทวิดารา มหาองเมียวจิ",
+        "쌍성의 음양사"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2013-11-02",
+      "fin": "2024-09-04",
+      "capitulos": 142,
+      "tomos": 35,
+      "autores": [
+        {
+          "nombre": "Yoshiaki Sukeno",
+          "rol": "historia y arte",
+          "nativo": "助野嘉昭"
+        }
+      ],
+      "generos": [
+        "accion",
+        "comedia",
+        "drama",
+        "fantasia",
+        "romance",
+        "sobrenatural"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx85247-ViNailSUKZVn.jpg",
+      "color": "#c95028",
+      "ids": {
+        "anilist": 85247,
+        "mal": 60511
+      },
+      "enlaces": [
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/shonenjump/chapters/twin-star-exorcists",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "MANGA Plus",
+          "url": "https://mangaplus.shueisha.co.jp/titles/100078",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "VIZ",
+          "url": "https://www.viz.com/twin-star-exorcists",
+          "idioma": "en",
+          "tipo": "tomos"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 78,
+          "popularidad": 24703
+        }
+      },
+      "agregada": "2026-12-14",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 107288,
+            "titulo": "Sousei no Onmyouji: Tenen Jakko - Nishoku Kokkeiga",
+            "tipo": "manga",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx107288-4agXslHn7naP.jpg",
+            "relacion": "spin-off"
+          }
+        ]
+      },
+      "anime": {
+        "obras": [
+          {
+            "anilist": 21499,
+            "titulo": "Twin Star Exorcists",
+            "formato": "serie",
+            "anio": 2016,
+            "episodios": 50
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/twin-star-exorcists"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eden-its-an-endless-world",
+      "titulo": "Eden: It's an Endless World!",
+      "titulos": {
+        "romaji": "EDEN: It's an Endless World!",
+        "ingles": "Eden: It's an Endless World!",
+        "nativo": "EDEN 〜It's an Endless World!〜"
+      },
+      "sinonimos": [
+        "エデン イッツ・アン・エンドレス・ワールド"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "1997-09-25",
+      "fin": "2008-06-25",
+      "capitulos": 131,
+      "tomos": 18,
+      "autores": [
+        {
+          "nombre": "Hiroki Endo",
+          "rol": "historia y arte",
+          "nativo": "遠藤浩輝"
+        }
+      ],
+      "generos": [
+        "accion",
+        "drama",
+        "psicologico",
+        "ciencia-ficcion"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30731-I2lMIZYDECe2.jpg",
+      "color": "#f16b35",
+      "ids": {
+        "anilist": 30731,
+        "mal": 731
+      },
+      "enlaces": [
+        {
+          "sitio": "Dark Horse",
+          "url": "https://www.darkhorse.com/Books/10-924/Eden-Volume-1-Its-an-Endless-World-TPB",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Comic Days",
+          "url": "https://comic-days.com/episode/13932016480030391525",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 80,
+          "popularidad": 24592
+        }
+      },
+      "agregada": "2026-12-14"
+    },
+    {
+      "id": "summertime-rendering",
+      "titulo": "Summertime Rendering",
+      "titulos": {
+        "romaji": "Summer Time Render",
+        "ingles": "Summertime Rendering",
+        "nativo": "サマータイムレンダ"
+      },
+      "sinonimos": [
+        "Summertime Render",
+        "Bright Sun – Dark Shadows",
+        "Time Shadows",
+        "ปริศนาบ้านเก่า เงามรณะ",
+        "夏日重现",
+        "Summer Time Rendering",
+        "Vòng lặp mùa hè",
+        "서머타임 렌더"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2017-10-23",
+      "fin": "2021-02-01",
+      "capitulos": 139,
+      "tomos": 13,
+      "autores": [
+        {
+          "nombre": "Yasuki Tanaka",
+          "rol": "historia y arte",
+          "nativo": "田中靖規"
+        }
+      ],
+      "generos": [
+        "accion",
+        "drama",
+        "misterio",
+        "sobrenatural",
+        "suspenso"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx102989-m8Dy8aSLcHLS.png",
+      "color": "#35a1e4",
+      "ids": {
+        "anilist": 102989,
+        "mal": 110031
+      },
+      "enlaces": [
+        {
+          "sitio": "MANGA Plus",
+          "url": "https://mangaplus.shueisha.co.jp/#/titles/100041",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "MANGA MILLION",
+          "url": "https://mangamillion.shueisha.co.jp/en/title/1048",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Shonen Jump Plus",
+          "url": "https://shonenjumpplus.com/episode/13932016480029133982",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Pixiv Comic",
+          "url": "https://comic.pixiv.net/works/4797",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Piccoma",
+          "url": "https://piccoma.com/web/product/4468?etype=episode",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 80,
+          "popularidad": 24586
+        }
+      },
+      "agregada": "2026-12-14",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 191293,
+            "titulo": "Summertime Rendering Spin-off",
+            "tipo": "manga",
+            "formato": "one-shot",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx191293-0DUeNlLXVxv1.jpg",
+            "relacion": "spin-off"
+          },
+          {
+            "anilist": 147647,
+            "titulo": "Summertime Rendering 2026: The Room that Dreams of Murder",
+            "tipo": "manga",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx147647-5T6pO2gZRATx.jpg",
+            "relacion": "spin-off"
+          }
+        ]
+      },
+      "anime": {
+        "obras": [
+          {
+            "anilist": 129201,
+            "titulo": "Summer Time Rendering",
+            "formato": "serie",
+            "anio": 2022,
+            "episodios": 25
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Disney+",
+            "url": "https://www.disneyplus.com/series/summer-time-rendering/3AHbeFV7Lqvn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beelzebub",
+      "titulo": "Beelzebub",
+      "titulos": {
+        "romaji": "Beelzebub",
+        "ingles": null,
+        "nativo": "べるぜバブ"
+      },
+      "sinonimos": [
+        "벨제바브"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2009-02-01",
+      "fin": "2014-02-24",
+      "capitulos": 252,
+      "tomos": 28,
+      "autores": [
+        {
+          "nombre": "Ryuuhei Tamura",
+          "rol": "historia y arte",
+          "nativo": "田村隆平"
+        }
+      ],
+      "generos": [
+        "accion",
+        "comedia",
+        "sobrenatural"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx40010-Szo3Nu7Y0wKj.png",
+      "color": "#bbe443",
+      "ids": {
+        "anilist": 40010,
+        "mal": 10010
+      },
+      "enlaces": [
+        {
+          "sitio": "Shonen Jump",
+          "url": "https://www.shonenjump.com/j/rensai/beelze.html",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 78,
+          "popularidad": 24569
+        }
+      },
+      "agregada": "2026-12-14",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 9120,
+            "titulo": "Beelzebub: Hirotta Akachan wa Daimaou!?",
+            "formato": "especial",
+            "anio": 2010
+          },
+          {
+            "anilist": 9513,
+            "titulo": "Beelzebub",
+            "formato": "serie",
+            "anio": 2011,
+            "episodios": 60
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/beelzebub"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-couple-of-cuckoos",
+      "titulo": "A Couple of Cuckoos",
+      "titulos": {
+        "romaji": "Kakkou no Iinazuke",
+        "ingles": "A Couple of Cuckoos",
+        "nativo": "カッコウの許嫁"
+      },
+      "sinonimos": [
+        "The Cuckoo’s Fiancee",
+        "รักอลวนคนสลับบ้าน",
+        "Una pareja de cucos",
+        "杜鵑婚約"
+      ],
+      "tipo": "manga",
+      "estado": "en-publicacion",
+      "inicio": "2020-01-29",
+      "fin": null,
+      "capitulos": null,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Miki Yoshikawa",
+          "rol": "historia y arte",
+          "nativo": "吉河美希"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114383-U60YIrmC2J4m.jpg",
+      "color": "#e4e443",
+      "ids": {
+        "anilist": 114383,
+        "mal": 123602
+      },
+      "enlaces": [
+        {
+          "sitio": "K MANGA",
+          "url": "https://kmanga.kodansha.com/title/10003/episode/324185",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Coolmic",
+          "url": "https://coolmic.me/titles/5044",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Kodansha USA",
+          "url": "https://kodansha.us/series/a-couple-of-cuckoos/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Pocket Magazine",
+          "url": "https://pocket.shonenmagazine.com/episode/10834108156750307901",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Pixiv Comic",
+          "url": "https://comic.pixiv.net/works/6517",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 64,
+          "popularidad": 24569
+        }
+      },
+      "agregada": "2026-12-14",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 132052,
+            "titulo": "A Couple of Cuckoos",
+            "formato": "serie",
+            "anio": 2022,
+            "episodios": 24
+          },
+          {
+            "anilist": 179828,
+            "titulo": "A Couple of Cuckoos Season 2",
+            "formato": "serie",
+            "anio": 2025,
+            "episodios": 12
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/series/GXJHM39MP/a-couple-of-cuckoos"
+          },
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/title/81594245"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hinamatsuri",
+      "titulo": "Hinamatsuri",
+      "titulos": {
+        "romaji": "Hinamatsuri",
+        "ingles": "Hinamatsuri",
+        "nativo": "ヒナまつり"
+      },
+      "sinonimos": [
+        "Hina Festival",
+        "極道超女"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2010-06-15",
+      "fin": "2020-07-15",
+      "capitulos": 132,
+      "tomos": 19,
+      "autores": [
+        {
+          "nombre": "Masao Ootake",
+          "rol": "historia y arte",
+          "nativo": "大武政夫"
+        }
+      ],
+      "generos": [
+        "comedia",
+        "ciencia-ficcion",
+        "recuentos-de-la-vida",
+        "sobrenatural"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx66413-MHIcMzhhOCjd.jpg",
+      "color": null,
+      "ids": {
+        "anilist": 66413,
+        "mal": 36413
+      },
+      "enlaces": [
+        {
+          "sitio": "Kadocomi",
+          "url": "https://comic-walker.com/contents/detail/KDCW_EB06000005010000_68/",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 84,
+          "popularidad": 24383
+        }
+      },
+      "agregada": "2026-12-14",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 100077,
+            "titulo": "HINAMATSURI",
+            "formato": "serie",
+            "anio": 2018,
+            "episodios": 12
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/hinamatsuri"
+          },
+          {
+            "sitio": "Netflix",
+            "url": "https://www.netflix.com/in/title/80991680"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trapped-in-a-dating-sim-the-world-of-otome-games-is-tough-for-mobs",
+      "titulo": "Trapped in a Dating Sim: The World of Otome Games is Tough for Mobs",
+      "titulos": {
+        "romaji": "Otomege Sekai wa Mob ni Kibishii Sekai desu",
+        "ingles": "Trapped in a Dating Sim: The World of Otome Games is Tough for Mobs",
+        "nativo": "乙女ゲー世界はモブに厳しい世界です"
+      },
+      "sinonimos": [
+        "The World of Otome Games is a Tough for Mobs",
+        "mobuseka",
+        "ชีวิตตัวประกอบอย่างตูช่างอยู่ยากเมื่ออยู่ในโลกเกมจีบหนุ่ม"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2018-10-09",
+      "fin": "2024-11-09",
+      "capitulos": 72,
+      "tomos": 13,
+      "autores": [
+        {
+          "nombre": "Yomu Mishima",
+          "rol": "historia original",
+          "nativo": "三嶋与夢"
+        },
+        {
+          "nombre": "Jun Shiosato",
+          "rol": "historia y arte",
+          "nativo": "潮里潤"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "comedia",
+        "drama",
+        "fantasia",
+        "mecha",
+        "romance"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx104503-O9OmaU1sVCNW.jpg",
+      "color": "#d61a43",
+      "ids": {
+        "anilist": 104503,
+        "mal": 116157
+      },
+      "enlaces": [
+        {
+          "sitio": "Seven Seas Entertainment",
+          "url": "https://sevenseasentertainment.com/series/trapped-in-a-dating-sim-the-world-of-otome-games-is-tough-for-mobs-manga/",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
+        {
+          "sitio": "Kadocomi",
+          "url": "https://comic-walker.com/contents/detail/KDCW_FS01200541010000_68/",
+          "idioma": "ja",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Nico Nico Seiga",
+          "url": "https://seiga.nicovideo.jp/comic/36922",
+          "idioma": "ja",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 73,
+          "popularidad": 24280
+        }
+      },
+      "agregada": "2026-12-14",
+      "lectura": {
+        "orden": [
+          {
+            "anilist": 104503
+          },
+          {
+            "anilist": 201244,
+            "titulo": "Otomege Sekai wa Mob ni Kibishii Sekai desu: Kyouwakoku-hen",
+            "tipo": "manga",
+            "anio": 2025,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx201244-hZUvmkERWKw9.jpg"
+          }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 167103,
+            "titulo": "Ano Otomege wa Oretachi ni Kibishii Sekai desu",
+            "tipo": "manga",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx167103-MEuQsPHHuEU0.jpg",
+            "relacion": "spin-off"
+          }
+        ]
+      },
+      "anime": {
+        "obras": [
+          {
+            "anilist": 142074,
+            "titulo": "Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs",
+            "formato": "serie",
+            "anio": 2022,
+            "episodios": 12
+          },
+          {
+            "anilist": 159309,
+            "titulo": "Trapped in a Dating Sim: The World of Otome Games is Tough for Mobs Season 2",
+            "formato": "serie",
+            "anio": 2026,
+            "episodios": 12
+          }
+        ],
+        "estrenado": true,
+        "ver": [
+          {
+            "sitio": "Crunchyroll",
+            "url": "https://www.crunchyroll.com/trapped-in-a-dating-sim-the-world-of-otome-games-is-tough-for-mobs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-academys-undercover-professor",
+      "titulo": "The Academy's Undercover Professor",
+      "titulos": {
+        "romaji": "Academy Wijangchwieopdanghaetda",
+        "ingles": "The Academy's Undercover Professor",
+        "nativo": "아카데미에 위장취업당했다"
+      },
+      "sinonimos": [
+        "Academy's Undercover Professor",
+        "I Got a Fake Job at the Academy",
+        "魔法学院的伪装教师"
+      ],
+      "tipo": "manhwa",
+      "estado": "terminado",
+      "inicio": "2022-06-04",
+      "fin": "2026-05-02",
+      "capitulos": 168,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "sayren",
+          "rol": "historia original"
+        },
+        {
+          "nombre": "Tana",
+          "rol": "historia",
+          "nativo": "타나"
+        },
+        {
+          "nombre": "WAG",
+          "rol": "arte"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx150836-RbhplaCkc2dy.jpg",
+      "color": "#1a78e4",
+      "ids": {
+        "anilist": 150836,
+        "mal": 149801
+      },
+      "enlaces": [
+        {
+          "sitio": "WEBTOON",
+          "url": "https://www.webtoons.com/en/fantasy/the-academys-undercover-professor/list?title_no=4636",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "Naver Webtoon",
+          "url": "https://comic.naver.com/webtoon/list?titleId=795529",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Naver Series",
+          "url": "https://series.naver.com/comic/detail.series?productNo=8537797",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 76,
+          "popularidad": 24237
+        }
+      },
+      "agregada": "2026-12-14"
+    },
+    {
+      "id": "bibliomania",
+      "titulo": "Bibliomania",
+      "titulos": {
+        "romaji": "Bibliomania",
+        "ingles": null,
+        "nativo": "ビブリオマニア"
+      },
+      "sinonimos": [
+        "Бібліоманія"
+      ],
+      "tipo": "manga",
+      "estado": "terminado",
+      "inicio": "2016-09-05",
+      "fin": "2018-04-16",
+      "capitulos": 12,
+      "tomos": 1,
+      "autores": [
+        {
+          "nombre": "Junpei Fujita",
+          "rol": "historia",
+          "nativo": "藤田純平"
+        },
+        {
+          "nombre": "Macchiro",
+          "rol": "arte",
+          "nativo": "マッチロ"
+        }
+      ],
+      "generos": [
+        "aventura",
+        "drama",
+        "fantasia",
+        "terror",
+        "psicologico",
+        "sobrenatural"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx126135-63wqdasXoXsD.jpg",
+      "color": null,
+      "ids": {
+        "anilist": 126135,
+        "mal": null
+      },
+      "enlaces": [],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 78,
+          "popularidad": 24190
+        }
+      },
+      "agregada": "2026-12-14",
+      "anime": {
+        "obras": [
+          {
+            "anilist": 145442,
+            "titulo": "BIBLIOMANIA",
+            "formato": "película",
+            "anio": 2013
+          }
+        ],
+        "estrenado": true
+      }
+    },
+    {
+      "id": "dungeon-reset",
+      "titulo": "Dungeon Reset",
+      "titulos": {
+        "romaji": "Dungeon Reset",
+        "ingles": "Dungeon Reset",
+        "nativo": "던전 리셋"
+      },
+      "sinonimos": [
+        "Tencen Liseys",
+        "ダンジョンリセット",
+        "สมรภูมิไม่สิ้นสุด",
+        "副本重置"
+      ],
+      "tipo": "manhwa",
+      "estado": "terminado",
+      "inicio": "2020-03-03",
+      "fin": "2025-09-29",
+      "capitulos": 266,
+      "tomos": null,
+      "autores": [
+        {
+          "nombre": "Daul",
+          "rol": "historia original",
+          "nativo": "다울"
+        },
+        {
+          "nombre": "Rio Skywalker",
+          "rol": "arte"
+        }
+      ],
+      "generos": [
+        "accion",
+        "aventura",
+        "comedia",
+        "fantasia"
+      ],
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx116506-D6cG2hsUzSpx.jpg",
+      "color": "#e48650",
+      "ids": {
+        "anilist": 116506,
+        "mal": 147438
+      },
+      "enlaces": [
+        {
+          "sitio": "Tappytoon",
+          "url": "https://www.tappytoon.com/comics/dungeon-reset",
+          "idioma": "en",
+          "tipo": "leer"
+        },
+        {
+          "sitio": "KakaoPage",
+          "url": "https://page.kakao.com/home?seriesId=54471153",
+          "idioma": "ko",
+          "tipo": "original"
+        },
+        {
+          "sitio": "Kakao Webtoon",
+          "url": "https://webtoon.kakao.com/content/던전-리셋/2373",
+          "idioma": "ko",
+          "tipo": "original"
+        }
+      ],
+      "comunidad": {
+        "anilist": {
+          "puntaje": 71,
+          "popularidad": 24062
+        }
+      },
+      "agregada": "2026-12-14"
     }
   ]
 }
