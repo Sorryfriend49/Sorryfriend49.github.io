@@ -158,7 +158,7 @@
     const Biblioteca = window.FrozenBiblioteca;
     const ETIQUETAS_BIB = { 'leyendo': 'Leyendo', 'por-leer': 'Por leer', 'leido': 'Leído', 'en-pausa': 'En pausa', 'abandonado': 'Abandonado' };
     // Lo que se puede ver en la biblioteca: todas, cada etiqueta o las favoritas
-    const VISTAS_BIB = { 'todas': 'Todas', ...ETIQUETAS_BIB, 'favoritos': 'Favorito' };
+    const VISTAS_BIB = { 'todas': 'Todas', ...ETIQUETAS_BIB, 'favoritos': 'Favoritas' };
     const fechaCambio = x => Date.parse(x.e.cambiada) || 0;
     // Tu nota del 1 al 10, con palabras como las de MyAnimeList
     const NOTAS = { 10: 'Obra maestra', 9: 'Excelente', 8: 'Muy buena', 7: 'Buena', 6: 'Pasable', 5: 'Regular', 4: 'Mala', 3: 'Muy mala', 2: 'Horrible', 1: 'Pésima' };
@@ -1541,6 +1541,7 @@
     // La guarda en «Por leer» (lo más común: la viste y la quieres para después) y avisa abajo, con
     // «Deshacer» por si fue sin querer. La etiqueta se cambia después desde su ficha.
     let ultimaGuardada = null;     // { id, cambiada }: lo que «Deshacer» puede quitar
+    let filtrosAntes = null;       // o la dirección del catálogo con los filtros que se quitaron
     let esperaFlotante = 0;
     const avisoFlotante = $('avisoFlotante');
     const deshacerFlotante = $('deshacerFlotante');
@@ -1563,6 +1564,7 @@
         deshacerFlotante.hidden = true;
         $('textoFlotante').textContent = '';
         ultimaGuardada = null;
+        filtrosAntes = null;
     }
 
     function guardarRapido(id){
@@ -1571,6 +1573,7 @@
         const entrada = Biblioteca.poner(id, { estado: 'por-leer' });
         if (!entrada) return;
         ultimaGuardada = { id, cambiada: entrada.cambiada };
+        filtrosAntes = null;
         avisarFlotante(`Guardaste «${o.titulo}» en «Por leer».` +
             (Biblioteca.disponible() ? '' : ' Este navegador no deja guardar datos: se borrará al cerrar la página.'), { deshacer: true });
     }
@@ -1594,6 +1597,10 @@
     }
 
     deshacerFlotante.addEventListener('click', () => {
+        if (filtrosAntes){
+            devolverFiltros();
+            return;
+        }
         if (!ultimaGuardada) return;
         const { id, cambiada } = ultimaGuardada;
         const actual = Biblioteca.obtener(id);
@@ -1615,8 +1622,45 @@
         cerrarFlotante({ ya: true });
     });
 
+    // ---------- Volver a tocar «Catálogo» en el menú ----------
+    // El menú te lleva al catálogo con los filtros que tenías puestos. Si ya estás en él (sin una ficha
+    // abierta), tocarlo otra vez quita la búsqueda y todos los filtros; el orden se queda. Abajo sale
+    // «Deshacer» por si fue sin querer, y Atrás también los devuelve.
+    enlaceMenuCatalogo.addEventListener('click', e => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const ruta = Frozen.ruta();
+        if (!datosListos || volviendo || ruta.seccion !== 'catalogo' || ruta.params.has('obra')) return;
+        const antes = hashCatalogo();
+        const limpio = hashCatalogo({ ...estado, q: '', col: '', tipo: '', generos: [], etiqueta: '', publicacion: '', anime: false, espanol: false, anio: '', largo: '', sin: [] });
+        if (antes === limpio) return;              // no hay nada que quitar
+        e.preventDefault();
+        const busqueda = Boolean(estado.q);
+        const filtros = hashCatalogo({ ...estado, q: '' }) !== limpio;
+        Frozen.navegar(limpio, { estado: { catalogoLimpio: true } });
+        window.scrollTo(0, 0);
+        ultimaGuardada = null;
+        filtrosAntes = antes;
+        avisarFlotante(`Catálogo completo: quitaste ${busqueda && filtros ? 'la búsqueda y los filtros' : busqueda ? 'la búsqueda' : 'los filtros'}.`, { deshacer: true });
+    });
+
+    // «Deshacer»: si no tocaste nada después, es como Atrás (el historial queda como estaba);
+    // si ya cambiaste algo, los filtros de antes reemplazan a los de ahora
+    function devolverFiltros(){
+        const hash = filtrosAntes;
+        filtrosAntes = null;
+        const ruta = Frozen.ruta();
+        if (ruta.seccion === 'catalogo' && !ruta.params.has('obra')){
+            if (history.state && history.state.catalogoLimpio) volverAtras();
+            else Frozen.navegar(hash, { reemplazar: true });
+            avisarFlotante('Listo: el catálogo quedó como estaba.');
+        } else {
+            cerrarFlotante({ ya: true });
+        }
+        devolverFoco(null);
+    }
+
     // ---------- Tu perfil lector (arriba de Mi biblioteca, desde 5 obras) ----------
-    // Cuántas tienes, leíste y vas leyendo, unos cuántos capítulos, tus géneros, qué tipo lees más y tu
+    // Cuántas tienes, leíste y vas leyendo, unos cuantos capítulos, tus géneros, qué tipo lees más y tu
     // nota contra la de la comunidad. Se puede plegar (y se recuerda plegado en este navegador).
     const MIN_PERFIL = 5;
     const MIN_NOTAS_PERFIL = 3;
@@ -2381,7 +2425,7 @@
         try { f = await cargarFicha(o.id); }
         catch (error){ f = { fallo: true }; }
         if (fichaAbierta !== o.id || !ficha.open) return;
-        pintarDatos(o, f.fallo ? null : f);
+        pintarDatos(o, f);
         pintarComunidad(o, f);
         pintarDondeLeer(o, f);
         pintarAnime(o, f);
@@ -2424,15 +2468,34 @@
 
     // Quién la creó, fechas, capítulos, tomos, tiempo de lectura, géneros y etiquetas (los autores,
     // el fin, los capítulos y los tomos vienen en la ficha)
+    // Mientras llega la ficha (f es null), «Creado por», «Capítulos», «Tomos» (en el manga casi todas
+    // los tienen; en el manhwa y el manhua, pocas) y «Para leerla» guardan su lugar con una barrita:
+    // así, al llegar, los géneros y las etiquetas no saltan hacia abajo. Si no se pudo cargar
+    // (f.fallo), solo quedan los datos que ya había.
+    function filaCargando(dl, termino){
+        const dt = crear('dt', null, termino);
+        const dd = document.createElement('dd');
+        dd.append(crear('span', 'dato-cargando'));
+        dt.setAttribute('aria-hidden', 'true');
+        dd.setAttribute('aria-hidden', 'true');
+        dl.append(dt, dd);
+    }
+
     function pintarDatos(o, f){
         const dl = $('fichaDatos');
         dl.replaceChildren();
-        if (f && Array.isArray(f.autores) && f.autores.length){
+        if (!f) filaCargando(dl, 'Creado por');
+        else if (Array.isArray(f.autores) && f.autores.length){
             const dd = document.createElement('dd');
             dd.append(...textoAutores(f.autores));
             dl.append(crear('dt', null, 'Creado por'), dd);
         }
         fila(dl, 'Salió', textoFecha(o.inicio));
+        if (!f){
+            filaCargando(dl, 'Capítulos');
+            if (o.tipo === 'manga') filaCargando(dl, 'Tomos');
+            filaCargando(dl, 'Para leerla');
+        }
         // Si ya tiene fecha para su final (Seraph of the End: 4 de diciembre de 2026), «Termina»
         if (f && f.fin) fila(dl, String(f.fin) > new Date().toISOString().slice(0, 10) ? 'Termina' : 'Terminó', textoFecha(f.fin));
         // Capítulos y tomos: los de AniList si ya terminó; si sigue saliendo, los publicados
@@ -2557,13 +2620,18 @@
         if (obra && (ruta.seccion === 'catalogo' || ruta.seccion === 'biblioteca')) abrirFicha(obra);
         else cerrarFichaPorRuta();
         // Al cerrar una ficha, el foco regresa a la portada que la abrió (o, si llegaste
-        // directo a la ficha con un enlace, a esa misma obra en el catálogo o la biblioteca)
+        // directo a la ficha con un enlace, a esa misma obra en el catálogo o la biblioteca).
+        // Si se cerró porque fuiste a otro apartado (p. ej. «Cómo se calcula» lleva a «Sobre el
+        // sitio»), o esa portada ya no se ve, el foco va al título del apartado que quedó a la vista.
         if (!obra && ultimaObra){
             const visible = el => el && el.isConnected && el.offsetParent !== null;
             const tarjeta = ruta.seccion === 'biblioteca' ? tarjetasBib.get(ultimaObra) : tarjetas.get(ultimaObra);
             if (visible(origenFicha)) origenFicha.focus({ preventScroll: true });
             else if (tarjeta && visible(tarjeta.a)) tarjeta.a.focus();
-            else if (ruta.seccion === 'biblioteca') $('tituloBiblioteca').focus({ preventScroll: true });
+            else {
+                const titulo = document.querySelector(`.seccion[data-seccion="${ruta.seccion}"] h2[tabindex="-1"]`);
+                if (titulo) titulo.focus({ preventScroll: true });
+            }
             origenFicha = null;
             ultimaObra = null;
         }
@@ -2578,7 +2646,9 @@
         if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         if (volviendo) return;          // la ficha anterior todavía se está cerrando
-        origenFicha = a;
+        // Si la tocaste dentro de otra ficha (recomendadas, del mismo autor, orden de lectura), ese
+        // enlace desaparece al cambiar la ficha: el foco, al cerrar, vuelve a lo que abrió la primera
+        if (!ficha.open) origenFicha = a;
         Frozen.navegar(a.getAttribute('href'), { estado: { ficha: true } });
     }
     rejilla.addEventListener('click', alTocarObra);
@@ -2668,17 +2738,27 @@
         li.append(crear('strong', null, 'No se pudo cargar el catálogo.'), crear('span', null, 'Revisa tu conexión y vuelve a intentarlo.'), document.createElement('br'));
         const boton = crear('button', 'boton-secundario', 'Reintentar');
         boton.type = 'button';
-        boton.addEventListener('click', cargar);
+        boton.addEventListener('click', reintentar);
         li.append(boton);
         rejilla.replaceChildren(li);
         conteo.textContent = '';
         const enBib = li.cloneNode(true);
-        enBib.querySelector('button').addEventListener('click', cargar);
+        enBib.querySelector('button').addEventListener('click', reintentar);
         rejillaBib.replaceChildren(enBib);
+        if (!datosListos) listaOcultar.replaceChildren(crear('p', 'ayuda-filtro', 'No se pudieron cargar los géneros.'));
+    }
+
+    // «Reintentar» desaparece al empezar a cargar: el foco pasa al título del apartado
+    function reintentar(){
+        cargar();
+        const titulo = document.querySelector('.seccion:not([hidden]) h2[tabindex="-1"]');
+        if (titulo) titulo.focus({ preventScroll: true });
     }
 
     async function cargar(){
         rejilla.replaceChildren(crear('li', 'estado-lista', 'Cargando el catálogo…'));
+        rejillaBib.replaceChildren(crear('li', 'estado-lista', 'Cargando tu biblioteca…'));
+        if (!datosListos) listaOcultar.replaceChildren(crear('p', 'ayuda-filtro', 'Cargando los géneros…'));
         try {
             const [respuesta, datosPopulares] = await Promise.all([fetch('datos/lista.json', { cache: 'no-cache' }), cargarPopulares()]);
             if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);

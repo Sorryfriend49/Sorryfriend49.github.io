@@ -27,7 +27,14 @@
     --vidrio-borde: rgba(168, 198, 236, 0.14);
     --texto-claro: #eef4f8;
     --texto-suave: #a3b9d1;
-    --alto-cabecera: 160px;    /* se recalcula con JS */
+    --alto-cabecera: 164px;    /* se recalcula con JS; esto es lo que mide en el PC, para que el video no salte */
+}
+
+/* En el celular la cabecera y el menú miden menos */
+@media (max-width: 768px){
+    :root{
+        --alto-cabecera: 134px;
+    }
 }
 
 /* ===================================
@@ -1086,8 +1093,14 @@ nav{
     color: var(--hielo);
 }
 
-.estado-lista .boton-secundario{
+.estado-lista .boton-secundario,
+.estado-lista .boton-principal{
     margin-top: 16px;
+}
+
+/* Con la biblioteca vacía, las etiquetas (todas en 0) y el orden sobran */
+.seccion[data-seccion="biblioteca"]:not(.con-obras) .fila-filtros{
+    display: none;
 }
 
 .nota-datos{
@@ -1825,13 +1838,16 @@ header{
     -webkit-backdrop-filter: blur(4px);
 }
 
+/* La × queda pegada arriba a la derecha mientras bajas por la ficha (antes se iba con el
+   contenido). Ocupa su lugar arriba, pero el margen negativo de abajo devuelve ese alto:
+   el contenido sigue empezando arriba de todo, como antes */
 .ficha-cerrar{
-    position: absolute;
+    position: sticky;
     top: 12px;
-    right: 12px;
     z-index: 2;
     width: 44px;
     height: 44px;
+    margin: 12px 12px -56px auto;
     display: grid;
     place-items: center;
     border: none;
@@ -1903,6 +1919,21 @@ header{
 .ficha dt,
 .ficha-pagina dt{
     color: var(--texto-suave);
+}
+
+/* Lugar guardado para un dato que todavía no llega (ver pintarDatos en catalogo.js) */
+.dato-cargando{
+    display: inline-block;
+    width: 8em;
+    height: 0.8em;
+    border-radius: 4px;
+    background: rgba(168, 198, 236, 0.16);
+    vertical-align: middle;
+    animation: dato-cargando 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes dato-cargando{
+    to{ opacity: 0.45; }
 }
 
 /* "Creado por": el nombre entero en una línea; lo que hizo, más suave */
@@ -2483,7 +2514,9 @@ header{
         grid-auto-columns: 96px;
         gap: 14px;
         overflow-x: auto;
-        padding-bottom: 6px;
+        margin: -6px -6px 0;
+        padding: 6px;
+        scroll-padding-inline: 6px;
         scroll-snap-type: x proximity;
         scrollbar-width: thin;
     }
@@ -2694,12 +2727,13 @@ body:has(#avisoGlobal:not([hidden])) .aviso-flotante{
     color: var(--texto-suave);
 }
 
+/* 6 px de relleno alrededor (y el margen negativo para que nada se mueva): el recuadro del foco no se corta */
 .vistas-lista{
     list-style: none;
     display: flex;
     gap: 12px;
-    margin-top: 10px;
-    padding: 2px 2px 6px;
+    margin: 6px -4px 0;
+    padding: 6px;
     overflow-x: auto;
     scrollbar-width: thin;
 }
@@ -3171,8 +3205,8 @@ body:has(#avisoGlobal:not([hidden])) .aviso-flotante{
     .zona-etiquetas{
         flex-wrap: nowrap;
         width: calc(100% + 28px);
-        margin: 0 -14px;
-        padding: 2px 14px 6px;
+        margin: -4px -14px 0;
+        padding: 6px 14px;
         overflow-x: auto;
         scrollbar-width: none;
     }
@@ -3199,8 +3233,8 @@ body:has(#avisoGlobal:not([hidden])) .aviso-flotante{
     .colecciones-botones{
         flex: 1;
         flex-wrap: nowrap;
-        margin-right: -14px;
-        padding: 2px 14px 6px 0;
+        margin: -4px -14px 0 -6px;
+        padding: 6px 14px 6px 6px;
         overflow-x: auto;
         scrollbar-width: none;
     }
@@ -3210,7 +3244,7 @@ body:has(#avisoGlobal:not([hidden])) .aviso-flotante{
         width: calc(100% + 28px);
         margin-left: -14px;
         margin-right: -14px;
-        padding: 2px 14px 6px;
+        padding: 6px 14px;
         overflow-x: auto;
         scrollbar-width: none;
     }
@@ -3324,7 +3358,7 @@ body:has(#avisoGlobal:not([hidden])) .aviso-flotante{
 
     .ficha-cerrar{
         top: 10px;
-        right: 10px;
+        margin: 10px 10px -54px auto;
     }
 
     .nav-link,
@@ -3345,6 +3379,42 @@ body:has(#avisoGlobal:not([hidden])) .aviso-flotante{
     .ficha-cerrar{
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Más área para el dedo sin cambiar cómo se ven: los botones de 36 px (géneros, colecciones,
+       Sorpréndeme, Compartir, la pausa de «Lo más popular») reciben toques hasta 44 px, y las
+       etiquetas de la ficha hasta 42. Lo que sobresale cae en el espacio entre botones (el
+       «inset» se mide desde dentro del borde de 1 px: -5 px sobresalen 4 px por fuera) */
+    .chip,
+    .pausa-populares,
+    .etiquetas-votadas a{
+        position: relative;
+        z-index: 0;          /* su propio plano: el área extra queda debajo de lo que tiene adentro */
+    }
+
+    .chip::after,
+    .pausa-populares::after,
+    .etiquetas-votadas a::after{
+        content: "";
+        position: absolute;
+        inset: -5px;
+        z-index: -1;         /* dentro del botón no tapa nada (p. ej. la casilla de «Excluir géneros») */
+    }
+
+    .etiquetas-votadas a{
+        min-height: 36px;
+    }
+
+    .etiquetas-votadas a::after{
+        inset: -4px;
+    }
+
+    /* En el iPhone, un campo con letra de menos de 16 px hace zoom al tocarlo (y la página queda
+       ampliada): el buscador, los «Ordenar por», «Salió», «Extensión» y el usuario de AniList van a 16 */
+    .orden select,
+    .buscador input,
+    .fila-importar input{
+        font-size: 16px;
     }
 }
 
