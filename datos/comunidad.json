@@ -3103,7 +3103,13 @@
         "lectores": 0.0021,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que la obra presenta un tratamiento único del romance, retratando pasiones complejas y crudas. Algunos mencionan que la historia es conmovedora, mezclando momentos divertidos con cinismo. Se señala que el viaje de autodescubrimiento es central en la narrativa.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-16"
+      },
       "capitulos": {
         "ultimo": 48,
         "tomos": 5
@@ -38097,7 +38103,13 @@
         "lectores": 0.0024,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que esta obra es una historia conmovedora que aborda temas profundos como el amor, la vida y la muerte. A varios les impactó la conexión entre los personajes y la manera en que la narrativa los atrapa rápidamente. Los lectores consideran que es una lectura muy emotiva y bien construida.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-16"
+      },
       "capitulos": {
         "ultimo": 10,
         "tomos": 2
