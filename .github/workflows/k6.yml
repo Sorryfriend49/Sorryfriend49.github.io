@@ -1,0 +1,70 @@
+# Prueba de humo con k6 (pruebas-k6/humo.js) contra la página en vivo, después de cada cambio de código.
+# Revisa con pocos lectores simulados que todo responda (archivos, datos, fichas, páginas de obra y
+# Supabase) y calcula cuántas visitas al mes caben en el plan gratis de Vercel.
+#
+# No corre con las actualizaciones automáticas de datos (los commits del bot no lanzan otras tareas y,
+# por si acaso, se ignoran datos/ y obra/), para no gastar cuota de Vercel. Si algo falla, GitHub avisa
+# por correo; el resumen queda en la pestaña Actions. También se puede lanzar a mano.
+name: Prueba de humo (k6)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'datos/**'
+      - 'obra/**'
+      - 'catalogo.json'
+      - 'obras.json'
+      - 'sitemap.xml'
+      - '**.md'
+  workflow_dispatch:
+    inputs:
+      perfil:
+        description: 'La visita, como desde un PC o un celular'
+        type: choice
+        options: [pc, celular]
+        default: pc
+
+concurrency:
+  group: prueba-de-humo
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  humo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Esperar a que Vercel publique este cambio
+        run: |
+          # Compara los archivos de la página con los publicados hasta que sean iguales (máximo 6 minutos)
+          archivos="index.html styles.css sitio.js biblioteca.js catalogo.js cuenta.js importar.js obra.js terminos.html privacidad.html"
+          for intento in $(seq 1 36); do
+            distintos=""
+            for f in $archivos; do
+              [ -f "$f" ] || continue
+              aqui=$(sha256sum "$f" | cut -d' ' -f1)
+              alla=$(curl -fsS --max-time 20 "https://frozen-project.vercel.app/$f" | sha256sum | cut -d' ' -f1)
+              [ "$aqui" = "$alla" ] || distintos="$distintos $f"
+            done
+            if [ -z "$distintos" ]; then echo "Ya está publicado."; exit 0; fi
+            echo "Esperando a Vercel (intento $intento):$distintos"
+            sleep 10
+          done
+          echo "::warning::Vercel no publicó el cambio en 6 minutos; la prueba corre igual"
+
+      - uses: grafana/setup-k6-action@v1
+
+      - name: Correr la prueba de humo
+        env:
+          PERFIL: ${{ inputs.perfil || 'pc' }}
+        run: k6 run -e PERFIL="$PERFIL" pruebas-k6/humo.js
+
+      - name: Resumen
+        if: always()
+        run: |
+          if [ -f resumen-k6.md ]; then cat resumen-k6.md >> "$GITHUB_STEP_SUMMARY"; fi

@@ -53,6 +53,7 @@ Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.
 | `obras.json`, `datos/` | Lo que generan las tareas; no se editan a mano |
 | `scripts/` | Las tareas que corren en GitHub Actions |
 | `supabase/` | El esquema de la base de datos y una prueba de sus reglas |
+| `pruebas-k6/` | La prueba de humo con k6 que corre después de cada cambio de código (ver su README); no se publica |
 | `vendor/` | La librería de Supabase (supabase-js) |
 | `Video/` | El fondo animado |
 | `googleb0036672334535d5.html` | La verificación de Google Search Console (no borrar) |
