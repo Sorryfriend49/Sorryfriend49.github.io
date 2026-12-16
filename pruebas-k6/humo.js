@@ -35,11 +35,12 @@ const CUOTA_PETICIONES = 1e6;       // 1.000.000 de peticiones
 const DIAS_LISTA = 4;
 const DIAS_POPULARES = 2;
 
-// Sin «Accept-Encoding» a mano: k6 pide gzip solo y lo descomprime bien también en las respuestas sin
-// cuerpo (HEAD y 304), que con el encabezado puesto a mano dan «error decompressing response body».
-// Los navegadores reciben brotli, un poco más liviano: los tamaños de aquí quedan algo por encima.
+// Como un navegador: pide los archivos comprimidos (brotli o gzip) y k6 los descomprime. Sin este
+// encabezado k6 los baja sin comprimir y los tamaños salen inflados. Ojo: con él, una petición HEAD
+// (sin cuerpo) falla al descomprimir («unexpected EOF»), por eso aquí no se usa HEAD.
 const CABECERAS = {
-    'User-Agent': 'FrozenProject-k6-humo/1.0 (+https://github.com/Sorryfriend49/Sorryfriend49.github.io)'
+    'User-Agent': 'FrozenProject-k6-humo/1.0 (+https://github.com/Sorryfriend49/Sorryfriend49.github.io)',
+    'Accept-Encoding': 'br, gzip'
 };
 const conCabeceras = (extra = {}) => Object.assign({}, CABECERAS, extra);
 
@@ -127,12 +128,14 @@ export function setup(){
     let ids = [];
     try { ids = lista.json('obras').map(o => o.id); } catch (e) { ids = []; }
 
-    // Para la visita repetida: la marca (ETag) de cada archivo, como la guarda el navegador
+    // Para la visita repetida: la marca (ETag) de cada archivo, como la guarda el navegador tras su
+    // primera visita (se baja todo una vez aquí; no cuenta en los números de las visitas)
     const marcas = {};
-    for (const a of archivos){
-        const r = http.head(`${BASE}/${a}`, { headers: conCabeceras(), tags: { tipo: 'cabeceras' } });
-        if (r.headers.Etag || r.headers.ETag) marcas[a] = r.headers.Etag || r.headers.ETag;
-    }
+    const previas = http.batch(archivos.map(a => ['GET', `${BASE}/${a}`, null, { headers: conCabeceras(), tags: { tipo: 'preparacion' } }]));
+    previas.forEach((r, i) => {
+        const marca = r.headers.Etag || r.headers.ETag;
+        if (marca) marcas[archivos[i]] = marca;
+    });
     return { archivos, marcas, ids, supabase: url && clave ? { url, clave } : null };
 }
 
@@ -314,7 +317,7 @@ export function handleSummary(data){
         '',
         `- Primera visita (${PERFIL}, sin caché): ${kb(primera.bytes)} en ${primera.peticiones} peticiones → caben unas **${miles(caben(primera))} al mes** (lo que se acaba antes: ${limite(primera)}).`,
         `- Visita repetida (otro día, con caché): ${kb(repetida.bytes)} en ${repetida.peticiones} peticiones → caben unas **${miles(caben(repetida))} al mes** (lo que se acaba antes: ${limite(repetida)}).`,
-        '- Cada ficha que se abre suma 1 petición de unos pocos KB. Las portadas (AniList) y las fuentes (Google) no cuentan para Vercel. Medido con gzip: los navegadores reciben brotli, un poco más liviano.'
+        '- Cada ficha que se abre suma 1 petición de unos pocos KB. Las portadas (AniList) y las fuentes (Google) no cuentan para Vercel.'
     ];
     const md = lineas.join('\n') + '\n';
     const json = {
