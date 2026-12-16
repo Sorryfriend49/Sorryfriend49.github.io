@@ -16,6 +16,40 @@
 
     let actual = null;   // apartado visible ahora
 
+    // ---------- El video de fondo ----------
+    // No baja solo (preload="none" en index.html): empieza cuando Inicio está a la vista y la página
+    // ya cargó, para no competir con el catálogo. Con «menos movimiento» o «ahorro de datos» nunca
+    // baja y queda su primer cuadro (lo pone styles.css). Ya cargado, en el PC sigue corriendo
+    // difuminado en los otros apartados; en el celular se pausa (casi no se nota el movimiento y así
+    // no se recalcula el desenfoque en cada cuadro); en ambos, se pausa con la pestaña oculta.
+    const ahorroDeDatos = Boolean(navigator.connection && navigator.connection.saveData);
+    const videoQuieto = reducirMovimiento || ahorroDeDatos;
+    let paginaCargada = document.readyState === 'complete';
+    let videoPedido = false;
+
+    // Algunos navegadores viejos no hacen caso a media="" en <source> y eligen el primero: si quedó
+    // el del otro tamaño, se pone a mano el que va (AV1 si lo reproduce, si no el MP4 de siempre)
+    function elegirVideoSiHaceFalta(){
+        const movil = esCelular.matches;
+        const elegido = videoFondo.currentSrc || '';
+        if (elegido && elegido.includes('fondo-movil') === movil) return;
+        const base = movil ? 'Video/fondo-movil' : 'Video/fondo';
+        const av1 = videoFondo.canPlayType(`video/mp4; codecs="${movil ? 'av01.0.05M.10' : 'av01.0.08M.10'}"`);
+        videoFondo.src = av1 ? `${base}-av1.mp4` : `${base}.mp4`;
+    }
+
+    function actualizarVideo(){
+        if (videoQuieto || !paginaCargada || !videoFondo) return;
+        const enInicio = actual === 'inicio';
+        if (!videoPedido){
+            if (!enInicio || document.hidden) return;
+            videoPedido = true;
+            elegirVideoSiHaceFalta();
+        }
+        if (document.hidden || (esCelular.matches && !enInicio)) videoFondo.pause();
+        else videoFondo.play().catch(() => {});
+    }
+
     // "#catalogo?tipo=manhwa" -> { seccion: 'catalogo', params: tipo=manhwa }
     // Sin dirección es Inicio; una dirección desconocida no es un apartado (seccion: null).
     function leerRuta(){
@@ -53,13 +87,7 @@
 
         // Video nítido solo en Inicio; difuminado en los demás apartados
         document.body.classList.toggle('difuminado', seccion !== 'inicio');
-
-        // En celular el video se pausa mientras está difuminado: casi no se nota
-        // el movimiento y así no se recalcula el desenfoque en cada cuadro
-        if (esCelular.matches && !reducirMovimiento){
-            if (seccion === 'inicio') videoFondo.play().catch(() => {});
-            else videoFondo.pause();
-        }
+        actualizarVideo();
 
         document.title = tituloDePagina(seccion);
 
@@ -139,31 +167,20 @@
     window.addEventListener('load', ajustarAltoCabecera);
     if (document.fonts) document.fonts.ready.then(ajustarAltoCabecera);
 
-    // Respeta a quien prefiere menos movimiento: deja el video quieto
-    if (reducirMovimiento) videoFondo.pause();
-
-    // Si el video arranca solo (autoplay) mientras se ve otro apartado en el celular, se detiene
+    // Si el video arranca cuando no toca (p. ej. lo reanuda el navegador), se detiene
     videoFondo.addEventListener('play', () => {
-        if ((esCelular.matches && actual !== 'inicio') || reducirMovimiento) videoFondo.pause();
+        if (videoQuieto || document.hidden || (esCelular.matches && actual !== 'inicio')) videoFondo.pause();
     });
 
-    if (esCelular.matches){
-        // Navegadores que ignoran media="" en <source>: forzar la versión de celular
-        const asegurarVideoMovil = () => {
-            if (!videoFondo.currentSrc.includes('fondo-movil')){
-                videoFondo.src = 'Video/fondo-movil.mp4';
-                if (!reducirMovimiento && actual === 'inicio') videoFondo.play().catch(() => {});
-            }
-        };
-        if (videoFondo.readyState > 0) asegurarVideoMovil();
-        else videoFondo.addEventListener('loadedmetadata', asegurarVideoMovil, { once: true });
+    // Ya cargó todo lo demás (estilos, scripts, el catálogo): ahora sí el video, en un rato libre
+    window.addEventListener('load', () => {
+        paginaCargada = true;
+        if (window.requestIdleCallback) window.requestIdleCallback(actualizarVideo, { timeout: 1500 });
+        else setTimeout(actualizarVideo, 300);
+    }, { once: true });
 
-        // Pausa el video si la pestaña queda en segundo plano (ahorra batería)
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) videoFondo.pause();
-            else if (actual === 'inicio' && !reducirMovimiento) videoFondo.play().catch(() => {});
-        });
-    }
+    // Pestaña en segundo plano: pausa (ahorra batería); al volver, sigue donde iba
+    document.addEventListener('visibilitychange', actualizarVideo);
 
     alCambiarRuta(true);
 })();

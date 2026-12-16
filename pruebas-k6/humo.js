@@ -94,16 +94,21 @@ function archivosDeLaPortada(html){
     const icono = todas(/<link\b[^>]*\brel="icon"[^>]*>/gi, html)[0];
     if (icono) agregar((icono[0].match(/\bhref="([^"]+)"/i) || [])[1]);
     for (const m of todas(/<script\b[^>]*\bsrc="([^"]+)"/gi, html)) agregar(m[1]);
-    // El video de fondo: en el celular el liviano, en el PC el grande (y su póster)
+    // El video de fondo, como al entrar a Inicio (si se entra directo a otro apartado no se baja):
+    // en el celular el liviano, en el PC el grande; el AV1, que es el que eligen Chrome, Edge,
+    // Firefox y Android. Y su primer cuadro (lo pone styles.css), que se llama igual con -poster.webp
     const video = (html.match(/<video\b[\s\S]*?<\/video>/i) || [''])[0];
-    const poster = (video.match(/\bposter="([^"]+)"/i) || [])[1];
     const fuentes = todas(/<source\b[^>]*>/gi, video).map(m => ({
         src: (m[0].match(/\bsrc="([^"]+)"/i) || [])[1],
-        movil: /max-width/i.test(m[0])
+        movil: /max-width/i.test(m[0]),
+        av1: /av01/i.test(m[0])
     }));
-    const fuente = fuentes.find(f => f.movil === (PERFIL === 'celular')) || fuentes[0];
-    agregar(PERFIL === 'celular' && poster ? poster.replace(/fondo-poster/, 'fondo-movil-poster') : poster);
-    if (fuente) agregar(fuente.src);
+    const delPerfil = fuentes.filter(f => f.movil === (PERFIL === 'celular'));
+    const fuente = delPerfil.find(f => f.av1) || delPerfil[0] || fuentes[0];
+    if (fuente){
+        agregar(fuente.src.replace(/(-av1)?\.mp4$/i, '-poster.webp'));
+        agregar(fuente.src);
+    }
     // Lo que el catálogo baja apenas carga
     agregar('datos/lista.json');
     agregar('datos/populares.json');
@@ -315,9 +320,9 @@ export function handleSummary(data){
         '',
         '**Cuánto cuesta una visita en el plan gratis de Vercel** (100 GB y 1 millón de peticiones al mes):',
         '',
-        `- Primera visita (${PERFIL}, sin caché): ${kb(primera.bytes)} en ${primera.peticiones} peticiones → caben unas **${miles(caben(primera))} al mes** (lo que se acaba antes: ${limite(primera)}).`,
+        `- Primera visita a Inicio (${PERFIL}, sin caché, con el video): ${kb(primera.bytes)} en ${primera.peticiones} peticiones → caben unas **${miles(caben(primera))} al mes** (lo que se acaba antes: ${limite(primera)}).`,
         `- Visita repetida (otro día, con caché): ${kb(repetida.bytes)} en ${repetida.peticiones} peticiones → caben unas **${miles(caben(repetida))} al mes** (lo que se acaba antes: ${limite(repetida)}).`,
-        '- Cada ficha que se abre suma 1 petición de unos pocos KB. Las portadas (AniList) y las fuentes (Google) no cuentan para Vercel.'
+        '- Quien entra directo a otro apartado (o pide menos movimiento o ahorro de datos) no baja el video. Cada ficha que se abre suma 1 petición de unos pocos KB. Las portadas (AniList) y las fuentes (Google) no cuentan para Vercel.'
     ];
     const md = lineas.join('\n') + '\n';
     const json = {

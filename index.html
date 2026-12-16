@@ -98,16 +98,22 @@
          Si editas styles.css, sitio.js, biblioteca.js, catalogo.js o cuenta.js, sube ese número (v=3, v=4...).
          Las páginas de cada obra (obra/<id>/) usan el mismo número de styles.css: se ponen al día
          solas con la tarea de lunes a viernes, o al momento con node scripts/paginas.mjs. -->
-    <link rel="stylesheet" href="styles.css?v=27">
+    <link rel="stylesheet" href="styles.css?v=28">
 </head>
 
 <body>
 
-    <!-- FONDO GLOBAL: video fijo. Nítido en Inicio, difuminado en los demás apartados -->
+    <!-- FONDO GLOBAL: video fijo. Nítido en Inicio, difuminado en los demás apartados.
+         No baja solo: sitio.js lo empieza cuando Inicio está a la vista y la página ya cargó
+         (mientras, se ve su primer cuadro, que pone styles.css). Con «menos movimiento» o
+         «ahorro de datos» se queda en esa imagen. Primero el AV1 (pesa menos); quien no lo
+         reproduce (p. ej. un iPhone sin AV1) recibe el MP4 de siempre (H.264) -->
     <div class="fondo-global" aria-hidden="true">
-        <video class="fondo-video" id="fondoVideo" autoplay muted loop playsinline preload="auto" poster="Video/fondo-poster.jpg">
+        <video class="fondo-video" id="fondoVideo" muted loop playsinline preload="none">
             <!-- Celular: versión recortada al centro y más liviana -->
+            <source src="Video/fondo-movil-av1.mp4" type='video/mp4; codecs="av01.0.05M.10"' media="(max-width: 768px)">
             <source src="Video/fondo-movil.mp4" type="video/mp4" media="(max-width: 768px)">
+            <source src="Video/fondo-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'>
             <source src="Video/fondo.mp4" type="video/mp4">
         </video>
     </div>
@@ -554,7 +560,7 @@
     <!-- Avisos cortos (por ejemplo, al terminar de entrar a tu cuenta) -->
     <div class="aviso-global" id="avisoGlobal" role="status" aria-live="polite" hidden></div>
 
-    <script src="sitio.js?v=5" defer></script>
+    <script src="sitio.js?v=6" defer></script>
     <script src="biblioteca.js?v=5" defer></script>
     <script src="catalogo.js?v=30" defer></script>
     <script src="cuenta.js?v=5" defer></script>

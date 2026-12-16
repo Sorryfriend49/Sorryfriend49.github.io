@@ -122,6 +122,10 @@ html{
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 10%);
     transition: filter 0.7s ease, transform 0.7s ease;
+    /* Su primer cuadro mientras el video no corre (o si no se baja: menos movimiento, ahorro de
+       datos). WebP donde se puede; si no, JPG */
+    background: url("Video/fondo-poster.jpg") center top / cover no-repeat;
+    background-image: image-set(url("Video/fondo-poster.webp") type("image/webp"), url("Video/fondo-poster.jpg") type("image/jpeg"));
 }
 
 body.difuminado .fondo-video{
@@ -2999,6 +3003,9 @@ body:has(#avisoGlobal:not([hidden])) .aviso-flotante{
         -webkit-mask-image: none;
         mask-image: none;
         transition: filter 0.35s ease, transform 0.35s ease;
+        /* El primer cuadro de la versión de celular (la del PC ni se baja) */
+        background-image: url("Video/fondo-movil-poster.jpg");
+        background-image: image-set(url("Video/fondo-movil-poster.webp") type("image/webp"), url("Video/fondo-movil-poster.jpg") type("image/jpeg"));
     }
 
     .fondo-global::after{

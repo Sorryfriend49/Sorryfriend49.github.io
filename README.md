@@ -55,7 +55,7 @@ Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.
 | `supabase/` | El esquema de la base de datos y una prueba de sus reglas |
 | `pruebas-k6/` | La prueba de humo con k6 que corre después de cada cambio de código (ver su README); no se publica |
 | `vendor/` | La librería de Supabase (supabase-js) |
-| `Video/` | El fondo animado |
+| `Video/` | El fondo animado: para PC (`fondo`) y para celular (`fondo-movil`), cada uno en AV1 (`-av1.mp4`, el más liviano) y en MP4 de siempre (H.264, para quien no reproduce AV1), más su primer cuadro (`-poster.webp` y `.jpg`). Si se cambia el video, hay que volver a sacar las cuatro versiones y los primeros cuadros |
 | `googleb0036672334535d5.html` | La verificación de Google Search Console (no borrar) |
 
 ## Agregar o quitar obras
