@@ -35,9 +35,11 @@ const CUOTA_PETICIONES = 1e6;       // 1.000.000 de peticiones
 const DIAS_LISTA = 4;
 const DIAS_POPULARES = 2;
 
+// Sin «Accept-Encoding» a mano: k6 pide gzip solo y lo descomprime bien también en las respuestas sin
+// cuerpo (HEAD y 304), que con el encabezado puesto a mano dan «error decompressing response body».
+// Los navegadores reciben brotli, un poco más liviano: los tamaños de aquí quedan algo por encima.
 const CABECERAS = {
-    'User-Agent': 'FrozenProject-k6-humo/1.0 (+https://github.com/Sorryfriend49/Sorryfriend49.github.io)',
-    'Accept-Encoding': 'gzip, deflate, br'
+    'User-Agent': 'FrozenProject-k6-humo/1.0 (+https://github.com/Sorryfriend49/Sorryfriend49.github.io)'
 };
 const conCabeceras = (extra = {}) => Object.assign({}, CABECERAS, extra);
 
@@ -312,7 +314,7 @@ export function handleSummary(data){
         '',
         `- Primera visita (${PERFIL}, sin caché): ${kb(primera.bytes)} en ${primera.peticiones} peticiones → caben unas **${miles(caben(primera))} al mes** (lo que se acaba antes: ${limite(primera)}).`,
         `- Visita repetida (otro día, con caché): ${kb(repetida.bytes)} en ${repetida.peticiones} peticiones → caben unas **${miles(caben(repetida))} al mes** (lo que se acaba antes: ${limite(repetida)}).`,
-        '- Cada ficha que se abre suma 1 petición de unos pocos KB. Las portadas (AniList) y las fuentes (Google) no cuentan para Vercel.'
+        '- Cada ficha que se abre suma 1 petición de unos pocos KB. Las portadas (AniList) y las fuentes (Google) no cuentan para Vercel. Medido con gzip: los navegadores reciben brotli, un poco más liviano.'
     ];
     const md = lineas.join('\n') + '\n';
     const json = {
