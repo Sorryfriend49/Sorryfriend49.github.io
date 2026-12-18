@@ -271,6 +271,16 @@
       "origen": "popular",
       "titulo": "Memories of Emanon"
     },
+    "48597": {
+      "fecha": "2026-12-18",
+      "origen": "popular",
+      "titulo": "Sankarea: Undying Love"
+    },
+    "50593": {
+      "fecha": "2026-12-18",
+      "origen": "popular",
+      "titulo": "Btooom!"
+    },
     "52651": {
       "fecha": "2026-12-17",
       "origen": "popular",
@@ -336,6 +346,11 @@
       "origen": "popular",
       "titulo": "orange"
     },
+    "65719": {
+      "fecha": "2026-12-18",
+      "origen": "popular",
+      "titulo": "Like a Butterfly"
+    },
     "66267": {
       "fecha": "2026-12-03",
       "origen": "popular",
@@ -395,6 +410,11 @@
       "fecha": "2026-12-10",
       "origen": "popular",
       "titulo": "the gods lie."
+    },
+    "85155": {
+      "fecha": "2026-12-18",
+      "origen": "popular",
+      "titulo": "The Gamer"
     },
     "85165": {
       "fecha": "2026-12-02",
@@ -581,6 +601,11 @@
       "origen": "popular",
       "titulo": "Three Days of Happiness"
     },
+    "97842": {
+      "fecha": "2026-12-18",
+      "origen": "popular",
+      "titulo": "My Hero Academia: Vigilantes"
+    },
     "98171": {
       "fecha": "2026-12-17",
       "origen": "tendencia",
@@ -656,10 +681,25 @@
       "origen": "popular",
       "titulo": "Fly Me to the Moon"
     },
+    "101311": {
+      "fecha": "2026-12-18",
+      "origen": "popular",
+      "titulo": "Bakemonogatari"
+    },
     "101315": {
       "fecha": "2026-12-07",
       "origen": "popular",
       "titulo": "Anjo the Mischievous Gal"
+    },
+    "101434": {
+      "fecha": "2026-12-18",
+      "origen": "popular",
+      "titulo": "How to Treat a Lady Knight Right"
+    },
+    "101722": {
+      "fecha": "2026-12-18",
+      "origen": "tendencia",
+      "titulo": "An Archdemon's Dilemma: How to Love Your Elf Bride"
     },
     "101724": {
       "fecha": "2026-12-11",
@@ -755,6 +795,11 @@
       "fecha": "2026-12-03",
       "origen": "popular",
       "titulo": "My Dearest Self With Malice Aforethought"
+    },
+    "107120": {
+      "fecha": "2026-12-18",
+      "origen": "popular",
+      "titulo": "Chillin’ in Another World with Level 2 Super Cheat Powers"
     },
     "107282": {
       "fecha": "2026-11-30",
@@ -971,6 +1016,11 @@
       "origen": "tendencia",
       "titulo": "The Tutorial Is Too Tough!"
     },
+    "129956": {
+      "fecha": "2026-12-18",
+      "origen": "tendencia",
+      "titulo": "A Man's Man"
+    },
     "130149": {
       "fecha": "2026-11-26",
       "origen": "tendencia",
@@ -1046,6 +1096,11 @@
       "origen": "tendencia",
       "titulo": "How to Use a Returner"
     },
+    "141013": {
+      "fecha": "2026-12-18",
+      "origen": "popular",
+      "titulo": "How to Win My Husband Over"
+    },
     "141261": {
       "fecha": "2026-12-16",
       "origen": "popular",
@@ -1115,6 +1170,11 @@
       "fecha": "2026-12-02",
       "origen": "tendencia",
       "titulo": "Even the Student Council Has Its Holes!"
+    },
+    "147997": {
+      "fecha": "2026-12-18",
+      "origen": "popular",
+      "titulo": "You and I Are Polar Opposites"
     },
     "148082": {
       "fecha": "2026-11-26",
@@ -1256,6 +1316,11 @@
       "origen": "tendencia",
       "titulo": "Kusunoki’s Flunking Her High School Glow-Up"
     },
+    "160143": {
+      "fecha": "2026-12-18",
+      "origen": "tendencia",
+      "titulo": "Astral Pet Store"
+    },
     "160693": {
       "fecha": "2026-11-24",
       "origen": "tendencia",
@@ -1351,6 +1416,11 @@
       "origen": "popular",
       "titulo": "The 100th Regression of the Max-Level Player"
     },
+    "170956": {
+      "fecha": "2026-12-18",
+      "origen": "tendencia",
+      "titulo": "Steel-Eating Player"
+    },
     "171729": {
       "fecha": "2026-12-08",
       "origen": "tendencia",
@@ -1410,6 +1480,11 @@
       "fecha": "2026-12-01",
       "origen": "tendencia",
       "titulo": "The Reincarnated King of Fists"
+    },
+    "176845": {
+      "fecha": "2026-12-18",
+      "origen": "tendencia",
+      "titulo": "The Executioner"
     },
     "177096": {
       "fecha": "2026-11-30",
@@ -1521,6 +1596,11 @@
       "origen": "tendencia",
       "titulo": "Bad Born Blood"
     },
+    "184476": {
+      "fecha": "2026-12-18",
+      "origen": "tendencia",
+      "titulo": "Darling, Why Can't We Divorce?"
+    },
     "184502": {
       "fecha": "2026-11-27",
       "origen": "tendencia",
@@ -1611,6 +1691,11 @@
       "origen": "tendencia",
       "titulo": "God-Tier Assassin: I Am the Shadow"
     },
+    "189667": {
+      "fecha": "2026-12-18",
+      "origen": "tendencia",
+      "titulo": "The Civil Servant of the Sword Returns"
+    },
     "189679": {
       "fecha": "2026-12-17",
       "origen": "tendencia",
@@ -1625,6 +1710,11 @@
       "fecha": "2026-12-08",
       "origen": "tendencia",
       "titulo": "Osoraku Kanojo wa Ore no Aniki wo Neratteru"
+    },
+    "192691": {
+      "fecha": "2026-12-18",
+      "origen": "tendencia",
+      "titulo": "Mikoto-chan wa Kirawaretakunai!"
     },
     "192888": {
       "fecha": "2026-12-11",
@@ -1650,6 +1740,11 @@
       "fecha": "2026-11-23",
       "origen": "tendencia",
       "titulo": "Reincarnation of the Fist King"
+    },
+    "194672": {
+      "fecha": "2026-12-18",
+      "origen": "tendencia",
+      "titulo": "Regression of the Third Prince"
     },
     "194727": {
       "fecha": "2026-12-04",
@@ -1730,6 +1825,11 @@
       "fecha": "2026-12-10",
       "origen": "tendencia",
       "titulo": "Nighthawk, Once Again"
+    },
+    "202499": {
+      "fecha": "2026-12-18",
+      "origen": "tendencia",
+      "titulo": "Superhuman Streamer"
     },
     "202549": {
       "fecha": "2026-12-04",
