@@ -1,7 +1,7 @@
 {
   "esquema": 1,
   "metodo": "1.2",
-  "generado": "2026-12-18T09:19:38.034Z",
+  "generado": "2026-12-18T15:46:10.931Z",
   "fuentes": {
     "anilist": "2026-12-18",
     "kitsu": "2026-12-18",
@@ -104,7 +104,7 @@
           ]
         ]
       },
-      "popularidad": 110343,
+      "popularidad": 110369,
       "favoritos": 11695,
       "etiquetas": [
         {
@@ -227,7 +227,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -322,7 +322,7 @@
           ]
         ]
       },
-      "popularidad": 251402,
+      "popularidad": 251470,
       "favoritos": 41499,
       "etiquetas": [
         {
@@ -445,7 +445,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -542,7 +542,7 @@
           ]
         ]
       },
-      "popularidad": 110731,
+      "popularidad": 110766,
       "favoritos": 8859,
       "etiquetas": [
         {
@@ -666,7 +666,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.002,
         "puntaje": 0,
         "dias": 6
       }
@@ -761,7 +761,7 @@
           ]
         ]
       },
-      "popularidad": 37652,
+      "popularidad": 37657,
       "favoritos": 3397,
       "etiquetas": [
         {
@@ -884,7 +884,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.001,
         "puntaje": 0,
         "dias": 6
       }
@@ -943,7 +943,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 36575,
+      "popularidad": 36585,
       "favoritos": 3590,
       "etiquetas": [
         {
@@ -1041,7 +1041,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -1049,7 +1049,7 @@
     "30010": {
       "puntaje": {
         "valor": 83.5,
-        "votos": 42995,
+        "votos": 43042,
         "confianza": "alta",
         "diferencia": 4,
         "comunidades": 4
@@ -1057,7 +1057,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 83,
-          "votos": 5051
+          "votos": 5098
         },
         "kitsu": {
           "puntaje": 81.6,
@@ -1073,9 +1073,9 @@
         }
       },
       "distribucion": {
-        "votos": 5051,
+        "votos": 5098,
         "gusta": 0.913,
-        "noGusta": 0.014,
+        "noGusta": 0.015,
         "desviacion": 14.3,
         "division": "coinciden",
         "barras": [
@@ -1085,10 +1085,10 @@
           0.5,
           2.6,
           4.6,
-          14.5,
-          24.5,
-          29.6,
-          22.7
+          14.4,
+          24.6,
+          29.7,
+          22.6
         ]
       },
       "resenas": {
@@ -1100,7 +1100,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24742,
+      "popularidad": 24746,
       "favoritos": 1373,
       "etiquetas": [
         {
@@ -1218,7 +1218,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -1313,7 +1313,7 @@
           ]
         ]
       },
-      "popularidad": 101809,
+      "popularidad": 101836,
       "favoritos": 7722,
       "etiquetas": [
         {
@@ -1436,7 +1436,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -1533,7 +1533,7 @@
           ]
         ]
       },
-      "popularidad": 124636,
+      "popularidad": 124666,
       "favoritos": 12371,
       "etiquetas": [
         {
@@ -1656,7 +1656,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -1753,7 +1753,7 @@
           ]
         ]
       },
-      "popularidad": 239463,
+      "popularidad": 239598,
       "favoritos": 48394,
       "etiquetas": [
         {
@@ -1876,7 +1876,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.002,
         "puntaje": 0,
         "dias": 6
       }
@@ -1935,7 +1935,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 102159,
+      "popularidad": 102189,
       "favoritos": 6611,
       "etiquetas": [
         {
@@ -2052,7 +2052,7 @@
       ],
       "revisada": "2026-11-27",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -2111,7 +2111,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26482,
+      "popularidad": 26487,
       "favoritos": 1499,
       "etiquetas": [
         {
@@ -2219,7 +2219,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -2278,7 +2278,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 43654,
+      "popularidad": 43663,
       "favoritos": 3052,
       "etiquetas": [
         {
@@ -2454,7 +2454,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 82163,
+      "popularidad": 82176,
       "favoritos": 8043,
       "etiquetas": [
         {
@@ -2571,7 +2571,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -2666,7 +2666,7 @@
           ]
         ]
       },
-      "popularidad": 112356,
+      "popularidad": 112378,
       "favoritos": 12413,
       "etiquetas": [
         {
@@ -2848,7 +2848,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 60396,
+      "popularidad": 60420,
       "favoritos": 5893,
       "etiquetas": [
         {
@@ -2960,7 +2960,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0021,
+        "lectores": 0.0025,
         "puntaje": 0,
         "dias": 6
       }
@@ -2968,7 +2968,7 @@
     "30029": {
       "puntaje": {
         "valor": 82.7,
-        "votos": 33533,
+        "votos": 33603,
         "confianza": "alta",
         "diferencia": 1.5,
         "comunidades": 4
@@ -2976,7 +2976,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 82,
-          "votos": 5826
+          "votos": 5896
         },
         "kitsu": {
           "puntaje": 82.6,
@@ -2992,7 +2992,7 @@
         }
       },
       "distribucion": {
-        "votos": 5826,
+        "votos": 5896,
         "gusta": 0.911,
         "noGusta": 0.016,
         "desviacion": 14.1,
@@ -3002,12 +3002,12 @@
           0.2,
           0.4,
           0.8,
-          2.9,
+          2.8,
           4.4,
           14.3,
           25.8,
-          31,
-          20
+          30.9,
+          20.1
         ]
       },
       "resenas": {
@@ -3019,7 +3019,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23234,
+      "popularidad": 23247,
       "favoritos": 1576,
       "etiquetas": [
         {
@@ -3187,7 +3187,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 30623,
+      "popularidad": 30633,
       "favoritos": 1722,
       "etiquetas": [
         {
@@ -3401,7 +3401,7 @@
           ]
         ]
       },
-      "popularidad": 55563,
+      "popularidad": 55580,
       "favoritos": 6327,
       "etiquetas": [
         {
@@ -3514,7 +3514,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0019,
+        "lectores": 0.0022,
         "puntaje": 0,
         "dias": 6
       }
@@ -3573,7 +3573,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23036,
+      "popularidad": 23040,
       "favoritos": 1229,
       "etiquetas": [
         {
@@ -3680,7 +3680,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.0006,
+        "lectores": 0.0008,
         "puntaje": 0,
         "dias": 6
       }
@@ -3739,7 +3739,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 32470,
+      "popularidad": 32477,
       "favoritos": 2500,
       "etiquetas": [
         {
@@ -3856,7 +3856,7 @@
       ],
       "revisada": "2026-11-25",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -3915,7 +3915,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 28480,
+      "popularidad": 28484,
       "favoritos": 1719,
       "etiquetas": [
         {
@@ -4017,7 +4017,7 @@
       ],
       "revisada": "2026-12-07",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -4112,7 +4112,7 @@
           ]
         ]
       },
-      "popularidad": 76029,
+      "popularidad": 76045,
       "favoritos": 8954,
       "etiquetas": [
         {
@@ -4235,7 +4235,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -4506,7 +4506,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 35709,
+      "popularidad": 35712,
       "favoritos": 3053,
       "etiquetas": [
         {
@@ -4623,7 +4623,7 @@
       ],
       "revisada": "2026-11-24",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -4682,7 +4682,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 65287,
+      "popularidad": 65301,
       "favoritos": 6983,
       "etiquetas": [
         {
@@ -4805,7 +4805,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -4864,7 +4864,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 34169,
+      "popularidad": 34179,
       "favoritos": 2657,
       "etiquetas": [
         {
@@ -4966,7 +4966,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -5061,7 +5061,7 @@
           ]
         ]
       },
-      "popularidad": 67924,
+      "popularidad": 67944,
       "favoritos": 4515,
       "etiquetas": [
         {
@@ -5184,7 +5184,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0024,
+        "lectores": 0.0027,
         "puntaje": 0,
         "dias": 6
       }
@@ -5243,7 +5243,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 28369,
+      "popularidad": 28378,
       "favoritos": 1376,
       "etiquetas": [
         {
@@ -5360,7 +5360,7 @@
       ],
       "revisada": "2026-12-07",
       "tendencia": {
-        "lectores": 0.0018,
+        "lectores": 0.0022,
         "puntaje": 0,
         "dias": 6
       }
@@ -5419,7 +5419,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 57305,
+      "popularidad": 57319,
       "favoritos": 3640,
       "etiquetas": [
         {
@@ -5542,7 +5542,7 @@
       ],
       "revisada": "2026-12-01",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0012,
         "puntaje": 0,
         "dias": 6
       }
@@ -5767,7 +5767,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 30148,
+      "popularidad": 30160,
       "favoritos": 1315,
       "etiquetas": [
         {
@@ -5884,7 +5884,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -5979,7 +5979,7 @@
           ]
         ]
       },
-      "popularidad": 89123,
+      "popularidad": 89144,
       "favoritos": 5453,
       "etiquetas": [
         {
@@ -6097,7 +6097,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0012,
         "puntaje": 0,
         "dias": 6
       }
@@ -6156,7 +6156,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26718,
+      "popularidad": 26729,
       "favoritos": 974,
       "etiquetas": [
         {
@@ -6279,7 +6279,7 @@
       ],
       "revisada": "2026-12-09",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -6378,7 +6378,7 @@
           ]
         ]
       },
-      "popularidad": 72352,
+      "popularidad": 72368,
       "favoritos": 4378,
       "etiquetas": [
         {
@@ -6501,7 +6501,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -6596,7 +6596,7 @@
           ]
         ]
       },
-      "popularidad": 68326,
+      "popularidad": 68351,
       "favoritos": 3848,
       "etiquetas": [
         {
@@ -6719,7 +6719,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -6772,7 +6772,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 23642,
+      "popularidad": 23646,
       "favoritos": 523,
       "etiquetas": [
         {
@@ -6948,7 +6948,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 58117,
+      "popularidad": 58126,
       "favoritos": 2664,
       "etiquetas": [
         {
@@ -7071,7 +7071,7 @@
       ],
       "revisada": "2026-12-08",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -7168,7 +7168,7 @@
           ]
         ]
       },
-      "popularidad": 142104,
+      "popularidad": 142145,
       "favoritos": 18585,
       "etiquetas": [
         {
@@ -7291,7 +7291,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -7386,7 +7386,7 @@
           ]
         ]
       },
-      "popularidad": 167721,
+      "popularidad": 167774,
       "favoritos": 20910,
       "etiquetas": [
         {
@@ -7509,7 +7509,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.002,
         "puntaje": 0,
         "dias": 6
       }
@@ -7517,7 +7517,7 @@
     "30657": {
       "puntaje": {
         "valor": 89,
-        "votos": 37702,
+        "votos": 37704,
         "confianza": "alta",
         "diferencia": 6.8,
         "comunidades": 4
@@ -7525,7 +7525,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 89,
-          "votos": 9330
+          "votos": 9332
         },
         "kitsu": {
           "puntaje": 83,
@@ -7541,7 +7541,7 @@
         }
       },
       "distribucion": {
-        "votos": 9330,
+        "votos": 9332,
         "gusta": 0.962,
         "noGusta": 0.021,
         "desviacion": 13.7,
@@ -7568,7 +7568,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 51914,
+      "popularidad": 51924,
       "favoritos": 3877,
       "etiquetas": [
         {
@@ -7744,7 +7744,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 33227,
+      "popularidad": 33239,
       "favoritos": 1360,
       "etiquetas": [
         {
@@ -7861,7 +7861,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -7920,7 +7920,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 48340,
+      "popularidad": 48352,
       "favoritos": 2678,
       "etiquetas": [
         {
@@ -8043,7 +8043,7 @@
       ],
       "revisada": "2026-11-27",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0016,
         "puntaje": -0.1,
         "dias": 6
       }
@@ -8102,7 +8102,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 39967,
+      "popularidad": 39987,
       "favoritos": 2952,
       "etiquetas": [
         {
@@ -8219,7 +8219,7 @@
       ],
       "revisada": "2026-12-07",
       "tendencia": {
-        "lectores": 0.0018,
+        "lectores": 0.0023,
         "puntaje": 0,
         "dias": 6
       }
@@ -8278,7 +8278,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24621,
+      "popularidad": 24628,
       "favoritos": 847,
       "etiquetas": [
         {
@@ -8460,7 +8460,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 38660,
+      "popularidad": 38670,
       "favoritos": 914,
       "etiquetas": [
         {
@@ -8547,7 +8547,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -8644,7 +8644,7 @@
           ]
         ]
       },
-      "popularidad": 54598,
+      "popularidad": 54614,
       "favoritos": 3289,
       "etiquetas": [
         {
@@ -8767,7 +8767,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -8826,7 +8826,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 31164,
+      "popularidad": 31171,
       "favoritos": 1507,
       "etiquetas": [
         {
@@ -8943,7 +8943,7 @@
       ],
       "revisada": "2026-11-25",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -9185,7 +9185,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 36605,
+      "popularidad": 36618,
       "favoritos": 1530,
       "etiquetas": [
         {
@@ -9298,7 +9298,7 @@
       ],
       "revisada": "2026-12-02",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -9357,7 +9357,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23801,
+      "popularidad": 23808,
       "favoritos": 570,
       "etiquetas": [
         {
@@ -9533,7 +9533,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 71088,
+      "popularidad": 71106,
       "favoritos": 4341,
       "etiquetas": [
         {
@@ -9656,7 +9656,7 @@
       ],
       "revisada": "2026-11-26",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -9886,7 +9886,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 43058,
+      "popularidad": 43062,
       "favoritos": 1938,
       "etiquetas": [
         {
@@ -9998,7 +9998,7 @@
       ],
       "revisada": "2026-12-01",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -10093,7 +10093,7 @@
           ]
         ]
       },
-      "popularidad": 75004,
+      "popularidad": 75024,
       "favoritos": 5071,
       "etiquetas": [
         {
@@ -10211,7 +10211,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0022,
+        "lectores": 0.0024,
         "puntaje": 0,
         "dias": 6
       }
@@ -10270,7 +10270,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22604,
+      "popularidad": 22606,
       "favoritos": 609,
       "etiquetas": [
         {
@@ -10457,7 +10457,7 @@
           ]
         ]
       },
-      "popularidad": 90334,
+      "popularidad": 90352,
       "favoritos": 9057,
       "etiquetas": [
         {
@@ -10580,7 +10580,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -10639,7 +10639,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 35274,
+      "popularidad": 35286,
       "favoritos": 2617,
       "etiquetas": [
         {
@@ -10762,7 +10762,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -10857,7 +10857,7 @@
           ]
         ]
       },
-      "popularidad": 29941,
+      "popularidad": 29945,
       "favoritos": 3467,
       "etiquetas": [
         {
@@ -10980,7 +10980,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -11039,7 +11039,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 9605,
+      "popularidad": 9610,
       "favoritos": 432,
       "etiquetas": [
         {
@@ -11156,7 +11156,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0026,
+        "lectores": 0.0031,
         "puntaje": 0,
         "dias": 6
       }
@@ -11215,7 +11215,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26578,
+      "popularidad": 26582,
       "favoritos": 2360,
       "etiquetas": [
         {
@@ -11317,7 +11317,7 @@
       ],
       "revisada": "2026-12-09",
       "tendencia": {
-        "lectores": 0.0011,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -11412,7 +11412,7 @@
           ]
         ]
       },
-      "popularidad": 49318,
+      "popularidad": 49333,
       "favoritos": 1396,
       "etiquetas": [
         {
@@ -11520,7 +11520,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -11615,7 +11615,7 @@
           ]
         ]
       },
-      "popularidad": 38512,
+      "popularidad": 38524,
       "favoritos": 1534,
       "etiquetas": [
         {
@@ -11738,7 +11738,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -11797,7 +11797,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 34471,
+      "popularidad": 34477,
       "favoritos": 1206,
       "etiquetas": [
         {
@@ -11895,7 +11895,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -11990,7 +11990,7 @@
           ]
         ]
       },
-      "popularidad": 108187,
+      "popularidad": 108220,
       "favoritos": 22126,
       "etiquetas": [
         {
@@ -12113,7 +12113,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.002,
         "puntaje": 0,
         "dias": 6
       }
@@ -12172,7 +12172,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 37750,
+      "popularidad": 37756,
       "favoritos": 1702,
       "etiquetas": [
         {
@@ -12290,7 +12290,7 @@
       ],
       "revisada": "2026-12-01",
       "tendencia": {
-        "lectores": 0.0011,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -12349,7 +12349,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 37307,
+      "popularidad": 37319,
       "favoritos": 2662,
       "etiquetas": [
         {
@@ -12446,7 +12446,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -12505,7 +12505,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 40471,
+      "popularidad": 40481,
       "favoritos": 2124,
       "etiquetas": [
         {
@@ -12622,7 +12622,7 @@
       ],
       "revisada": "2026-12-09",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -12681,7 +12681,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 73969,
+      "popularidad": 73984,
       "favoritos": 5471,
       "etiquetas": [
         {
@@ -12806,7 +12806,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.001,
         "puntaje": 0,
         "dias": 6
       }
@@ -12901,7 +12901,7 @@
           ]
         ]
       },
-      "popularidad": 58980,
+      "popularidad": 58995,
       "favoritos": 5435,
       "etiquetas": [
         {
@@ -13014,7 +13014,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -13073,7 +13073,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 33038,
+      "popularidad": 33042,
       "favoritos": 1549,
       "etiquetas": [
         {
@@ -13255,7 +13255,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 38647,
+      "popularidad": 38658,
       "favoritos": 2147,
       "etiquetas": [
         {
@@ -13367,7 +13367,7 @@
       ],
       "revisada": "2026-12-08",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -13426,7 +13426,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24069,
+      "popularidad": 24067,
       "favoritos": 536,
       "etiquetas": [
         {
@@ -13618,7 +13618,7 @@
           ]
         ]
       },
-      "popularidad": 55849,
+      "popularidad": 55867,
       "favoritos": 3168,
       "etiquetas": [
         {
@@ -13741,7 +13741,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -13800,7 +13800,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 39580,
+      "popularidad": 39596,
       "favoritos": 3036,
       "etiquetas": [
         {
@@ -13917,7 +13917,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -13976,7 +13976,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 52676,
+      "popularidad": 52683,
       "favoritos": 1441,
       "etiquetas": [
         {
@@ -14079,7 +14079,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -14176,7 +14176,7 @@
           ]
         ]
       },
-      "popularidad": 190830,
+      "popularidad": 190882,
       "favoritos": 22165,
       "etiquetas": [
         {
@@ -14394,7 +14394,7 @@
           ]
         ]
       },
-      "popularidad": 76374,
+      "popularidad": 76415,
       "favoritos": 6467,
       "etiquetas": [
         {
@@ -14517,7 +14517,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0034,
+        "lectores": 0.004,
         "puntaje": 0,
         "dias": 6
       }
@@ -14576,7 +14576,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26073,
+      "popularidad": 26079,
       "favoritos": 1367,
       "etiquetas": [
         {
@@ -14693,7 +14693,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -14746,7 +14746,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 24728,
+      "popularidad": 24733,
       "favoritos": 1822,
       "etiquetas": [
         {
@@ -14858,7 +14858,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -14911,7 +14911,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 40500,
+      "popularidad": 40503,
       "favoritos": 1352,
       "etiquetas": [
         {
@@ -14993,7 +14993,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -15052,7 +15052,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 43509,
+      "popularidad": 43513,
       "favoritos": 1470,
       "etiquetas": [
         {
@@ -15169,7 +15169,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -15264,7 +15264,7 @@
           ]
         ]
       },
-      "popularidad": 51541,
+      "popularidad": 51557,
       "favoritos": 3849,
       "etiquetas": [
         {
@@ -15362,7 +15362,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0018,
+        "lectores": 0.0022,
         "puntaje": 0,
         "dias": 6
       }
@@ -15421,7 +15421,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 45276,
+      "popularidad": 45279,
       "favoritos": 1966,
       "etiquetas": [
         {
@@ -15528,7 +15528,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -15623,7 +15623,7 @@
           ]
         ]
       },
-      "popularidad": 35055,
+      "popularidad": 35068,
       "favoritos": 2742,
       "etiquetas": [
         {
@@ -15747,7 +15747,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0034,
+        "lectores": 0.0038,
         "puntaje": 0,
         "dias": 6
       }
@@ -15806,7 +15806,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24586,
+      "popularidad": 24589,
       "favoritos": 881,
       "etiquetas": [
         {
@@ -15977,7 +15977,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 41251,
+      "popularidad": 41262,
       "favoritos": 2513,
       "etiquetas": [
         {
@@ -16100,7 +16100,7 @@
       ],
       "revisada": "2026-11-30",
       "tendencia": {
-        "lectores": 0.002,
+        "lectores": 0.0022,
         "puntaje": 0,
         "dias": 6
       }
@@ -16159,7 +16159,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 31320,
+      "popularidad": 31323,
       "favoritos": 1653,
       "etiquetas": [
         {
@@ -16282,7 +16282,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -16341,7 +16341,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 17690,
+      "popularidad": 17691,
       "favoritos": 591,
       "etiquetas": [
         {
@@ -16502,7 +16502,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 31541,
+      "popularidad": 31543,
       "favoritos": 1091,
       "etiquetas": [
         {
@@ -16665,7 +16665,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23877,
+      "popularidad": 23881,
       "favoritos": 1885,
       "etiquetas": [
         {
@@ -16782,7 +16782,7 @@
       ],
       "revisada": "2026-11-23",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -16835,7 +16835,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 43563,
+      "popularidad": 43564,
       "favoritos": 1633,
       "etiquetas": [
         {
@@ -16952,7 +16952,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -17011,7 +17011,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 31970,
+      "popularidad": 31980,
       "favoritos": 1041,
       "etiquetas": [
         {
@@ -17113,7 +17113,7 @@
       ],
       "revisada": "2026-12-09",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -17172,7 +17172,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 25209,
+      "popularidad": 25213,
       "favoritos": 1257,
       "etiquetas": [
         {
@@ -17289,7 +17289,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -17348,7 +17348,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 43590,
+      "popularidad": 43601,
       "favoritos": 1081,
       "etiquetas": [
         {
@@ -17465,7 +17465,7 @@
       ],
       "revisada": "2026-11-27",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -17524,7 +17524,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 51297,
+      "popularidad": 51307,
       "favoritos": 3422,
       "etiquetas": [
         {
@@ -17648,7 +17648,7 @@
       ],
       "revisada": "2026-12-02",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -17743,7 +17743,7 @@
           ]
         ]
       },
-      "popularidad": 78461,
+      "popularidad": 78484,
       "favoritos": 7543,
       "etiquetas": [
         {
@@ -17866,7 +17866,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -17942,7 +17942,7 @@
           ]
         ]
       },
-      "popularidad": 35494,
+      "popularidad": 35503,
       "favoritos": 1722,
       "etiquetas": [
         {
@@ -18093,7 +18093,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 22386,
+      "popularidad": 22390,
       "favoritos": 573,
       "etiquetas": [
         {
@@ -18269,7 +18269,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22402,
+      "popularidad": 22404,
       "favoritos": 435,
       "etiquetas": [
         {
@@ -18435,7 +18435,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 55588,
+      "popularidad": 55596,
       "favoritos": 6044,
       "etiquetas": [
         {
@@ -18552,7 +18552,7 @@
       ],
       "revisada": "2026-11-24",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -18605,7 +18605,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 23178,
+      "popularidad": 23180,
       "favoritos": 899,
       "etiquetas": [
         {
@@ -18766,7 +18766,7 @@
           ]
         ]
       },
-      "popularidad": 230120,
+      "popularidad": 230157,
       "favoritos": 22953,
       "etiquetas": [
         {
@@ -18889,7 +18889,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -18948,7 +18948,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 62579,
+      "popularidad": 62588,
       "favoritos": 3694,
       "etiquetas": [
         {
@@ -19066,7 +19066,7 @@
       ],
       "revisada": "2026-12-01",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -19125,7 +19125,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 63771,
+      "popularidad": 63783,
       "favoritos": 3776,
       "etiquetas": [
         {
@@ -19242,7 +19242,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0012,
         "puntaje": 0,
         "dias": 6
       }
@@ -19337,7 +19337,7 @@
           ]
         ]
       },
-      "popularidad": 75733,
+      "popularidad": 75755,
       "favoritos": 6624,
       "etiquetas": [
         {
@@ -19520,7 +19520,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 49322,
+      "popularidad": 49333,
       "favoritos": 1762,
       "etiquetas": [
         {
@@ -19637,7 +19637,7 @@
       ],
       "revisada": "2026-11-26",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -19696,7 +19696,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 38848,
+      "popularidad": 38853,
       "favoritos": 1258,
       "etiquetas": [
         {
@@ -19815,7 +19815,7 @@
       ],
       "revisada": "2026-12-04",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -19912,7 +19912,7 @@
           ]
         ]
       },
-      "popularidad": 64278,
+      "popularidad": 64300,
       "favoritos": 5978,
       "etiquetas": [
         {
@@ -20030,7 +20030,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.002,
+        "lectores": 0.0023,
         "puntaje": 0,
         "dias": 6
       }
@@ -20245,7 +20245,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23487,
+      "popularidad": 23488,
       "favoritos": 1023,
       "etiquetas": [
         {
@@ -20416,7 +20416,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26499,
+      "popularidad": 26500,
       "favoritos": 1288,
       "etiquetas": [
         {
@@ -20592,7 +20592,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 35977,
+      "popularidad": 35986,
       "favoritos": 1286,
       "etiquetas": [
         {
@@ -20687,7 +20687,7 @@
       ],
       "revisada": "2026-12-01",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -20746,7 +20746,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 21734,
+      "popularidad": 21736,
       "favoritos": 821,
       "etiquetas": [
         {
@@ -20817,7 +20817,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -20870,7 +20870,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 25472,
+      "popularidad": 25474,
       "favoritos": 1027,
       "etiquetas": [
         {
@@ -20982,7 +20982,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -21041,7 +21041,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 57608,
+      "popularidad": 57619,
       "favoritos": 2722,
       "etiquetas": [
         {
@@ -21158,7 +21158,7 @@
       ],
       "revisada": "2026-11-30",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -21217,7 +21217,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 42566,
+      "popularidad": 42578,
       "favoritos": 2203,
       "etiquetas": [
         {
@@ -21340,7 +21340,7 @@
       ],
       "revisada": "2026-11-27",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -21435,7 +21435,7 @@
           ]
         ]
       },
-      "popularidad": 202221,
+      "popularidad": 202282,
       "favoritos": 19221,
       "etiquetas": [
         {
@@ -21558,7 +21558,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.002,
         "puntaje": 0,
         "dias": 6
       }
@@ -21617,7 +21617,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 34630,
+      "popularidad": 34634,
       "favoritos": 1255,
       "etiquetas": [
         {
@@ -21735,7 +21735,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0008,
         "puntaje": 0,
         "dias": 6
       }
@@ -21830,7 +21830,7 @@
           ]
         ]
       },
-      "popularidad": 103725,
+      "popularidad": 103749,
       "favoritos": 12233,
       "etiquetas": [
         {
@@ -21948,7 +21948,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0012,
         "puntaje": 0,
         "dias": 6
       }
@@ -22003,7 +22003,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 39885,
+      "popularidad": 39891,
       "favoritos": 1756,
       "etiquetas": [
         {
@@ -22106,7 +22106,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -22159,7 +22159,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 22116,
+      "popularidad": 22121,
       "favoritos": 423,
       "etiquetas": [
         {
@@ -22320,7 +22320,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 33062,
+      "popularidad": 33074,
       "favoritos": 1470,
       "etiquetas": [
         {
@@ -22423,7 +22423,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.0025,
+        "lectores": 0.0029,
         "puntaje": 0,
         "dias": 6
       }
@@ -22658,7 +22658,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23141,
+      "popularidad": 23145,
       "favoritos": 886,
       "etiquetas": [
         {
@@ -22804,7 +22804,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 30090,
+      "popularidad": 30092,
       "favoritos": 1113,
       "etiquetas": [
         {
@@ -22980,7 +22980,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 55675,
+      "popularidad": 55678,
       "favoritos": 2278,
       "etiquetas": [
         {
@@ -23146,7 +23146,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 9712,
+      "popularidad": 9714,
       "favoritos": 280,
       "etiquetas": [
         {
@@ -23249,7 +23249,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.001,
         "puntaje": 0,
         "dias": 6
       }
@@ -23308,7 +23308,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 125223,
+      "popularidad": 125237,
       "favoritos": 9055,
       "etiquetas": [
         {
@@ -23421,7 +23421,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0008,
         "puntaje": 0,
         "dias": 6
       }
@@ -23474,7 +23474,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 45607,
+      "popularidad": 45612,
       "favoritos": 2201,
       "etiquetas": [
         {
@@ -23591,7 +23591,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -23650,7 +23650,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 177166,
+      "popularidad": 177243,
       "favoritos": 14380,
       "etiquetas": [
         {
@@ -23767,7 +23767,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -23826,7 +23826,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 55886,
+      "popularidad": 55894,
       "favoritos": 1695,
       "etiquetas": [
         {
@@ -23943,7 +23943,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -24038,7 +24038,7 @@
           ]
         ]
       },
-      "popularidad": 86031,
+      "popularidad": 86061,
       "favoritos": 13373,
       "etiquetas": [
         {
@@ -24161,7 +24161,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0019,
+        "lectores": 0.0023,
         "puntaje": 0,
         "dias": 6
       }
@@ -24220,7 +24220,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 25597,
+      "popularidad": 25598,
       "favoritos": 627,
       "etiquetas": [
         {
@@ -24376,7 +24376,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 25612,
+      "popularidad": 25619,
       "favoritos": 2313,
       "etiquetas": [
         {
@@ -24493,7 +24493,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.0025,
+        "lectores": 0.0028,
         "puntaje": 0,
         "dias": 6
       }
@@ -24552,7 +24552,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23177,
+      "popularidad": 23175,
       "favoritos": 589,
       "etiquetas": [
         {
@@ -24692,7 +24692,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 48494,
+      "popularidad": 48498,
       "favoritos": 1535,
       "etiquetas": [
         {
@@ -24779,7 +24779,7 @@
       ],
       "revisada": "2026-12-09",
       "tendencia": {
-        "lectores": 0.0005,
+        "lectores": 0.0006,
         "puntaje": 0,
         "dias": 6
       }
@@ -24838,7 +24838,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 33734,
+      "popularidad": 33735,
       "favoritos": 826,
       "etiquetas": [
         {
@@ -24940,7 +24940,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0008,
         "puntaje": 0,
         "dias": 6
       }
@@ -24999,7 +24999,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 65428,
+      "popularidad": 65446,
       "favoritos": 3239,
       "etiquetas": [
         {
@@ -25122,7 +25122,7 @@
       ],
       "revisada": "2026-12-07",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -25181,7 +25181,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 33254,
+      "popularidad": 33267,
       "favoritos": 1213,
       "etiquetas": [
         {
@@ -25299,7 +25299,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -25358,7 +25358,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 25623,
+      "popularidad": 25629,
       "favoritos": 655,
       "etiquetas": [
         {
@@ -25455,7 +25455,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -25514,7 +25514,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 92419,
+      "popularidad": 92433,
       "favoritos": 7567,
       "etiquetas": [
         {
@@ -25680,7 +25680,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 56448,
+      "popularidad": 56461,
       "favoritos": 2798,
       "etiquetas": [
         {
@@ -25797,7 +25797,7 @@
       ],
       "revisada": "2026-11-30",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -25856,7 +25856,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 102054,
+      "popularidad": 102073,
       "favoritos": 7841,
       "etiquetas": [
         {
@@ -25979,7 +25979,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -26032,7 +26032,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 22521,
+      "popularidad": 22523,
       "favoritos": 612,
       "etiquetas": [
         {
@@ -26166,7 +26166,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 36572,
+      "popularidad": 36582,
       "favoritos": 1759,
       "etiquetas": [
         {
@@ -26289,7 +26289,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -26348,7 +26348,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 50287,
+      "popularidad": 50293,
       "favoritos": 3585,
       "etiquetas": [
         {
@@ -26471,7 +26471,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0011,
+        "lectores": 0.0012,
         "puntaje": 0,
         "dias": 6
       }
@@ -26530,7 +26530,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 47735,
+      "popularidad": 47745,
       "favoritos": 1256,
       "etiquetas": [
         {
@@ -26701,7 +26701,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26935,
+      "popularidad": 26944,
       "favoritos": 593,
       "etiquetas": [
         {
@@ -26825,7 +26825,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -26884,7 +26884,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24731,
+      "popularidad": 24737,
       "favoritos": 1153,
       "etiquetas": [
         {
@@ -27040,7 +27040,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 47403,
+      "popularidad": 47409,
       "favoritos": 4252,
       "etiquetas": [
         {
@@ -27253,7 +27253,7 @@
           ]
         ]
       },
-      "popularidad": 42044,
+      "popularidad": 42052,
       "favoritos": 1968,
       "etiquetas": [
         {
@@ -27376,7 +27376,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0011,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -27429,7 +27429,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 24765,
+      "popularidad": 24768,
       "favoritos": 519,
       "etiquetas": [
         {
@@ -27546,7 +27546,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.001,
         "puntaje": 0,
         "dias": 6
       }
@@ -27605,7 +27605,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 27074,
+      "popularidad": 27080,
       "favoritos": 1081,
       "etiquetas": [
         {
@@ -27707,7 +27707,7 @@
       ],
       "revisada": "2026-12-08",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -27802,7 +27802,7 @@
           ]
         ]
       },
-      "popularidad": 52041,
+      "popularidad": 52054,
       "favoritos": 6087,
       "etiquetas": [
         {
@@ -27925,7 +27925,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0019,
+        "lectores": 0.0022,
         "puntaje": 0,
         "dias": 6
       }
@@ -27984,7 +27984,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 29556,
+      "popularidad": 29560,
       "favoritos": 1234,
       "etiquetas": [
         {
@@ -28086,7 +28086,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0011,
+        "lectores": 0.0012,
         "puntaje": 0,
         "dias": 6
       }
@@ -28139,7 +28139,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 36102,
+      "popularidad": 36108,
       "favoritos": 896,
       "etiquetas": [
         {
@@ -28236,7 +28236,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0008,
         "puntaje": 0,
         "dias": 6
       }
@@ -28289,7 +28289,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 9132,
+      "popularidad": 9135,
       "favoritos": 218,
       "etiquetas": [
         {
@@ -28366,7 +28366,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -28419,7 +28419,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 10755,
+      "popularidad": 10759,
       "favoritos": 316,
       "etiquetas": [
         {
@@ -28487,7 +28487,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.002,
         "puntaje": 0,
         "dias": 6
       }
@@ -28582,7 +28582,7 @@
           ]
         ]
       },
-      "popularidad": 180592,
+      "popularidad": 180606,
       "favoritos": 11074,
       "etiquetas": [
         {
@@ -28705,7 +28705,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -28910,7 +28910,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 48538,
+      "popularidad": 48546,
       "favoritos": 2231,
       "etiquetas": [
         {
@@ -29104,7 +29104,7 @@
           ]
         ]
       },
-      "popularidad": 107241,
+      "popularidad": 107269,
       "favoritos": 10440,
       "etiquetas": [
         {
@@ -29227,7 +29227,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -29286,7 +29286,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 39507,
+      "popularidad": 39513,
       "favoritos": 2419,
       "etiquetas": [
         {
@@ -29462,7 +29462,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 25410,
+      "popularidad": 25413,
       "favoritos": 796,
       "etiquetas": [
         {
@@ -29580,7 +29580,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -29679,7 +29679,7 @@
           ]
         ]
       },
-      "popularidad": 43623,
+      "popularidad": 43629,
       "favoritos": 2337,
       "etiquetas": [
         {
@@ -29798,7 +29798,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.001,
         "puntaje": 0,
         "dias": 6
       }
@@ -29857,7 +29857,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 56151,
+      "popularidad": 56160,
       "favoritos": 3965,
       "etiquetas": [
         {
@@ -29970,7 +29970,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -30029,7 +30029,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26540,
+      "popularidad": 26542,
       "favoritos": 2615,
       "etiquetas": [
         {
@@ -30205,7 +30205,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 43685,
+      "popularidad": 43701,
       "favoritos": 2977,
       "etiquetas": [
         {
@@ -30303,7 +30303,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.002,
+        "lectores": 0.0024,
         "puntaje": 0,
         "dias": 6
       }
@@ -30356,7 +30356,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 18807,
+      "popularidad": 18810,
       "favoritos": 344,
       "etiquetas": [
         {
@@ -30527,7 +30527,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 57608,
+      "popularidad": 57626,
       "favoritos": 7072,
       "etiquetas": [
         {
@@ -30650,7 +30650,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.002,
         "puntaje": 0,
         "dias": 6
       }
@@ -30709,7 +30709,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 43323,
+      "popularidad": 43334,
       "favoritos": 3688,
       "etiquetas": [
         {
@@ -30822,7 +30822,7 @@
       ],
       "revisada": "2026-11-30",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -30881,7 +30881,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 110570,
+      "popularidad": 110592,
       "favoritos": 7612,
       "etiquetas": [
         {
@@ -30988,7 +30988,7 @@
       ],
       "revisada": "2026-12-09",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -31047,7 +31047,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 43883,
+      "popularidad": 43894,
       "favoritos": 1502,
       "etiquetas": [
         {
@@ -31134,7 +31134,7 @@
       ],
       "revisada": "2026-11-30",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -31229,7 +31229,7 @@
           ]
         ]
       },
-      "popularidad": 67725,
+      "popularidad": 67747,
       "favoritos": 7373,
       "etiquetas": [
         {
@@ -31352,7 +31352,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -31411,7 +31411,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 27895,
+      "popularidad": 27898,
       "favoritos": 1602,
       "etiquetas": [
         {
@@ -31524,7 +31524,7 @@
       ],
       "revisada": "2026-12-08",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -31583,7 +31583,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 27754,
+      "popularidad": 27760,
       "favoritos": 1565,
       "etiquetas": [
         {
@@ -31690,7 +31690,7 @@
       ],
       "revisada": "2026-12-08",
       "tendencia": {
-        "lectores": 0.0011,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -31749,7 +31749,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 47125,
+      "popularidad": 47130,
       "favoritos": 1519,
       "etiquetas": [
         {
@@ -31856,7 +31856,7 @@
       ],
       "revisada": "2026-12-07",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -31915,7 +31915,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 67358,
+      "popularidad": 67369,
       "favoritos": 3300,
       "etiquetas": [
         {
@@ -32038,7 +32038,7 @@
       ],
       "revisada": "2026-12-04",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -32097,7 +32097,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 63664,
+      "popularidad": 63678,
       "favoritos": 4118,
       "etiquetas": [
         {
@@ -32214,7 +32214,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0015,
         "puntaje": -0.1,
         "dias": 6
       }
@@ -32273,7 +32273,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 36064,
+      "popularidad": 36071,
       "favoritos": 1903,
       "etiquetas": [
         {
@@ -32381,7 +32381,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -32440,7 +32440,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 25542,
+      "popularidad": 25545,
       "favoritos": 378,
       "etiquetas": [
         {
@@ -32564,7 +32564,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.001,
         "puntaje": 0,
         "dias": 6
       }
@@ -32623,7 +32623,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 59068,
+      "popularidad": 59078,
       "favoritos": 4296,
       "etiquetas": [
         {
@@ -32740,7 +32740,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0011,
+        "lectores": 0.0012,
         "puntaje": 0,
         "dias": 6
       }
@@ -32835,7 +32835,7 @@
           ]
         ]
       },
-      "popularidad": 52502,
+      "popularidad": 52505,
       "favoritos": 4377,
       "etiquetas": [
         {
@@ -33017,7 +33017,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 36778,
+      "popularidad": 36785,
       "favoritos": 2544,
       "etiquetas": [
         {
@@ -33193,7 +33193,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22577,
+      "popularidad": 22580,
       "favoritos": 488,
       "etiquetas": [
         {
@@ -33408,7 +33408,7 @@
           ]
         ]
       },
-      "popularidad": 121566,
+      "popularidad": 121587,
       "favoritos": 13901,
       "etiquetas": [
         {
@@ -33531,7 +33531,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0012,
         "puntaje": 0,
         "dias": 6
       }
@@ -33582,7 +33582,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 32639,
+      "popularidad": 32650,
       "favoritos": 1942,
       "etiquetas": [
         {
@@ -33699,7 +33699,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -33758,7 +33758,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 66180,
+      "popularidad": 66188,
       "favoritos": 4277,
       "etiquetas": [
         {
@@ -33876,7 +33876,7 @@
       ],
       "revisada": "2026-11-24",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.001,
         "puntaje": 0,
         "dias": 6
       }
@@ -33935,7 +33935,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 47530,
+      "popularidad": 47535,
       "favoritos": 2621,
       "etiquetas": [
         {
@@ -34058,7 +34058,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -34117,7 +34117,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 47978,
+      "popularidad": 48008,
       "favoritos": 3248,
       "etiquetas": [
         {
@@ -34234,7 +34234,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0027,
+        "lectores": 0.0034,
         "puntaje": -0.1,
         "dias": 6
       }
@@ -34287,7 +34287,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 30954,
+      "popularidad": 30999,
       "favoritos": 1106,
       "etiquetas": [
         {
@@ -34404,7 +34404,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0029,
         "puntaje": 0,
         "dias": 6
       }
@@ -34463,7 +34463,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 78643,
+      "popularidad": 78656,
       "favoritos": 4578,
       "etiquetas": [
         {
@@ -34683,7 +34683,7 @@
           ]
         ]
       },
-      "popularidad": 108008,
+      "popularidad": 108038,
       "favoritos": 7292,
       "etiquetas": [
         {
@@ -34806,14 +34806,14 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.002,
+        "lectores": 0.0022,
         "puntaje": 0,
         "dias": 6
       }
     },
     "87178": {
       "puntaje": {
-        "valor": 67.6,
+        "valor": 67.2,
         "votos": 99926,
         "confianza": "media",
         "diferencia": 10.5,
@@ -34821,7 +34821,7 @@
       },
       "fuentes": {
         "anilist": {
-          "puntaje": 67,
+          "puntaje": 66,
           "votos": 21375
         },
         "kitsu": {
@@ -34865,7 +34865,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 50760,
+      "popularidad": 50769,
       "favoritos": 1659,
       "etiquetas": [
         {
@@ -35037,7 +35037,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 38088,
+      "popularidad": 38095,
       "favoritos": 3222,
       "etiquetas": [
         {
@@ -35160,7 +35160,7 @@
       ],
       "revisada": "2026-12-04",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -35258,7 +35258,7 @@
           ]
         ]
       },
-      "popularidad": 214069,
+      "popularidad": 214091,
       "favoritos": 14980,
       "etiquetas": [
         {
@@ -35356,7 +35356,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -35409,7 +35409,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 23529,
+      "popularidad": 23537,
       "favoritos": 853,
       "etiquetas": [
         {
@@ -35565,7 +35565,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 31984,
+      "popularidad": 31994,
       "favoritos": 1038,
       "etiquetas": [
         {
@@ -35663,7 +35663,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0022,
+        "lectores": 0.0025,
         "puntaje": 0,
         "dias": 6
       }
@@ -35722,7 +35722,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 41613,
+      "popularidad": 41617,
       "favoritos": 3036,
       "etiquetas": [
         {
@@ -35839,7 +35839,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -35898,7 +35898,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 70076,
+      "popularidad": 70092,
       "favoritos": 7507,
       "etiquetas": [
         {
@@ -36021,7 +36021,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -36113,7 +36113,7 @@
           ]
         ]
       },
-      "popularidad": 135826,
+      "popularidad": 135841,
       "favoritos": 8665,
       "etiquetas": [
         {
@@ -36236,7 +36236,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -36295,7 +36295,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 37986,
+      "popularidad": 37997,
       "favoritos": 2524,
       "etiquetas": [
         {
@@ -36419,7 +36419,7 @@
       ],
       "revisada": "2026-12-01",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.0012,
         "puntaje": 0,
         "dias": 6
       }
@@ -36478,7 +36478,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 32170,
+      "popularidad": 32183,
       "favoritos": 1766,
       "etiquetas": [
         {
@@ -36595,7 +36595,7 @@
       ],
       "revisada": "2026-12-04",
       "tendencia": {
-        "lectores": 0.002,
+        "lectores": 0.0024,
         "puntaje": 0,
         "dias": 6
       }
@@ -36648,7 +36648,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 23364,
+      "popularidad": 23369,
       "favoritos": 549,
       "etiquetas": [
         {
@@ -36857,7 +36857,7 @@
           ]
         ]
       },
-      "popularidad": 86981,
+      "popularidad": 87016,
       "favoritos": 8142,
       "etiquetas": [
         {
@@ -36960,7 +36960,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.002,
         "puntaje": 0,
         "dias": 6
       }
@@ -37013,7 +37013,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 51862,
+      "popularidad": 51869,
       "favoritos": 2398,
       "etiquetas": [
         {
@@ -37125,7 +37125,7 @@
       ],
       "revisada": "2026-12-02",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -37184,7 +37184,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22449,
+      "popularidad": 22451,
       "favoritos": 817,
       "etiquetas": [
         {
@@ -37393,7 +37393,7 @@
           ]
         ]
       },
-      "popularidad": 108590,
+      "popularidad": 108602,
       "favoritos": 5912,
       "etiquetas": [
         {
@@ -37511,7 +37511,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0006,
+        "lectores": 0.0008,
         "puntaje": 0,
         "dias": 6
       }
@@ -37564,7 +37564,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 13196,
+      "popularidad": 13208,
       "favoritos": 205,
       "etiquetas": [
         {
@@ -37725,7 +37725,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 34941,
+      "popularidad": 34953,
       "favoritos": 1403,
       "etiquetas": [
         {
@@ -37838,7 +37838,7 @@
       ],
       "revisada": "2026-12-07",
       "tendencia": {
-        "lectores": 0.0005,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -37933,7 +37933,7 @@
           ]
         ]
       },
-      "popularidad": 86705,
+      "popularidad": 86743,
       "favoritos": 9618,
       "etiquetas": [
         {
@@ -38056,7 +38056,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0024,
+        "lectores": 0.0028,
         "puntaje": 0,
         "dias": 6
       }
@@ -38115,7 +38115,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 46254,
+      "popularidad": 46260,
       "favoritos": 1304,
       "etiquetas": [
         {
@@ -38238,7 +38238,7 @@
       ],
       "revisada": "2026-12-02",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -38297,7 +38297,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 41429,
+      "popularidad": 41433,
       "favoritos": 3153,
       "etiquetas": [
         {
@@ -38410,7 +38410,7 @@
       ],
       "revisada": "2026-11-30",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.001,
         "puntaje": 0,
         "dias": 6
       }
@@ -38505,7 +38505,7 @@
           ]
         ]
       },
-      "popularidad": 68176,
+      "popularidad": 68211,
       "favoritos": 3843,
       "etiquetas": [
         {
@@ -38608,7 +38608,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0021,
+        "lectores": 0.0026,
         "puntaje": 0,
         "dias": 6
       }
@@ -38667,7 +38667,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 90354,
+      "popularidad": 90369,
       "favoritos": 5921,
       "etiquetas": [
         {
@@ -38790,7 +38790,7 @@
       ],
       "revisada": "2026-12-08",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.001,
         "puntaje": 0,
         "dias": 6
       }
@@ -38849,7 +38849,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22914,
+      "popularidad": 22924,
       "favoritos": 1542,
       "etiquetas": [
         {
@@ -39064,7 +39064,7 @@
           ]
         ]
       },
-      "popularidad": 49690,
+      "popularidad": 49695,
       "favoritos": 3607,
       "etiquetas": [
         {
@@ -39187,7 +39187,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -39246,7 +39246,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 73304,
+      "popularidad": 73331,
       "favoritos": 6798,
       "etiquetas": [
         {
@@ -39412,7 +39412,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 48894,
+      "popularidad": 48912,
       "favoritos": 3829,
       "etiquetas": [
         {
@@ -39529,7 +39529,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.004,
+        "lectores": 0.0043,
         "puntaje": 0,
         "dias": 6
       }
@@ -39588,7 +39588,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 39520,
+      "popularidad": 39538,
       "favoritos": 3411,
       "etiquetas": [
         {
@@ -39705,7 +39705,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.002,
+        "lectores": 0.0025,
         "puntaje": 0,
         "dias": 6
       }
@@ -39758,7 +39758,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 9730,
+      "popularidad": 9731,
       "favoritos": 147,
       "etiquetas": [
         {
@@ -39845,7 +39845,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -39904,7 +39904,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23378,
+      "popularidad": 23382,
       "favoritos": 1271,
       "etiquetas": [
         {
@@ -40050,7 +40050,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 18404,
+      "popularidad": 18411,
       "favoritos": 377,
       "etiquetas": [
         {
@@ -40227,7 +40227,7 @@
           ]
         ]
       },
-      "popularidad": 63066,
+      "popularidad": 63072,
       "favoritos": 2264,
       "etiquetas": [
         {
@@ -40350,7 +40350,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0008,
         "puntaje": 0,
         "dias": 6
       }
@@ -40447,7 +40447,7 @@
           ]
         ]
       },
-      "popularidad": 71052,
+      "popularidad": 71058,
       "favoritos": 4818,
       "etiquetas": [
         {
@@ -40629,7 +40629,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 29342,
+      "popularidad": 29350,
       "favoritos": 1348,
       "etiquetas": [
         {
@@ -40727,7 +40727,7 @@
       ],
       "revisada": "2026-12-07",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -40825,7 +40825,7 @@
           ]
         ]
       },
-      "popularidad": 66494,
+      "popularidad": 66513,
       "favoritos": 4556,
       "etiquetas": [
         {
@@ -41007,7 +41007,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 76840,
+      "popularidad": 76849,
       "favoritos": 3626,
       "etiquetas": [
         {
@@ -41125,7 +41125,7 @@
       ],
       "revisada": "2026-11-30",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0008,
         "puntaje": 0,
         "dias": 6
       }
@@ -41184,7 +41184,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 30988,
+      "popularidad": 30993,
       "favoritos": 2542,
       "etiquetas": [
         {
@@ -41291,7 +41291,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.001,
         "puntaje": 0,
         "dias": 6
       }
@@ -41350,7 +41350,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 57407,
+      "popularidad": 57416,
       "favoritos": 3257,
       "etiquetas": [
         {
@@ -41442,7 +41442,7 @@
       ],
       "revisada": "2026-11-30",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -41501,7 +41501,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 27843,
+      "popularidad": 27847,
       "favoritos": 1414,
       "etiquetas": [
         {
@@ -41668,7 +41668,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 100131,
+      "popularidad": 100151,
       "favoritos": 6197,
       "etiquetas": [
         {
@@ -41791,7 +41791,7 @@
       ],
       "revisada": "2026-12-07",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -41850,7 +41850,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 42581,
+      "popularidad": 42592,
       "favoritos": 1947,
       "etiquetas": [
         {
@@ -42016,7 +42016,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 69038,
+      "popularidad": 69045,
       "favoritos": 2489,
       "etiquetas": [
         {
@@ -42133,7 +42133,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0006,
+        "lectores": 0.0007,
         "puntaje": 0,
         "dias": 6
       }
@@ -42192,7 +42192,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22565,
+      "popularidad": 22569,
       "favoritos": 1149,
       "etiquetas": [
         {
@@ -42362,7 +42362,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 30629,
+      "popularidad": 30644,
       "favoritos": 948,
       "etiquetas": [
         {
@@ -42454,7 +42454,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0018,
+        "lectores": 0.0023,
         "puntaje": 0,
         "dias": 6
       }
@@ -42513,7 +42513,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22426,
+      "popularidad": 22428,
       "favoritos": 437,
       "etiquetas": [
         {
@@ -42718,7 +42718,7 @@
           ]
         ]
       },
-      "popularidad": 259276,
+      "popularidad": 259333,
       "favoritos": 24361,
       "etiquetas": [
         {
@@ -42841,7 +42841,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -42900,7 +42900,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 37341,
+      "popularidad": 37353,
       "favoritos": 2272,
       "etiquetas": [
         {
@@ -42987,7 +42987,7 @@
       ],
       "revisada": "2026-11-24",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -43046,7 +43046,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 15465,
+      "popularidad": 15473,
       "favoritos": 1287,
       "etiquetas": [
         {
@@ -43163,7 +43163,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0018,
+        "lectores": 0.0023,
         "puntaje": 0,
         "dias": 6
       }
@@ -43222,7 +43222,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 103302,
+      "popularidad": 103339,
       "favoritos": 6677,
       "etiquetas": [
         {
@@ -43398,7 +43398,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 18776,
+      "popularidad": 18796,
       "favoritos": 465,
       "etiquetas": [
         {
@@ -43709,7 +43709,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 27854,
+      "popularidad": 27862,
       "favoritos": 1179,
       "etiquetas": [
         {
@@ -43816,7 +43816,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0021,
+        "lectores": 0.0023,
         "puntaje": 0,
         "dias": 6
       }
@@ -43911,7 +43911,7 @@
           ]
         ]
       },
-      "popularidad": 119689,
+      "popularidad": 119703,
       "favoritos": 9382,
       "etiquetas": [
         {
@@ -44029,7 +44029,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0007,
+        "lectores": 0.0008,
         "puntaje": 0,
         "dias": 6
       }
@@ -44088,7 +44088,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24605,
+      "popularidad": 24612,
       "favoritos": 938,
       "etiquetas": [
         {
@@ -44259,7 +44259,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 24028,
+      "popularidad": 24035,
       "favoritos": 749,
       "etiquetas": [
         {
@@ -44425,7 +44425,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26724,
+      "popularidad": 26737,
       "favoritos": 907,
       "etiquetas": [
         {
@@ -44479,7 +44479,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0021,
+        "lectores": 0.0026,
         "puntaje": 0,
         "dias": 6
       }
@@ -44532,7 +44532,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7840,
+      "popularidad": 7847,
       "favoritos": 182,
       "etiquetas": [
         {
@@ -44626,7 +44626,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0038,
+        "lectores": 0.0047,
         "puntaje": 0,
         "dias": 6
       }
@@ -44801,7 +44801,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24367,
+      "popularidad": 24369,
       "favoritos": 1387,
       "etiquetas": [
         {
@@ -44918,7 +44918,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -44973,7 +44973,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22950,
+      "popularidad": 22958,
       "favoritos": 1846,
       "etiquetas": [
         {
@@ -45131,7 +45131,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26215,
+      "popularidad": 26223,
       "favoritos": 1685,
       "etiquetas": [
         {
@@ -45248,7 +45248,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0011,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -45307,7 +45307,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24375,
+      "popularidad": 24387,
       "favoritos": 701,
       "etiquetas": [
         {
@@ -45483,7 +45483,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 31207,
+      "popularidad": 31212,
       "favoritos": 898,
       "etiquetas": [
         {
@@ -45600,7 +45600,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -45659,7 +45659,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 30440,
+      "popularidad": 30452,
       "favoritos": 1845,
       "etiquetas": [
         {
@@ -45766,7 +45766,7 @@
       ],
       "revisada": "2026-11-25",
       "tendencia": {
-        "lectores": 0.0026,
+        "lectores": 0.003,
         "puntaje": 0,
         "dias": 6
       }
@@ -45825,7 +45825,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 39044,
+      "popularidad": 39064,
       "favoritos": 1941,
       "etiquetas": [
         {
@@ -45937,7 +45937,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0028,
+        "lectores": 0.0033,
         "puntaje": 0,
         "dias": 6
       }
@@ -45996,7 +45996,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 46703,
+      "popularidad": 46714,
       "favoritos": 1681,
       "etiquetas": [
         {
@@ -46103,7 +46103,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -46158,7 +46158,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 28050,
+      "popularidad": 28053,
       "favoritos": 817,
       "etiquetas": [
         {
@@ -46275,7 +46275,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -46334,7 +46334,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 28168,
+      "popularidad": 28174,
       "favoritos": 1326,
       "etiquetas": [
         {
@@ -46491,7 +46491,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 51969,
+      "popularidad": 51989,
       "favoritos": 1997,
       "etiquetas": [
         {
@@ -46603,7 +46603,7 @@
       ],
       "revisada": "2026-12-07",
       "tendencia": {
-        "lectores": 0.0018,
+        "lectores": 0.0022,
         "puntaje": 0,
         "dias": 6
       }
@@ -46702,7 +46702,7 @@
           ]
         ]
       },
-      "popularidad": 291601,
+      "popularidad": 291668,
       "favoritos": 33332,
       "etiquetas": [
         {
@@ -46825,7 +46825,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -46884,7 +46884,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 73365,
+      "popularidad": 73372,
       "favoritos": 2361,
       "etiquetas": [
         {
@@ -46981,7 +46981,7 @@
       ],
       "revisada": "2026-12-09",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.0009,
         "puntaje": 0,
         "dias": 6
       }
@@ -47040,7 +47040,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 27338,
+      "popularidad": 27342,
       "favoritos": 968,
       "etiquetas": [
         {
@@ -47153,7 +47153,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.0008,
+        "lectores": 0.001,
         "puntaje": 0,
         "dias": 6
       }
@@ -47212,7 +47212,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26917,
+      "popularidad": 26922,
       "favoritos": 1141,
       "etiquetas": [
         {
@@ -47304,7 +47304,7 @@
       ],
       "revisada": "2026-12-09",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -47401,7 +47401,7 @@
           ]
         ]
       },
-      "popularidad": 340276,
+      "popularidad": 340355,
       "favoritos": 48995,
       "etiquetas": [
         {
@@ -47524,7 +47524,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -47583,7 +47583,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 25016,
+      "popularidad": 25018,
       "favoritos": 451,
       "etiquetas": [
         {
@@ -47680,7 +47680,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0004,
+        "lectores": 0.0005,
         "puntaje": 0,
         "dias": 6
       }
@@ -47739,7 +47739,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 57092,
+      "popularidad": 57112,
       "favoritos": 2589,
       "etiquetas": [
         {
@@ -47915,7 +47915,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 128646,
+      "popularidad": 128701,
       "favoritos": 11421,
       "etiquetas": [
         {
@@ -48092,7 +48092,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 49033,
+      "popularidad": 49050,
       "favoritos": 2561,
       "etiquetas": [
         {
@@ -48210,7 +48210,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -48269,7 +48269,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 33234,
+      "popularidad": 33249,
       "favoritos": 1601,
       "etiquetas": [
         {
@@ -48376,7 +48376,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.0024,
+        "lectores": 0.0029,
         "puntaje": 0,
         "dias": 6
       }
@@ -48435,7 +48435,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 49157,
+      "popularidad": 49181,
       "favoritos": 4378,
       "etiquetas": [
         {
@@ -48542,7 +48542,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0046,
+        "lectores": 0.0051,
         "puntaje": 0,
         "dias": 6
       }
@@ -48601,7 +48601,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 69632,
+      "popularidad": 69645,
       "favoritos": 3399,
       "etiquetas": [
         {
@@ -48771,7 +48771,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 22207,
+      "popularidad": 22218,
       "favoritos": 533,
       "etiquetas": [
         {
@@ -48922,7 +48922,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 78438,
+      "popularidad": 78450,
       "favoritos": 7216,
       "etiquetas": [
         {
@@ -49035,7 +49035,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -49094,7 +49094,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26792,
+      "popularidad": 26808,
       "favoritos": 2779,
       "etiquetas": [
         {
@@ -49202,7 +49202,7 @@
       ],
       "revisada": "2026-12-01",
       "tendencia": {
-        "lectores": 0.0033,
+        "lectores": 0.0039,
         "puntaje": 0,
         "dias": 6
       }
@@ -49261,7 +49261,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 41952,
+      "popularidad": 41960,
       "favoritos": 1325,
       "etiquetas": [
         {
@@ -49359,7 +49359,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -49418,7 +49418,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 41693,
+      "popularidad": 41710,
       "favoritos": 3641,
       "etiquetas": [
         {
@@ -49535,7 +49535,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.0021,
         "puntaje": 0,
         "dias": 6
       }
@@ -49594,7 +49594,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 28947,
+      "popularidad": 28949,
       "favoritos": 591,
       "etiquetas": [
         {
@@ -49746,7 +49746,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 16065,
+      "popularidad": 16068,
       "favoritos": 640,
       "etiquetas": [
         {
@@ -49863,7 +49863,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -49922,7 +49922,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 30352,
+      "popularidad": 30358,
       "favoritos": 1441,
       "etiquetas": [
         {
@@ -50029,7 +50029,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.0019,
         "puntaje": 0.1,
         "dias": 6
       }
@@ -50084,7 +50084,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 9164,
+      "popularidad": 9172,
       "favoritos": 480,
       "etiquetas": [
         {
@@ -50196,7 +50196,7 @@
       ],
       "revisada": "2026-11-30",
       "tendencia": {
-        "lectores": 0.005,
+        "lectores": 0.0059,
         "puntaje": 0,
         "dias": 6
       }
@@ -50255,7 +50255,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 14487,
+      "popularidad": 14495,
       "favoritos": 484,
       "etiquetas": [
         {
@@ -50372,7 +50372,7 @@
       ],
       "revisada": "2026-12-01",
       "tendencia": {
-        "lectores": 0.0026,
+        "lectores": 0.0032,
         "puntaje": 0,
         "dias": 6
       }
@@ -50431,7 +50431,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 162501,
+      "popularidad": 162535,
       "favoritos": 12349,
       "etiquetas": [
         {
@@ -50554,7 +50554,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0009,
+        "lectores": 0.0011,
         "puntaje": 0,
         "dias": 6
       }
@@ -50613,7 +50613,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 18868,
+      "popularidad": 18877,
       "favoritos": 772,
       "etiquetas": [
         {
@@ -50715,7 +50715,7 @@
       ],
       "revisada": "2026-11-25",
       "tendencia": {
-        "lectores": 0.003,
+        "lectores": 0.0035,
         "puntaje": 0,
         "dias": 6
       }
@@ -50770,7 +50770,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 34181,
+      "popularidad": 34185,
       "favoritos": 3424,
       "etiquetas": [
         {
@@ -50930,7 +50930,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 40195,
+      "popularidad": 40208,
       "favoritos": 2394,
       "etiquetas": [
         {
@@ -51070,7 +51070,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 46546,
+      "popularidad": 46584,
       "favoritos": 1985,
       "etiquetas": [
         {
@@ -51177,7 +51177,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0019,
+        "lectores": 0.0027,
         "puntaje": 0,
         "dias": 6
       }
@@ -51230,7 +51230,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7222,
+      "popularidad": 7223,
       "favoritos": 111,
       "etiquetas": [
         {
@@ -51307,7 +51307,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0026,
+        "lectores": 0.0028,
         "puntaje": 0,
         "dias": 6
       }
@@ -51366,7 +51366,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 38565,
+      "popularidad": 38580,
       "favoritos": 1420,
       "etiquetas": [
         {
@@ -51463,7 +51463,7 @@
       ],
       "revisada": "2026-12-02",
       "tendencia": {
-        "lectores": 0.0026,
+        "lectores": 0.003,
         "puntaje": 0,
         "dias": 6
       }
@@ -51522,7 +51522,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 19022,
+      "popularidad": 19028,
       "favoritos": 563,
       "etiquetas": [
         {
@@ -51609,7 +51609,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.002,
         "puntaje": 0,
         "dias": 6
       }
@@ -51668,7 +51668,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 33135,
+      "popularidad": 33145,
       "favoritos": 1770,
       "etiquetas": [
         {
@@ -51785,7 +51785,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -51844,7 +51844,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23098,
+      "popularidad": 23113,
       "favoritos": 1047,
       "etiquetas": [
         {
@@ -51937,7 +51937,7 @@
       ],
       "revisada": "2026-11-26",
       "tendencia": {
-        "lectores": 0.004,
+        "lectores": 0.0047,
         "puntaje": 0,
         "dias": 6
       }
@@ -51996,7 +51996,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 25123,
+      "popularidad": 25127,
       "favoritos": 883,
       "etiquetas": [
         {
@@ -52108,7 +52108,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -52167,7 +52167,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 37488,
+      "popularidad": 37499,
       "favoritos": 2755,
       "etiquetas": [
         {
@@ -52264,7 +52264,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -52361,7 +52361,7 @@
           ]
         ]
       },
-      "popularidad": 67761,
+      "popularidad": 67781,
       "favoritos": 4902,
       "etiquetas": [
         {
@@ -52484,7 +52484,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -52543,7 +52543,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26187,
+      "popularidad": 26192,
       "favoritos": 799,
       "etiquetas": [
         {
@@ -52655,7 +52655,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0016,
         "puntaje": 0,
         "dias": 6
       }
@@ -52700,7 +52700,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6690,
+      "popularidad": 6691,
       "favoritos": 374,
       "etiquetas": [
         {
@@ -52780,7 +52780,7 @@
       ],
       "revisada": "2026-12-02",
       "tendencia": {
-        "lectores": 0.0027,
+        "lectores": 0.0028,
         "puntaje": 0,
         "dias": 6
       }
@@ -52835,7 +52835,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 20527,
+      "popularidad": 20536,
       "favoritos": 1890,
       "etiquetas": [
         {
@@ -53214,7 +53214,7 @@
           ]
         ]
       },
-      "popularidad": 34653,
+      "popularidad": 34663,
       "favoritos": 2044,
       "etiquetas": [
         {
@@ -53332,7 +53332,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0026,
+        "lectores": 0.0029,
         "puntaje": 0,
         "dias": 6
       }
@@ -53391,7 +53391,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 43488,
+      "popularidad": 43491,
       "favoritos": 1984,
       "etiquetas": [
         {
@@ -53498,7 +53498,7 @@
       ],
       "revisada": "2026-12-01",
       "tendencia": {
-        "lectores": 0.0011,
+        "lectores": 0.0012,
         "puntaje": 0,
         "dias": 6
       }
@@ -53557,7 +53557,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22167,
+      "popularidad": 22178,
       "favoritos": 1131,
       "etiquetas": [
         {
@@ -53729,7 +53729,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 7006,
+      "popularidad": 7005,
       "favoritos": 330,
       "etiquetas": [
         {
@@ -53821,7 +53821,7 @@
       ],
       "revisada": "2026-12-08",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -53880,7 +53880,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22711,
+      "popularidad": 22715,
       "favoritos": 1087,
       "etiquetas": [
         {
@@ -54035,7 +54035,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 34846,
+      "popularidad": 34922,
       "favoritos": 1103,
       "etiquetas": [
         {
@@ -54132,7 +54132,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0023,
+        "lectores": 0.0045,
         "puntaje": 0,
         "dias": 6
       }
@@ -54185,7 +54185,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 9640,
+      "popularidad": 9642,
       "favoritos": 122,
       "etiquetas": [
         {
@@ -54268,7 +54268,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0033,
+        "lectores": 0.0035,
         "puntaje": 0,
         "dias": 6
       }
@@ -54321,7 +54321,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 25332,
+      "popularidad": 25339,
       "favoritos": 884,
       "etiquetas": [
         {
@@ -54418,7 +54418,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.002,
+        "lectores": 0.0023,
         "puntaje": 0,
         "dias": 6
       }
@@ -54477,7 +54477,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23279,
+      "popularidad": 23281,
       "favoritos": 1632,
       "etiquetas": [
         {
@@ -54649,7 +54649,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24585,
+      "popularidad": 24588,
       "favoritos": 507,
       "etiquetas": [
         {
@@ -54801,7 +54801,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 40465,
+      "popularidad": 40478,
       "favoritos": 2311,
       "etiquetas": [
         {
@@ -54925,7 +54925,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0014,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -54984,7 +54984,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23250,
+      "popularidad": 23260,
       "favoritos": 1127,
       "etiquetas": [
         {
@@ -55160,7 +55160,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 38045,
+      "popularidad": 38067,
       "favoritos": 1529,
       "etiquetas": [
         {
@@ -55247,7 +55247,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0036,
+        "lectores": 0.0042,
         "puntaje": -0.1,
         "dias": 6
       }
@@ -55342,7 +55342,7 @@
           ]
         ]
       },
-      "popularidad": 30174,
+      "popularidad": 30179,
       "favoritos": 1524,
       "etiquetas": [
         {
@@ -55460,7 +55460,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0011,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -55519,7 +55519,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 61308,
+      "popularidad": 61313,
       "favoritos": 2432,
       "etiquetas": [
         {
@@ -55636,7 +55636,7 @@
       ],
       "revisada": "2026-11-30",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0013,
         "puntaje": 0,
         "dias": 6
       }
@@ -55685,7 +55685,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 26618,
+      "popularidad": 26629,
       "favoritos": 1246,
       "etiquetas": [
         {
@@ -55802,7 +55802,7 @@
       ],
       "revisada": "2026-11-25",
       "tendencia": {
-        "lectores": 0.0021,
+        "lectores": 0.0025,
         "puntaje": 0,
         "dias": 6
       }
@@ -55976,7 +55976,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 25924,
+      "popularidad": 25945,
       "favoritos": 2329,
       "etiquetas": [
         {
@@ -56078,7 +56078,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0042,
+        "lectores": 0.005,
         "puntaje": 0,
         "dias": 6
       }
@@ -56175,7 +56175,7 @@
           ]
         ]
       },
-      "popularidad": 59452,
+      "popularidad": 59467,
       "favoritos": 2155,
       "etiquetas": [
         {
@@ -56288,7 +56288,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0011,
+        "lectores": 0.0014,
         "puntaje": 0,
         "dias": 6
       }
@@ -56347,7 +56347,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22912,
+      "popularidad": 22916,
       "favoritos": 606,
       "etiquetas": [
         {
@@ -56514,7 +56514,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 29030,
+      "popularidad": 29065,
       "favoritos": 2154,
       "etiquetas": [
         {
@@ -56616,7 +56616,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0026,
+        "lectores": 0.0038,
         "puntaje": 0,
         "dias": 6
       }
@@ -56675,7 +56675,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23682,
+      "popularidad": 23689,
       "favoritos": 1013,
       "etiquetas": [
         {
@@ -56800,7 +56800,7 @@
     "116506": {
       "puntaje": {
         "valor": 71.2,
-        "votos": 11871,
+        "votos": 11878,
         "confianza": "alta",
         "diferencia": 4.7,
         "comunidades": 4
@@ -56808,7 +56808,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 71,
-          "votos": 5421
+          "votos": 5428
         },
         "kitsu": {
           "puntaje": 75.1,
@@ -56824,7 +56824,7 @@
         }
       },
       "distribucion": {
-        "votos": 5421,
+        "votos": 5428,
         "gusta": 0.737,
         "noGusta": 0.067,
         "desviacion": 17.6,
@@ -56837,7 +56837,7 @@
           7.2,
           12.4,
           26.4,
-          22.4,
+          22.3,
           17,
           7.9
         ]
@@ -56851,7 +56851,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24103,
+      "popularidad": 24108,
       "favoritos": 664,
       "etiquetas": [
         {
@@ -57007,7 +57007,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 15384,
+      "popularidad": 15387,
       "favoritos": 267,
       "etiquetas": [
         {
@@ -57207,7 +57207,7 @@
           ]
         ]
       },
-      "popularidad": 108787,
+      "popularidad": 108818,
       "favoritos": 8361,
       "etiquetas": [
         {
@@ -57385,7 +57385,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26709,
+      "popularidad": 26722,
       "favoritos": 1563,
       "etiquetas": [
         {
@@ -57492,7 +57492,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0048,
+        "lectores": 0.0053,
         "puntaje": 0,
         "dias": 6
       }
@@ -57545,7 +57545,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 43747,
+      "popularidad": 43852,
       "favoritos": 1993,
       "etiquetas": [
         {
@@ -57637,7 +57637,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.013,
+        "lectores": 0.0154,
         "puntaje": 0.1,
         "dias": 6
       }
@@ -57696,7 +57696,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23516,
+      "popularidad": 23524,
       "favoritos": 692,
       "etiquetas": [
         {
@@ -57850,7 +57850,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 28104,
+      "popularidad": 28111,
       "favoritos": 1316,
       "etiquetas": [
         {
@@ -57967,7 +57967,7 @@
       ],
       "revisada": "2026-11-24",
       "tendencia": {
-        "lectores": 0.0025,
+        "lectores": 0.0028,
         "puntaje": 0,
         "dias": 6
       }
@@ -58062,7 +58062,7 @@
           ]
         ]
       },
-      "popularidad": 26669,
+      "popularidad": 26685,
       "favoritos": 2552,
       "etiquetas": [
         {
@@ -58180,7 +58180,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0029,
+        "lectores": 0.0035,
         "puntaje": 0,
         "dias": 6
       }
@@ -58235,7 +58235,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 8605,
+      "popularidad": 8609,
       "favoritos": 397,
       "etiquetas": [
         {
@@ -58332,7 +58332,7 @@
       ],
       "revisada": "2026-11-25",
       "tendencia": {
-        "lectores": 0.0013,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -58391,7 +58391,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 14231,
+      "popularidad": 14232,
       "favoritos": 1276,
       "etiquetas": [
         {
@@ -58542,7 +58542,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 45807,
+      "popularidad": 45833,
       "favoritos": 4125,
       "etiquetas": [
         {
@@ -58659,7 +58659,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0034,
+        "lectores": 0.0039,
         "puntaje": 0,
         "dias": 6
       }
@@ -58718,7 +58718,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 39711,
+      "popularidad": 39726,
       "favoritos": 1459,
       "etiquetas": [
         {
@@ -58874,7 +58874,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 88046,
+      "popularidad": 88072,
       "favoritos": 8135,
       "etiquetas": [
         {
@@ -58997,7 +58997,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -59056,7 +59056,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 47329,
+      "popularidad": 47358,
       "favoritos": 3260,
       "etiquetas": [
         {
@@ -59143,7 +59143,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.003,
+        "lectores": 0.0036,
         "puntaje": 0,
         "dias": 6
       }
@@ -59151,7 +59151,7 @@
     "119257": {
       "puntaje": {
         "valor": 85.9,
-        "votos": 115811,
+        "votos": 115822,
         "confianza": "alta",
         "diferencia": 4.4,
         "comunidades": 4
@@ -59159,7 +59159,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 86,
-          "votos": 35475
+          "votos": 35486
         },
         "kitsu": {
           "puntaje": 83.8,
@@ -59175,8 +59175,8 @@
         }
       },
       "distribucion": {
-        "votos": 35475,
-        "gusta": 0.939,
+        "votos": 35486,
+        "gusta": 0.94,
         "noGusta": 0.02,
         "desviacion": 14.5,
         "division": "coinciden",
@@ -59202,7 +59202,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 138155,
+      "popularidad": 138226,
       "favoritos": 14629,
       "etiquetas": [
         {
@@ -59325,7 +59325,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0033,
+        "lectores": 0.0038,
         "puntaje": 0,
         "dias": 6
       }
@@ -59378,7 +59378,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 26044,
+      "popularidad": 26051,
       "favoritos": 569,
       "etiquetas": [
         {
@@ -59480,7 +59480,7 @@
       ],
       "revisada": "2026-12-10",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.0019,
         "puntaje": 0,
         "dias": 6
       }
@@ -59488,7 +59488,7 @@
     "119521": {
       "puntaje": {
         "valor": 85.8,
-        "votos": 41791,
+        "votos": 41797,
         "confianza": "alta",
         "diferencia": 4.3,
         "comunidades": 4
@@ -59496,7 +59496,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 86,
-          "votos": 13615
+          "votos": 13621
         },
         "kitsu": {
           "puntaje": 83.5,
@@ -59512,7 +59512,7 @@
         }
       },
       "distribucion": {
-        "votos": 13615,
+        "votos": 13621,
         "gusta": 0.94,
         "noGusta": 0.02,
         "desviacion": 14.1,
@@ -59539,7 +59539,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 49257,
+      "popularidad": 49282,
       "favoritos": 3323,
       "etiquetas": [
         {
@@ -59646,7 +59646,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0035,
+        "lectores": 0.0041,
         "puntaje": 0,
         "dias": 6
       }
@@ -59705,7 +59705,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22898,
+      "popularidad": 22903,
       "favoritos": 643,
       "etiquetas": [
         {
@@ -59871,7 +59871,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7210,
+      "popularidad": 7226,
       "favoritos": 200,
       "etiquetas": [
         {
@@ -59930,7 +59930,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.0045,
+        "lectores": 0.0067,
         "puntaje": 0,
         "dias": 6
       }
@@ -59979,7 +59979,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 26414,
+      "popularidad": 26440,
       "favoritos": 1115,
       "etiquetas": [
         {
@@ -60129,7 +60129,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 23226,
+      "popularidad": 23229,
       "favoritos": 979,
       "etiquetas": [
         {
@@ -60285,7 +60285,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 108727,
+      "popularidad": 108751,
       "favoritos": 4926,
       "etiquetas": [
         {
@@ -60402,7 +60402,7 @@
       ],
       "revisada": "2026-12-02",
       "tendencia": {
-        "lectores": 0.001,
+        "lectores": 0.0012,
         "puntaje": 0,
         "dias": 6
       }
@@ -60451,7 +60451,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5634,
+      "popularidad": 5640,
       "favoritos": 100,
       "etiquetas": [
         {
@@ -60543,7 +60543,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0028,
+        "lectores": 0.0039,
         "puntaje": 0,
         "dias": 6
       }
@@ -60602,7 +60602,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 51096,
+      "popularidad": 51135,
       "favoritos": 3307,
       "etiquetas": [
         {
@@ -60774,7 +60774,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 21277,
+      "popularidad": 21290,
       "favoritos": 1911,
       "etiquetas": [
         {
@@ -60866,7 +60866,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0034,
+        "lectores": 0.0041,
         "puntaje": 0,
         "dias": 6
       }
@@ -60919,7 +60919,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 12532,
+      "popularidad": 12537,
       "favoritos": 197,
       "etiquetas": [
         {
@@ -61065,7 +61065,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 29874,
+      "popularidad": 29889,
       "favoritos": 1485,
       "etiquetas": [
         {
@@ -61177,7 +61177,7 @@
       ],
       "revisada": "2026-12-03",
       "tendencia": {
-        "lectores": 0.002,
+        "lectores": 0.0025,
         "puntaje": 0,
         "dias": 6
       }
@@ -61236,7 +61236,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24439,
+      "popularidad": 24451,
       "favoritos": 1350,
       "etiquetas": [
         {
@@ -61353,7 +61353,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0039,
+        "lectores": 0.0044,
         "puntaje": 0,
         "dias": 6
       }
@@ -61412,7 +61412,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 16345,
+      "popularidad": 16349,
       "favoritos": 529,
       "etiquetas": [
         {
@@ -61568,7 +61568,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 47886,
+      "popularidad": 47928,
       "favoritos": 2252,
       "etiquetas": [
         {
@@ -61744,7 +61744,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 19112,
+      "popularidad": 19120,
       "favoritos": 822,
       "etiquetas": [
         {
@@ -61856,7 +61856,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0027,
+        "lectores": 0.0031,
         "puntaje": 0,
         "dias": 6
       }
@@ -61909,7 +61909,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 13799,
+      "popularidad": 13809,
       "favoritos": 279,
       "etiquetas": [
         {
@@ -62059,7 +62059,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 20529,
+      "popularidad": 20537,
       "favoritos": 803,
       "etiquetas": [
         {
@@ -62166,7 +62166,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0044,
+        "lectores": 0.0047,
         "puntaje": 0,
         "dias": 6
       }
@@ -62215,7 +62215,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8374,
+      "popularidad": 8377,
       "favoritos": 356,
       "etiquetas": [
         {
@@ -62307,7 +62307,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0029,
+        "lectores": 0.0032,
         "puntaje": 0,
         "dias": 6
       }
@@ -62360,7 +62360,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 32902,
+      "popularidad": 32916,
       "favoritos": 889,
       "etiquetas": [
         {
@@ -62440,7 +62440,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0033,
+        "lectores": 0.0037,
         "puntaje": 0,
         "dias": 6
       }
@@ -62499,7 +62499,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 91600,
+      "popularidad": 91629,
       "favoritos": 4983,
       "etiquetas": [
         {
@@ -62622,7 +62622,7 @@
       ],
       "revisada": "2026-11-30",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -62677,7 +62677,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24223,
+      "popularidad": 24233,
       "favoritos": 1299,
       "etiquetas": [
         {
@@ -62828,7 +62828,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 58341,
+      "popularidad": 58360,
       "favoritos": 3267,
       "etiquetas": [
         {
@@ -62935,7 +62935,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0021,
+        "lectores": 0.0024,
         "puntaje": 0,
         "dias": 6
       }
@@ -62994,7 +62994,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 15200,
+      "popularidad": 15226,
       "favoritos": 615,
       "etiquetas": [
         {
@@ -63111,7 +63111,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0133,
+        "lectores": 0.0151,
         "puntaje": 0,
         "dias": 6
       }
@@ -63170,7 +63170,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 52040,
+      "popularidad": 52066,
       "favoritos": 1774,
       "etiquetas": [
         {
@@ -63287,7 +63287,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0028,
+        "lectores": 0.0033,
         "puntaje": 0,
         "dias": 6
       }
@@ -63346,7 +63346,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 72895,
+      "popularidad": 73046,
       "favoritos": 4971,
       "etiquetas": [
         {
@@ -63443,7 +63443,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.004,
+        "lectores": 0.0061,
         "puntaje": 0,
         "dias": 6
       }
@@ -63496,7 +63496,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 16161,
+      "popularidad": 16173,
       "favoritos": 542,
       "etiquetas": [
         {
@@ -63652,7 +63652,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23705,
+      "popularidad": 23723,
       "favoritos": 858,
       "etiquetas": [
         {
@@ -63772,7 +63772,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22785,
+      "popularidad": 22907,
       "favoritos": 1338,
       "etiquetas": [
         {
@@ -63889,7 +63889,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0036,
+        "lectores": 0.009,
         "puntaje": 0,
         "dias": 6
       }
@@ -63948,7 +63948,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 19237,
+      "popularidad": 19248,
       "favoritos": 469,
       "etiquetas": [
         {
@@ -64014,7 +64014,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0051,
+        "lectores": 0.0057,
         "puntaje": 0,
         "dias": 6
       }
@@ -64063,7 +64063,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6792,
+      "popularidad": 6803,
       "favoritos": 198,
       "etiquetas": [
         {
@@ -64203,7 +64203,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 23527,
+      "popularidad": 23553,
       "favoritos": 693,
       "etiquetas": [
         {
@@ -64347,7 +64347,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22700,
+      "popularidad": 22710,
       "favoritos": 741,
       "etiquetas": [
         {
@@ -64434,7 +64434,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.0021,
         "puntaje": 0,
         "dias": 6
       }
@@ -64487,7 +64487,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 26945,
+      "popularidad": 26969,
       "favoritos": 1736,
       "etiquetas": [
         {
@@ -64642,7 +64642,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 36865,
+      "popularidad": 36883,
       "favoritos": 1134,
       "etiquetas": [
         {
@@ -64722,7 +64722,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0022,
+        "lectores": 0.0027,
         "puntaje": 0,
         "dias": 6
       }
@@ -64775,7 +64775,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 28093,
+      "popularidad": 28112,
       "favoritos": 712,
       "etiquetas": [
         {
@@ -64867,7 +64867,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0028,
+        "lectores": 0.0035,
         "puntaje": -0.1,
         "dias": 6
       }
@@ -64926,7 +64926,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 120202,
+      "popularidad": 120241,
       "favoritos": 9361,
       "etiquetas": [
         {
@@ -65049,7 +65049,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0018,
         "puntaje": 0,
         "dias": 6
       }
@@ -65108,7 +65108,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 48301,
+      "popularidad": 48337,
       "favoritos": 3332,
       "etiquetas": [
         {
@@ -65210,7 +65210,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0059,
+        "lectores": 0.0066,
         "puntaje": 0,
         "dias": 6
       }
@@ -65269,7 +65269,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 57375,
+      "popularidad": 57392,
       "favoritos": 4152,
       "etiquetas": [
         {
@@ -65392,7 +65392,7 @@
       ],
       "revisada": "2026-12-08",
       "tendencia": {
-        "lectores": 0.0017,
+        "lectores": 0.002,
         "puntaje": 0,
         "dias": 6
       }
@@ -65445,7 +65445,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4714,
+      "popularidad": 4717,
       "favoritos": 71,
       "etiquetas": [
         {
@@ -65532,7 +65532,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0055,
+        "lectores": 0.0062,
         "puntaje": 0,
         "dias": 6
       }
@@ -65585,7 +65585,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 26649,
+      "popularidad": 26657,
       "favoritos": 551,
       "etiquetas": [
         {
@@ -65682,7 +65682,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0012,
+        "lectores": 0.0015,
         "puntaje": 0,
         "dias": 6
       }
@@ -65735,7 +65735,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 37114,
+      "popularidad": 37142,
       "favoritos": 1258,
       "etiquetas": [
         {
@@ -65822,7 +65822,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0055,
+        "lectores": 0.0063,
         "puntaje": 0,
         "dias": 6
       }
@@ -65875,7 +65875,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 22187,
+      "popularidad": 22209,
       "favoritos": 720,
       "etiquetas": [
         {
@@ -65952,7 +65952,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0053,
+        "lectores": 0.0063,
         "puntaje": 0,
         "dias": 6
       }
@@ -66011,7 +66011,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 43442,
+      "popularidad": 43491,
       "favoritos": 1788,
       "etiquetas": [
         {
@@ -66118,7 +66118,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0096,
+        "lectores": 0.0108,
         "puntaje": 0,
         "dias": 6
       }
@@ -66171,7 +66171,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 28672,
+      "popularidad": 28683,
       "favoritos": 728,
       "etiquetas": [
         {
@@ -66263,7 +66263,7 @@
       ],
       "revisada": "2026-12-07",
       "tendencia": {
-        "lectores": 0.0016,
+        "lectores": 0.002,
         "puntaje": -0.4,
         "dias": 6
       }
@@ -66312,7 +66312,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6069,
+      "popularidad": 6074,
       "favoritos": 236,
       "etiquetas": [
         {
@@ -66491,7 +66491,7 @@
           ]
         ]
       },
-      "popularidad": 66515,
+      "popularidad": 66525,
       "favoritos": 4949,
       "etiquetas": [
         {
@@ -66622,7 +66622,7 @@
     "136899": {
       "puntaje": {
         "valor": 76.7,
-        "votos": 7170,
+        "votos": 7175,
         "confianza": "alta",
         "diferencia": 1.1,
         "comunidades": 4
@@ -66630,7 +66630,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 76,
-          "votos": 2000
+          "votos": 2005
         },
         "kitsu": {
           "puntaje": 76,
@@ -66646,19 +66646,19 @@
         }
       },
       "distribucion": {
-        "votos": 2000,
-        "gusta": 0.845,
+        "votos": 2005,
+        "gusta": 0.844,
         "noGusta": 0.031,
-        "desviacion": 14.6,
+        "desviacion": 14.7,
         "division": "coinciden",
         "barras": [
           0.5,
           0.4,
-          1.1,
+          1,
           1.2,
           3.8,
-          8.7,
-          22.7,
+          8.6,
+          22.6,
           31.9,
           23.1,
           6.8
@@ -66667,7 +66667,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 15705,
+      "popularidad": 15711,
       "favoritos": 370,
       "etiquetas": [
         {
@@ -66749,7 +66749,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.003,
+        "lectores": 0.0034,
         "puntaje": 0,
         "dias": 6
       }
@@ -66808,7 +66808,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 53401,
+      "popularidad": 53449,
       "favoritos": 2443,
       "etiquetas": [
         {
@@ -66953,7 +66953,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 29593,
+      "popularidad": 29613,
       "favoritos": 1319,
       "etiquetas": [
         {
@@ -67103,7 +67103,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 14568,
+      "popularidad": 14574,
       "favoritos": 324,
       "etiquetas": [
         {
@@ -67195,7 +67195,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0065,
+        "lectores": 0.0069,
         "puntaje": 0,
         "dias": 6
       }
@@ -67248,7 +67248,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 27008,
+      "popularidad": 27021,
       "favoritos": 795,
       "etiquetas": [
         {
@@ -67350,7 +67350,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0026,
+        "lectores": 0.0031,
         "puntaje": 0,
         "dias": 6
       }
@@ -67403,7 +67403,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7882,
+      "popularidad": 7884,
       "favoritos": 161,
       "etiquetas": [
         {
@@ -67495,7 +67495,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0039,
+        "lectores": 0.0042,
         "puntaje": 0,
         "dias": 6
       }
@@ -67544,7 +67544,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 18580,
+      "popularidad": 18606,
       "favoritos": 391,
       "etiquetas": [
         {
@@ -67694,7 +67694,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 16295,
+      "popularidad": 16307,
       "favoritos": 437,
       "etiquetas": [
         {
@@ -67769,7 +67769,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0047,
+        "lectores": 0.0054,
         "puntaje": -0.1,
         "dias": 6
       }
@@ -67818,7 +67818,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 30712,
+      "popularidad": 30733,
       "favoritos": 1111,
       "etiquetas": [
         {
@@ -67935,7 +67935,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0024,
+        "lectores": 0.0031,
         "puntaje": 0,
         "dias": 6
       }
@@ -67988,7 +67988,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 30267,
+      "popularidad": 30294,
       "favoritos": 1135,
       "etiquetas": [
         {
@@ -68090,7 +68090,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0043,
+        "lectores": 0.0052,
         "puntaje": 0,
         "dias": 6
       }
@@ -68098,7 +68098,7 @@
     "138366": {
       "puntaje": {
         "valor": 71.2,
-        "votos": 3312,
+        "votos": 3332,
         "confianza": "media",
         "diferencia": 2.4,
         "comunidades": 3
@@ -68106,7 +68106,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 71,
-          "votos": 2739
+          "votos": 2759
         },
         "kitsu": {
           "puntaje": 72.3,
@@ -68118,28 +68118,28 @@
         }
       },
       "distribucion": {
-        "votos": 2739,
-        "gusta": 0.718,
+        "votos": 2759,
+        "gusta": 0.717,
         "noGusta": 0.073,
         "desviacion": 17.9,
         "division": "divididas",
         "barras": [
           0.7,
-          0.8,
+          0.9,
           2.3,
           3.4,
           8.5,
           12.5,
-          24.7,
+          24.9,
           21.5,
-          17.1,
-          8.4
+          17,
+          8.3
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 15114,
+      "popularidad": 15119,
       "favoritos": 452,
       "etiquetas": [
         {
@@ -68216,7 +68216,7 @@
       ],
       "revisada": "2026-12-08",
       "tendencia": {
-        "lectores": 0.0031,
+        "lectores": 0.0035,
         "puntaje": 0,
         "dias": 6
       }
@@ -68275,7 +68275,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 44274,
+      "popularidad": 44286,
       "favoritos": 3677,
       "etiquetas": [
         {
@@ -68392,7 +68392,7 @@
       ],
       "revisada": "2026-11-27",
       "tendencia": {
-        "lectores": 0.0024,
+        "lectores": 0.0026,
         "puntaje": 0,
         "dias": 6
       }
@@ -68447,7 +68447,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 11471,
+      "popularidad": 11481,
       "favoritos": 499,
       "etiquetas": [
         {
@@ -68540,7 +68540,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0069,
+        "lectores": 0.0078,
         "puntaje": 0,
         "dias": 6
       }
@@ -68589,7 +68589,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 11201,
+      "popularidad": 11208,
       "favoritos": 532,
       "etiquetas": [
         {
@@ -68706,7 +68706,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0024,
+        "lectores": 0.003,
         "puntaje": 0,
         "dias": 6
       }
@@ -68765,7 +68765,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 75362,
+      "popularidad": 75432,
       "favoritos": 8546,
       "etiquetas": [
         {
@@ -68888,7 +68888,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0062,
+        "lectores": 0.0071,
         "puntaje": 0,
         "dias": 6
       }
@@ -68978,7 +68978,7 @@
           ]
         ]
       },
-      "popularidad": 83766,
+      "popularidad": 83819,
       "favoritos": 8577,
       "etiquetas": [
         {
@@ -69101,7 +69101,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0035,
+        "lectores": 0.0041,
         "puntaje": 0,
         "dias": 6
       }
@@ -69154,7 +69154,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 26312,
+      "popularidad": 26333,
       "favoritos": 849,
       "etiquetas": [
         {
@@ -69246,7 +69246,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0032,
+        "lectores": 0.004,
         "puntaje": 0,
         "dias": 6
       }
@@ -69305,7 +69305,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22280,
+      "popularidad": 22299,
       "favoritos": 1444,
       "etiquetas": [
         {
@@ -69476,7 +69476,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23407,
+      "popularidad": 23406,
       "favoritos": 352,
       "etiquetas": [
         {
@@ -69622,7 +69622,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 19694,
+      "popularidad": 19713,
       "favoritos": 601,
       "etiquetas": [
         {
@@ -69747,7 +69747,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 10500,
+      "popularidad": 10506,
       "favoritos": 654,
       "etiquetas": [
         {
@@ -69864,7 +69864,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0058,
+        "lectores": 0.0064,
         "puntaje": 0,
         "dias": 6
       }
@@ -69917,7 +69917,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 23339,
+      "popularidad": 23368,
       "favoritos": 949,
       "etiquetas": [
         {
@@ -70014,7 +70014,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0053,
+        "lectores": 0.0065,
         "puntaje": 0.1,
         "dias": 6
       }
@@ -70067,7 +70067,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 11018,
+      "popularidad": 11024,
       "favoritos": 216,
       "etiquetas": [
         {
@@ -70139,7 +70139,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0041,
+        "lectores": 0.0046,
         "puntaje": -0.1,
         "dias": 6
       }
@@ -70192,7 +70192,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8852,
+      "popularidad": 8859,
       "favoritos": 153,
       "etiquetas": [
         {
@@ -70277,7 +70277,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0059,
+        "lectores": 0.0067,
         "puntaje": 0,
         "dias": 6
       }
@@ -70322,7 +70322,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7078,
+      "popularidad": 7084,
       "favoritos": 325,
       "etiquetas": [
         {
@@ -70459,7 +70459,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 16784,
+      "popularidad": 16797,
       "favoritos": 846,
       "etiquetas": [
         {
@@ -70566,7 +70566,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0066,
+        "lectores": 0.0074,
         "puntaje": 0,
         "dias": 6
       }
@@ -70619,7 +70619,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 11451,
+      "popularidad": 11458,
       "favoritos": 269,
       "etiquetas": [
         {
@@ -70716,7 +70716,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0069,
+        "lectores": 0.0075,
         "puntaje": 0,
         "dias": 6
       }
@@ -70775,7 +70775,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 32806,
+      "popularidad": 32811,
       "favoritos": 1458,
       "etiquetas": [
         {
@@ -70878,7 +70878,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0023,
+        "lectores": 0.0024,
         "puntaje": 0,
         "dias": 6
       }
@@ -70937,7 +70937,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 21203,
+      "popularidad": 21214,
       "favoritos": 767,
       "etiquetas": [
         {
@@ -71039,7 +71039,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0026,
+        "lectores": 0.0032,
         "puntaje": 0,
         "dias": 6
       }
@@ -71092,7 +71092,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 40708,
+      "popularidad": 40732,
       "favoritos": 1438,
       "etiquetas": [
         {
@@ -71174,7 +71174,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0043,
+        "lectores": 0.0049,
         "puntaje": 0,
         "dias": 6
       }
@@ -71182,7 +71182,7 @@
     "143719": {
       "puntaje": {
         "valor": 78,
-        "votos": 8359,
+        "votos": 8378,
         "confianza": "alta",
         "diferencia": 1.8,
         "comunidades": 4
@@ -71190,7 +71190,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 78,
-          "votos": 2365
+          "votos": 2384
         },
         "kitsu": {
           "puntaje": 76.4,
@@ -71206,22 +71206,22 @@
         }
       },
       "distribucion": {
-        "votos": 2365,
+        "votos": 2384,
         "gusta": 0.852,
-        "noGusta": 0.03,
+        "noGusta": 0.031,
         "desviacion": 15.8,
         "division": "variadas",
         "barras": [
           0.6,
-          0.2,
+          0.3,
           0.6,
           1.6,
           4.4,
           7.3,
           18.7,
           29.2,
-          22,
-          15.3
+          21.8,
+          15.4
         ]
       },
       "resenas": {
@@ -71233,7 +71233,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 14194,
+      "popularidad": 14207,
       "favoritos": 500,
       "etiquetas": [
         {
@@ -71350,7 +71350,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.004,
+        "lectores": 0.005,
         "puntaje": 0,
         "dias": 6
       }
@@ -71403,7 +71403,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 19272,
+      "popularidad": 19293,
       "favoritos": 427,
       "etiquetas": [
         {
@@ -71537,7 +71537,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 26037,
+      "popularidad": 26041,
       "favoritos": 1242,
       "etiquetas": [
         {
@@ -71650,7 +71650,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0015,
+        "lectores": 0.0017,
         "puntaje": 0,
         "dias": 6
       }
@@ -71709,7 +71709,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 70100,
+      "popularidad": 70130,
       "favoritos": 4565,
       "etiquetas": [
         {
@@ -71826,7 +71826,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0027,
+        "lectores": 0.0031,
         "puntaje": 0,
         "dias": 6
       }
@@ -71879,7 +71879,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 47122,
+      "popularidad": 47165,
       "favoritos": 1797,
       "etiquetas": [
         {
@@ -72019,7 +72019,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 29185,
+      "popularidad": 29200,
       "favoritos": 1111,
       "etiquetas": [
         {
@@ -72121,7 +72121,7 @@
       ],
       "revisada": "2026-12-09",
       "tendencia": {
-        "lectores": 0.0031,
+        "lectores": 0.0036,
         "puntaje": 0,
         "dias": 6
       }
@@ -72176,7 +72176,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 12881,
+      "popularidad": 12888,
       "favoritos": 564,
       "etiquetas": [
         {
@@ -72258,7 +72258,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.0041,
+        "lectores": 0.0046,
         "puntaje": 0,
         "dias": 6
       }
@@ -72353,7 +72353,7 @@
           ]
         ]
       },
-      "popularidad": 88857,
+      "popularidad": 88896,
       "favoritos": 8304,
       "etiquetas": [
         {
@@ -72466,7 +72466,7 @@
       ],
       "revisada": "2026-12-12",
       "tendencia": {
-        "lectores": 0.0023,
+        "lectores": 0.0027,
         "puntaje": 0,
         "dias": 6
       }
@@ -72525,7 +72525,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 46828,
+      "popularidad": 46862,
       "favoritos": 2479,
       "etiquetas": [
         {
@@ -72638,7 +72638,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0035,
+        "lectores": 0.0042,
         "puntaje": 0,
         "dias": 6
       }
@@ -72697,7 +72697,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 21200,
+      "popularidad": 21210,
       "favoritos": 572,
       "etiquetas": [
         {
@@ -72868,7 +72868,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 11516,
+      "popularidad": 11534,
       "favoritos": 330,
       "etiquetas": [
         {
@@ -72966,7 +72966,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0124,
+        "lectores": 0.014,
         "puntaje": 0.1,
         "dias": 6
       }
@@ -73025,7 +73025,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 22488,
+      "popularidad": 22499,
       "favoritos": 957,
       "etiquetas": [
         {
@@ -73201,7 +73201,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 15910,
+      "popularidad": 15925,
       "favoritos": 582,
       "etiquetas": [
         {
@@ -73283,7 +73283,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0046,
+        "lectores": 0.0056,
         "puntaje": 0,
         "dias": 6
       }
@@ -73336,7 +73336,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 46833,
+      "popularidad": 46857,
       "favoritos": 2104,
       "etiquetas": [
         {
@@ -73428,7 +73428,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0055,
+        "lectores": 0.006,
         "puntaje": 0,
         "dias": 6
       }
@@ -73487,7 +73487,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 56156,
+      "popularidad": 56199,
       "favoritos": 5038,
       "etiquetas": [
         {
@@ -73604,7 +73604,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0033,
+        "lectores": 0.0041,
         "puntaje": 0,
         "dias": 6
       }
@@ -73663,7 +73663,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 11778,
+      "popularidad": 11789,
       "favoritos": 221,
       "etiquetas": [
         {
@@ -73803,7 +73803,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 46029,
+      "popularidad": 46046,
       "favoritos": 1777,
       "etiquetas": [
         {
@@ -73969,7 +73969,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 35938,
+      "popularidad": 35954,
       "favoritos": 1418,
       "etiquetas": [
         {
@@ -74145,7 +74145,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 24296,
+      "popularidad": 24307,
       "favoritos": 737,
       "etiquetas": [
         {
@@ -74300,7 +74300,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 27427,
+      "popularidad": 27441,
       "favoritos": 759,
       "etiquetas": [
         {
@@ -74381,7 +74381,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0033,
+        "lectores": 0.0038,
         "puntaje": 0,
         "dias": 6
       }
@@ -74434,7 +74434,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 18871,
+      "popularidad": 18897,
       "favoritos": 585,
       "etiquetas": [
         {
@@ -74579,7 +74579,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 38910,
+      "popularidad": 38947,
       "favoritos": 1572,
       "etiquetas": [
         {
@@ -74661,7 +74661,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0089,
+        "lectores": 0.0098,
         "puntaje": 0,
         "dias": 6
       }
@@ -74720,7 +74720,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 32376,
+      "popularidad": 32407,
       "favoritos": 1244,
       "etiquetas": [
         {
@@ -74822,7 +74822,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0073,
+        "lectores": 0.0083,
         "puntaje": 0,
         "dias": 6
       }
@@ -74875,7 +74875,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 24109,
+      "popularidad": 24118,
       "favoritos": 840,
       "etiquetas": [
         {
@@ -75025,7 +75025,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 12670,
+      "popularidad": 12680,
       "favoritos": 259,
       "etiquetas": [
         {
@@ -75160,7 +75160,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 9657,
+      "popularidad": 9673,
       "favoritos": 164,
       "etiquetas": [
         {
@@ -75229,7 +75229,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0044,
+        "lectores": 0.006,
         "puntaje": 0.1,
         "dias": 6
       }
@@ -75282,7 +75282,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 12847,
+      "popularidad": 12856,
       "favoritos": 384,
       "etiquetas": [
         {
@@ -75364,7 +75364,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.006,
+        "lectores": 0.0067,
         "puntaje": 0,
         "dias": 6
       }
@@ -75417,7 +75417,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 34671,
+      "popularidad": 34696,
       "favoritos": 1111,
       "etiquetas": [
         {
@@ -75504,7 +75504,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0058,
+        "lectores": 0.0066,
         "puntaje": 0.1,
         "dias": 6
       }
@@ -75557,7 +75557,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 23717,
+      "popularidad": 23727,
       "favoritos": 927,
       "etiquetas": [
         {
@@ -75702,7 +75702,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7021,
+      "popularidad": 7029,
       "favoritos": 200,
       "etiquetas": [
         {
@@ -75859,7 +75859,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 12398,
+      "popularidad": 12433,
       "favoritos": 560,
       "etiquetas": [
         {
@@ -75951,7 +75951,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0063,
+        "lectores": 0.0092,
         "puntaje": -0.1,
         "dias": 6
       }
@@ -76006,7 +76006,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 11941,
+      "popularidad": 11962,
       "favoritos": 546,
       "etiquetas": [
         {
@@ -76103,7 +76103,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0125,
+        "lectores": 0.0143,
         "puntaje": 0,
         "dias": 6
       }
@@ -76156,7 +76156,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 17616,
+      "popularidad": 17627,
       "favoritos": 537,
       "etiquetas": [
         {
@@ -76322,7 +76322,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 16480,
+      "popularidad": 16491,
       "favoritos": 327,
       "etiquetas": [
         {
@@ -76376,7 +76376,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0054,
+        "lectores": 0.006,
         "puntaje": 0,
         "dias": 6
       }
@@ -76429,7 +76429,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 23604,
+      "popularidad": 23637,
       "favoritos": 919,
       "etiquetas": [
         {
@@ -76531,7 +76531,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0066,
+        "lectores": 0.008,
         "puntaje": 0,
         "dias": 6
       }
@@ -76539,7 +76539,7 @@
     "156867": {
       "puntaje": {
         "valor": 77.1,
-        "votos": 3684,
+        "votos": 3688,
         "confianza": "media",
         "diferencia": 1.7,
         "comunidades": 3
@@ -76547,7 +76547,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 76,
-          "votos": 1054
+          "votos": 1058
         },
         "mangaupdates": {
           "puntaje": 68.3,
@@ -76559,28 +76559,28 @@
         }
       },
       "distribucion": {
-        "votos": 1054,
-        "gusta": 0.846,
-        "noGusta": 0.039,
-        "desviacion": 15.6,
+        "votos": 1058,
+        "gusta": 0.844,
+        "noGusta": 0.04,
+        "desviacion": 15.7,
         "division": "variadas",
         "barras": [
           0.9,
           0.6,
-          0.9,
+          1,
           1.5,
-          3.3,
+          3.4,
           8.2,
-          23.5,
-          30.5,
-          22.2,
-          8.4
+          23.4,
+          30.2,
+          22.3,
+          8.5
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 6872,
+      "popularidad": 6878,
       "favoritos": 149,
       "etiquetas": [
         {
@@ -76656,7 +76656,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.007,
+        "lectores": 0.0079,
         "puntaje": 0,
         "dias": 6
       }
@@ -76709,7 +76709,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8811,
+      "popularidad": 8815,
       "favoritos": 167,
       "etiquetas": [
         {
@@ -76845,7 +76845,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6130,
+      "popularidad": 6133,
       "favoritos": 87,
       "etiquetas": [
         {
@@ -76985,7 +76985,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7098,
+      "popularidad": 7104,
       "favoritos": 77,
       "etiquetas": [
         {
@@ -77048,7 +77048,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0044,
+        "lectores": 0.0052,
         "puntaje": 0,
         "dias": 6
       }
@@ -77101,7 +77101,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5229,
+      "popularidad": 5235,
       "favoritos": 77,
       "etiquetas": [],
       "recomendaciones": [
@@ -77132,7 +77132,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0056,
+        "lectores": 0.0067,
         "puntaje": 0,
         "dias": 6
       }
@@ -77185,7 +77185,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6995,
+      "popularidad": 7018,
       "favoritos": 172,
       "etiquetas": [
         {
@@ -77331,7 +77331,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23166,
+      "popularidad": 23187,
       "favoritos": 1353,
       "etiquetas": [
         {
@@ -77482,7 +77482,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8949,
+      "popularidad": 8963,
       "favoritos": 399,
       "etiquetas": [
         {
@@ -77569,7 +77569,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0082,
+        "lectores": 0.0098,
         "puntaje": 0,
         "dias": 6
       }
@@ -77622,7 +77622,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 48876,
+      "popularidad": 48931,
       "favoritos": 2998,
       "etiquetas": [
         {
@@ -77734,7 +77734,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.006,
+        "lectores": 0.0071,
         "puntaje": 0,
         "dias": 6
       }
@@ -77783,7 +77783,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 12029,
+      "popularidad": 12050,
       "favoritos": 170,
       "etiquetas": [
         {
@@ -77865,7 +77865,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0046,
+        "lectores": 0.0063,
         "puntaje": 0,
         "dias": 6
       }
@@ -77924,7 +77924,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 44435,
+      "popularidad": 44472,
       "favoritos": 1843,
       "etiquetas": [
         {
@@ -78001,7 +78001,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0066,
+        "lectores": 0.0075,
         "puntaje": 0,
         "dias": 6
       }
@@ -78050,7 +78050,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5105,
+      "popularidad": 5115,
       "favoritos": 161,
       "etiquetas": [],
       "recomendaciones": [
@@ -78141,7 +78141,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 9894,
+      "popularidad": 9903,
       "favoritos": 210,
       "etiquetas": [
         {
@@ -78223,7 +78223,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0049,
+        "lectores": 0.0058,
         "puntaje": 0,
         "dias": 6
       }
@@ -78272,7 +78272,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 16084,
+      "popularidad": 16105,
       "favoritos": 575,
       "etiquetas": [
         {
@@ -78349,7 +78349,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0048,
+        "lectores": 0.0061,
         "puntaje": -0.1,
         "dias": 6
       }
@@ -78402,7 +78402,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 12875,
+      "popularidad": 12887,
       "favoritos": 336,
       "etiquetas": [
         {
@@ -78562,7 +78562,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7753,
+      "popularidad": 7757,
       "favoritos": 150,
       "etiquetas": [
         {
@@ -78702,7 +78702,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 9542,
+      "popularidad": 9549,
       "favoritos": 146,
       "etiquetas": [
         {
@@ -78852,7 +78852,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 48384,
+      "popularidad": 48420,
       "favoritos": 2498,
       "etiquetas": [
         {
@@ -78949,7 +78949,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0038,
+        "lectores": 0.0045,
         "puntaje": 0,
         "dias": 6
       }
@@ -79002,7 +79002,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 15934,
+      "popularidad": 15959,
       "favoritos": 437,
       "etiquetas": [
         {
@@ -79084,7 +79084,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.006,
+        "lectores": 0.0076,
         "puntaje": -0.1,
         "dias": 6
       }
@@ -79137,7 +79137,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 23751,
+      "popularidad": 23796,
       "favoritos": 918,
       "etiquetas": [
         {
@@ -79254,7 +79254,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0078,
+        "lectores": 0.0097,
         "puntaje": 0,
         "dias": 6
       }
@@ -79307,7 +79307,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 20991,
+      "popularidad": 21034,
       "favoritos": 519,
       "etiquetas": [
         {
@@ -79389,7 +79389,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0057,
+        "lectores": 0.0078,
         "puntaje": 0,
         "dias": 6
       }
@@ -79442,7 +79442,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 21384,
+      "popularidad": 21451,
       "favoritos": 489,
       "etiquetas": [
         {
@@ -79505,7 +79505,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0093,
+        "lectores": 0.0124,
         "puntaje": 0,
         "dias": 6
       }
@@ -79558,7 +79558,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 18638,
+      "popularidad": 18658,
       "favoritos": 487,
       "etiquetas": [
         {
@@ -79633,7 +79633,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0071,
+        "lectores": 0.0082,
         "puntaje": 0,
         "dias": 6
       }
@@ -79641,7 +79641,7 @@
     "166658": {
       "puntaje": {
         "valor": 79.3,
-        "votos": 7500,
+        "votos": 7538,
         "confianza": "alta",
         "diferencia": 1.7,
         "comunidades": 4
@@ -79649,7 +79649,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 79,
-          "votos": 2788
+          "votos": 2826
         },
         "kitsu": {
           "puntaje": 78.2,
@@ -79665,28 +79665,28 @@
         }
       },
       "distribucion": {
-        "votos": 2788,
-        "gusta": 0.872,
-        "noGusta": 0.041,
-        "desviacion": 16.9,
+        "votos": 2826,
+        "gusta": 0.873,
+        "noGusta": 0.04,
+        "desviacion": 16.8,
         "division": "variadas",
         "barras": [
           1,
           0.7,
           1,
-          1.4,
+          1.3,
           3.3,
-          5.3,
-          16.8,
-          27.2,
-          26.2,
-          17
+          5.4,
+          16.7,
+          26.9,
+          26.5,
+          17.2
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 15672,
+      "popularidad": 15710,
       "favoritos": 539,
       "etiquetas": [
         {
@@ -79784,7 +79784,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0069,
+        "lectores": 0.0093,
         "puntaje": 0,
         "dias": 6
       }
@@ -79833,7 +79833,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 12274,
+      "popularidad": 12281,
       "favoritos": 515,
       "etiquetas": [
         {
@@ -79905,7 +79905,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0061,
+        "lectores": 0.0066,
         "puntaje": 0,
         "dias": 6
       }
@@ -79958,7 +79958,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 31716,
+      "popularidad": 31745,
       "favoritos": 822,
       "etiquetas": [
         {
@@ -80040,7 +80040,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0051,
+        "lectores": 0.006,
         "puntaje": 0,
         "dias": 6
       }
@@ -80093,7 +80093,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 21505,
+      "popularidad": 21521,
       "favoritos": 587,
       "etiquetas": [
         {
@@ -80149,7 +80149,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0062,
+        "lectores": 0.007,
         "puntaje": 0,
         "dias": 6
       }
@@ -80208,7 +80208,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23876,
+      "popularidad": 23895,
       "favoritos": 1506,
       "etiquetas": [
         {
@@ -80364,7 +80364,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 17752,
+      "popularidad": 17762,
       "favoritos": 374,
       "etiquetas": [
         {
@@ -80495,7 +80495,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4401,
+      "popularidad": 4407,
       "favoritos": 367,
       "etiquetas": [
         {
@@ -80586,7 +80586,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.012,
+        "lectores": 0.0133,
         "puntaje": 0,
         "dias": 6
       }
@@ -80645,7 +80645,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 20291,
+      "popularidad": 20307,
       "favoritos": 1090,
       "etiquetas": [
         {
@@ -80752,7 +80752,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0034,
+        "lectores": 0.0042,
         "puntaje": 0,
         "dias": 6
       }
@@ -80811,7 +80811,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 74524,
+      "popularidad": 74565,
       "favoritos": 4319,
       "etiquetas": [
         {
@@ -80928,7 +80928,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0032,
+        "lectores": 0.0038,
         "puntaje": 0,
         "dias": 6
       }
@@ -80981,7 +80981,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 11805,
+      "popularidad": 11814,
       "favoritos": 191,
       "etiquetas": [
         {
@@ -81137,7 +81137,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 16350,
+      "popularidad": 16374,
       "favoritos": 573,
       "etiquetas": [
         {
@@ -81229,7 +81229,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0066,
+        "lectores": 0.0081,
         "puntaje": 0,
         "dias": 6
       }
@@ -81278,7 +81278,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4534,
+      "popularidad": 4548,
       "favoritos": 72,
       "etiquetas": [
         {
@@ -81339,7 +81339,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0123,
+        "lectores": 0.0154,
         "puntaje": 0,
         "dias": 6
       }
@@ -81392,7 +81392,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6115,
+      "popularidad": 6126,
       "favoritos": 181,
       "etiquetas": [
         {
@@ -81514,7 +81514,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 36374,
+      "popularidad": 36438,
       "favoritos": 1564,
       "etiquetas": [
         {
@@ -81659,7 +81659,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 24149,
+      "popularidad": 24172,
       "favoritos": 787,
       "etiquetas": [
         {
@@ -81799,7 +81799,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7214,
+      "popularidad": 7228,
       "favoritos": 94,
       "etiquetas": [],
       "recomendaciones": [],
@@ -81875,7 +81875,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 21134,
+      "popularidad": 21141,
       "favoritos": 1393,
       "etiquetas": [
         {
@@ -81994,7 +81994,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0053,
+        "lectores": 0.0056,
         "puntaje": 0,
         "dias": 6
       }
@@ -82047,7 +82047,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7492,
+      "popularidad": 7498,
       "favoritos": 90,
       "etiquetas": [
         {
@@ -82089,7 +82089,7 @@
       ],
       "revisada": "2026-12-14",
       "tendencia": {
-        "lectores": 0.0031,
+        "lectores": 0.0039,
         "puntaje": -0.1,
         "dias": 6
       }
@@ -82142,7 +82142,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 35172,
+      "popularidad": 35241,
       "favoritos": 1784,
       "etiquetas": [
         {
@@ -82244,7 +82244,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0066,
+        "lectores": 0.0086,
         "puntaje": 0,
         "dias": 6
       }
@@ -82303,7 +82303,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 13632,
+      "popularidad": 13647,
       "favoritos": 427,
       "etiquetas": [
         {
@@ -82382,7 +82382,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0069,
+        "lectores": 0.008,
         "puntaje": 0,
         "dias": 6
       }
@@ -82435,7 +82435,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 25238,
+      "popularidad": 25261,
       "favoritos": 730,
       "etiquetas": [
         {
@@ -82522,7 +82522,7 @@
       ],
       "revisada": "2026-12-15",
       "tendencia": {
-        "lectores": 0.0056,
+        "lectores": 0.0065,
         "puntaje": 0.3,
         "dias": 6
       }
@@ -82575,7 +82575,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 10848,
+      "popularidad": 10856,
       "favoritos": 485,
       "etiquetas": [
         {
@@ -82725,7 +82725,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 13321,
+      "popularidad": 13342,
       "favoritos": 294,
       "etiquetas": [
         {
@@ -82794,7 +82794,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0105,
+        "lectores": 0.0121,
         "puntaje": 0,
         "dias": 6
       }
@@ -82847,7 +82847,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 13163,
+      "popularidad": 13209,
       "favoritos": 273,
       "etiquetas": [
         {
@@ -82983,7 +82983,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 15368,
+      "popularidad": 15380,
       "favoritos": 493,
       "etiquetas": [
         {
@@ -83123,7 +83123,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 26030,
+      "popularidad": 26047,
       "favoritos": 652,
       "etiquetas": [
         {
@@ -83215,7 +83215,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0064,
+        "lectores": 0.0071,
         "puntaje": 0,
         "dias": 6
       }
@@ -83268,7 +83268,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 22731,
+      "popularidad": 22763,
       "favoritos": 1156,
       "etiquetas": [
         {
@@ -83370,7 +83370,7 @@
       ],
       "revisada": "2026-12-16",
       "tendencia": {
-        "lectores": 0.0096,
+        "lectores": 0.011,
         "puntaje": 0,
         "dias": 6
       }
@@ -88829,7 +88829,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": 49,
+        "ultimo": 50,
         "tomos": null
       },
       "evaluacion": [
@@ -94046,7 +94046,7 @@
     },
     "208208": {
       "puntaje": {
-        "valor": 78.3,
+        "valor": 78.2,
         "votos": 2587,
         "confianza": "media",
         "diferencia": 3.7,
@@ -94151,7 +94151,7 @@
       "revisada": "2026-12-15",
       "tendencia": {
         "lectores": 0.0294,
-        "puntaje": 0.1,
+        "puntaje": 0,
         "dias": 6
       }
     },
