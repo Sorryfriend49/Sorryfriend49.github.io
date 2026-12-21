@@ -7455,7 +7455,13 @@
         "lectores": 0.0016,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la maestría en la construcción del mundo, considerándolo un elemento central de la obra. Aprecian profundamente a la protagonista por su visión y los ideales que defiende. Señalan que la historia es una épica con ideas majestuosas y una atmósfera donde la guerra es constante.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-21"
+      },
       "capitulos": {
         "ultimo": 59,
         "tomos": 7
@@ -49194,7 +49200,13 @@
         "lectores": 0.0029,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la creatividad y la atmósfera onírica del manga, señalando que el estilo artístico captura emociones más que imágenes físicas. Aunque hay opiniones muy positivas sobre la obra, algunos lectores notaron que el ritmo narrativo no es excesivamente rápido. El trabajo de Tsukumizu es elogiado por su ejecución visual.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-21"
+      },
       "capitulos": {
         "ultimo": 49,
         "tomos": 5
