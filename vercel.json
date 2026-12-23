@@ -10,7 +10,7 @@
     {"source":"/Video/fondo-poster.jpg","has":[{"type":"query","key":"v","value":{"eq":"532d2da2"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/Video/fondo-poster.webp","has":[{"type":"query","key":"v","value":{"eq":"83a9dfcc"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/Video/fondo.mp4","has":[{"type":"query","key":"v","value":{"eq":"df41ebbc"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/biblioteca.js","has":[{"type":"query","key":"v","value":{"eq":"4c221afb"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/biblioteca.js","has":[{"type":"query","key":"v","value":{"eq":"fba5a791"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/catalogo.js","has":[{"type":"query","key":"v","value":{"eq":"c9fc3b81"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/cuenta.js","has":[{"type":"query","key":"v","value":{"eq":"25cc988b"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/importar.js","has":[{"type":"query","key":"v","value":{"eq":"68fb7151"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
