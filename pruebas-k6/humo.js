@@ -4,7 +4,8 @@
 // los datos (y que estén al día), las fichas, la página propia de cada obra y que Supabase esté
 // despierto, con Google y Discord activos y sin dejar leer ninguna biblioteca sin entrar. Además mide
 // cuánto baja una visita (la primera y una repetida) para calcular cuántas visitas al mes caben en el
-// plan gratis de Vercel.
+// plan gratis de Vercel, y revisa que el navegador pueda guardar un año los archivos que se piden con su
+// huella (vercel.json y scripts/versiones.mjs).
 //
 // OJO: Vercel solo permite pruebas de CARGA en su plan Enterprise y con permiso previo
 // (https://vercel.com/kb/guide/what-s-vercel-s-policy-regarding-load-testing-deployments). Por eso,
@@ -35,6 +36,10 @@ const CUOTA_PETICIONES = 1e6;       // 1.000.000 de peticiones
 const DIAS_LISTA = 4;
 const DIAS_POPULARES = 2;
 
+// Lo que dura guardado en el navegador un archivo que se pide con su huella (?v=)
+const UN_ANIO = 31536000;           // segundos
+const UN_DIA = 86400;
+
 // Como un navegador: pide los archivos comprimidos (brotli o gzip) y k6 los descomprime. Sin este
 // encabezado k6 los baja sin comprimir y los tamaños salen inflados. Ojo: con él, una petición HEAD
 // (sin cuerpo) falla al descomprimir («unexpected EOF»), por eso aquí no se usa HEAD.
@@ -54,7 +59,7 @@ export const options = {
         // Unos pocos lectores a la vez: abren el catálogo, unas fichas y la página de una obra
         usuarios: { executor: 'per-vu-iterations', vus: USUARIOS, iterations: 2, exec: 'navegar', startTime: '5s', maxDuration: '3m' }
     },
-    thresholds: {
+    thresholds: Object.assign({
         'checks{critico:si}': ['rate==1'],                   // lo esencial: sin excepciones
         checks: ['rate>0.98'],
         http_req_failed: ['rate<0.02'],
@@ -66,7 +71,7 @@ export const options = {
         'data_received{scenario:repetida}': ['count>=0'],
         'http_reqs{scenario:visita}': ['count>=0'],
         'http_reqs{scenario:repetida}': ['count>=0']
-    },
+    }, EN_VERCEL ? { 'checks{cache:si}': ['rate==1'] } : {}),   // un servidor local no lee vercel.json
     summaryTrendStats: ['avg', 'med', 'p(95)', 'max']
 };
 
@@ -82,7 +87,7 @@ function todas(re, texto){
     return salida;
 }
 
-function archivosDeLaPortada(html){
+function archivosDeLaPortada(html, estilos){
     const propios = [];
     const agregar = ruta => {
         if (!ruta || /^(https?:)?\/\//i.test(ruta) || ruta.startsWith('data:')) return;
@@ -96,7 +101,7 @@ function archivosDeLaPortada(html){
     for (const m of todas(/<script\b[^>]*\bsrc="([^"]+)"/gi, html)) agregar(m[1]);
     // El video de fondo, como al entrar a Inicio (si se entra directo a otro apartado no se baja):
     // en el celular el liviano, en el PC el grande; el AV1, que es el que eligen Chrome, Edge,
-    // Firefox y Android. Y su primer cuadro (lo pone styles.css), que se llama igual con -poster.webp
+    // Firefox y Android. Y su primer cuadro, que lo pone styles.css (el WebP)
     const video = (html.match(/<video\b[\s\S]*?<\/video>/i) || [''])[0];
     const fuentes = todas(/<source\b[^>]*>/gi, video).map(m => ({
         src: (m[0].match(/\bsrc="([^"]+)"/i) || [])[1],
@@ -105,10 +110,9 @@ function archivosDeLaPortada(html){
     }));
     const delPerfil = fuentes.filter(f => f.movil === (PERFIL === 'celular'));
     const fuente = delPerfil.find(f => f.av1) || delPerfil[0] || fuentes[0];
-    if (fuente){
-        agregar(fuente.src.replace(/(-av1)?\.mp4$/i, '-poster.webp'));
-        agregar(fuente.src);
-    }
+    const cuadros = todas(/url\("([^"]+\.webp[^"]*)"\)/gi, estilos).map(m => m[1]);
+    agregar(cuadros.find(c => /fondo-movil/i.test(c) === (PERFIL === 'celular')));
+    if (fuente) agregar(fuente.src);
     // Lo que el catálogo baja apenas carga
     agregar('datos/lista.json');
     agregar('datos/populares.json');
@@ -119,7 +123,9 @@ export function setup(){
     const portada = http.get(`${BASE}/`, { headers: conCabeceras(), tags: { tipo: 'pagina' } });
     if (portada.status !== 200) fail(`La portada respondió ${portada.status}: la página no está en línea`);
     const html = portada.body;
-    const archivos = archivosDeLaPortada(html);
+    const hoja = (html.match(/\bhref="(styles\.css[^"]*)"/i) || [])[1] || 'styles.css';
+    const estilos = http.get(`${BASE}/${hoja}`, { headers: conCabeceras(), tags: { tipo: 'preparacion' } }).body || '';
+    const archivos = archivosDeLaPortada(html, estilos);
 
     // Supabase: la dirección y la clave pública salen de cuenta.js (la misma que usa la página)
     const rutaCuenta = archivos.find(a => /^cuenta\.js/.test(a)) || 'cuenta.js';
@@ -133,15 +139,20 @@ export function setup(){
     let ids = [];
     try { ids = lista.json('obras').map(o => o.id); } catch (e) { ids = []; }
 
-    // Para la visita repetida: la marca (ETag) de cada archivo, como la guarda el navegador tras su
-    // primera visita (se baja todo una vez aquí; no cuenta en los números de las visitas)
-    const marcas = {};
+    // Para la visita repetida: lo que el navegador guarda de cada archivo tras su primera visita, o sea
+    // su marca (ETag) y cuánto lo puede usar sin volver a preguntar (se baja todo una vez aquí; no
+    // cuenta en los números de las visitas)
+    const guardados = { '': { marca: portada.headers.Etag || portada.headers.ETag || '', segundos: 0 } };
     const previas = http.batch(archivos.map(a => ['GET', `${BASE}/${a}`, null, { headers: conCabeceras(), tags: { tipo: 'preparacion' } }]));
     previas.forEach((r, i) => {
-        const marca = r.headers.Etag || r.headers.ETag;
-        if (marca) marcas[archivos[i]] = marca;
+        guardados[archivos[i]] = { marca: r.headers.Etag || r.headers.ETag || '', segundos: segundosGuardado(r) };
     });
-    return { archivos, marcas, ids, supabase: url && clave ? { url, clave } : null };
+    return { archivos, guardados, ids, supabase: url && clave ? { url, clave } : null };
+}
+
+// Cuántos segundos puede usarse una respuesta guardada sin volver a preguntar (Cache-Control: max-age)
+function segundosGuardado(r){
+    return Number((String(r.headers['Cache-Control'] || '').match(/max-age=(\d+)/) || [])[1] || 0);
 }
 
 const alAzar = (lista, n) => {
@@ -161,7 +172,7 @@ export function revision(datos){
         const portada = http.get(`${BASE}/`, { headers: conCabeceras(), tags: { tipo: 'pagina' } });
         check(portada, {
             'portada: responde 200': r => r.status === 200,
-            'portada: trae el catálogo (catalogo.js)': r => /catalogo\.js\?v=\d+/.test(r.body || '')
+            'portada: trae el catálogo (catalogo.js)': r => /catalogo\.js\?v=[\w.-]+/.test(r.body || '')
         }, critico);
         const pedidos = datos.archivos.filter(a => /\.(css|js)(\?|$)/.test(a))
             .map(a => ['GET', `${BASE}/${a}`, null, { headers: conCabeceras(), tags: { tipo: 'pagina' } }]);
@@ -177,6 +188,19 @@ export function revision(datos){
             headers: conCabeceras(), tags: { tipo: 'pagina' }, responseCallback: http.expectedStatuses(404)
         });
         check(noExiste, { 'una dirección que no existe da 404 con la página de «no encontrada»': r => r.status === 404 && /no encontrada/i.test(r.body || '') });
+    });
+
+    // Lo que se pide con su huella se guarda un año; la portada y los datos se revisan en cada visita. Y
+    // una versión que no es la publicada no se guarda (así nadie se queda con un archivo viejo)
+    if (EN_VERCEL) group('Caché del navegador', () => {
+        const cache = { cache: 'si' };
+        for (const a of datos.archivos.filter(x => /[?&]v=/.test(x))){
+            check(datos.guardados[a], { [`${a.split('?')[0]}: el navegador lo guarda un año`]: g => g.segundos >= UN_ANIO }, cache);
+        }
+        for (const ruta of ['', 'datos/lista.json', 'datos/populares.json', 'styles.css?v=otra', 'catalogo.js']){
+            const r = http.get(`${BASE}/${ruta}`, { headers: conCabeceras(), tags: { tipo: 'pagina' } });
+            check(r, { [`/${ruta}: se revisa en cada visita`]: x => x.status === 200 && segundosGuardado(x) === 0 }, cache);
+        }
     });
 
     group('Datos', () => {
@@ -236,9 +260,9 @@ export function revision(datos){
 }
 
 // ---------- 2. Una visita como la de un lector ----------
-function pedirArchivos(datos, extra){
+function pedirArchivos(archivos, extra){
     const pedidos = [['GET', `${BASE}/`, null, { headers: conCabeceras(extra('')), tags: { tipo: 'pagina' } }]]
-        .concat(datos.archivos.map(a => ['GET', `${BASE}/${a}`, null, {
+        .concat(archivos.map(a => ['GET', `${BASE}/${a}`, null, {
             headers: conCabeceras(extra(a)),
             tags: { tipo: /^datos\//.test(a) ? 'datos' : 'pagina' },
             responseCallback: http.expectedStatuses({ min: 200, max: 299 }, 304)
@@ -247,14 +271,16 @@ function pedirArchivos(datos, extra){
 }
 
 export function primeraVisita(datos){
-    const respuestas = pedirArchivos(datos, () => ({}));
+    const respuestas = pedirArchivos(datos.archivos, () => ({}));
     respuestas.forEach(r => check(r, { 'primera visita: todo responde 200': x => x.status === 200 }));
 }
 
-// Al volver otro día, el navegador pregunta si cambió cada archivo (si no, la respuesta no trae nada:
-// 304). Los datos (lista.json y populares.json) sí cambian a diario, así que se bajan de nuevo.
+// Al volver otro día, el navegador ni pregunta por lo que todavía puede usar guardado. Por lo demás
+// pregunta si cambió (si no, la respuesta no trae nada: 304). Los datos (lista.json y populares.json)
+// sí cambian a diario, así que se bajan de nuevo.
 export function visitaRepetida(datos){
-    const respuestas = pedirArchivos(datos, a => (datos.marcas[a] && !/^datos\//.test(a) ? { 'If-None-Match': datos.marcas[a] } : {}));
+    const porPedir = datos.archivos.filter(a => datos.guardados[a].segundos <= UN_DIA);
+    const respuestas = pedirArchivos(porPedir, a => (datos.guardados[a].marca && !/^datos\//.test(a) ? { 'If-None-Match': datos.guardados[a].marca } : {}));
     respuestas.forEach(r => check(r, { 'visita repetida: responde 200 o 304 (sin cambios)': x => x.status === 200 || x.status === 304 }));
 }
 

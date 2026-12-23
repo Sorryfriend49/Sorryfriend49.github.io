@@ -32,6 +32,7 @@ La página es un sitio estático (HTML, CSS y JavaScript, sin frameworks ni paso
 | `populares.yml` | Todos los días, 5:41 a. m. y 5:41 p. m. | Actualiza la popularidad y la actividad de cada obra |
 | `mantener-supabase.yml` | Todos los días, 9:23 a. m. | Evita que la base de datos gratuita se pause |
 | `medir-gemma.yml` | A mano | Mide qué tan rápido se escriben los resúmenes |
+| `k6.yml` | Después de cada cambio de código | Pone al día la huella de los archivos que cambiaron y revisa con pocos lectores simulados que la página en vivo responda bien |
 
 Las horas son de Colombia. GitHub atrasa sus tareas programadas cuando tiene mucha carga (a veces varias horas) y a veces no las corre, así que las tres primeras las lanza [cron-job.org](https://cron-job.org) a su hora, con la API de GitHub (`workflow_dispatch`) y un token que solo puede lanzar tareas de este repositorio. El horario de cada tarea en GitHub queda de respaldo: si un día llegan las dos, la segunda casi no hace trabajo (salta las obras que ya se renovaron y no pasa de 20 obras nuevas por día).
 
@@ -55,8 +56,21 @@ Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.
 | `supabase/` | El esquema de la base de datos y una prueba de sus reglas |
 | `pruebas-k6/` | La prueba de humo con k6 que corre después de cada cambio de código (ver su README); no se publica |
 | `vendor/` | La librería de Supabase (supabase-js) |
+| `vercel.json` | Cuánto guarda el navegador cada archivo; lo escribe `scripts/versiones.mjs` (ver «Editar la página») |
 | `Video/` | El fondo animado: para PC (`fondo`) y para celular (`fondo-movil`), cada uno en AV1 (`-av1.mp4`, el más liviano) y en MP4 de siempre (H.264, para quien no reproduce AV1), más su primer cuadro (`-poster.webp` y `.jpg`). Si se cambia el video, hay que volver a sacar las cuatro versiones y los primeros cuadros |
 | `googleb0036672334535d5.html` | La verificación de Google Search Console (no borrar) |
+
+## Editar la página
+
+Los estilos, los scripts y el video se piden con la huella de su contenido (`styles.css?v=a41d1639`). Mientras no cambian, el navegador los guarda un año y no vuelve a preguntar por ellos: al volver, una visita pide 3 archivos en vez de 12. Cuando uno cambia, cambia su huella y todos bajan el nuevo.
+
+Por eso, después de editar un archivo de la página:
+
+```bash
+node scripts/versiones.mjs   # pone la huella nueva donde haga falta y la regla en vercel.json
+```
+
+Si se olvida, GitHub lo hace solo al subir el cambio (`k6.yml`) y guarda la corrección en un minuto.
 
 ## Agregar o quitar obras
 

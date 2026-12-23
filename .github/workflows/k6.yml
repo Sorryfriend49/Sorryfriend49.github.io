@@ -2,6 +2,9 @@
 # Revisa con pocos lectores simulados que todo responda (archivos, datos, fichas, páginas de obra y
 # Supabase) y calcula cuántas visitas al mes caben en el plan gratis de Vercel.
 #
+# Antes pone al día la huella (?v=) de los archivos que cambiaron, por si alguien olvidó correr
+# scripts/versiones.mjs: sin eso, quien ya había entrado seguiría viendo el archivo viejo.
+#
 # No corre con las actualizaciones automáticas de datos (los commits del bot no lanzan otras tareas y,
 # por si acaso, se ignoran datos/ y obra/), para no gastar cuota de Vercel. Si algo falla, GitHub avisa
 # por correo; el resumen queda en la pestaña Actions. También se puede lanzar a mano.
@@ -33,11 +36,44 @@ permissions:
   contents: read
 
 jobs:
+  versiones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write        # para guardar la corrección en el repositorio
+    outputs:
+      commit: ${{ steps.revisar.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Poner al día las versiones de los archivos
+        id: revisar
+        run: |
+          node scripts/versiones.mjs
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Pone al día las versiones de los archivos que cambiaron"
+            subido=no
+            for intento in 1 2 3; do
+              if git pull --rebase origin main && git push origin HEAD:main; then subido=si; break; fi
+              sleep 10
+            done
+            [ "$subido" = "si" ] || exit 1
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   humo:
+    needs: versiones
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.versiones.outputs.commit }}
 
       - name: Esperar a que Vercel publique este cambio
         run: |

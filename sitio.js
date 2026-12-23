@@ -28,14 +28,14 @@
     let videoPedido = false;
 
     // Algunos navegadores viejos no hacen caso a media="" en <source> y eligen el primero: si quedó
-    // el del otro tamaño, se pone a mano el que va (AV1 si lo reproduce, si no el MP4 de siempre)
+    // el del otro tamaño, se pone a mano el primero de los suyos que reproduzca
     function elegirVideoSiHaceFalta(){
         const movil = esCelular.matches;
         const elegido = videoFondo.currentSrc || '';
         if (elegido && elegido.includes('fondo-movil') === movil) return;
-        const base = movil ? 'Video/fondo-movil' : 'Video/fondo';
-        const av1 = videoFondo.canPlayType(`video/mp4; codecs="${movil ? 'av01.0.05M.10' : 'av01.0.08M.10'}"`);
-        videoFondo.src = av1 ? `${base}-av1.mp4` : `${base}.mp4`;
+        const suyo = [...videoFondo.querySelectorAll('source')]
+            .find(f => f.src.includes('fondo-movil') === movil && videoFondo.canPlayType(f.type));
+        if (suyo) videoFondo.src = suyo.src;
     }
 
     function actualizarVideo(){

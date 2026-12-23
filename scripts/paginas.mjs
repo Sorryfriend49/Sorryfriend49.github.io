@@ -516,7 +516,7 @@ export function armarPagina(o, f, contexto){
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
     ${html`<link rel="stylesheet" href="/${contexto.estilos}">`}
-    <script src="/obra.js?v=2" defer></script>
+    <script src="/obra.js?v=f83ec450" defer></script>
 </head>
 
 <body class="pagina-obra">
@@ -617,14 +617,17 @@ export function armarContexto(lista, obras, estilos = 'styles.css', hoy = new Da
     };
 }
 
+const sinVersiones = texto => texto.replace(/\?v=[\w.-]+/g, '');
+
 export async function escribirPaginas({ raiz, hoy = new Date().toISOString().slice(0, 10), registro = console.log } = {}){
     const ruta = nombre => join(raiz, nombre);
     const lista = await leer(ruta('datos/lista.json'), null);
     if (!lista) throw new Error('Falta datos/lista.json (corre antes scripts/lista.mjs)');
     const obras = obrasDeLaLista(lista);
-    // La misma versión de los estilos que usa index.html, para que el navegador no use una vieja
+    // La misma versión de los estilos que usa index.html (la pone scripts/versiones.mjs, igual que la de
+    // obra.js en la plantilla), para que el navegador no use una vieja
     const indice = await leerTexto(ruta('index.html'));
-    const version = (indice.match(/styles\.css\?v=(\d+)/) || [])[1];
+    const version = (indice.match(/styles\.css\?v=([\w.-]+)/) || [])[1];
     const contexto = armarContexto(lista, obras, version ? `styles.css?v=${version}` : 'styles.css', hoy);
 
     const antes = leerMapa(await leerTexto(ruta('sitemap.xml')));
@@ -635,14 +638,17 @@ export async function escribirPaginas({ raiz, hoy = new Date().toISOString().sli
         const ficha = await leer(ruta(`${CARPETA_FICHAS}/${o.id}.json`), null).catch(() => null);
         const pagina = armarPagina(o, ficha, contexto);
         const archivo = ruta(`${CARPETA_PAGINAS}/${o.id}/index.html`);
-        if (await leerTexto(archivo, null) === pagina){
+        const previa = await leerTexto(archivo, null);
+        // Si solo cambió la versión de los estilos o del script, la página dice lo mismo: se escribe,
+        // pero en el mapa conserva su fecha (para Google no hay nada nuevo que leer)
+        const diceLoMismo = previa !== null && sinVersiones(previa) === sinVersiones(pagina);
+        fechas.set(o.id, (diceLoMismo && antes.get(urlObra(o.id))) || hoy);
+        if (previa === pagina){
             iguales++;
-            fechas.set(o.id, antes.get(urlObra(o.id)) || hoy);
             continue;
         }
         await mkdir(ruta(`${CARPETA_PAGINAS}/${o.id}`), { recursive: true });
         await writeFile(archivo, pagina);
-        fechas.set(o.id, hoy);
         escritas++;
     }
     // Las páginas de obras que ya no están en el catálogo se borran (solo carpetas de obras)

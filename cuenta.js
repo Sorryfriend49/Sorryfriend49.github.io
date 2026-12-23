@@ -15,7 +15,7 @@
     const SUPABASE_URL = 'https://jbujqndemyxxnxznhvqe.supabase.co';
     const SUPABASE_CLAVE = 'sb_publishable_e7wYrt7DYwAc8c7dN6A_iA_xwmqNJ-4';
     const GOOGLE_CLIENTE = '956265002134-hfmprssc6keev7o3dlp9ujmmqctpvdb9.apps.googleusercontent.com';
-    const LIBRERIA = 'vendor/supabase.js?v=2.119.2';
+    const LIBRERIA = 'vendor/supabase.js?v=8816af04';   // supabase-js 2.119.2
     const GOOGLE_GSI = 'https://accounts.google.com/gsi/client';
 
     const CLAVE_SESION = 'frozen-project:sesion';              // ahí la guarda supabase-js
