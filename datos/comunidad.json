@@ -1,17 +1,17 @@
 {
   "esquema": 1,
   "metodo": "1.2",
-  "generado": "2026-12-23T04:14:41.770Z",
+  "generado": "2026-12-23T09:19:38.217Z",
   "fuentes": {
     "anilist": "2026-12-23",
     "kitsu": "2026-12-23",
     "mangaupdates": "2026-12-23",
     "myanimelist": "2026-12-23"
   },
-  "mediaCatalogo": 77.6,
+  "mediaCatalogo": 77.5,
   "tono": {
     "metodo": "modelo",
-    "acierto": 0.812
+    "acierto": 0.813
   },
   "obras": {
     "30001": {
@@ -14614,6 +14614,167 @@
         "dias": 5
       }
     },
+    "34571": {
+      "puntaje": {
+        "valor": 82,
+        "votos": 33068,
+        "confianza": "alta",
+        "diferencia": 4.5,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 80,
+          "votos": 3668
+        },
+        "kitsu": {
+          "puntaje": 82.4,
+          "votos": 5717
+        },
+        "mangaupdates": {
+          "puntaje": 84.5,
+          "votos": 1308
+        },
+        "myanimelist": {
+          "puntaje": 82.2,
+          "votos": 22375
+        }
+      },
+      "distribucion": {
+        "votos": 3668,
+        "gusta": 0.879,
+        "noGusta": 0.027,
+        "desviacion": 15.5,
+        "division": "variadas",
+        "barras": [
+          0.4,
+          0.2,
+          0.6,
+          1.4,
+          3.7,
+          5.7,
+          17.1,
+          25.7,
+          26.4,
+          18.5
+        ]
+      },
+      "resenas": {
+        "n": 1,
+        "positivas": 1,
+        "negativas": 0,
+        "mixtas": 0,
+        "wilson": 0.207,
+        "elogian": [],
+        "critican": []
+      },
+      "popularidad": 20927,
+      "favoritos": 889,
+      "etiquetas": [
+        {
+          "id": "shojo",
+          "nombre": "Shōjo",
+          "voto": 96
+        },
+        {
+          "id": "medicina",
+          "nombre": "Medicina",
+          "voto": 95
+        },
+        {
+          "id": "protagonista-femenina",
+          "nombre": "Protagonista femenina",
+          "voto": 85
+        },
+        {
+          "id": "personajes-adultos",
+          "nombre": "Personajes adultos",
+          "voto": 76
+        },
+        {
+          "id": "politica",
+          "nombre": "Política",
+          "voto": 69
+        },
+        {
+          "id": "intrigas-de-la-realeza",
+          "nombre": "Intrigas de la realeza",
+          "voto": 66
+        },
+        {
+          "id": "historico",
+          "nombre": "Histórico",
+          "voto": 65
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 51525,
+          "titulo": "Yona of the Dawn",
+          "tipo": "manga",
+          "votos": 112,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx51525-wZ1AjkbXrKns.png"
+        },
+        {
+          "anilist": 99022,
+          "titulo": "The Apothecary Diaries",
+          "tipo": "manga",
+          "votos": 82,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx99022-Hh2WdyNgR8HM.jpg"
+        },
+        {
+          "anilist": 87151,
+          "titulo": "Colette Decides to Die",
+          "tipo": "manga",
+          "votos": 46,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87151-FF9qHyZuo7y8.jpg"
+        },
+        {
+          "anilist": 101503,
+          "titulo": "The Saint's Magic Power is Omnipotent",
+          "tipo": "manga",
+          "votos": 25,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx101503-AfECTeI73xTp.jpg"
+        },
+        {
+          "anilist": 41896,
+          "titulo": "Dawn of the Arcana",
+          "tipo": "manga",
+          "votos": 23,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx41896-jlCQA4pcILJ0.png"
+        },
+        {
+          "anilist": 108033,
+          "titulo": "The Eccentric Doctor of the Moon Flower Kingdom",
+          "tipo": "manga",
+          "votos": 18,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx108033-PPSSPgIW7umf.jpg"
+        }
+      ],
+      "actividad": {
+        "semana": 31,
+        "leyendo": 6953,
+        "lectores": 0.0011,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 145,
+        "tomos": 27
+      },
+      "evaluacion": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0011,
+        "puntaje": null,
+        "dias": 7
+      }
+    },
     "34632": {
       "puntaje": {
         "valor": 86.9,
@@ -23773,6 +23934,162 @@
         "dias": 5
       }
     },
+    "68071": {
+      "puntaje": {
+        "valor": 84,
+        "votos": 30464,
+        "confianza": "alta",
+        "diferencia": 5.9,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 83,
+          "votos": 7079
+        },
+        "kitsu": {
+          "puntaje": 81.4,
+          "votos": 1586
+        },
+        "mangaupdates": {
+          "puntaje": 87.3,
+          "votos": 1038
+        },
+        "myanimelist": {
+          "puntaje": 84.9,
+          "votos": 20761
+        }
+      },
+      "distribucion": {
+        "votos": 7079,
+        "gusta": 0.925,
+        "noGusta": 0.019,
+        "desviacion": 13.9,
+        "division": "coinciden",
+        "barras": [
+          0.3,
+          0.2,
+          0.5,
+          0.9,
+          1.8,
+          3.8,
+          11.2,
+          24.5,
+          34.6,
+          22.2
+        ]
+      },
+      "resenas": {
+        "n": 2,
+        "positivas": 2,
+        "negativas": 0,
+        "mixtas": 0,
+        "wilson": 0.342,
+        "elogian": [],
+        "critican": []
+      },
+      "popularidad": 21005,
+      "favoritos": 1320,
+      "etiquetas": [
+        {
+          "id": "filosofia",
+          "nombre": "Filosofía",
+          "voto": 94
+        },
+        {
+          "id": "venganza",
+          "nombre": "Venganza",
+          "voto": 91
+        },
+        {
+          "id": "seinen",
+          "nombre": "Seinen",
+          "voto": 90
+        },
+        {
+          "id": "personajes-infantiles",
+          "nombre": "Personajes infantiles",
+          "voto": 79
+        },
+        {
+          "id": "fantasia-urbana",
+          "nombre": "Fantasía urbana",
+          "voto": 77
+        },
+        {
+          "id": "tsundere",
+          "nombre": "Tsundere",
+          "voto": 65
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 40552,
+          "titulo": "Lucifer and the Biscuit Hammer",
+          "tipo": "manga",
+          "votos": 76,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx40552-cf6WGOEu9qyA.png"
+        },
+        {
+          "anilist": 31325,
+          "titulo": "Phoenix",
+          "tipo": "manga",
+          "votos": 26,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx31325-n1n3iHr1K6xH.png"
+        },
+        {
+          "anilist": 38070,
+          "titulo": "Sengoku Youko",
+          "tipo": "manga",
+          "votos": 22,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx38070-B4idVk9AU7tx.jpg"
+        },
+        {
+          "anilist": 101732,
+          "titulo": "Planet With",
+          "tipo": "manga",
+          "votos": 15,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx101732-tJ4bZuppLBz9.png"
+        },
+        {
+          "anilist": 41054,
+          "titulo": "Billy Bat",
+          "tipo": "manga",
+          "votos": 15,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx41054-zXqZzpwjJCCR.png"
+        },
+        {
+          "anilist": 65551,
+          "titulo": "Hitoribocchi no Chikyuu Shinryaku",
+          "tipo": "manga",
+          "votos": 11,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx65551-UknReuJeNnDR.png"
+        }
+      ],
+      "actividad": {
+        "semana": 163,
+        "leyendo": 1551,
+        "lectores": 0.0036,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 45,
+        "tomos": 6
+      },
+      "evaluacion": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0036,
+        "puntaje": null,
+        "dias": 7
+      }
+    },
     "69325": {
       "puntaje": {
         "valor": 81.8,
@@ -25966,6 +26283,183 @@
         "lectores": 0.0009,
         "puntaje": 0,
         "dias": 5
+      }
+    },
+    "78151": {
+      "puntaje": {
+        "valor": 78.2,
+        "votos": 23679,
+        "confianza": "alta",
+        "diferencia": 2,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 78,
+          "votos": 4512
+        },
+        "kitsu": {
+          "puntaje": 76.9,
+          "votos": 1102
+        },
+        "mangaupdates": {
+          "puntaje": 78.9,
+          "votos": 452
+        },
+        "myanimelist": {
+          "puntaje": 78.4,
+          "votos": 17613
+        }
+      },
+      "distribucion": {
+        "votos": 4512,
+        "gusta": 0.84,
+        "noGusta": 0.045,
+        "desviacion": 16.7,
+        "division": "variadas",
+        "barras": [
+          0.6,
+          0.4,
+          1.2,
+          2.3,
+          4.3,
+          7.3,
+          19,
+          26.5,
+          23.4,
+          15
+        ]
+      },
+      "resenas": {
+        "n": 2,
+        "positivas": 2,
+        "negativas": 0,
+        "mixtas": 0,
+        "wilson": 0.342,
+        "elogian": [],
+        "critican": []
+      },
+      "popularidad": 21030,
+      "favoritos": 973,
+      "etiquetas": [
+        {
+          "id": "extraterrestres",
+          "nombre": "Extraterrestres",
+          "voto": 93
+        },
+        {
+          "id": "shonen",
+          "nombre": "Shōnen",
+          "voto": 92
+        },
+        {
+          "id": "reparto-coral",
+          "nombre": "Reparto coral",
+          "voto": 87
+        },
+        {
+          "id": "superpoderes",
+          "nombre": "Superpoderes",
+          "voto": 86
+        },
+        {
+          "id": "guerra",
+          "nombre": "Guerra",
+          "voto": 85
+        },
+        {
+          "id": "augmented-reality",
+          "nombre": "Augmented Reality",
+          "voto": 79,
+          "en": true
+        },
+        {
+          "id": "militar",
+          "nombre": "Militar",
+          "voto": 75
+        },
+        {
+          "id": "battle-royale",
+          "nombre": "Battle royale",
+          "voto": 73
+        },
+        {
+          "id": "politica",
+          "nombre": "Política",
+          "voto": 66
+        },
+        {
+          "id": "personajes-masculinos",
+          "nombre": "Personajes masculinos",
+          "voto": 66
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 120760,
+          "titulo": "Kaiju No.8",
+          "tipo": "manga",
+          "votos": 69,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx120760-MtXvMgujLBpe.jpg"
+        },
+        {
+          "anilist": 73661,
+          "titulo": "Seraph of the End: Vampire Reign",
+          "tipo": "manga",
+          "votos": 24,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx73661-PJX2JcBAUYCx.png"
+        },
+        {
+          "anilist": 33438,
+          "titulo": "PSYЯEN",
+          "tipo": "manga",
+          "votos": 23,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx33438-pBfMEC42XhCA.png"
+        },
+        {
+          "anilist": 30026,
+          "titulo": "Hunter x Hunter",
+          "tipo": "manga",
+          "votos": 17,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30026-uCvXMudMzmwI.jpg"
+        },
+        {
+          "anilist": 85486,
+          "titulo": "My Hero Academia",
+          "tipo": "manga",
+          "votos": 16,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85486-INqnYx8gL3eX.jpg"
+        },
+        {
+          "anilist": 123657,
+          "titulo": "Tokyo Aliens",
+          "tipo": "manga",
+          "votos": 13,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx123657-e7ZvAdxPZYgI.jpg"
+        }
+      ],
+      "actividad": {
+        "semana": 151,
+        "leyendo": 8632,
+        "lectores": 0.0022,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 265,
+        "tomos": 30
+      },
+      "evaluacion": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0022,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "78881": {
@@ -30773,6 +31267,146 @@
         "dias": 5
       }
     },
+    "85616": {
+      "puntaje": {
+        "valor": 77.7,
+        "votos": 27157,
+        "confianza": "alta",
+        "diferencia": 1.3,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 77,
+          "votos": 8030
+        },
+        "kitsu": {
+          "puntaje": 78.2,
+          "votos": 979
+        },
+        "mangaupdates": {
+          "puntaje": 77.7,
+          "votos": 342
+        },
+        "myanimelist": {
+          "puntaje": 78.3,
+          "votos": 17806
+        }
+      },
+      "distribucion": {
+        "votos": 8030,
+        "gusta": 0.844,
+        "noGusta": 0.033,
+        "desviacion": 16.3,
+        "division": "variadas",
+        "barras": [
+          0.6,
+          0.3,
+          1,
+          1.5,
+          4.7,
+          7.6,
+          20.3,
+          24.5,
+          23.7,
+          15.8
+        ]
+      },
+      "resenas": {
+        "n": 0
+      },
+      "popularidad": 20898,
+      "favoritos": 1044,
+      "etiquetas": [
+        {
+          "id": "boys-love",
+          "nombre": "Boys' love",
+          "voto": 97
+        },
+        {
+          "id": "temas-lgbtq",
+          "nombre": "Temas LGBTQ+",
+          "voto": 92
+        },
+        {
+          "id": "costa",
+          "nombre": "Costa",
+          "voto": 65
+        },
+        {
+          "id": "escritura",
+          "nombre": "Escritura",
+          "voto": 64
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 86360,
+          "titulo": "Qualia Under the Snow",
+          "tipo": "manga",
+          "votos": 72,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx86360-HBbDD9Hkbwac.png"
+        },
+        {
+          "anilist": 87347,
+          "titulo": "Given",
+          "tipo": "manga",
+          "votos": 68,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87347-GOCU76cl37dK.png"
+        },
+        {
+          "anilist": 98370,
+          "titulo": "Sasaki and Miyano",
+          "tipo": "manga",
+          "votos": 42,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx98370-kbWNfSGsNYzH.jpg"
+        },
+        {
+          "anilist": 39699,
+          "titulo": "Classmates",
+          "tipo": "manga",
+          "votos": 31,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx39699-qtuG8BilsMtO.png"
+        },
+        {
+          "anilist": 87208,
+          "titulo": "Our Dreams at Dusk: Shimanami Tasogare",
+          "tipo": "manga",
+          "votos": 26,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx87208-Ur9f4VA4M5JB.jpg"
+        },
+        {
+          "anilist": 114797,
+          "titulo": "Minato's Laundromat",
+          "tipo": "manga",
+          "votos": 19,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx114797-c5egJ7rkvkAe.png"
+        }
+      ],
+      "actividad": {
+        "semana": 25,
+        "leyendo": 720,
+        "lectores": 0.001,
+        "dias": 6
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 4,
+        "tomos": 1
+      },
+      "evaluacion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.001,
+        "puntaje": null,
+        "dias": 6
+      }
+    },
     "85734": {
       "puntaje": {
         "valor": 82.8,
@@ -34253,6 +34887,178 @@
         "lectores": 0.0005,
         "puntaje": 0,
         "dias": 5
+      }
+    },
+    "86549": {
+      "puntaje": {
+        "valor": 77.3,
+        "votos": 28915,
+        "confianza": "alta",
+        "diferencia": 3.5,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 76,
+          "votos": 8632
+        },
+        "kitsu": {
+          "puntaje": 79.4,
+          "votos": 1074
+        },
+        "mangaupdates": {
+          "puntaje": 79.5,
+          "votos": 333
+        },
+        "myanimelist": {
+          "puntaje": 78.2,
+          "votos": 18876
+        }
+      },
+      "distribucion": {
+        "votos": 8632,
+        "gusta": 0.849,
+        "noGusta": 0.025,
+        "desviacion": 15,
+        "division": "variadas",
+        "barras": [
+          0.4,
+          0.2,
+          1,
+          0.9,
+          4.3,
+          8.2,
+          23.7,
+          27.4,
+          22.2,
+          11.6
+        ]
+      },
+      "resenas": {
+        "n": 2,
+        "positivas": 1,
+        "negativas": 0,
+        "mixtas": 1,
+        "wilson": 0.207,
+        "elogian": [],
+        "critican": []
+      },
+      "popularidad": 20937,
+      "favoritos": 976,
+      "etiquetas": [
+        {
+          "id": "boys-love",
+          "nombre": "Boys' love",
+          "voto": 98
+        },
+        {
+          "id": "temas-lgbtq",
+          "nombre": "Temas LGBTQ+",
+          "voto": 96
+        },
+        {
+          "id": "escuela",
+          "nombre": "Escuela",
+          "voto": 85
+        },
+        {
+          "id": "amor-no-correspondido",
+          "nombre": "Amor no correspondido",
+          "voto": 79
+        },
+        {
+          "id": "paso-a-la-madurez",
+          "nombre": "Paso a la madurez",
+          "voto": 72
+        },
+        {
+          "id": "personajes-adolescentes",
+          "nombre": "Personajes adolescentes",
+          "voto": 70
+        },
+        {
+          "id": "cute-boys-doing-cute-things",
+          "nombre": "Cute Boys Doing Cute Things",
+          "voto": 62,
+          "en": true
+        },
+        {
+          "id": "actuacion",
+          "nombre": "Actuación",
+          "voto": 60
+        },
+        {
+          "id": "personajes-masculinos",
+          "nombre": "Personajes masculinos",
+          "voto": 60
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 110439,
+          "titulo": "I Think Our Son Is Gay",
+          "tipo": "manga",
+          "votos": 49,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx110439-fEYyhFVppzFk.jpg"
+        },
+        {
+          "anilist": 87208,
+          "titulo": "Our Dreams at Dusk: Shimanami Tasogare",
+          "tipo": "manga",
+          "votos": 37,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx87208-Ur9f4VA4M5JB.jpg"
+        },
+        {
+          "anilist": 109921,
+          "titulo": "My Love Mix-Up!",
+          "tipo": "manga",
+          "votos": 25,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx109921-ZWaFGbK85hFQ.jpg"
+        },
+        {
+          "anilist": 70981,
+          "titulo": "Stop!! Hibari-kun!",
+          "tipo": "manga",
+          "votos": 16,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/40981.jpg"
+        },
+        {
+          "anilist": 102895,
+          "titulo": "Tashiro-kun, Why're You Like This?",
+          "tipo": "manga",
+          "votos": 12,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx102895-BXPKyI0uB7fe.png"
+        },
+        {
+          "anilist": 105688,
+          "titulo": "I Cannot Reach You",
+          "tipo": "manga",
+          "votos": 10,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx105688-I0IysgbFM1ha.png"
+        }
+      ],
+      "actividad": {
+        "semana": 60,
+        "leyendo": 830,
+        "lectores": 0.0018,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 11,
+        "tomos": 1
+      },
+      "evaluacion": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0018,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "86551": {
@@ -44135,8 +44941,8 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": 341,
-        "tomos": 37
+        "ultimo": 370,
+        "tomos": 38
       },
       "evaluacion": [
         2,
@@ -45539,6 +46345,249 @@
         "dias": 5
       }
     },
+    "101584": {
+      "puntaje": {
+        "valor": 67.8,
+        "votos": 7447,
+        "confianza": "alta",
+        "diferencia": 5.6,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 67,
+          "votos": 2068
+        },
+        "kitsu": {
+          "puntaje": 70.3,
+          "votos": 388
+        },
+        "mangaupdates": {
+          "puntaje": 64.7,
+          "votos": 201
+        },
+        "myanimelist": {
+          "puntaje": 68,
+          "votos": 4790
+        }
+      },
+      "distribucion": {
+        "votos": 2068,
+        "gusta": 0.618,
+        "noGusta": 0.106,
+        "desviacion": 19,
+        "division": "divididas",
+        "barras": [
+          1.6,
+          1.4,
+          2.8,
+          4.9,
+          10.6,
+          17,
+          25.4,
+          18.2,
+          11.7,
+          6.6
+        ]
+      },
+      "resenas": {
+        "n": 0
+      },
+      "popularidad": 10797,
+      "favoritos": 158,
+      "etiquetas": [
+        {
+          "id": "isekai",
+          "nombre": "Isekai",
+          "voto": 87
+        },
+        {
+          "id": "satira",
+          "nombre": "Sátira",
+          "voto": 82
+        },
+        {
+          "id": "antiheroe",
+          "nombre": "Antihéroe",
+          "voto": 68
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 85364,
+          "titulo": "One Punch Man",
+          "tipo": "manga",
+          "votos": 5,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85364-O28PUKbABg8y.jpg"
+        },
+        {
+          "anilist": 142980,
+          "titulo": "Gori-sen: Panic Mono de Massaki ni Shinu Type no Taiiku Kyoushi",
+          "tipo": "manga",
+          "votos": 3,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx142980-w86T1fPeUbjW.jpg"
+        }
+      ],
+      "actividad": {
+        "semana": 98,
+        "leyendo": 7160,
+        "lectores": 0.0012,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 64,
+        "tomos": 13
+      },
+      "evaluacion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0012,
+        "puntaje": null,
+        "dias": 7
+      }
+    },
+    "101625": {
+      "puntaje": {
+        "valor": 67.6,
+        "votos": 16696,
+        "confianza": "alta",
+        "diferencia": 3.9,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 66,
+          "votos": 4462
+        },
+        "kitsu": {
+          "puntaje": 69.9,
+          "votos": 914
+        },
+        "mangaupdates": {
+          "puntaje": 67.3,
+          "votos": 220
+        },
+        "myanimelist": {
+          "puntaje": 68,
+          "votos": 11100
+        }
+      },
+      "distribucion": {
+        "votos": 4462,
+        "gusta": 0.614,
+        "noGusta": 0.118,
+        "desviacion": 18.7,
+        "division": "divididas",
+        "barras": [
+          1.4,
+          1.2,
+          3.3,
+          5.9,
+          10.6,
+          16.2,
+          27.9,
+          17.1,
+          10.1,
+          6.3
+        ]
+      },
+      "resenas": {
+        "n": 1,
+        "positivas": 0,
+        "negativas": 1,
+        "mixtas": 0,
+        "wilson": 0,
+        "elogian": [],
+        "critican": []
+      },
+      "popularidad": 21011,
+      "favoritos": 363,
+      "etiquetas": [
+        {
+          "id": "shonen",
+          "nombre": "Shōnen",
+          "voto": 85
+        },
+        {
+          "id": "venganza",
+          "nombre": "Venganza",
+          "voto": 68
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 106758,
+          "titulo": "The Eminence in Shadow",
+          "tipo": "manga",
+          "votos": 27,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx106758-jtXpQYQqyNJv.jpg"
+        },
+        {
+          "anilist": 100693,
+          "titulo": "The Unwanted Undead Adventurer",
+          "tipo": "manga",
+          "votos": 13,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx100693-SwgtbDgQosE7.jpg"
+        },
+        {
+          "anilist": 30002,
+          "titulo": "Berserk",
+          "tipo": "manga",
+          "votos": 6,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30002-Cul4OeN7bYtn.jpg"
+        },
+        {
+          "anilist": 97999,
+          "titulo": "Dungeon Seeker",
+          "tipo": "manga",
+          "votos": 4,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx97999-jzfu4DylGQFG.jpg"
+        },
+        {
+          "anilist": 106144,
+          "titulo": "My Isekai Life: I Gained a Second Character Class and Became the Strongest Sage in the World!",
+          "tipo": "manga",
+          "votos": 3,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx106144-iY5AFDjifnNk.jpg"
+        },
+        {
+          "anilist": 129506,
+          "titulo": "Ouritsu Mahou Gakuen no Saikasei: Hikongai Agari no Saikyou Mahoushi, Kizoku Darake no Gakuen de Musou Suru",
+          "tipo": "manga",
+          "votos": 3,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx129506-6xKsEwQNg3t1.jpg"
+        }
+      ],
+      "actividad": {
+        "semana": 300,
+        "leyendo": 12657,
+        "lectores": 0.0027,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 88,
+        "tomos": 16
+      },
+      "evaluacion": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0027,
+        "puntaje": null,
+        "dias": 7
+      }
+    },
     "101722": {
       "puntaje": {
         "valor": 75.4,
@@ -46558,6 +47607,184 @@
         "lectores": 0.0007,
         "puntaje": 0,
         "dias": 5
+      }
+    },
+    "103111": {
+      "puntaje": {
+        "valor": 74.4,
+        "votos": 20370,
+        "confianza": "alta",
+        "diferencia": 4.1,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 73,
+          "votos": 5411
+        },
+        "kitsu": {
+          "puntaje": 77.1,
+          "votos": 797
+        },
+        "mangaupdates": {
+          "puntaje": 74.8,
+          "votos": 162
+        },
+        "myanimelist": {
+          "puntaje": 75,
+          "votos": 14000
+        }
+      },
+      "distribucion": {
+        "votos": 5411,
+        "gusta": 0.789,
+        "noGusta": 0.042,
+        "desviacion": 15.8,
+        "division": "variadas",
+        "barras": [
+          0.7,
+          0.5,
+          1.2,
+          1.9,
+          5.5,
+          11.4,
+          26.5,
+          28.6,
+          16.1,
+          7.7
+        ]
+      },
+      "resenas": {
+        "n": 2,
+        "positivas": 2,
+        "negativas": 0,
+        "mixtas": 0,
+        "wilson": 0.342,
+        "elogian": [],
+        "critican": []
+      },
+      "popularidad": 20843,
+      "favoritos": 500,
+      "etiquetas": [
+        {
+          "id": "oficinistas",
+          "nombre": "Oficinistas",
+          "voto": 95
+        },
+        {
+          "id": "protagonista-femenina",
+          "nombre": "Protagonista femenina",
+          "voto": 91
+        },
+        {
+          "id": "personajes-adultos",
+          "nombre": "Personajes adultos",
+          "voto": 87
+        },
+        {
+          "id": "josei",
+          "nombre": "Josei",
+          "voto": 77
+        },
+        {
+          "id": "trabajo",
+          "nombre": "Trabajo",
+          "voto": 76
+        },
+        {
+          "id": "office",
+          "nombre": "Office",
+          "voto": 75,
+          "en": true
+        },
+        {
+          "id": "reparto-coral",
+          "nombre": "Reparto coral",
+          "voto": 70
+        },
+        {
+          "id": "tomboy",
+          "nombre": "Tomboy",
+          "voto": 60
+        },
+        {
+          "id": "urbano",
+          "nombre": "Urbano",
+          "voto": 60
+        },
+        {
+          "id": "tanned-skin",
+          "nombre": "Tanned Skin",
+          "voto": 60,
+          "en": true
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 86300,
+          "titulo": "Tomo-chan is a Girl!",
+          "tipo": "manga",
+          "votos": 57,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx86300-VQWRaxoTXciF.jpg"
+        },
+        {
+          "anilist": 86717,
+          "titulo": "Wotakoi: Love is Hard for Otaku",
+          "tipo": "manga",
+          "votos": 42,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx86717-S7z7uizfTfEu.png"
+        },
+        {
+          "anilist": 108105,
+          "titulo": "When Will Ayumu Make His Move?",
+          "tipo": "manga",
+          "votos": 33,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx108105-WzCVHM0jdFCU.png"
+        },
+        {
+          "anilist": 105332,
+          "titulo": "Sweat and Soap",
+          "tipo": "manga",
+          "votos": 23,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx105332-ulsuWUvkMBDU.jpg"
+        },
+        {
+          "anilist": 122192,
+          "titulo": "My Tiny Senpai",
+          "tipo": "manga",
+          "votos": 16,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx122192-MyNb6JvcV1m6.jpg"
+        },
+        {
+          "anilist": 99354,
+          "titulo": "The Greatest Lady Boss \"Takizawasan\"",
+          "tipo": "manga",
+          "votos": 10,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx99354-5u1LmbbVDpp2.jpg"
+        }
+      ],
+      "actividad": {
+        "semana": 16,
+        "leyendo": 7823,
+        "lectores": 0.0011,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 239,
+        "tomos": 13
+      },
+      "evaluacion": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0011,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "103156": {
@@ -50902,7 +52129,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": 431,
+        "ultimo": 432,
         "tomos": null
       },
       "evaluacion": [
@@ -51909,6 +53136,146 @@
         "lectores": 0.0015,
         "puntaje": 0,
         "dias": 5
+      }
+    },
+    "107540": {
+      "puntaje": {
+        "valor": 64.7,
+        "votos": 13197,
+        "confianza": "alta",
+        "diferencia": 3,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 64,
+          "votos": 3730
+        },
+        "kitsu": {
+          "puntaje": 67,
+          "votos": 669
+        },
+        "mangaupdates": {
+          "puntaje": 64.7,
+          "votos": 236
+        },
+        "myanimelist": {
+          "puntaje": 64.7,
+          "votos": 8562
+        }
+      },
+      "distribucion": {
+        "votos": 3730,
+        "gusta": 0.557,
+        "noGusta": 0.128,
+        "desviacion": 19.2,
+        "division": "divididas",
+        "barras": [
+          2.1,
+          1.6,
+          3.2,
+          5.9,
+          12.7,
+          18.8,
+          24.4,
+          16.2,
+          10.7,
+          4.5
+        ]
+      },
+      "resenas": {
+        "n": 0
+      },
+      "popularidad": 19589,
+      "favoritos": 348,
+      "etiquetas": [
+        {
+          "id": "isekai",
+          "nombre": "Isekai",
+          "voto": 87
+        },
+        {
+          "id": "gestion-de-reinos",
+          "nombre": "Gestión de reinos",
+          "voto": 79
+        },
+        {
+          "id": "magia",
+          "nombre": "Magia",
+          "voto": 70
+        },
+        {
+          "id": "supervivencia",
+          "nombre": "Supervivencia",
+          "voto": 64
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 85843,
+          "titulo": "Konjiki no Word Master: Yuusha Yonin ni Makikomareta Unique Cheat",
+          "tipo": "manga",
+          "votos": 11,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85843-W5QQZSOrU6UN.jpg"
+        },
+        {
+          "anilist": 100843,
+          "titulo": "Class ga Isekai Shoukan sareta Naka Ore dake Nokotta n desu ga",
+          "tipo": "manga",
+          "votos": 6,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx100843-HxQyZDJWovl2.jpg"
+        },
+        {
+          "anilist": 85702,
+          "titulo": "Konosuba: God's Blessing on This Wonderful World!",
+          "tipo": "manga",
+          "votos": 4,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx85702-bViMuf2lzC0f.jpg"
+        },
+        {
+          "anilist": 98900,
+          "titulo": "Skeleton Knight in Another World",
+          "tipo": "manga",
+          "votos": 3,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx98900-gWu5sdWZ9kmO.jpg"
+        },
+        {
+          "anilist": 100964,
+          "titulo": "Monster no Goshujin-sama",
+          "tipo": "manga",
+          "votos": 3,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx100964-ELEed5l9dYx5.png"
+        },
+        {
+          "anilist": 123089,
+          "titulo": "The Inferior Magic Swordsman",
+          "tipo": "manga",
+          "votos": 3,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b123089-3CxogCCueb79.png"
+        }
+      ],
+      "actividad": {
+        "semana": 522,
+        "leyendo": 12503,
+        "lectores": 0.003,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 345,
+        "tomos": 29
+      },
+      "evaluacion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.003,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "107559": {
@@ -56007,6 +57374,167 @@
         "dias": 5
       }
     },
+    "112544": {
+      "puntaje": {
+        "valor": 77.7,
+        "votos": 8701,
+        "confianza": "alta",
+        "diferencia": 3.3,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 78,
+          "votos": 2770
+        },
+        "kitsu": {
+          "puntaje": 75.9,
+          "votos": 213
+        },
+        "mangaupdates": {
+          "puntaje": 74.7,
+          "votos": 109
+        },
+        "myanimelist": {
+          "puntaje": 77.7,
+          "votos": 5609
+        }
+      },
+      "distribucion": {
+        "votos": 2770,
+        "gusta": 0.876,
+        "noGusta": 0.024,
+        "desviacion": 14.4,
+        "division": "coinciden",
+        "barras": [
+          0.6,
+          0.1,
+          0.4,
+          1.3,
+          3.8,
+          6.2,
+          19.2,
+          32.4,
+          25.7,
+          10.3
+        ]
+      },
+      "resenas": {
+        "n": 1,
+        "positivas": 1,
+        "negativas": 0,
+        "mixtas": 0,
+        "wilson": 0.207,
+        "elogian": [],
+        "critican": []
+      },
+      "popularidad": 20889,
+      "favoritos": 564,
+      "etiquetas": [
+        {
+          "id": "protagonista-femenina",
+          "nombre": "Protagonista femenina",
+          "voto": 86
+        },
+        {
+          "id": "seinen",
+          "nombre": "Seinen",
+          "voto": 81
+        },
+        {
+          "id": "personajes-adultos",
+          "nombre": "Personajes adultos",
+          "voto": 78
+        },
+        {
+          "id": "distopia",
+          "nombre": "Distopía",
+          "voto": 74
+        },
+        {
+          "id": "oficinistas",
+          "nombre": "Oficinistas",
+          "voto": 73
+        },
+        {
+          "id": "urbano",
+          "nombre": "Urbano",
+          "voto": 72
+        },
+        {
+          "id": "trabajo",
+          "nombre": "Trabajo",
+          "voto": 71
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 86639,
+          "titulo": "After the Rain",
+          "tipo": "manga",
+          "votos": 53,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx86639-ox749qrCTq7K.jpg"
+        },
+        {
+          "anilist": 147149,
+          "titulo": "Smoking Behind the Supermarket with You",
+          "tipo": "manga",
+          "votos": 43,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx147149-9DQ4upJAV2kQ.jpg"
+        },
+        {
+          "anilist": 52986,
+          "titulo": "Ran and the Gray World",
+          "tipo": "manga",
+          "votos": 23,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx52986-xWy27RsyqkXW.jpg"
+        },
+        {
+          "anilist": 87020,
+          "titulo": "Go with the Clouds, North-by-Northwest",
+          "tipo": "manga",
+          "votos": 16,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx87020-LBFqdsNgN4mh.jpg"
+        },
+        {
+          "anilist": 102215,
+          "titulo": "Cigarette and Cherry",
+          "tipo": "manga",
+          "votos": 13,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx102215-24gnPidc83kv.jpg"
+        },
+        {
+          "anilist": 47465,
+          "titulo": "Memories of Emanon",
+          "tipo": "manga",
+          "votos": 9,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx47465-YAPfE2a7LSFB.png"
+        }
+      ],
+      "actividad": {
+        "semana": 59,
+        "leyendo": 6743,
+        "lectores": 0.002,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 108,
+        "tomos": 12
+      },
+      "evaluacion": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.002,
+        "puntaje": null,
+        "dias": 7
+      }
+    },
     "112579": {
       "puntaje": {
         "valor": 77.7,
@@ -56218,6 +57746,167 @@
         "lectores": 0.0022,
         "puntaje": 0,
         "dias": 5
+      }
+    },
+    "112621": {
+      "puntaje": {
+        "valor": 78.5,
+        "votos": 20122,
+        "confianza": "alta",
+        "diferencia": 3.8,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 78,
+          "votos": 7072
+        },
+        "kitsu": {
+          "puntaje": 79,
+          "votos": 502
+        },
+        "mangaupdates": {
+          "puntaje": 75.2,
+          "votos": 206
+        },
+        "myanimelist": {
+          "puntaje": 78.9,
+          "votos": 12342
+        }
+      },
+      "distribucion": {
+        "votos": 7072,
+        "gusta": 0.873,
+        "noGusta": 0.022,
+        "desviacion": 14.7,
+        "division": "coinciden",
+        "barras": [
+          0.3,
+          0.2,
+          0.7,
+          1,
+          3.5,
+          6.9,
+          20.3,
+          28.3,
+          24.6,
+          14.1
+        ]
+      },
+      "resenas": {
+        "n": 3,
+        "positivas": 3,
+        "negativas": 0,
+        "mixtas": 0,
+        "wilson": 0.438,
+        "elogian": [],
+        "critican": []
+      },
+      "popularidad": 20950,
+      "favoritos": 1023,
+      "etiquetas": [
+        {
+          "id": "yuri",
+          "nombre": "Yuri",
+          "voto": 98
+        },
+        {
+          "id": "personajes-femeninos",
+          "nombre": "Personajes femeninos",
+          "voto": 91
+        },
+        {
+          "id": "protagonista-femenina",
+          "nombre": "Protagonista femenina",
+          "voto": 88
+        },
+        {
+          "id": "escuela",
+          "nombre": "Escuela",
+          "voto": 82
+        },
+        {
+          "id": "chicas-adorables",
+          "nombre": "Chicas adorables",
+          "voto": 81
+        },
+        {
+          "id": "temas-lgbtq",
+          "nombre": "Temas LGBTQ+",
+          "voto": 78
+        },
+        {
+          "id": "personajes-adolescentes",
+          "nombre": "Personajes adolescentes",
+          "voto": 70
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 86218,
+          "titulo": "Bloom Into You",
+          "tipo": "manga",
+          "votos": 148,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx86218-sIl9tnqHZQyh.jpg"
+        },
+        {
+          "anilist": 110530,
+          "titulo": "I Can't Believe I Slept With You!",
+          "tipo": "manga",
+          "votos": 79,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx110530-PHUI83QuJzXv.jpg"
+        },
+        {
+          "anilist": 108069,
+          "titulo": "Hino-san no Baka",
+          "tipo": "manga",
+          "votos": 56,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx108069-0o09tvykf8Pu.jpg"
+        },
+        {
+          "anilist": 126722,
+          "titulo": "The Anemone Feels the Heat",
+          "tipo": "manga",
+          "votos": 52,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx126722-hZFtLHZFYsFT.png"
+        },
+        {
+          "anilist": 100801,
+          "titulo": "Rainbows After Storms",
+          "tipo": "manga",
+          "votos": 42,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx100801-94JFvdg8Sk9c.jpg"
+        },
+        {
+          "anilist": 68105,
+          "titulo": "Kase-san and...",
+          "tipo": "manga",
+          "votos": 34,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx68105-BzzbeASA2vGP.jpg"
+        }
+      ],
+      "actividad": {
+        "semana": 121,
+        "leyendo": 3665,
+        "lectores": 0.0023,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 37,
+        "tomos": 6
+      },
+      "evaluacion": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0023,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "112981": {
@@ -65058,6 +66747,146 @@
         "lectores": 0.0013,
         "puntaje": 0,
         "dias": 5
+      }
+    },
+    "124577": {
+      "puntaje": {
+        "valor": 71.5,
+        "votos": 9096,
+        "confianza": "alta",
+        "diferencia": 4.1,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 72,
+          "votos": 4026
+        },
+        "kitsu": {
+          "puntaje": 74.7,
+          "votos": 521
+        },
+        "mangaupdates": {
+          "puntaje": 70.8,
+          "votos": 211
+        },
+        "myanimelist": {
+          "puntaje": 70.6,
+          "votos": 4338
+        }
+      },
+      "distribucion": {
+        "votos": 4026,
+        "gusta": 0.755,
+        "noGusta": 0.066,
+        "desviacion": 17.5,
+        "division": "divididas",
+        "barras": [
+          1,
+          1.1,
+          1.9,
+          2.6,
+          6.8,
+          11.2,
+          25.2,
+          25.2,
+          18.4,
+          6.7
+        ]
+      },
+      "resenas": {
+        "n": 0
+      },
+      "popularidad": 20960,
+      "favoritos": 530,
+      "etiquetas": [
+        {
+          "id": "dioses",
+          "nombre": "Dioses",
+          "voto": 85
+        },
+        {
+          "id": "juego-mortal",
+          "nombre": "Juego mortal",
+          "voto": 60
+        },
+        {
+          "id": "fantasia-urbana",
+          "nombre": "Fantasía urbana",
+          "voto": 60
+        },
+        {
+          "id": "personajes-adultos",
+          "nombre": "Personajes adultos",
+          "voto": 60
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 119257,
+          "titulo": "Omniscient Reader",
+          "tipo": "manhwa",
+          "votos": 67,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx119257-Pi21aq3ey9GG.jpg"
+        },
+        {
+          "anilist": 105398,
+          "titulo": "Solo Leveling",
+          "tipo": "manhwa",
+          "votos": 35,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx105398-b673Vt5ZSuz3.jpg"
+        },
+        {
+          "anilist": 128067,
+          "titulo": "SSS-Class Revival Hunter",
+          "tipo": "manhwa",
+          "votos": 7,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx128067-wnLBg6Cy1ncs.jpg"
+        },
+        {
+          "anilist": 130870,
+          "titulo": "The Frozen Player Returns",
+          "tipo": "manhwa",
+          "votos": 6,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx130870-hRlgIlkXBgqb.png"
+        },
+        {
+          "anilist": 136220,
+          "titulo": "Doom Breaker",
+          "tipo": "manhwa",
+          "votos": 6,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx136220-u9sewv3u02mN.jpg"
+        },
+        {
+          "anilist": 105393,
+          "titulo": "A Returner's Magic Should Be Special",
+          "tipo": "manhwa",
+          "votos": 4,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx105393-oiHumQoBGKG5.jpg"
+        }
+      ],
+      "actividad": {
+        "semana": 507,
+        "leyendo": 12199,
+        "lectores": 0.004,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 250,
+        "tomos": null
+      },
+      "evaluacion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.004,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "124676": {
@@ -74979,6 +76808,183 @@
         "dias": 5
       }
     },
+    "143516": {
+      "puntaje": {
+        "valor": 79.1,
+        "votos": 8730,
+        "confianza": "alta",
+        "diferencia": 2.7,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 80,
+          "votos": 2850
+        },
+        "kitsu": {
+          "puntaje": 77.3,
+          "votos": 169
+        },
+        "mangaupdates": {
+          "puntaje": 69.5,
+          "votos": 81
+        },
+        "myanimelist": {
+          "puntaje": 78.9,
+          "votos": 5630
+        }
+      },
+      "distribucion": {
+        "votos": 2850,
+        "gusta": 0.879,
+        "noGusta": 0.029,
+        "desviacion": 15.4,
+        "division": "variadas",
+        "barras": [
+          0.4,
+          0.3,
+          0.8,
+          1.3,
+          3.4,
+          5.8,
+          15.4,
+          26.8,
+          29.4,
+          16.3
+        ]
+      },
+      "resenas": {
+        "n": 1,
+        "positivas": 1,
+        "negativas": 0,
+        "mixtas": 0,
+        "wilson": 0.207,
+        "elogian": [],
+        "critican": []
+      },
+      "popularidad": 16532,
+      "favoritos": 658,
+      "etiquetas": [
+        {
+          "id": "religion",
+          "nombre": "Religión",
+          "voto": 98
+        },
+        {
+          "id": "demonios",
+          "nombre": "Demonios",
+          "voto": 94
+        },
+        {
+          "id": "paso-a-la-madurez",
+          "nombre": "Paso a la madurez",
+          "voto": 88
+        },
+        {
+          "id": "magia",
+          "nombre": "Magia",
+          "voto": 80
+        },
+        {
+          "id": "succubus",
+          "nombre": "Succubus",
+          "voto": 79,
+          "en": true
+        },
+        {
+          "id": "shonen",
+          "nombre": "Shōnen",
+          "voto": 78
+        },
+        {
+          "id": "dioses",
+          "nombre": "Dioses",
+          "voto": 77
+        },
+        {
+          "id": "gore",
+          "nombre": "Gore",
+          "voto": 77
+        },
+        {
+          "id": "filosofia",
+          "nombre": "Filosofía",
+          "voto": 72
+        },
+        {
+          "id": "exorcismos",
+          "nombre": "Exorcismos",
+          "voto": 71
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 105778,
+          "titulo": "Chainsaw Man",
+          "tipo": "manga",
+          "votos": 29,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx105778-euxXZEIfDY2u.png"
+        },
+        {
+          "anilist": 85247,
+          "titulo": "Twin Star Exorcists",
+          "tipo": "manga",
+          "votos": 19,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85247-ViNailSUKZVn.jpg"
+        },
+        {
+          "anilist": 43492,
+          "titulo": "Blue Exorcist",
+          "tipo": "manga",
+          "votos": 16,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx43492-2mvXJnP6Feqq.png"
+        },
+        {
+          "anilist": 30024,
+          "titulo": "D.Gray-man",
+          "tipo": "manga",
+          "votos": 12,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx30024-UUUz8xxkt8pc.jpg"
+        },
+        {
+          "anilist": 37775,
+          "titulo": "A Certain Magical Index",
+          "tipo": "manga",
+          "votos": 7,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx37775-YvzrjPxbsSNF.jpg"
+        },
+        {
+          "anilist": 174933,
+          "titulo": "Betrothed to a Fox Demon",
+          "tipo": "manga",
+          "votos": 5,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx174933-QQ9VPGFQXhWd.jpg"
+        }
+      ],
+      "actividad": {
+        "semana": 620,
+        "leyendo": 7695,
+        "lectores": 0.0038,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 131,
+        "tomos": 16
+      },
+      "evaluacion": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0038,
+        "puntaje": null,
+        "dias": 7
+      }
+    },
     "143719": {
       "puntaje": {
         "valor": 78,
@@ -82081,7 +84087,7 @@
     },
     "160143": {
       "puntaje": {
-        "valor": 71.5,
+        "valor": 71.4,
         "votos": 1010,
         "confianza": "media",
         "diferencia": 3.2,
@@ -82162,7 +84168,7 @@
       "revisada": "2026-12-18",
       "tendencia": {
         "lectores": 0.0078,
-        "puntaje": 0,
+        "puntaje": -0.1,
         "dias": 5
       }
     },
@@ -82877,6 +84883,134 @@
         "dias": 5
       }
     },
+    "162941": {
+      "puntaje": {
+        "valor": 69.3,
+        "votos": 5263,
+        "confianza": "media",
+        "diferencia": 8.2,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 68,
+          "votos": 1381
+        },
+        "kitsu": {
+          "puntaje": 76.2,
+          "votos": 178
+        },
+        "mangaupdates": {
+          "puntaje": 68.5,
+          "votos": 116
+        },
+        "myanimelist": {
+          "puntaje": 69.3,
+          "votos": 3588
+        }
+      },
+      "distribucion": {
+        "votos": 1381,
+        "gusta": 0.656,
+        "noGusta": 0.091,
+        "desviacion": 18.4,
+        "division": "divididas",
+        "barras": [
+          1.4,
+          1.1,
+          2.6,
+          3.9,
+          9.6,
+          15.8,
+          25.3,
+          21.4,
+          12.5,
+          6.3
+        ]
+      },
+      "resenas": {
+        "n": 0
+      },
+      "popularidad": 10261,
+      "favoritos": 183,
+      "etiquetas": [
+        {
+          "id": "mazmorras",
+          "nombre": "Mazmorras",
+          "voto": 80
+        },
+        {
+          "id": "yandere",
+          "nombre": "Yandere",
+          "voto": 74
+        },
+        {
+          "id": "venganza",
+          "nombre": "Venganza",
+          "voto": 66
+        }
+      ],
+      "recomendaciones": [
+        {
+          "anilist": 85736,
+          "titulo": "Re:ZERO -Starting Life in Another World- Chapter 1: A Day in the Capital",
+          "tipo": "manga",
+          "votos": 21,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx85736-ujogxQ4eWUQ4.jpg"
+        },
+        {
+          "anilist": 102547,
+          "titulo": "A Dating Sim of Life or Death",
+          "tipo": "manga",
+          "votos": 8,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx102547-hTffiHfLMyEB.jpg"
+        },
+        {
+          "anilist": 161047,
+          "titulo": "Only I Know the World Is Ending And Getting Killed by Rampaging Beasts Only Makes Me Stronger",
+          "tipo": "manga",
+          "votos": 7,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx161047-y6Bhl2CMseI5.jpg"
+        },
+        {
+          "anilist": 191419,
+          "titulo": "Isekai Harem Loop: Kurikaesareru 1-nichi kara Dasshutsu Suru Tame ni Dakimakurimasu",
+          "tipo": "manga",
+          "votos": 5,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx191419-QcriWhwLTbCo.png"
+        },
+        {
+          "anilist": 110944,
+          "titulo": "Save & Load no Dekiru Yadoya-San",
+          "tipo": "manga",
+          "votos": 3,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx110944-CNW8aXez0xTx.jpg"
+        }
+      ],
+      "actividad": {
+        "semana": 331,
+        "leyendo": 7268,
+        "lectores": 0.0029,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 38,
+        "tomos": 7
+      },
+      "evaluacion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0029,
+        "puntaje": null,
+        "dias": 7
+      }
+    },
     "163824": {
       "puntaje": {
         "valor": 79.1,
@@ -83469,7 +85603,7 @@
     },
     "165287": {
       "puntaje": {
-        "valor": 73.3,
+        "valor": 73.2,
         "votos": 8616,
         "confianza": "alta",
         "diferencia": 2.2,
@@ -83579,7 +85713,7 @@
       "revisada": "2026-12-21",
       "tendencia": {
         "lectores": 0.0045,
-        "puntaje": 0,
+        "puntaje": -0.1,
         "dias": 5
       }
     },
@@ -85686,7 +87820,7 @@
     },
     "170688": {
       "puntaje": {
-        "valor": 77.8,
+        "valor": 77.7,
         "votos": 6092,
         "confianza": "alta",
         "diferencia": 4.3,
@@ -86895,6 +89029,125 @@
         "dias": 5
       }
     },
+    "173233": {
+      "puntaje": {
+        "valor": 72.5,
+        "votos": 5362,
+        "confianza": "alta",
+        "diferencia": 4.1,
+        "comunidades": 4
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 73,
+          "votos": 2243
+        },
+        "kitsu": {
+          "puntaje": 68.9,
+          "votos": 194
+        },
+        "mangaupdates": {
+          "puntaje": 69.9,
+          "votos": 191
+        },
+        "myanimelist": {
+          "puntaje": 72.5,
+          "votos": 2734
+        }
+      },
+      "distribucion": {
+        "votos": 2243,
+        "gusta": 0.784,
+        "noGusta": 0.061,
+        "desviacion": 17.5,
+        "division": "divididas",
+        "barras": [
+          1.3,
+          0.8,
+          1.6,
+          2.3,
+          5.8,
+          9.7,
+          25.9,
+          27,
+          16.8,
+          8.7
+        ]
+      },
+      "resenas": {
+        "n": 0
+      },
+      "popularidad": 13962,
+      "favoritos": 236,
+      "etiquetas": [],
+      "recomendaciones": [
+        {
+          "anilist": 182066,
+          "titulo": "The Regressed Mercenary Has a Plan",
+          "tipo": "manhwa",
+          "votos": 25,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx182066-kqOV7WW1DAH4.jpg"
+        },
+        {
+          "anilist": 140407,
+          "titulo": "The Greatest Estate Developer",
+          "tipo": "manhwa",
+          "votos": 24,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx140407-fJQr0fmqq1IO.png"
+        },
+        {
+          "anilist": 183855,
+          "titulo": "The Bastard of Swordborne",
+          "tipo": "manhwa",
+          "votos": 8,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx183855-BbnSsUPiOVrM.jpg"
+        },
+        {
+          "anilist": 149332,
+          "titulo": "The Swordmaster's Son",
+          "tipo": "manhwa",
+          "votos": 5,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx149332-adkSyOFY3c5U.jpg"
+        },
+        {
+          "anilist": 175262,
+          "titulo": "The Reborn Young Lord is an Assassin",
+          "tipo": "manhwa",
+          "votos": 5,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx175262-shGEYbbfLHDD.jpg"
+        },
+        {
+          "anilist": 123573,
+          "titulo": "Lout of Count’s Family",
+          "tipo": "manhwa",
+          "votos": 5,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx123573-LKoCKwRouEMW.png"
+        }
+      ],
+      "actividad": {
+        "semana": 863,
+        "leyendo": 10264,
+        "lectores": 0.0066,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 165,
+        "tomos": null
+      },
+      "evaluacion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0066,
+        "puntaje": null,
+        "dias": 7
+      }
+    },
     "174104": {
       "puntaje": {
         "valor": 75.9,
@@ -87617,7 +89870,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 22850,
+      "popularidad": 22887,
       "favoritos": 1162,
       "etiquetas": [
         {
@@ -87778,7 +90031,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 23952,
+      "popularidad": 23964,
       "favoritos": 664,
       "etiquetas": [
         {
@@ -87898,7 +90151,7 @@
     "176790": {
       "puntaje": {
         "valor": 75.2,
-        "votos": 3500,
+        "votos": 3505,
         "confianza": "media",
         "diferencia": 1.7,
         "comunidades": 4
@@ -87906,7 +90159,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 76,
-          "votos": 1567
+          "votos": 1572
         },
         "kitsu": {
           "puntaje": 75.2,
@@ -87922,7 +90175,7 @@
         }
       },
       "distribucion": {
-        "votos": 1567,
+        "votos": 1572,
         "gusta": 0.826,
         "noGusta": 0.052,
         "desviacion": 17.7,
@@ -87933,17 +90186,17 @@
           1.1,
           1.8,
           5,
-          7.2,
-          21.3,
+          7.3,
+          21.2,
           28.5,
           21.7,
-          11
+          11.1
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 9999,
+      "popularidad": 10014,
       "favoritos": 189,
       "etiquetas": [
         {
@@ -88025,7 +90278,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0047,
+        "lectores": 0.0062,
         "puntaje": 0,
         "dias": 5
       }
@@ -88074,7 +90327,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 2751,
+      "popularidad": 2787,
       "favoritos": 46,
       "etiquetas": [
         {
@@ -88179,7 +90432,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 13794,
+      "popularidad": 13810,
       "favoritos": 264,
       "etiquetas": [
         {
@@ -88286,7 +90539,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 9556,
+      "popularidad": 9565,
       "favoritos": 183,
       "etiquetas": [
         {
@@ -88333,7 +90586,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0038,
+        "lectores": 0.0047,
         "puntaje": 0,
         "dias": 5
       }
@@ -88382,7 +90635,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 17009,
+      "popularidad": 17032,
       "favoritos": 427,
       "etiquetas": [
         {
@@ -88474,7 +90727,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0053,
+        "lectores": 0.0066,
         "puntaje": 0,
         "dias": 5
       }
@@ -88533,7 +90786,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 30924,
+      "popularidad": 30955,
       "favoritos": 1771,
       "etiquetas": [
         {
@@ -88678,7 +90931,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 24850,
+      "popularidad": 24881,
       "favoritos": 696,
       "etiquetas": [
         {
@@ -88760,7 +91013,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.009,
+        "lectores": 0.0103,
         "puntaje": 0,
         "dias": 5
       }
@@ -88813,7 +91066,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 35750,
+      "popularidad": 35767,
       "favoritos": 1311,
       "etiquetas": [
         {
@@ -88906,7 +91159,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0029,
+        "lectores": 0.0033,
         "puntaje": 0,
         "dias": 5
       }
@@ -88955,7 +91208,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5635,
+      "popularidad": 5640,
       "favoritos": 130,
       "etiquetas": [
         {
@@ -89044,7 +91297,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0061,
+        "lectores": 0.007,
         "puntaje": 0,
         "dias": 5
       }
@@ -89093,7 +91346,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6428,
+      "popularidad": 6443,
       "favoritos": 85,
       "etiquetas": [
         {
@@ -89152,7 +91405,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0047,
+        "lectores": 0.007,
         "puntaje": 0,
         "dias": 5
       }
@@ -89205,7 +91458,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7896,
+      "popularidad": 7906,
       "favoritos": 127,
       "etiquetas": [
         {
@@ -89250,7 +91503,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0068,
+        "lectores": 0.008,
         "puntaje": -0.3,
         "dias": 5
       }
@@ -89258,7 +91511,7 @@
     "180422": {
       "puntaje": {
         "valor": 76.2,
-        "votos": 6906,
+        "votos": 6909,
         "confianza": "alta",
         "diferencia": 0.6,
         "comunidades": 4
@@ -89266,7 +91519,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 76,
-          "votos": 2293
+          "votos": 2296
         },
         "kitsu": {
           "puntaje": 75.8,
@@ -89282,7 +91535,7 @@
         }
       },
       "distribucion": {
-        "votos": 2293,
+        "votos": 2296,
         "gusta": 0.828,
         "noGusta": 0.034,
         "desviacion": 15.6,
@@ -89309,7 +91562,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 18189,
+      "popularidad": 18229,
       "favoritos": 433,
       "etiquetas": [
         {
@@ -89465,7 +91718,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 32489,
+      "popularidad": 32516,
       "favoritos": 1260,
       "etiquetas": [
         {
@@ -89577,7 +91830,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0041,
+        "lectores": 0.0049,
         "puntaje": 0,
         "dias": 5
       }
@@ -89626,7 +91879,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8260,
+      "popularidad": 8278,
       "favoritos": 131,
       "etiquetas": [
         {
@@ -89692,7 +91945,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0113,
+        "lectores": 0.0135,
         "puntaje": 0,
         "dias": 5
       }
@@ -89741,7 +91994,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 3092,
+      "popularidad": 3105,
       "favoritos": 61,
       "etiquetas": [
         {
@@ -89821,7 +92074,7 @@
     "180890": {
       "puntaje": {
         "valor": 75.4,
-        "votos": 7041,
+        "votos": 7100,
         "confianza": "alta",
         "diferencia": 2,
         "comunidades": 4
@@ -89829,7 +92082,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 76,
-          "votos": 2980
+          "votos": 3039
         },
         "kitsu": {
           "puntaje": 74,
@@ -89845,28 +92098,28 @@
         }
       },
       "distribucion": {
-        "votos": 2980,
-        "gusta": 0.837,
+        "votos": 3039,
+        "gusta": 0.839,
         "noGusta": 0.045,
-        "desviacion": 16.6,
+        "desviacion": 16.5,
         "division": "variadas",
         "barras": [
           1.3,
           0.6,
           1,
           1.6,
-          3.7,
-          8.1,
-          20.9,
+          3.6,
+          8,
+          21,
           31.3,
-          21.5,
-          10
+          21.6,
+          10.1
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 18810,
+      "popularidad": 18838,
       "favoritos": 456,
       "etiquetas": [
         {
@@ -89927,7 +92180,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.007,
+        "lectores": 0.0085,
         "puntaje": 0,
         "dias": 5
       }
@@ -89980,7 +92233,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 22652,
+      "popularidad": 22728,
       "favoritos": 909,
       "etiquetas": [
         {
@@ -90077,7 +92330,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0068,
+        "lectores": 0.0102,
         "puntaje": 0,
         "dias": 5
       }
@@ -90085,7 +92338,7 @@
     "181296": {
       "puntaje": {
         "valor": 72.8,
-        "votos": 1926,
+        "votos": 1931,
         "confianza": "media",
         "diferencia": 1.4,
         "comunidades": 4
@@ -90093,7 +92346,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 74,
-          "votos": 709
+          "votos": 714
         },
         "kitsu": {
           "puntaje": 68.8,
@@ -90109,28 +92362,28 @@
         }
       },
       "distribucion": {
-        "votos": 709,
-        "gusta": 0.774,
-        "noGusta": 0.071,
+        "votos": 714,
+        "gusta": 0.776,
+        "noGusta": 0.07,
         "desviacion": 18.4,
         "division": "divididas",
         "barras": [
-          2.3,
+          2.2,
           0.7,
           1.4,
           2.7,
-          6.1,
+          6,
           9.4,
           23.8,
-          28.8,
-          16.4,
+          28.7,
+          16.5,
           8.5
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 6103,
+      "popularidad": 6115,
       "favoritos": 96,
       "etiquetas": [
         {
@@ -90184,7 +92437,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0091,
+        "lectores": 0.0111,
         "puntaje": 0,
         "dias": 5
       }
@@ -90237,7 +92490,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6854,
+      "popularidad": 6865,
       "favoritos": 219,
       "etiquetas": [
         {
@@ -90367,7 +92620,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 28264,
+      "popularidad": 28328,
       "favoritos": 1029,
       "etiquetas": [
         {
@@ -90459,7 +92712,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0062,
+        "lectores": 0.0084,
         "puntaje": 0,
         "dias": 5
       }
@@ -90512,7 +92765,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7484,
+      "popularidad": 7515,
       "favoritos": 145,
       "etiquetas": [],
       "recomendaciones": [
@@ -90543,7 +92796,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0103,
+        "lectores": 0.0144,
         "puntaje": 0,
         "dias": 5
       }
@@ -90551,7 +92804,7 @@
     "182511": {
       "puntaje": {
         "valor": 71,
-        "votos": 1221,
+        "votos": 1225,
         "confianza": "media",
         "diferencia": 0.2,
         "comunidades": 3
@@ -90559,7 +92812,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 71,
-          "votos": 534
+          "votos": 538
         },
         "mangaupdates": {
           "puntaje": 66.7,
@@ -90571,28 +92824,28 @@
         }
       },
       "distribucion": {
-        "votos": 534,
-        "gusta": 0.73,
+        "votos": 538,
+        "gusta": 0.732,
         "noGusta": 0.082,
-        "desviacion": 19.1,
+        "desviacion": 19,
         "division": "divididas",
         "barras": [
-          3.6,
+          3.5,
           0.9,
           0.9,
           2.8,
-          7.5,
+          7.4,
           11.2,
           25.1,
-          27.3,
-          16.1,
+          27.5,
+          16.2,
           4.5
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 4112,
+      "popularidad": 4127,
       "favoritos": 58,
       "etiquetas": [
         {
@@ -90642,7 +92895,7 @@
     "182852": {
       "puntaje": {
         "valor": 74.8,
-        "votos": 1227,
+        "votos": 1236,
         "confianza": "media",
         "diferencia": 0,
         "comunidades": 2
@@ -90650,7 +92903,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 75,
-          "votos": 1132
+          "votos": 1141
         },
         "mangaupdates": {
           "puntaje": 70.5,
@@ -90658,8 +92911,8 @@
         }
       },
       "distribucion": {
-        "votos": 1132,
-        "gusta": 0.807,
+        "votos": 1141,
+        "gusta": 0.805,
         "noGusta": 0.053,
         "desviacion": 17.6,
         "division": "divididas",
@@ -90668,18 +92921,18 @@
           0.7,
           1.3,
           2.6,
-          4.8,
-          9.3,
-          24.9,
-          21.6,
-          18,
-          16.2
+          4.7,
+          9.4,
+          24.6,
+          21.3,
+          18.6,
+          16
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 7821,
+      "popularidad": 7837,
       "favoritos": 272,
       "etiquetas": [
         {
@@ -90776,7 +93029,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0093,
+        "lectores": 0.0114,
         "puntaje": 0,
         "dias": 5
       }
@@ -90825,7 +93078,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8562,
+      "popularidad": 8576,
       "favoritos": 119,
       "etiquetas": [
         {
@@ -90912,7 +93165,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0065,
+        "lectores": 0.0081,
         "puntaje": 0,
         "dias": 5
       }
@@ -90965,7 +93218,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 10553,
+      "popularidad": 10575,
       "favoritos": 220,
       "etiquetas": [
         {
@@ -91047,7 +93300,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0111,
+        "lectores": 0.0132,
         "puntaje": 0,
         "dias": 5
       }
@@ -91096,7 +93349,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6452,
+      "popularidad": 6470,
       "favoritos": 240,
       "etiquetas": [
         {
@@ -91179,7 +93432,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0217,
+        "lectores": 0.0245,
         "puntaje": 0,
         "dias": 5
       }
@@ -91232,7 +93485,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 10573,
+      "popularidad": 10586,
       "favoritos": 237,
       "etiquetas": [
         {
@@ -91324,7 +93577,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0087,
+        "lectores": 0.0099,
         "puntaje": 0,
         "dias": 5
       }
@@ -91373,7 +93626,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5509,
+      "popularidad": 5519,
       "favoritos": 92,
       "etiquetas": [
         {
@@ -91424,7 +93677,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0033,
+        "lectores": 0.0051,
         "puntaje": 0,
         "dias": 5
       }
@@ -91473,7 +93726,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 3109,
+      "popularidad": 3114,
       "favoritos": 33,
       "etiquetas": [
         {
@@ -91529,7 +93782,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0058,
+        "lectores": 0.0074,
         "puntaje": -0.3,
         "dias": 5
       }
@@ -91578,7 +93831,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 3367,
+      "popularidad": 3373,
       "favoritos": 38,
       "etiquetas": [
         {
@@ -91635,7 +93888,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0048,
+        "lectores": 0.0066,
         "puntaje": 0,
         "dias": 5
       }
@@ -91684,7 +93937,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 15150,
+      "popularidad": 15178,
       "favoritos": 312,
       "etiquetas": [],
       "recomendaciones": [
@@ -91750,7 +94003,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0066,
+        "lectores": 0.0085,
         "puntaje": 0,
         "dias": 5
       }
@@ -91803,7 +94056,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 13486,
+      "popularidad": 13502,
       "favoritos": 335,
       "etiquetas": [
         {
@@ -91906,7 +94159,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0112,
+        "lectores": 0.0124,
         "puntaje": 0,
         "dias": 5
       }
@@ -91914,7 +94167,7 @@
     "184476": {
       "puntaje": {
         "valor": 73.6,
-        "votos": 854,
+        "votos": 861,
         "confianza": "baja",
         "diferencia": 2.5,
         "comunidades": 3
@@ -91922,7 +94175,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 75,
-          "votos": 376
+          "votos": 383
         },
         "mangaupdates": {
           "puntaje": 67.8,
@@ -91934,28 +94187,28 @@
         }
       },
       "distribucion": {
-        "votos": 376,
-        "gusta": 0.785,
-        "noGusta": 0.059,
-        "desviacion": 19.4,
+        "votos": 383,
+        "gusta": 0.786,
+        "noGusta": 0.06,
+        "desviacion": 19.3,
         "division": "divididas",
         "barras": [
-          1.9,
+          1.8,
           0.8,
-          2.4,
-          0.8,
-          6.6,
-          9,
-          18.9,
-          22.1,
-          22.9,
-          14.6
+          2.3,
+          1,
+          6.8,
+          8.6,
+          19.3,
+          21.7,
+          23.2,
+          14.4
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 4050,
+      "popularidad": 4062,
       "favoritos": 63,
       "etiquetas": [
         {
@@ -91992,7 +94245,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0135,
+        "lectores": 0.0165,
         "puntaje": 0,
         "dias": 5
       }
@@ -92000,7 +94253,7 @@
     "184502": {
       "puntaje": {
         "valor": 74.7,
-        "votos": 7369,
+        "votos": 7371,
         "confianza": "alta",
         "diferencia": 1.2,
         "comunidades": 4
@@ -92008,7 +94261,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 75,
-          "votos": 3049
+          "votos": 3051
         },
         "kitsu": {
           "puntaje": 73.8,
@@ -92024,28 +94277,28 @@
         }
       },
       "distribucion": {
-        "votos": 3049,
+        "votos": 3051,
         "gusta": 0.816,
         "noGusta": 0.05,
-        "desviacion": 17.3,
+        "desviacion": 17.4,
         "division": "variadas",
         "barras": [
-          1.3,
+          1.4,
           0.7,
           1.3,
           1.7,
           4.9,
           8.5,
-          22.2,
+          22.1,
           26.8,
-          21.7,
+          21.8,
           10.9
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 18076,
+      "popularidad": 18107,
       "favoritos": 440,
       "etiquetas": [
         {
@@ -92127,7 +94380,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0074,
+        "lectores": 0.0091,
         "puntaje": 0,
         "dias": 5
       }
@@ -92176,7 +94429,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8341,
+      "popularidad": 8357,
       "favoritos": 169,
       "etiquetas": [
         {
@@ -92225,7 +94478,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0092,
+        "lectores": 0.0111,
         "puntaje": 0,
         "dias": 5
       }
@@ -92278,7 +94531,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7985,
+      "popularidad": 8011,
       "favoritos": 126,
       "etiquetas": [
         {
@@ -92355,7 +94608,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0059,
+        "lectores": 0.0092,
         "puntaje": 0,
         "dias": 5
       }
@@ -92404,7 +94657,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 10328,
+      "popularidad": 10341,
       "favoritos": 161,
       "etiquetas": [],
       "recomendaciones": [
@@ -92463,7 +94716,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0081,
+        "lectores": 0.0094,
         "puntaje": 0,
         "dias": 5
       }
@@ -92516,7 +94769,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 12980,
+      "popularidad": 13012,
       "favoritos": 252,
       "etiquetas": [],
       "recomendaciones": [
@@ -92561,7 +94814,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0122,
+        "lectores": 0.0147,
         "puntaje": 0,
         "dias": 5
       }
@@ -92614,7 +94867,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 11423,
+      "popularidad": 11437,
       "favoritos": 210,
       "etiquetas": [
         {
@@ -92696,7 +94949,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0086,
+        "lectores": 0.0098,
         "puntaje": 0,
         "dias": 5
       }
@@ -92749,7 +95002,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6311,
+      "popularidad": 6324,
       "favoritos": 102,
       "etiquetas": [
         {
@@ -92816,7 +95069,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0107,
+        "lectores": 0.0128,
         "puntaje": 0,
         "dias": 5
       }
@@ -92824,7 +95077,7 @@
     "186490": {
       "puntaje": {
         "valor": 74.3,
-        "votos": 1527,
+        "votos": 1535,
         "confianza": "media",
         "diferencia": 1.1,
         "comunidades": 3
@@ -92832,7 +95085,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 75,
-          "votos": 689
+          "votos": 697
         },
         "mangaupdates": {
           "puntaje": 70.4,
@@ -92844,21 +95097,21 @@
         }
       },
       "distribucion": {
-        "votos": 689,
-        "gusta": 0.782,
-        "noGusta": 0.064,
+        "votos": 697,
+        "gusta": 0.783,
+        "noGusta": 0.063,
         "desviacion": 19.1,
         "division": "divididas",
         "barras": [
           2.2,
-          1.5,
+          1.4,
           1.6,
-          1.2,
-          4.8,
+          1.1,
+          4.7,
           10.6,
-          20.5,
+          20.4,
           24.7,
-          21.9,
+          22.1,
           11.2
         ]
       },
@@ -92871,7 +95124,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 5577,
+      "popularidad": 5594,
       "favoritos": 110,
       "etiquetas": [
         {
@@ -92927,7 +95180,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0127,
+        "lectores": 0.0158,
         "puntaje": 0,
         "dias": 5
       }
@@ -92935,7 +95188,7 @@
     "186503": {
       "puntaje": {
         "valor": 74.8,
-        "votos": 1365,
+        "votos": 1373,
         "confianza": "media",
         "diferencia": 2.5,
         "comunidades": 4
@@ -92943,7 +95196,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 76,
-          "votos": 652
+          "votos": 660
         },
         "kitsu": {
           "puntaje": 74.7,
@@ -92959,28 +95212,28 @@
         }
       },
       "distribucion": {
-        "votos": 652,
-        "gusta": 0.833,
+        "votos": 660,
+        "gusta": 0.835,
         "noGusta": 0.041,
-        "desviacion": 16.8,
+        "desviacion": 16.7,
         "division": "variadas",
         "barras": [
           0.9,
           0.9,
           0.8,
           1.5,
-          4.6,
-          8,
-          22.5,
-          27,
-          21.3,
-          12.4
+          4.5,
+          7.9,
+          22.6,
+          27.3,
+          21.4,
+          12.3
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 4758,
+      "popularidad": 4788,
       "favoritos": 110,
       "etiquetas": [
         {
@@ -93111,7 +95364,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 5412,
+      "popularidad": 5422,
       "favoritos": 166,
       "etiquetas": [
         {
@@ -93189,7 +95442,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0082,
+        "lectores": 0.0101,
         "puntaje": 0,
         "dias": 5
       }
@@ -93197,7 +95450,7 @@
     "186610": {
       "puntaje": {
         "valor": 78.9,
-        "votos": 1197,
+        "votos": 1199,
         "confianza": "media",
         "diferencia": 2,
         "comunidades": 3
@@ -93205,7 +95458,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 80,
-          "votos": 558
+          "votos": 560
         },
         "mangaupdates": {
           "puntaje": 77.9,
@@ -93217,10 +95470,10 @@
         }
       },
       "distribucion": {
-        "votos": 558,
-        "gusta": 0.887,
+        "votos": 560,
+        "gusta": 0.886,
         "noGusta": 0.027,
-        "desviacion": 15.4,
+        "desviacion": 15.5,
         "division": "variadas",
         "barras": [
           0.7,
@@ -93228,17 +95481,17 @@
           0.5,
           1.3,
           3.8,
-          4.8,
-          15.1,
-          23.7,
-          34.1,
-          15.9
+          5,
+          15,
+          23.6,
+          33.9,
+          16.1
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 4453,
+      "popularidad": 4463,
       "favoritos": 158,
       "etiquetas": [
         {
@@ -93352,7 +95605,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4025,
+      "popularidad": 4030,
       "favoritos": 43,
       "etiquetas": [
         {
@@ -93396,7 +95649,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.003,
+        "lectores": 0.0042,
         "puntaje": -0.1,
         "dias": 5
       }
@@ -93404,7 +95657,7 @@
     "187347": {
       "puntaje": {
         "valor": 66.5,
-        "votos": 1857,
+        "votos": 1858,
         "confianza": "media",
         "diferencia": 1.5,
         "comunidades": 3
@@ -93412,7 +95665,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 66,
-          "votos": 587
+          "votos": 588
         },
         "mangaupdates": {
           "puntaje": 46.6,
@@ -93424,8 +95677,8 @@
         }
       },
       "distribucion": {
-        "votos": 587,
-        "gusta": 0.608,
+        "votos": 588,
+        "gusta": 0.609,
         "noGusta": 0.111,
         "desviacion": 19.2,
         "division": "divididas",
@@ -93434,18 +95687,18 @@
           1.4,
           3.1,
           4.9,
-          12.3,
+          12.2,
           15.8,
-          27.3,
-          16.4,
-          10.1,
-          7.2
+          27,
+          16.3,
+          10.2,
+          7.3
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 5337,
+      "popularidad": 5342,
       "favoritos": 92,
       "etiquetas": [
         {
@@ -93542,7 +95795,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0041,
+        "lectores": 0.0051,
         "puntaje": -0.1,
         "dias": 5
       }
@@ -93595,7 +95848,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 17611,
+      "popularidad": 17643,
       "favoritos": 419,
       "etiquetas": [
         {
@@ -93752,7 +96005,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 9076,
+      "popularidad": 9094,
       "favoritos": 124,
       "etiquetas": [
         {
@@ -93810,7 +96063,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0257,
+        "lectores": 0.0277,
         "puntaje": 0,
         "dias": 5
       }
@@ -93855,7 +96108,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 2817,
+      "popularidad": 2828,
       "favoritos": 20,
       "etiquetas": [],
       "recomendaciones": [],
@@ -93878,7 +96131,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0093,
+        "lectores": 0.0133,
         "puntaje": -0.1,
         "dias": 5
       }
@@ -93931,7 +96184,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 22142,
+      "popularidad": 22180,
       "favoritos": 1501,
       "etiquetas": [
         {
@@ -94033,7 +96286,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.005,
+        "lectores": 0.0068,
         "puntaje": 0,
         "dias": 5
       }
@@ -94082,7 +96335,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4410,
+      "popularidad": 4431,
       "favoritos": 200,
       "etiquetas": [
         {
@@ -94178,7 +96431,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5413,
+      "popularidad": 5427,
       "favoritos": 68,
       "etiquetas": [
         {
@@ -94248,15 +96501,98 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0058,
+        "lectores": 0.0084,
         "puntaje": 0,
         "dias": 5
+      }
+    },
+    "188157": {
+      "puntaje": {
+        "valor": 73.3,
+        "votos": 517,
+        "confianza": "baja",
+        "diferencia": 3.4,
+        "comunidades": 3
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 75,
+          "votos": 238
+        },
+        "mangaupdates": {
+          "puntaje": 62.6,
+          "votos": 14
+        },
+        "myanimelist": {
+          "puntaje": 71.6,
+          "votos": 265
+        }
+      },
+      "distribucion": {
+        "votos": 238,
+        "gusta": 0.807,
+        "noGusta": 0.042,
+        "desviacion": 16.5,
+        "division": "variadas",
+        "barras": [
+          0.4,
+          0.8,
+          1.3,
+          1.7,
+          6.7,
+          8.4,
+          23.1,
+          28.2,
+          18.5,
+          10.9
+        ]
+      },
+      "resenas": {
+        "n": 0
+      },
+      "popularidad": 2892,
+      "favoritos": 41,
+      "etiquetas": [
+        {
+          "id": "relacion-falsa",
+          "nombre": "Relación falsa",
+          "voto": 79
+        },
+        {
+          "id": "matrimonio-arreglado",
+          "nombre": "Matrimonio arreglado",
+          "voto": 79
+        }
+      ],
+      "recomendaciones": [],
+      "actividad": {
+        "semana": 348,
+        "leyendo": 1673,
+        "lectores": 0.0214,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 59,
+        "tomos": null
+      },
+      "evaluacion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0214,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "188621": {
       "puntaje": {
         "valor": 69.7,
-        "votos": 1140,
+        "votos": 1145,
         "confianza": "media",
         "diferencia": 3.2,
         "comunidades": 3
@@ -94264,7 +96600,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 71,
-          "votos": 550
+          "votos": 555
         },
         "mangaupdates": {
           "puntaje": 67.9,
@@ -94276,28 +96612,28 @@
         }
       },
       "distribucion": {
-        "votos": 550,
-        "gusta": 0.705,
-        "noGusta": 0.093,
+        "votos": 555,
+        "gusta": 0.706,
+        "noGusta": 0.092,
         "desviacion": 19.8,
         "division": "divididas",
         "barras": [
           2.9,
           0.7,
           2.2,
-          3.5,
-          7.6,
-          12.5,
-          25.5,
-          20.5,
+          3.4,
+          7.7,
+          12.4,
+          25.4,
+          20.4,
           16,
-          8.5
+          8.8
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 5016,
+      "popularidad": 5028,
       "favoritos": 61,
       "etiquetas": [
         {
@@ -94369,7 +96705,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.015,
+        "lectores": 0.0174,
         "puntaje": 0,
         "dias": 5
       }
@@ -94377,7 +96713,7 @@
     "188735": {
       "puntaje": {
         "valor": 81,
-        "votos": 980,
+        "votos": 985,
         "confianza": "baja",
         "diferencia": 2.6,
         "comunidades": 3
@@ -94385,7 +96721,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 83,
-          "votos": 399
+          "votos": 404
         },
         "mangaupdates": {
           "puntaje": 75.2,
@@ -94397,28 +96733,28 @@
         }
       },
       "distribucion": {
-        "votos": 399,
-        "gusta": 0.932,
+        "votos": 404,
+        "gusta": 0.933,
         "noGusta": 0.03,
-        "desviacion": 15.6,
+        "desviacion": 15.5,
         "division": "variadas",
         "barras": [
           1,
-          0.3,
+          0.2,
           1,
-          0.8,
+          0.7,
           1.5,
-          2.3,
-          12.5,
-          22.3,
-          33.8,
-          24.6
+          2.2,
+          12.4,
+          22.5,
+          33.4,
+          25
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 3466,
+      "popularidad": 3477,
       "favoritos": 143,
       "etiquetas": [
         {
@@ -94554,7 +96890,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 10084,
+      "popularidad": 10167,
       "favoritos": 329,
       "etiquetas": [
         {
@@ -94691,7 +97027,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5422,
+      "popularidad": 5428,
       "favoritos": 59,
       "etiquetas": [],
       "recomendaciones": [
@@ -94729,7 +97065,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0058,
+        "lectores": 0.0069,
         "puntaje": 0,
         "dias": 5
       }
@@ -94737,7 +97073,7 @@
     "189647": {
       "puntaje": {
         "valor": 71.1,
-        "votos": 801,
+        "votos": 802,
         "confianza": "baja",
         "diferencia": 0,
         "comunidades": 3
@@ -94745,7 +97081,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 71,
-          "votos": 680
+          "votos": 681
         },
         "kitsu": {
           "puntaje": 73,
@@ -94757,8 +97093,8 @@
         }
       },
       "distribucion": {
-        "votos": 680,
-        "gusta": 0.697,
+        "votos": 681,
+        "gusta": 0.698,
         "noGusta": 0.088,
         "desviacion": 19.6,
         "division": "divididas",
@@ -94771,14 +97107,14 @@
           13.4,
           21.6,
           20.1,
-          16.3,
+          16.4,
           11.6
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 5307,
+      "popularidad": 5320,
       "favoritos": 102,
       "etiquetas": [
         {
@@ -94855,7 +97191,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0049,
+        "lectores": 0.0074,
         "puntaje": 0,
         "dias": 5
       }
@@ -94904,7 +97240,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 3228,
+      "popularidad": 3231,
       "favoritos": 25,
       "etiquetas": [],
       "recomendaciones": [],
@@ -94927,7 +97263,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0145,
+        "lectores": 0.0154,
         "puntaje": 0,
         "dias": 5
       }
@@ -94935,7 +97271,7 @@
     "189679": {
       "puntaje": {
         "valor": 73.5,
-        "votos": 695,
+        "votos": 701,
         "confianza": "baja",
         "diferencia": 2.7,
         "comunidades": 3
@@ -94943,7 +97279,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 75,
-          "votos": 289
+          "votos": 295
         },
         "mangaupdates": {
           "puntaje": 69.2,
@@ -94955,28 +97291,28 @@
         }
       },
       "distribucion": {
-        "votos": 289,
-        "gusta": 0.827,
-        "noGusta": 0.035,
-        "desviacion": 14.8,
+        "votos": 295,
+        "gusta": 0.831,
+        "noGusta": 0.034,
+        "desviacion": 14.7,
         "division": "coinciden",
         "barras": [
           0.3,
           0,
           0.7,
           2.4,
-          4.5,
-          9.3,
-          27.7,
-          25.3,
-          21.8,
-          8
+          4.4,
+          9.2,
+          27.5,
+          25.8,
+          21.7,
+          8.1
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 2643,
+      "popularidad": 2665,
       "favoritos": 33,
       "etiquetas": [
         {
@@ -95018,15 +97354,87 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0385,
+        "lectores": 0.0472,
         "puntaje": -0.1,
         "dias": 5
+      }
+    },
+    "189757": {
+      "puntaje": {
+        "valor": 64.3,
+        "votos": 865,
+        "confianza": "baja",
+        "diferencia": 2.5,
+        "comunidades": 3
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 62,
+          "votos": 263
+        },
+        "mangaupdates": {
+          "puntaje": 60.8,
+          "votos": 51
+        },
+        "myanimelist": {
+          "puntaje": 64.5,
+          "votos": 551
+        }
+      },
+      "distribucion": {
+        "votos": 263,
+        "gusta": 0.475,
+        "noGusta": 0.125,
+        "desviacion": 18.1,
+        "division": "divididas",
+        "barras": [
+          2.7,
+          0.8,
+          2.3,
+          6.8,
+          16.7,
+          23.2,
+          24.7,
+          11.8,
+          7.6,
+          3.4
+        ]
+      },
+      "resenas": {
+        "n": 0
+      },
+      "popularidad": 3408,
+      "favoritos": 19,
+      "etiquetas": [],
+      "recomendaciones": [],
+      "actividad": {
+        "semana": 698,
+        "leyendo": 2714,
+        "lectores": 0.0313,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 20,
+        "tomos": 4
+      },
+      "evaluacion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0313,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "189808": {
       "puntaje": {
         "valor": 67.2,
-        "votos": 1437,
+        "votos": 1438,
         "confianza": "media",
         "diferencia": 0,
         "comunidades": 3
@@ -95034,7 +97442,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 67,
-          "votos": 616
+          "votos": 617
         },
         "mangaupdates": {
           "puntaje": 62.8,
@@ -95046,8 +97454,8 @@
         }
       },
       "distribucion": {
-        "votos": 616,
-        "gusta": 0.636,
+        "votos": 617,
+        "gusta": 0.637,
         "noGusta": 0.125,
         "desviacion": 19.9,
         "division": "divididas",
@@ -95055,19 +97463,19 @@
           2.3,
           1.5,
           3.4,
-          5.4,
+          5.3,
           8.8,
           15.1,
-          26.5,
+          26.4,
           18.3,
-          11.7,
+          11.8,
           7.1
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 4450,
+      "popularidad": 4456,
       "favoritos": 59,
       "etiquetas": [
         {
@@ -95106,9 +97514,120 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0093,
+        "lectores": 0.0107,
         "puntaje": 0.1,
         "dias": 5
+      }
+    },
+    "189980": {
+      "puntaje": {
+        "valor": 70.7,
+        "votos": 398,
+        "confianza": "baja",
+        "diferencia": 0,
+        "comunidades": 2
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 71,
+          "votos": 339
+        },
+        "mangaupdates": {
+          "puntaje": 63.5,
+          "votos": 59
+        }
+      },
+      "distribucion": {
+        "votos": 339,
+        "gusta": 0.678,
+        "noGusta": 0.083,
+        "desviacion": 20.4,
+        "division": "divididas",
+        "barras": [
+          1.8,
+          1.2,
+          2.7,
+          2.7,
+          11.5,
+          12.4,
+          20.4,
+          17.7,
+          17.1,
+          12.7
+        ]
+      },
+      "resenas": {
+        "n": 0
+      },
+      "popularidad": 3267,
+      "favoritos": 85,
+      "etiquetas": [],
+      "recomendaciones": [
+        {
+          "anilist": 174177,
+          "titulo": "Wo You Jiuqianwan-yi Tian Gou Jin",
+          "tipo": "manhua",
+          "votos": 10,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx174177-yKsxlEcW0sKv.jpg"
+        },
+        {
+          "anilist": 148331,
+          "titulo": "I Get A Random New Occupation Every Week",
+          "tipo": "manhua",
+          "votos": 10,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx148331-abgSrqXC0Rhn.jpg"
+        },
+        {
+          "anilist": 168137,
+          "titulo": "From Simp to Billionaire: The Rise of a Divine Tycoon",
+          "tipo": "manhua",
+          "votos": 9,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b168137-WrSHewRYMj4k.jpg"
+        },
+        {
+          "anilist": 161520,
+          "titulo": "Eternal Loop: A Thousand-Year Grind",
+          "tipo": "manhua",
+          "votos": 8,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx161520-0I0E95OIohWA.jpg"
+        },
+        {
+          "anilist": 177119,
+          "titulo": "After Rebirth: Upgrading through Consumption",
+          "tipo": "manhua",
+          "votos": 6,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx177119-8AgKpBLLcOjB.jpg"
+        },
+        {
+          "anilist": 202735,
+          "titulo": "My Billionaire Life: Just a Playboy",
+          "tipo": "manhua",
+          "votos": 4,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx202735-8WE79Lwy1bp6.png"
+        }
+      ],
+      "actividad": {
+        "semana": 766,
+        "leyendo": 2392,
+        "lectores": 0.0188,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 140,
+        "tomos": null
+      },
+      "evaluacion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0188,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "191203": {
@@ -95159,7 +97678,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 17188,
+      "popularidad": 17220,
       "favoritos": 470,
       "etiquetas": [
         {
@@ -95295,7 +97814,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4815,
+      "popularidad": 4820,
       "favoritos": 57,
       "etiquetas": [],
       "recomendaciones": [
@@ -95375,7 +97894,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5245,
+      "popularidad": 5258,
       "favoritos": 82,
       "etiquetas": [
         {
@@ -95408,7 +97927,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": 85,
+        "ultimo": 86,
         "tomos": 5
       },
       "evaluacion": [
@@ -95419,7 +97938,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0143,
+        "lectores": 0.0168,
         "puntaje": 0,
         "dias": 5
       }
@@ -95427,7 +97946,7 @@
     "192888": {
       "puntaje": {
         "valor": 72.6,
-        "votos": 735,
+        "votos": 739,
         "confianza": "baja",
         "diferencia": 1.1,
         "comunidades": 3
@@ -95435,7 +97954,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 72,
-          "votos": 333
+          "votos": 337
         },
         "mangaupdates": {
           "puntaje": 65.5,
@@ -95447,28 +97966,28 @@
         }
       },
       "distribucion": {
-        "votos": 333,
-        "gusta": 0.775,
-        "noGusta": 0.063,
-        "desviacion": 18.1,
+        "votos": 337,
+        "gusta": 0.777,
+        "noGusta": 0.062,
+        "desviacion": 18,
         "division": "divididas",
         "barras": [
           1.8,
           0.3,
           2.1,
           2.1,
-          7.5,
-          8.7,
-          30.6,
-          21,
-          15.9,
-          9.9
+          7.4,
+          8.6,
+          30.9,
+          20.8,
+          16.3,
+          9.8
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 3472,
+      "popularidad": 3485,
       "favoritos": 32,
       "etiquetas": [],
       "recomendaciones": [
@@ -95506,7 +98025,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0078,
+        "lectores": 0.0116,
         "puntaje": 0.1,
         "dias": 5
       }
@@ -95514,7 +98033,7 @@
     "193752": {
       "puntaje": {
         "valor": 69.1,
-        "votos": 858,
+        "votos": 859,
         "confianza": "baja",
         "diferencia": 2.8,
         "comunidades": 3
@@ -95522,7 +98041,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 70,
-          "votos": 424
+          "votos": 425
         },
         "mangaupdates": {
           "puntaje": 66.9,
@@ -95534,10 +98053,10 @@
         }
       },
       "distribucion": {
-        "votos": 424,
-        "gusta": 0.691,
+        "votos": 425,
+        "gusta": 0.692,
         "noGusta": 0.061,
-        "desviacion": 17,
+        "desviacion": 17.1,
         "division": "divididas",
         "barras": [
           0.7,
@@ -95545,17 +98064,17 @@
           1.4,
           3.1,
           10.6,
-          14.2,
+          14.1,
           25.9,
           23.1,
-          13.7,
-          6.4
+          13.6,
+          6.6
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 3492,
+      "popularidad": 3496,
       "favoritos": 31,
       "etiquetas": [],
       "recomendaciones": [
@@ -95600,7 +98119,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.011,
+        "lectores": 0.0122,
         "puntaje": 0,
         "dias": 5
       }
@@ -95649,7 +98168,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 7913,
+      "popularidad": 7929,
       "favoritos": 135,
       "etiquetas": [
         {
@@ -95741,14 +98260,14 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0073,
+        "lectores": 0.0093,
         "puntaje": 0,
         "dias": 5
       }
     },
     "194302": {
       "puntaje": {
-        "valor": 78.2,
+        "valor": 78.1,
         "votos": 3416,
         "confianza": "media",
         "diferencia": 1.4,
@@ -95790,7 +98309,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8045,
+      "popularidad": 8071,
       "favoritos": 270,
       "etiquetas": [
         {
@@ -95899,7 +98418,7 @@
     },
     "194523": {
       "puntaje": {
-        "valor": 74.8,
+        "valor": 74.7,
         "votos": 2565,
         "confianza": "media",
         "diferencia": 2.6,
@@ -95945,7 +98464,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8478,
+      "popularidad": 8494,
       "favoritos": 149,
       "etiquetas": [
         {
@@ -96017,8 +98536,8 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0069,
-        "puntaje": 0,
+        "lectores": 0.0088,
+        "puntaje": -0.1,
         "dias": 5
       }
     },
@@ -96066,7 +98585,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5897,
+      "popularidad": 5907,
       "favoritos": 73,
       "etiquetas": [],
       "recomendaciones": [],
@@ -96096,8 +98615,8 @@
     },
     "194727": {
       "puntaje": {
-        "valor": 80.9,
-        "votos": 3265,
+        "valor": 81,
+        "votos": 3290,
         "confianza": "media",
         "diferencia": 5.8,
         "comunidades": 4
@@ -96105,7 +98624,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 82,
-          "votos": 1411
+          "votos": 1436
         },
         "kitsu": {
           "puntaje": 76.9,
@@ -96121,7 +98640,7 @@
         }
       },
       "distribucion": {
-        "votos": 1411,
+        "votos": 1436,
         "gusta": 0.913,
         "noGusta": 0.02,
         "desviacion": 15.1,
@@ -96130,19 +98649,19 @@
           0.9,
           0.3,
           0.1,
-          0.6,
+          0.7,
           2.3,
-          4.5,
-          13.8,
-          24.8,
-          30.5,
-          22.1
+          4.4,
+          13.7,
+          24.5,
+          30.6,
+          22.5
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 9233,
+      "popularidad": 9272,
       "favoritos": 243,
       "etiquetas": [
         {
@@ -96229,15 +98748,15 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0202,
-        "puntaje": 0,
+        "lectores": 0.0245,
+        "puntaje": 0.1,
         "dias": 5
       }
     },
     "195334": {
       "puntaje": {
         "valor": 67.6,
-        "votos": 1729,
+        "votos": 1735,
         "confianza": "media",
         "diferencia": 1.4,
         "comunidades": 4
@@ -96245,7 +98764,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 68,
-          "votos": 812
+          "votos": 818
         },
         "kitsu": {
           "puntaje": 70.4,
@@ -96261,22 +98780,22 @@
         }
       },
       "distribucion": {
-        "votos": 812,
-        "gusta": 0.685,
+        "votos": 818,
+        "gusta": 0.686,
         "noGusta": 0.092,
-        "desviacion": 18.7,
+        "desviacion": 18.8,
         "division": "divididas",
         "barras": [
           2,
-          1,
-          3,
+          1.1,
+          2.8,
           3.3,
-          9.5,
+          9.4,
           12.8,
-          29.6,
-          18.8,
-          14.4,
-          5.7
+          29.2,
+          19.2,
+          14.3,
+          5.9
         ]
       },
       "resenas": {
@@ -96288,7 +98807,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 6540,
+      "popularidad": 6556,
       "favoritos": 79,
       "etiquetas": [],
       "recomendaciones": [],
@@ -96300,7 +98819,7 @@
       },
       "resumen": null,
       "capitulos": {
-        "ultimo": 101,
+        "ultimo": 102,
         "tomos": null
       },
       "evaluacion": [
@@ -96311,7 +98830,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0071,
+        "lectores": 0.0095,
         "puntaje": -0.1,
         "dias": 5
       }
@@ -96319,7 +98838,7 @@
     "195914": {
       "puntaje": {
         "valor": 75,
-        "votos": 2154,
+        "votos": 2163,
         "confianza": "media",
         "diferencia": 1.7,
         "comunidades": 4
@@ -96327,7 +98846,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 76,
-          "votos": 1004
+          "votos": 1013
         },
         "kitsu": {
           "puntaje": 73.5,
@@ -96343,9 +98862,9 @@
         }
       },
       "distribucion": {
-        "votos": 1004,
+        "votos": 1013,
         "gusta": 0.843,
-        "noGusta": 0.043,
+        "noGusta": 0.042,
         "desviacion": 16.7,
         "division": "variadas",
         "barras": [
@@ -96354,17 +98873,17 @@
           1.3,
           1.6,
           4.7,
-          6.8,
-          22.1,
-          27.9,
-          21.6,
-          12.6
+          6.7,
+          21.9,
+          27.8,
+          21.5,
+          13
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 8328,
+      "popularidad": 8368,
       "favoritos": 144,
       "etiquetas": [],
       "recomendaciones": [
@@ -96402,7 +98921,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0109,
+        "lectores": 0.0158,
         "puntaje": 0,
         "dias": 5
       }
@@ -96410,7 +98929,7 @@
     "196282": {
       "puntaje": {
         "valor": 73.3,
-        "votos": 947,
+        "votos": 949,
         "confianza": "baja",
         "diferencia": 3.3,
         "comunidades": 3
@@ -96418,7 +98937,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 75,
-          "votos": 450
+          "votos": 452
         },
         "mangaupdates": {
           "puntaje": 69,
@@ -96430,8 +98949,8 @@
         }
       },
       "distribucion": {
-        "votos": 450,
-        "gusta": 0.824,
+        "votos": 452,
+        "gusta": 0.825,
         "noGusta": 0.033,
         "desviacion": 15.4,
         "division": "variadas",
@@ -96441,17 +98960,17 @@
           0.7,
           2,
           4.4,
-          9.8,
-          26.7,
-          25.6,
-          19.6,
-          10.7
+          9.7,
+          26.5,
+          25.4,
+          19.7,
+          10.8
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 4373,
+      "popularidad": 4404,
       "favoritos": 47,
       "etiquetas": [],
       "recomendaciones": [
@@ -96489,7 +99008,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.006,
+        "lectores": 0.0131,
         "puntaje": 0,
         "dias": 5
       }
@@ -96542,7 +99061,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8426,
+      "popularidad": 8442,
       "favoritos": 149,
       "etiquetas": [],
       "recomendaciones": [
@@ -96580,7 +99099,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0114,
+        "lectores": 0.0133,
         "puntaje": 0,
         "dias": 5
       }
@@ -96588,7 +99107,7 @@
     "196875": {
       "puntaje": {
         "valor": 68.4,
-        "votos": 1112,
+        "votos": 1113,
         "confianza": "media",
         "diferencia": 1.8,
         "comunidades": 3
@@ -96596,7 +99115,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 69,
-          "votos": 523
+          "votos": 524
         },
         "mangaupdates": {
           "puntaje": 66.6,
@@ -96608,9 +99127,9 @@
         }
       },
       "distribucion": {
-        "votos": 523,
-        "gusta": 0.688,
-        "noGusta": 0.075,
+        "votos": 524,
+        "gusta": 0.689,
+        "noGusta": 0.074,
         "desviacion": 16.9,
         "division": "divididas",
         "barras": [
@@ -96620,16 +99139,16 @@
           3.6,
           9,
           14.7,
-          30.6,
-          21.8,
+          30.5,
+          21.9,
           11.1,
-          5.4
+          5.3
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 5597,
+      "popularidad": 5615,
       "favoritos": 54,
       "etiquetas": [],
       "recomendaciones": [
@@ -96681,7 +99200,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0242,
+        "lectores": 0.0274,
         "puntaje": 0,
         "dias": 5
       }
@@ -96740,7 +99259,7 @@
         "elogian": [],
         "critican": []
       },
-      "popularidad": 25325,
+      "popularidad": 25343,
       "favoritos": 750,
       "etiquetas": [
         {
@@ -96857,7 +99376,7 @@
       ],
       "revisada": "2026-12-11",
       "tendencia": {
-        "lectores": 0.0025,
+        "lectores": 0.0032,
         "puntaje": 0,
         "dias": 5
       }
@@ -96910,7 +99429,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6668,
+      "popularidad": 6683,
       "favoritos": 130,
       "etiquetas": [
         {
@@ -96975,7 +99494,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0074,
+        "lectores": 0.0097,
         "puntaje": -0.1,
         "dias": 5
       }
@@ -96983,7 +99502,7 @@
     "199222": {
       "puntaje": {
         "valor": 71.1,
-        "votos": 697,
+        "votos": 699,
         "confianza": "baja",
         "diferencia": 3.5,
         "comunidades": 3
@@ -96991,7 +99510,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 72,
-          "votos": 372
+          "votos": 374
         },
         "mangaupdates": {
           "puntaje": 71.4,
@@ -97003,8 +99522,8 @@
         }
       },
       "distribucion": {
-        "votos": 372,
-        "gusta": 0.755,
+        "votos": 374,
+        "gusta": 0.757,
         "noGusta": 0.067,
         "desviacion": 17.8,
         "division": "divididas",
@@ -97012,19 +99531,19 @@
           0.8,
           1.3,
           1.6,
-          3,
+          2.9,
           6.7,
           11,
-          26.1,
-          23.4,
-          16.9,
-          9.1
+          25.7,
+          23.5,
+          17.1,
+          9.4
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 2895,
+      "popularidad": 2903,
       "favoritos": 39,
       "etiquetas": [],
       "recomendaciones": [],
@@ -97047,7 +99566,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0204,
+        "lectores": 0.0233,
         "puntaje": 0.1,
         "dias": 5
       }
@@ -97096,7 +99615,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 6854,
+      "popularidad": 6869,
       "favoritos": 196,
       "etiquetas": [
         {
@@ -97154,7 +99673,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0115,
+        "lectores": 0.0137,
         "puntaje": 0,
         "dias": 5
       }
@@ -97203,7 +99722,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8950,
+      "popularidad": 8961,
       "favoritos": 226,
       "etiquetas": [
         {
@@ -97300,7 +99819,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0036,
+        "lectores": 0.0048,
         "puntaje": 0,
         "dias": 5
       }
@@ -97349,7 +99868,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4940,
+      "popularidad": 4945,
       "favoritos": 49,
       "etiquetas": [
         {
@@ -97391,7 +99910,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0084,
+        "lectores": 0.0094,
         "puntaje": 0,
         "dias": 5
       }
@@ -97399,7 +99918,7 @@
     "201009": {
       "puntaje": {
         "valor": 78.2,
-        "votos": 6723,
+        "votos": 6752,
         "confianza": "alta",
         "diferencia": 2.6,
         "comunidades": 4
@@ -97407,7 +99926,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 79,
-          "votos": 2868
+          "votos": 2897
         },
         "kitsu": {
           "puntaje": 76.4,
@@ -97423,8 +99942,8 @@
         }
       },
       "distribucion": {
-        "votos": 2868,
-        "gusta": 0.885,
+        "votos": 2897,
+        "gusta": 0.886,
         "noGusta": 0.025,
         "desviacion": 15.1,
         "division": "variadas",
@@ -97433,18 +99952,18 @@
           0.3,
           0.6,
           0.9,
-          3.5,
+          3.4,
           5.5,
-          18.6,
+          18.7,
           29.5,
           25.8,
-          14.6
+          14.7
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 19413,
+      "popularidad": 19460,
       "favoritos": 540,
       "etiquetas": [
         {
@@ -97536,7 +100055,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0134,
+        "lectores": 0.0159,
         "puntaje": 0.1,
         "dias": 5
       }
@@ -97589,7 +100108,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 24560,
+      "popularidad": 24602,
       "favoritos": 1113,
       "etiquetas": [
         {
@@ -97686,7 +100205,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.006,
+        "lectores": 0.0077,
         "puntaje": 0,
         "dias": 5
       }
@@ -97735,7 +100254,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5386,
+      "popularidad": 5395,
       "favoritos": 127,
       "etiquetas": [
         {
@@ -97822,7 +100341,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0032,
+        "lectores": 0.0048,
         "puntaje": 0,
         "dias": 5
       }
@@ -97871,7 +100390,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4651,
+      "popularidad": 4656,
       "favoritos": 68,
       "etiquetas": [
         {
@@ -97953,7 +100472,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0045,
+        "lectores": 0.0056,
         "puntaje": 0,
         "dias": 5
       }
@@ -98002,7 +100521,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 3170,
+      "popularidad": 3178,
       "favoritos": 41,
       "etiquetas": [
         {
@@ -98056,7 +100575,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0096,
+        "lectores": 0.0121,
         "puntaje": 0,
         "dias": 5
       }
@@ -98105,7 +100624,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4352,
+      "popularidad": 4359,
       "favoritos": 49,
       "etiquetas": [],
       "recomendaciones": [
@@ -98203,7 +100722,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5580,
+      "popularidad": 5611,
       "favoritos": 87,
       "etiquetas": [],
       "recomendaciones": [
@@ -98234,7 +100753,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0123,
+        "lectores": 0.018,
         "puntaje": 0,
         "dias": 5
       }
@@ -98279,7 +100798,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 2885,
+      "popularidad": 2894,
       "favoritos": 31,
       "etiquetas": [],
       "recomendaciones": [],
@@ -98351,7 +100870,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 10970,
+      "popularidad": 10997,
       "favoritos": 216,
       "etiquetas": [
         {
@@ -98455,7 +100974,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5364,
+      "popularidad": 5372,
       "favoritos": 80,
       "etiquetas": [
         {
@@ -98500,7 +101019,7 @@
     "203198": {
       "puntaje": {
         "valor": 74.5,
-        "votos": 413,
+        "votos": 417,
         "confianza": "baja",
         "diferencia": 5.2,
         "comunidades": 3
@@ -98508,7 +101027,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 77,
-          "votos": 194
+          "votos": 198
         },
         "mangaupdates": {
           "puntaje": 69.6,
@@ -98520,28 +101039,28 @@
         }
       },
       "distribucion": {
-        "votos": 194,
-        "gusta": 0.84,
+        "votos": 198,
+        "gusta": 0.838,
         "noGusta": 0.015,
-        "desviacion": 15.2,
+        "desviacion": 15.3,
         "division": "variadas",
         "barras": [
           0.5,
           0.5,
           0,
           0.5,
-          3.6,
-          10.8,
-          26.3,
-          21.6,
-          21.6,
-          14.4
+          4,
+          10.6,
+          25.8,
+          21.7,
+          21.7,
+          14.6
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 2586,
+      "popularidad": 2647,
       "favoritos": 41,
       "etiquetas": [
         {
@@ -98674,7 +101193,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4533,
+      "popularidad": 4549,
       "favoritos": 49,
       "etiquetas": [],
       "recomendaciones": [
@@ -98758,7 +101277,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5845,
+      "popularidad": 5852,
       "favoritos": 89,
       "etiquetas": [
         {
@@ -98802,7 +101321,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0069,
+        "lectores": 0.0081,
         "puntaje": 0,
         "dias": 5
       }
@@ -98855,7 +101374,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5863,
+      "popularidad": 5881,
       "favoritos": 100,
       "etiquetas": [],
       "recomendaciones": [
@@ -98949,7 +101468,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 3317,
+      "popularidad": 3326,
       "favoritos": 27,
       "etiquetas": [
         {
@@ -99015,7 +101534,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0116,
+        "lectores": 0.0143,
         "puntaje": 0.1,
         "dias": 5
       }
@@ -99064,7 +101583,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 2619,
+      "popularidad": 2626,
       "favoritos": 67,
       "etiquetas": [
         {
@@ -99123,7 +101642,7 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.01,
+        "lectores": 0.0127,
         "puntaje": 0,
         "dias": 5
       }
@@ -99131,7 +101650,7 @@
     "204435": {
       "puntaje": {
         "valor": 71.5,
-        "votos": 1054,
+        "votos": 1065,
         "confianza": "media",
         "diferencia": 0.9,
         "comunidades": 3
@@ -99139,7 +101658,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 72,
-          "votos": 538
+          "votos": 549
         },
         "mangaupdates": {
           "puntaje": 64.8,
@@ -99151,9 +101670,9 @@
         }
       },
       "distribucion": {
-        "votos": 538,
-        "gusta": 0.764,
-        "noGusta": 0.05,
+        "votos": 549,
+        "gusta": 0.763,
+        "noGusta": 0.049,
         "desviacion": 17,
         "division": "variadas",
         "barras": [
@@ -99161,18 +101680,18 @@
           1.1,
           1.3,
           1.5,
-          7.1,
+          7.3,
           11.5,
-          28.3,
-          24.3,
-          16.5,
-          7.2
+          28.1,
+          23.7,
+          17.1,
+          7.5
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 5097,
+      "popularidad": 5106,
       "favoritos": 64,
       "etiquetas": [],
       "recomendaciones": [
@@ -99211,7 +101730,7 @@
     "204974": {
       "puntaje": {
         "valor": 76,
-        "votos": 2191,
+        "votos": 2194,
         "confianza": "media",
         "diferencia": 4.2,
         "comunidades": 4
@@ -99219,7 +101738,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 78,
-          "votos": 1059
+          "votos": 1062
         },
         "kitsu": {
           "puntaje": 73.9,
@@ -99235,28 +101754,28 @@
         }
       },
       "distribucion": {
-        "votos": 1059,
-        "gusta": 0.847,
-        "noGusta": 0.033,
+        "votos": 1062,
+        "gusta": 0.846,
+        "noGusta": 0.034,
         "desviacion": 16.7,
         "division": "variadas",
         "barras": [
           1,
           0.2,
           1.1,
-          0.9,
-          5,
-          7,
+          1,
+          4.9,
+          7.2,
           18.3,
-          26.1,
-          24.9,
-          15.4
+          26,
+          25,
+          15.3
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 8498,
+      "popularidad": 8519,
       "favoritos": 192,
       "etiquetas": [
         {
@@ -99324,7 +101843,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0081,
+        "lectores": 0.0106,
         "puntaje": 0,
         "dias": 5
       }
@@ -99332,7 +101851,7 @@
     "206766": {
       "puntaje": {
         "valor": 72.3,
-        "votos": 2403,
+        "votos": 2454,
         "confianza": "media",
         "diferencia": 1.2,
         "comunidades": 4
@@ -99340,7 +101859,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 73,
-          "votos": 1039
+          "votos": 1090
         },
         "kitsu": {
           "puntaje": 71.2,
@@ -99356,28 +101875,28 @@
         }
       },
       "distribucion": {
-        "votos": 1039,
-        "gusta": 0.791,
+        "votos": 1090,
+        "gusta": 0.79,
         "noGusta": 0.042,
         "desviacion": 15.6,
         "division": "variadas",
         "barras": [
-          1,
+          0.9,
           0.3,
-          0.8,
-          2.2,
-          5.4,
-          11.3,
-          29.4,
-          26.5,
-          16.5,
-          6.8
+          0.9,
+          2.1,
+          5.2,
+          11.6,
+          28.8,
+          26.6,
+          16.7,
+          6.9
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 8971,
+      "popularidad": 8997,
       "favoritos": 127,
       "etiquetas": [
         {
@@ -99478,7 +101997,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4257,
+      "popularidad": 4272,
       "favoritos": 73,
       "etiquetas": [],
       "recomendaciones": [],
@@ -99501,7 +102020,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0076,
+        "lectores": 0.0111,
         "puntaje": 0,
         "dias": 5
       }
@@ -99554,7 +102073,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 8189,
+      "popularidad": 8237,
       "favoritos": 120,
       "etiquetas": [],
       "recomendaciones": [
@@ -99606,7 +102125,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0105,
+        "lectores": 0.0164,
         "puntaje": 0,
         "dias": 5
       }
@@ -99614,7 +102133,7 @@
     "207170": {
       "puntaje": {
         "valor": 75,
-        "votos": 388,
+        "votos": 392,
         "confianza": "baja",
         "diferencia": 3.6,
         "comunidades": 3
@@ -99622,7 +102141,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 76,
-          "votos": 218
+          "votos": 222
         },
         "mangaupdates": {
           "puntaje": 74.9,
@@ -99634,28 +102153,28 @@
         }
       },
       "distribucion": {
-        "votos": 218,
-        "gusta": 0.821,
-        "noGusta": 0.055,
-        "desviacion": 18.8,
+        "votos": 222,
+        "gusta": 0.824,
+        "noGusta": 0.054,
+        "desviacion": 18.7,
         "division": "divididas",
         "barras": [
           0.9,
           2.3,
           1.8,
           0.5,
-          6,
-          6.4,
-          18.3,
+          5.9,
+          6.3,
+          18.9,
           24.8,
-          24.8,
-          14.2
+          24.3,
+          14.4
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 3040,
+      "popularidad": 3077,
       "favoritos": 50,
       "etiquetas": [],
       "recomendaciones": [
@@ -99686,7 +102205,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0212,
+        "lectores": 0.0336,
         "puntaje": 0,
         "dias": 5
       }
@@ -99735,7 +102254,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 3170,
+      "popularidad": 3187,
       "favoritos": 41,
       "etiquetas": [],
       "recomendaciones": [],
@@ -99765,16 +102284,16 @@
     },
     "208208": {
       "puntaje": {
-        "valor": 78.2,
-        "votos": 2667,
+        "valor": 78.7,
+        "votos": 2676,
         "confianza": "media",
-        "diferencia": 3.6,
+        "diferencia": 4.6,
         "comunidades": 4
       },
       "fuentes": {
         "anilist": {
-          "puntaje": 79,
-          "votos": 1197
+          "puntaje": 80,
+          "votos": 1206
         },
         "kitsu": {
           "puntaje": 77.7,
@@ -99790,8 +102309,8 @@
         }
       },
       "distribucion": {
-        "votos": 1197,
-        "gusta": 0.884,
+        "votos": 1206,
+        "gusta": 0.885,
         "noGusta": 0.024,
         "desviacion": 15.5,
         "division": "variadas",
@@ -99800,18 +102319,18 @@
           0.4,
           0.5,
           0.7,
-          3.8,
+          3.7,
           5.4,
-          16.3,
-          28.2,
+          16.2,
+          28.1,
           28.4,
-          15.5
+          15.8
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 9511,
+      "popularidad": 9565,
       "favoritos": 191,
       "etiquetas": [
         {
@@ -99869,8 +102388,8 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0125,
-        "puntaje": 0,
+        "lectores": 0.0182,
+        "puntaje": 0.5,
         "dias": 5
       }
     },
@@ -99918,7 +102437,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 2875,
+      "popularidad": 2887,
       "favoritos": 19,
       "etiquetas": [
         {
@@ -99952,7 +102471,7 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0246,
+        "lectores": 0.0289,
         "puntaje": 0,
         "dias": 5
       }
@@ -99960,7 +102479,7 @@
     "210414": {
       "puntaje": {
         "valor": 73,
-        "votos": 895,
+        "votos": 899,
         "confianza": "baja",
         "diferencia": 2.6,
         "comunidades": 3
@@ -99968,7 +102487,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 74,
-          "votos": 462
+          "votos": 466
         },
         "mangaupdates": {
           "puntaje": 71.9,
@@ -99980,9 +102499,9 @@
         }
       },
       "distribucion": {
-        "votos": 462,
-        "gusta": 0.805,
-        "noGusta": 0.048,
+        "votos": 466,
+        "gusta": 0.807,
+        "noGusta": 0.047,
         "desviacion": 16.4,
         "division": "variadas",
         "barras": [
@@ -99990,18 +102509,18 @@
           0.2,
           1.1,
           2.4,
-          5,
+          4.9,
           9.7,
-          25.5,
+          25.3,
           27.5,
-          18.2,
-          9.3
+          18.5,
+          9.4
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 3946,
+      "popularidad": 3961,
       "favoritos": 41,
       "etiquetas": [],
       "recomendaciones": [
@@ -100039,7 +102558,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0218,
+        "lectores": 0.0256,
         "puntaje": 0,
         "dias": 5
       }
@@ -100088,7 +102607,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4887,
+      "popularidad": 4914,
       "favoritos": 121,
       "etiquetas": [
         {
@@ -100176,9 +102695,9 @@
       },
       "distribucion": {
         "votos": 450,
-        "gusta": 0.778,
+        "gusta": 0.78,
         "noGusta": 0.042,
-        "desviacion": 16.8,
+        "desviacion": 16.9,
         "division": "variadas",
         "barras": [
           1.1,
@@ -100186,17 +102705,17 @@
           1.3,
           1.3,
           6.2,
-          11.8,
+          11.6,
           23.6,
           24,
           21.6,
-          8.7
+          8.9
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 4007,
+      "popularidad": 4027,
       "favoritos": 29,
       "etiquetas": [
         {
@@ -100246,7 +102765,7 @@
     "211510": {
       "puntaje": {
         "valor": 73.2,
-        "votos": 1147,
+        "votos": 1152,
         "confianza": "media",
         "diferencia": 1.6,
         "comunidades": 3
@@ -100254,7 +102773,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 74,
-          "votos": 571
+          "votos": 576
         },
         "mangaupdates": {
           "puntaje": 68,
@@ -100266,28 +102785,28 @@
         }
       },
       "distribucion": {
-        "votos": 571,
+        "votos": 576,
         "gusta": 0.764,
-        "noGusta": 0.046,
+        "noGusta": 0.045,
         "desviacion": 16.8,
         "division": "variadas",
         "barras": [
           0.5,
           0.5,
-          1.8,
-          1.8,
-          5.3,
-          13.8,
-          22.8,
+          1.7,
+          1.7,
+          5.4,
+          13.7,
+          22.4,
           23.8,
-          18.4,
-          11.4
+          18.8,
+          11.5
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 5594,
+      "popularidad": 5657,
       "favoritos": 76,
       "etiquetas": [
         {
@@ -100334,14 +102853,14 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0108,
+        "lectores": 0.0222,
         "puntaje": 0,
         "dias": 5
       }
     },
     "211928": {
       "puntaje": {
-        "valor": 70.6,
+        "valor": 70.5,
         "votos": 748,
         "confianza": "baja",
         "diferencia": 1.3,
@@ -100383,7 +102902,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 4140,
+      "popularidad": 4160,
       "favoritos": 44,
       "etiquetas": [
         {
@@ -100425,15 +102944,15 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0366,
-        "puntaje": 0.1,
+        "lectores": 0.0416,
+        "puntaje": 0,
         "dias": 5
       }
     },
     "212181": {
       "puntaje": {
         "valor": 80.5,
-        "votos": 734,
+        "votos": 737,
         "confianza": "baja",
         "diferencia": 1.8,
         "comunidades": 3
@@ -100441,7 +102960,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 82,
-          "votos": 289
+          "votos": 292
         },
         "mangaupdates": {
           "puntaje": 68.7,
@@ -100453,8 +102972,8 @@
         }
       },
       "distribucion": {
-        "votos": 289,
-        "gusta": 0.913,
+        "votos": 292,
+        "gusta": 0.914,
         "noGusta": 0.021,
         "desviacion": 14.6,
         "division": "coinciden",
@@ -100464,17 +102983,17 @@
           0,
           1,
           1.4,
-          5.2,
-          13.8,
+          5.1,
+          14,
           26,
-          30.4,
-          21.1
+          30.5,
+          20.9
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 3267,
+      "popularidad": 3296,
       "favoritos": 56,
       "etiquetas": [],
       "recomendaciones": [
@@ -100534,7 +103053,7 @@
     "212619": {
       "puntaje": {
         "valor": 72.4,
-        "votos": 382,
+        "votos": 383,
         "confianza": "baja",
         "diferencia": 2.8,
         "comunidades": 3
@@ -100542,7 +103061,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 73,
-          "votos": 243
+          "votos": 244
         },
         "mangaupdates": {
           "puntaje": 67.4,
@@ -100554,28 +103073,28 @@
         }
       },
       "distribucion": {
-        "votos": 243,
-        "gusta": 0.794,
+        "votos": 244,
+        "gusta": 0.795,
         "noGusta": 0.049,
         "desviacion": 16.4,
         "division": "variadas",
         "barras": [
           0.8,
           0.8,
-          2.1,
+          2,
           1.2,
           4.5,
           11.1,
-          27.6,
-          25.5,
-          19.3,
+          27.5,
+          25.4,
+          19.7,
           7
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 2512,
+      "popularidad": 2546,
       "favoritos": 22,
       "etiquetas": [],
       "recomendaciones": [
@@ -100635,7 +103154,7 @@
     "214029": {
       "puntaje": {
         "valor": 76.9,
-        "votos": 499,
+        "votos": 502,
         "confianza": "baja",
         "diferencia": 5.4,
         "comunidades": 3
@@ -100643,7 +103162,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 80,
-          "votos": 218
+          "votos": 221
         },
         "mangaupdates": {
           "puntaje": 64,
@@ -100655,8 +103174,8 @@
         }
       },
       "distribucion": {
-        "votos": 218,
-        "gusta": 0.89,
+        "votos": 221,
+        "gusta": 0.887,
         "noGusta": 0.005,
         "desviacion": 14.5,
         "division": "coinciden",
@@ -100665,18 +103184,18 @@
           0,
           0,
           0,
-          6.4,
-          4.1,
-          20.2,
-          24.8,
-          27.5,
-          16.5
+          6.3,
+          4.5,
+          19.9,
+          24.9,
+          27.6,
+          16.3
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 2945,
+      "popularidad": 2967,
       "favoritos": 49,
       "etiquetas": [
         {
@@ -100735,7 +103254,7 @@
     "214050": {
       "puntaje": {
         "valor": 74.8,
-        "votos": 1643,
+        "votos": 1655,
         "confianza": "media",
         "diferencia": 2.1,
         "comunidades": 3
@@ -100743,7 +103262,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 76,
-          "votos": 745
+          "votos": 757
         },
         "mangaupdates": {
           "puntaje": 68.8,
@@ -100755,9 +103274,9 @@
         }
       },
       "distribucion": {
-        "votos": 745,
-        "gusta": 0.843,
-        "noGusta": 0.027,
+        "votos": 757,
+        "gusta": 0.841,
+        "noGusta": 0.026,
         "desviacion": 15,
         "division": "variadas",
         "barras": [
@@ -100765,18 +103284,18 @@
           0.5,
           0.7,
           1.1,
-          4,
-          9,
+          4.1,
+          9.1,
           24.3,
           27.9,
-          22,
-          10.1
+          21.8,
+          10.2
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 7500,
+      "popularidad": 7565,
       "favoritos": 105,
       "etiquetas": [
         {
@@ -100876,7 +103395,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0181,
+        "lectores": 0.0269,
         "puntaje": 0.1,
         "dias": 5
       }
@@ -100884,7 +103403,7 @@
     "214193": {
       "puntaje": {
         "valor": 72.4,
-        "votos": 290,
+        "votos": 296,
         "confianza": "baja",
         "diferencia": 0,
         "comunidades": 2
@@ -100892,7 +103411,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 72,
-          "votos": 250
+          "votos": 256
         },
         "mangaupdates": {
           "puntaje": 68.5,
@@ -100900,28 +103419,28 @@
         }
       },
       "distribucion": {
-        "votos": 250,
-        "gusta": 0.748,
-        "noGusta": 0.052,
+        "votos": 256,
+        "gusta": 0.742,
+        "noGusta": 0.051,
         "desviacion": 16.7,
         "division": "variadas",
         "barras": [
           0,
           0.8,
           2,
-          2.4,
-          10.4,
-          9.6,
-          24,
-          24.4,
-          18.8,
-          7.6
+          2.3,
+          10.5,
+          10.2,
+          23.8,
+          24.6,
+          18.4,
+          7.4
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 2822,
+      "popularidad": 2866,
       "favoritos": 18,
       "etiquetas": [],
       "recomendaciones": [],
@@ -100944,7 +103463,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.039,
+        "lectores": 0.0552,
         "puntaje": 0,
         "dias": 5
       }
@@ -100952,7 +103471,7 @@
     "214315": {
       "puntaje": {
         "valor": 79.5,
-        "votos": 790,
+        "votos": 802,
         "confianza": "baja",
         "diferencia": 4.5,
         "comunidades": 3
@@ -100960,7 +103479,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 82,
-          "votos": 434
+          "votos": 446
         },
         "mangaupdates": {
           "puntaje": 69.7,
@@ -100972,9 +103491,9 @@
         }
       },
       "distribucion": {
-        "votos": 434,
+        "votos": 446,
         "gusta": 0.906,
-        "noGusta": 0.012,
+        "noGusta": 0.011,
         "desviacion": 13.8,
         "division": "coinciden",
         "barras": [
@@ -100982,18 +103501,18 @@
           0,
           0.7,
           0.2,
-          2.3,
-          6,
-          17.3,
-          21,
-          35.3,
-          17.1
+          2.5,
+          5.8,
+          16.6,
+          21.7,
+          35.2,
+          17
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 4215,
+      "popularidad": 4269,
       "favoritos": 62,
       "etiquetas": [],
       "recomendaciones": [
@@ -101024,23 +103543,23 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0243,
+        "lectores": 0.0374,
         "puntaje": 0,
         "dias": 5
       }
     },
     "214453": {
       "puntaje": {
-        "valor": 74.5,
-        "votos": 1557,
+        "valor": 75,
+        "votos": 1580,
         "confianza": "media",
-        "diferencia": 0.5,
+        "diferencia": 1.5,
         "comunidades": 4
       },
       "fuentes": {
         "anilist": {
-          "puntaje": 75,
-          "votos": 706
+          "puntaje": 76,
+          "votos": 729
         },
         "kitsu": {
           "puntaje": 73.3,
@@ -101056,28 +103575,28 @@
         }
       },
       "distribucion": {
-        "votos": 706,
-        "gusta": 0.841,
-        "noGusta": 0.035,
-        "desviacion": 15.7,
+        "votos": 729,
+        "gusta": 0.842,
+        "noGusta": 0.034,
+        "desviacion": 15.6,
         "division": "variadas",
         "barras": [
           0.8,
-          0.6,
-          0.8,
-          1.3,
-          4.1,
-          8.2,
+          0.5,
+          0.7,
+          1.4,
+          4.3,
+          8.1,
           25.2,
-          27.8,
-          22.2,
-          8.9
+          28.1,
+          21.4,
+          9.5
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 7160,
+      "popularidad": 7288,
       "favoritos": 71,
       "etiquetas": [
         {
@@ -101143,15 +103662,15 @@
       ],
       "revisada": "2026-12-17",
       "tendencia": {
-        "lectores": 0.0339,
-        "puntaje": -0.5,
+        "lectores": 0.0524,
+        "puntaje": 0,
         "dias": 5
       }
     },
     "214900": {
       "puntaje": {
         "valor": 70,
-        "votos": 627,
+        "votos": 628,
         "confianza": "baja",
         "diferencia": 0.3,
         "comunidades": 3
@@ -101159,7 +103678,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 70,
-          "votos": 216
+          "votos": 217
         },
         "mangaupdates": {
           "puntaje": 60.7,
@@ -101171,10 +103690,10 @@
         }
       },
       "distribucion": {
-        "votos": 216,
-        "gusta": 0.69,
+        "votos": 217,
+        "gusta": 0.691,
         "noGusta": 0.074,
-        "desviacion": 17.4,
+        "desviacion": 17.3,
         "division": "divididas",
         "barras": [
           0.5,
@@ -101182,17 +103701,17 @@
           3.7,
           2.8,
           6.9,
-          16.7,
-          24.5,
-          24.1,
-          12,
+          16.6,
+          24.9,
+          24.4,
+          11.5,
           8.3
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 2870,
+      "popularidad": 2900,
       "favoritos": 17,
       "etiquetas": [
         {
@@ -101221,9 +103740,96 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0268,
+        "lectores": 0.0376,
         "puntaje": -0.3,
         "dias": 5
+      }
+    },
+    "216758": {
+      "puntaje": {
+        "valor": 74.8,
+        "votos": 445,
+        "confianza": "baja",
+        "diferencia": 5.2,
+        "comunidades": 3
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 77,
+          "votos": 234
+        },
+        "mangaupdates": {
+          "puntaje": 71.9,
+          "votos": 45
+        },
+        "myanimelist": {
+          "puntaje": 71.8,
+          "votos": 166
+        }
+      },
+      "distribucion": {
+        "votos": 234,
+        "gusta": 0.85,
+        "noGusta": 0.043,
+        "desviacion": 17.3,
+        "division": "variadas",
+        "barras": [
+          0.9,
+          0.4,
+          1.7,
+          1.3,
+          6.4,
+          4.3,
+          20.5,
+          23.5,
+          26.5,
+          14.5
+        ]
+      },
+      "resenas": {
+        "n": 0
+      },
+      "popularidad": 2748,
+      "favoritos": 32,
+      "etiquetas": [],
+      "recomendaciones": [
+        {
+          "anilist": 184347,
+          "titulo": "Bad Born Blood",
+          "tipo": "manhwa",
+          "votos": 5,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx184347-lDVGEttgQHbY.jpg"
+        },
+        {
+          "anilist": 219549,
+          "titulo": "Cyberpunk Hyeopgaekjeon",
+          "tipo": "manhwa",
+          "votos": 3,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx219549-WVjegwE9r1SF.jpg"
+        }
+      ],
+      "actividad": {
+        "semana": 1053,
+        "leyendo": 2253,
+        "lectores": 0.0639,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 23,
+        "tomos": null
+      },
+      "evaluacion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.0639,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "217014": {
@@ -101270,7 +103876,7 @@
       "resenas": {
         "n": 0
       },
-      "popularidad": 5014,
+      "popularidad": 5038,
       "favoritos": 61,
       "etiquetas": [],
       "recomendaciones": [
@@ -101301,7 +103907,7 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0302,
+        "lectores": 0.0351,
         "puntaje": 0,
         "dias": 5
       }
@@ -101309,7 +103915,7 @@
     "217098": {
       "puntaje": {
         "valor": 73.3,
-        "votos": 357,
+        "votos": 359,
         "confianza": "baja",
         "diferencia": 5,
         "comunidades": 3
@@ -101317,7 +103923,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 75,
-          "votos": 209
+          "votos": 211
         },
         "mangaupdates": {
           "puntaje": 66.3,
@@ -101329,28 +103935,28 @@
         }
       },
       "distribucion": {
-        "votos": 209,
-        "gusta": 0.78,
+        "votos": 211,
+        "gusta": 0.782,
         "noGusta": 0.043,
         "desviacion": 17,
         "division": "variadas",
         "barras": [
-          1,
+          0.9,
           0,
           1.4,
           1.9,
           5.7,
-          12,
-          23.4,
-          22.5,
-          19.1,
-          12.9
+          11.8,
+          23.2,
+          22.3,
+          19.9,
+          12.8
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 2804,
+      "popularidad": 2819,
       "favoritos": 30,
       "etiquetas": [],
       "recomendaciones": [],
@@ -101373,7 +103979,7 @@
       ],
       "revisada": "2026-12-21",
       "tendencia": {
-        "lectores": 0.0219,
+        "lectores": 0.0273,
         "puntaje": 0.4,
         "dias": 5
       }
@@ -101381,7 +103987,7 @@
     "217515": {
       "puntaje": {
         "valor": 69.8,
-        "votos": 523,
+        "votos": 526,
         "confianza": "baja",
         "diferencia": 1.6,
         "comunidades": 3
@@ -101389,7 +103995,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 70,
-          "votos": 244
+          "votos": 247
         },
         "mangaupdates": {
           "puntaje": 66.8,
@@ -101401,28 +104007,28 @@
         }
       },
       "distribucion": {
-        "votos": 244,
-        "gusta": 0.684,
-        "noGusta": 0.078,
-        "desviacion": 18.9,
+        "votos": 247,
+        "gusta": 0.692,
+        "noGusta": 0.077,
+        "desviacion": 18.8,
         "division": "divididas",
         "barras": [
           0.8,
           0.4,
-          3.7,
-          2.9,
-          11.1,
-          12.7,
-          19.7,
-          23,
-          14.8,
-          11.1
+          3.6,
+          2.8,
+          10.9,
+          12.1,
+          20.2,
+          23.5,
+          14.6,
+          10.9
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 3524,
+      "popularidad": 3549,
       "favoritos": 36,
       "etiquetas": [],
       "recomendaciones": [
@@ -101460,15 +104066,109 @@
       ],
       "revisada": "2026-12-22",
       "tendencia": {
-        "lectores": 0.0343,
+        "lectores": 0.0417,
         "puntaje": 0,
         "dias": 5
+      }
+    },
+    "217660": {
+      "puntaje": {
+        "valor": 73.2,
+        "votos": 696,
+        "confianza": "baja",
+        "diferencia": 3.3,
+        "comunidades": 3
+      },
+      "fuentes": {
+        "anilist": {
+          "puntaje": 75,
+          "votos": 304
+        },
+        "mangaupdates": {
+          "puntaje": 66,
+          "votos": 26
+        },
+        "myanimelist": {
+          "puntaje": 71.7,
+          "votos": 366
+        }
+      },
+      "distribucion": {
+        "votos": 304,
+        "gusta": 0.806,
+        "noGusta": 0.03,
+        "desviacion": 15.9,
+        "division": "variadas",
+        "barras": [
+          0.3,
+          0.3,
+          1.3,
+          1,
+          6.3,
+          10.2,
+          26.3,
+          23,
+          19.4,
+          11.8
+        ]
+      },
+      "resenas": {
+        "n": 0
+      },
+      "popularidad": 4220,
+      "favoritos": 40,
+      "etiquetas": [],
+      "recomendaciones": [
+        {
+          "anilist": 184502,
+          "titulo": "The Academy’s Sashimi Sword Master",
+          "tipo": "manhwa",
+          "votos": 7,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx184502-uu4QoBUwEfNH.jpg"
+        },
+        {
+          "anilist": 187140,
+          "titulo": "Destined To Be Loved by the Villains",
+          "tipo": "manhwa",
+          "votos": 4,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx187140-KaOPLwtIStid.png"
+        },
+        {
+          "anilist": 201009,
+          "titulo": "The Patron of Villains",
+          "tipo": "manhwa",
+          "votos": 3,
+          "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx201009-jTY2arWw21sc.jpg"
+        }
+      ],
+      "actividad": {
+        "semana": 1195,
+        "leyendo": 3405,
+        "lectores": 0.044,
+        "dias": 7
+      },
+      "resumen": null,
+      "capitulos": {
+        "ultimo": 19,
+        "tomos": null
+      },
+      "evaluacion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisada": "2026-12-23",
+      "tendencia": {
+        "lectores": 0.044,
+        "puntaje": null,
+        "dias": 7
       }
     },
     "217902": {
       "puntaje": {
         "valor": 76.1,
-        "votos": 698,
+        "votos": 701,
         "confianza": "baja",
         "diferencia": 3.8,
         "comunidades": 3
@@ -101476,7 +104176,7 @@
       "fuentes": {
         "anilist": {
           "puntaje": 78,
-          "votos": 365
+          "votos": 368
         },
         "mangaupdates": {
           "puntaje": 69,
@@ -101488,8 +104188,8 @@
         }
       },
       "distribucion": {
-        "votos": 365,
-        "gusta": 0.86,
+        "votos": 368,
+        "gusta": 0.859,
         "noGusta": 0.027,
         "desviacion": 15.9,
         "division": "variadas",
@@ -101499,17 +104199,17 @@
           0.8,
           0.8,
           3.8,
-          7.4,
-          18.6,
-          25.2,
-          27.1,
-          15.1
+          7.6,
+          18.2,
+          25.5,
+          26.9,
+          15.2
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 3505,
+      "popularidad": 3542,
       "favoritos": 47,
       "etiquetas": [],
       "recomendaciones": [
@@ -101554,16 +104254,16 @@
     },
     "218041": {
       "puntaje": {
-        "valor": 72.3,
-        "votos": 511,
+        "valor": 72.7,
+        "votos": 526,
         "confianza": "baja",
-        "diferencia": 2.4,
+        "diferencia": 3.4,
         "comunidades": 3
       },
       "fuentes": {
         "anilist": {
-          "puntaje": 73,
-          "votos": 249
+          "puntaje": 74,
+          "votos": 264
         },
         "mangaupdates": {
           "puntaje": 70.3,
@@ -101575,28 +104275,28 @@
         }
       },
       "distribucion": {
-        "votos": 249,
+        "votos": 264,
         "gusta": 0.807,
-        "noGusta": 0.048,
-        "desviacion": 16.3,
+        "noGusta": 0.045,
+        "desviacion": 16.2,
         "division": "variadas",
         "barras": [
           0.8,
           0.8,
-          1.2,
-          2,
-          4.8,
-          9.6,
-          30.5,
-          24.5,
-          16.9,
-          8.8
+          1.1,
+          1.9,
+          4.9,
+          9.8,
+          29.5,
+          25.4,
+          16.7,
+          9.1
         ]
       },
       "resenas": {
         "n": 0
       },
-      "popularidad": 3565,
+      "popularidad": 3641,
       "favoritos": 21,
       "etiquetas": [],
       "recomendaciones": [
@@ -101627,8 +104327,8 @@
       ],
       "revisada": "2026-12-18",
       "tendencia": {
-        "lectores": 0.0473,
-        "puntaje": -0.4,
+        "lectores": 0.0696,
+        "puntaje": 0,
         "dias": 5
       }
     }
