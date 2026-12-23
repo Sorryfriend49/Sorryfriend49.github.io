@@ -1,6 +1,6 @@
 {
   "esquema": 1,
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-23",
   "fuente": "AniList (https://anilist.co): títulos, géneros, fechas, portadas, puntaje, popularidad, dónde leer, orden de lectura y anime. Este archivo se genera solo a partir de catalogo.json (scripts/catalogo.mjs): para agregar o quitar obras, edita catalogo.json.",
   "obras": [
     {
@@ -12815,7 +12815,7 @@
           }
         ],
         "estrenado": true,
-        "mas": 2,
+        "mas": 4,
         "ver": [
           {
             "sitio": "Crunchyroll",
@@ -21710,6 +21710,16 @@
             "tipo": "manhwa",
             "anio": 2024,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx181542-FeByRBZv7IOo.jpg"
+          }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 220749,
+            "titulo": "SEA-rious in Love",
+            "tipo": "manhwa",
+            "anio": 2026,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx220749-WfOwJiVFkM26.jpg",
+            "relacion": "historia paralela"
           }
         ]
       },
