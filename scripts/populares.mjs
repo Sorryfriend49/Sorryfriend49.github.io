@@ -13,6 +13,8 @@
       su lista, su actividad de los últimos 7 días, cuántos la están leyendo y cuánto cambiaron
       sus lectores en una semana. La página los usa para ordenar por popularidad y tendencia
       con datos de hoy, aunque la opinión completa de cada obra se renueve por partes.
+   5. Elige las cinco portadas del abanico de Inicio (en "vitrina"): obras aclamadas en las 4
+      comunidades, otras cada lunes.
    Para probarlo en tu PC: node scripts/populares.mjs   (Node 18 o más nuevo; no necesita npm)
 =================================== */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -26,6 +28,7 @@ const PAUSA = 2200;              // AniList hoy permite unas 30 consultas por mi
 const OBRAS_POR_CONSULTA = 8;    // 8 obras × 50 días por consulta: liviana para AniList
 const PRIMERAS = 5;              // se guardan las 5 primeras de cada tipo (Inicio muestra 2)
 const DIA = 86400;
+export const EN_VITRINA = 5;     // portadas del abanico de Inicio
 export const TIPOS = ['manga', 'manhwa', 'manhua'];
 export const PERIODOS = { hoy: 1, semana: 7, mes: 30 };
 
@@ -76,13 +79,14 @@ export function crearPedido({ fetch = globalThis.fetch, esperar = dormir, regist
 
 /* Actividad y lectores nuevos de una obra en cada periodo.
    nodos: [{ date (segundos, un día UTC), trending, popularity }]; ref: el último día con datos de todo el catálogo.
-   Los días sin actividad no aparecen en AniList: cuentan como 0. */
-export function medir(nodos, ref, popularidadActual){
+   Los días sin actividad no aparecen en AniList: cuentan como 0. "sinContar": el último día ya existe pero
+   AniList todavía no le cuenta lectores (ver faltaContar); los nuevos salen entonces del día anterior. */
+export function medir(nodos, ref, popularidadActual, { sinContar = false } = {}){
     const vistos = new Set();   // un nodo por día, por si las dos páginas de AniList se pisan
     const dias = (nodos || [])
         .filter(n => n && Number.isFinite(n.date) && n.date <= ref && !vistos.has(n.date) && vistos.add(n.date))
         .sort((a, b) => b.date - a.date);
-    const conLectores = dias.filter(n => Number.isFinite(n.popularity) && n.popularity > 0);
+    const conLectores = dias.filter(n => Number.isFinite(n.popularity) && n.popularity > 0 && !(sinContar && n.date === ref));
     const resultado = {};
     for (const [periodo, largo] of Object.entries(PERIODOS)){
         const actividad = dias.filter(n => n.date > ref - largo * DIA)
@@ -102,6 +106,20 @@ export function medir(nodos, ref, popularidadActual){
     }
     resultado.popularidad = Number.isFinite(popularidadActual) ? popularidadActual : (conLectores[0] ? conLectores[0].popularity : 0);
     return resultado;
+}
+
+// ¿El último día repite los lectores del anterior en casi todas las obras? A ciertas horas AniList ya abrió
+// el día nuevo pero no lo ha contado: sin esto, Inicio diría que nadie agregó nada hoy
+export function faltaContar(listas, ref){
+    let comparadas = 0, iguales = 0;
+    for (const nodos of listas){
+        const de = fecha => { const n = (nodos || []).find(x => x && x.date === fecha); return n && n.popularity > 0 ? n.popularity : null; };
+        const hoy = de(ref), ayer = de(ref - DIA);
+        if (hoy === null || ayer === null) continue;
+        comparadas++;
+        if (hoy === ayer) iguales++;
+    }
+    return comparadas >= 20 && iguales / comparadas > 0.9;
 }
 
 // Las primeras de cada tipo en cada periodo: más actividad primero; empate, más lectores nuevos y más popular
@@ -142,6 +160,23 @@ export function numerosDelDia(nodosDe, medidas){
     return { campos: CAMPOS_DIARIO, obras };
 }
 
+/* Las portadas del abanico de Inicio: cinco obras aclamadas en las 4 comunidades, las mismas para todos y
+   toda la semana; cambian el lunes (hora de Colombia). Se guarda cuáles ya salieron ("antes", de la más
+   reciente a la más vieja): van primero las que nunca han salido y, cuando ya pasaron todas, las que
+   salieron hace más tiempo. Con unas 38 aclamadas tardan más de siete semanas en repetirse. */
+export function elegirVitrina({ aclamadas = [], anterior = null, ahora = new Date(), azar = Math.random } = {}){
+    const enColombia = new Date(ahora.getTime() - 5 * 3600e3);
+    const lunes = new Date(enColombia.getTime() - ((enColombia.getUTCDay() + 6) % 7) * DIA * 1000).toISOString().slice(0, 10);
+    const lista = x => Array.isArray(x) ? x : [];
+    const previas = lista(anterior && anterior.obras);
+    if (previas.length === EN_VITRINA && anterior.semana === lunes) return anterior;
+    const antes = [...new Set([...previas, ...lista(anterior && anterior.antes)])].filter(id => aclamadas.includes(id));
+    const sinSalir = aclamadas.filter(id => !antes.includes(id)).map(id => ({ id, turno: azar() })).sort((a, b) => a.turno - b.turno).map(x => x.id);
+    const obras = [...sinSalir, ...[...antes].reverse()].slice(0, EN_VITRINA);
+    if (obras.length < EN_VITRINA) return anterior;      // sin aclamadas suficientes, se queda lo que había
+    return { semana: lunes, obras, antes: antes.filter(id => !obras.includes(id)) };
+}
+
 // JSON legible, pero con cada fila de números en una sola línea
 export const aTexto = datos => JSON.stringify(datos, null, 2)
     .replace(/\[\n\s*([^\[\]{}]*?)\n\s*\]/g, (_, dentro) => '[' + dentro.split(/,\n\s*/).join(', ') + ']') + '\n';
@@ -171,20 +206,29 @@ export async function ejecutar({ raiz, pedir = crearPedido(), registro = console
     if (!ref) throw new Error('AniList no devolvió actividad para ninguna obra.');
 
     const medidas = new Map();
-    nodosDe.forEach((v, id) => medidas.set(id, medir(v.nodos, ref, v.popularidad)));
+    const sinContar = faltaContar([...nodosDe.values()].map(v => v.nodos), ref);
+    if (sinContar) registro('  AniList todavía no cuenta los lectores del último día: los nuevos son los del anterior.');
+    nodosDe.forEach((v, id) => medidas.set(id, medir(v.nodos, ref, v.popularidad, { sinContar })));
     const periodos = ordenar(obras, medidas);
+
+    // Las aclamadas las marca lista.mjs. Si uno de los dos archivos falta o está dañado, lo demás sigue igual
+    const leer = async nombre => { try { return JSON.parse(await readFile(ruta(nombre), 'utf8')); } catch (error){ return null; } };
+    const [lista, previo] = await Promise.all([leer('datos/lista.json'), leer('datos/populares.json')]);
+    const aclamadas = ((lista && lista.obras) || []).filter(o => o && o.op && o.op.acl === 1).map(o => o.id);
+    const vitrina = elegirVitrina({ aclamadas, anterior: (previo && previo.vitrina) || null, ahora });
 
     const salida = {
         actualizado: ahora.toISOString(),
         dia: new Date(ref * 1000).toISOString().slice(0, 10),
         metodo: 'Actividad diaria de AniList (gente que agrega la obra o avanza capítulos) en el último día, los últimos 7 días y los últimos 30 días.',
         periodos,
+        ...(vitrina ? { vitrina } : {}),
         diario: numerosDelDia(nodosDe, medidas)
     };
     await mkdir(ruta('datos'), { recursive: true });
     await writeFile(ruta('datos/populares.json'), aTexto(salida));
     const resumen = Object.entries(periodos).map(([p, t]) => `${p}: ${TIPOS.map(x => t[x][0] ? t[x][0].id : '—').join(', ')}`).join(' | ');
-    registro(`Listo (${salida.dia}). ${resumen}`);
+    registro(`Listo (${salida.dia}). ${resumen}${vitrina ? ` | vitrina del ${vitrina.semana}: ${vitrina.obras.join(', ')}` : ''}`);
     return salida;
 }
 

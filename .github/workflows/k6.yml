@@ -21,12 +21,6 @@ on:
       - 'sitemap.xml'
       - '**.md'
   workflow_dispatch:
-    inputs:
-      perfil:
-        description: 'La visita, como desde un PC o un celular'
-        type: choice
-        options: [pc, celular]
-        default: pc
 
 concurrency:
   group: prueba-de-humo
@@ -96,9 +90,7 @@ jobs:
       - uses: grafana/setup-k6-action@v1
 
       - name: Correr la prueba de humo
-        env:
-          PERFIL: ${{ inputs.perfil || 'pc' }}
-        run: k6 run -e PERFIL="$PERFIL" pruebas-k6/humo.js
+        run: k6 run pruebas-k6/humo.js
 
       - name: Resumen
         if: always()

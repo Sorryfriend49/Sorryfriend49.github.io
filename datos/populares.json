@@ -253,6 +253,11 @@
       ]
     }
   },
+  "vitrina": {
+    "semana": "2026-12-28",
+    "obras": ["berserk", "vagabond", "vinland-saga", "fullmetal-alchemist", "frieren-beyond-journeys-end"],
+    "antes": []
+  },
   "diario": {
     "campos": ["lectores", "semana", "leyendo", "cambio", "dias"],
     "obras": {

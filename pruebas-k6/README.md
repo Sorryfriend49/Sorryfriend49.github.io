@@ -11,13 +11,12 @@ Revisa con pocos lectores a la vez que todo funcione en la página en vivo:
 - Fichas y páginas de obra al azar (y siempre Berserk).
 - Supabase: que esté despierto, con Google y Discord activos, y que sin entrar no se pueda leer ninguna biblioteca.
 - La caché del navegador: que los archivos que se piden con su huella (`?v=`) se guarden un año y que la portada y los datos se revisen en cada visita (ver «Editar la página» en el README principal).
-- Cuánto baja una primera visita a Inicio (con el video de fondo) y una repetida, y cuántas caben al mes en el plan gratis de Vercel (100 GB y 1 millón de peticiones). Quien entra directo a otro apartado no baja el video.
+- Cuánto baja una primera visita a Inicio y una repetida, y cuántas caben al mes en el plan gratis de Vercel (100 GB y 1 millón de peticiones).
 
 Corre sola en GitHub Actions (`.github/workflows/k6.yml`) después de cada cambio de código, no con las actualizaciones de datos. También se puede lanzar a mano desde la pestaña Actions o en el PC:
 
 ```
 k6 run pruebas-k6/humo.js
-k6 run -e PERFIL=celular pruebas-k6/humo.js
 k6 run -e BASE_URL=http://127.0.0.1:8765 -e USUARIOS=10 pruebas-k6/humo.js
 ```
 

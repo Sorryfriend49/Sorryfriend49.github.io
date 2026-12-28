@@ -1200,6 +1200,7 @@
     function pintarPopulares(datosPopulares){
         populares = datosPopulares;
         if (!obras.length) return;
+        pintarAbanico();
         PERIODOS_POP = [...PERIODOS_BASE, ...(recientes().length ? [NUEVAS] : [])];
         $('periodosPopulares').querySelector('[data-periodo="nuevas"]').hidden = !PERIODOS_POP.includes(NUEVAS);
         $('periodosPopulares').hidden = $('pausaPopulares').hidden = !populares;
@@ -1208,6 +1209,57 @@
             prepararRotacion();
         }
         mostrarPeriodo(0);
+    }
+
+    // ---------- Inicio: el abanico de portadas sobre el copo ----------
+    // Cinco obras aclamadas en las 4 comunidades, otras cada lunes: las elige scripts/populares.mjs (en
+    // «vitrina» de datos/populares.json). Si ese archivo no llega, las cinco mejor valoradas.
+    const CUANTAS_ABANICO = 5;
+    const CENTRO_ABANICO = 2;
+    const TAMANOS_ABANICO = '(max-width: 768px) 138px, 227px';
+    const TAMANOS_ORILLA = '(max-width: 768px) 76px, 200px';     // las de las puntas casi no se ven: más livianas
+    const ESPERA_ABANICO = 1500;
+    let vezAbanico = 0;
+
+    function obrasDelAbanico(){
+        const elegidas = ((populares && populares.vitrina && populares.vitrina.obras) || []).map(id => porId.get(id)).filter(Boolean);
+        const cinco = [...elegidas, ...aclamadas().filter(o => !elegidas.includes(o))].slice(0, CUANTAS_ABANICO).sort(ORDENES.valorados);
+        // La mejor valorada queda al centro y delante
+        return cinco.length < CUANTAS_ABANICO ? [] : [3, 4, 0, 1, 2].map(i => cinco[i]);
+    }
+
+    async function pintarAbanico(){
+        const vez = ++vezAbanico;
+        const lista = $('abanico');
+        const cartas = obrasDelAbanico().map((o, i, todas) => {
+            const li = crear('li', 'carta');
+            const a = crear('a', 'carta-enlace');
+            a.href = hashInicio(o.id);
+            a.dataset.obra = o.id;
+            a.title = o.titulo;
+            const p = puntaje(o);
+            a.setAttribute('aria-label', p == null ? o.titulo : `${o.titulo}, puntaje ${textoPuntaje(p)}`);
+            colorDePlaca(a, o);
+            const orilla = i === 0 || i === todas.length - 1;
+            const img = imagenPortada(o, orilla ? TAMANOS_ORILLA : TAMANOS_ABANICO);
+            img.loading = 'eager';
+            a.append(img);
+            const placa = i === CENTRO_ABANICO ? placaPuntaje(o) : null;
+            if (placa) a.append(placa);
+            li.append(a);
+            return li;
+        });
+        // Se abre cuando ya llegaron sus portadas; si tardan, sale con el color de cada una
+        await Promise.race([
+            Promise.all(cartas.map(li => li.querySelector('img').decode().catch(() => {}))),
+            new Promise(listo => setTimeout(listo, ESPERA_ABANICO))
+        ]);
+        if (vez !== vezAbanico) return;          // se volvió a cargar mientras tanto
+        lista.classList.remove('abierto');
+        lista.replaceChildren(...cartas);
+        const ultima = cartas[cartas.length - 1];
+        // Ya abierto se queda así: al volver a Inicio no se abre otra vez
+        if (ultima) ultima.addEventListener('animationend', () => lista.classList.add('abierto'), { once: true });
     }
 
     // ---------- Inicio: «Para ti», o las aclamadas mientras tu biblioteca no da para recomendar ----------

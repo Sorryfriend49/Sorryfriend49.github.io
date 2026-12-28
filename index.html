@@ -78,7 +78,7 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Ángel de cabello blanco con un halo brillante, el título Frozen Project y el lema Reseñas y recomendaciones de manga, manhwa y manhua">
+    <meta property="og:image:alt" content="Un copo de nieve azul, el título Frozen Project y el lema Reseñas y recomendaciones de manga, manhwa y manhua">
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- DATOS PARA GOOGLE: nombre del sitio en los resultados de búsqueda -->
@@ -99,7 +99,7 @@
          archivo se corre node scripts/versiones.mjs, y si se olvida, GitHub lo corrige al subirlo.
          Las páginas de cada obra (obra/<id>/) se ponen al día solas con la tarea de lunes a viernes, o al
          momento con node scripts/paginas.mjs. -->
-    <link rel="stylesheet" href="styles.css?v=f23c6343">
+    <link rel="stylesheet" href="styles.css?v=5619dc9d">
 </head>
 
 <body>
@@ -126,25 +126,8 @@
 
     <main>
 
-        <!-- INICIO: el ángel arriba, sin nada encima de la cara, y debajo lo más popular con portadas grandes -->
+        <!-- INICIO: el lema y un abanico de portadas sobre el copo, y debajo lo más popular con portadas grandes -->
         <section class="seccion seccion-inicio" data-seccion="inicio" aria-labelledby="tituloInicio">
-
-            <!-- El ángel: el video solo va en Inicio. No baja solo: sitio.js lo empieza cuando Inicio está a la
-                 vista y la página ya cargó (mientras, se ve su primer cuadro, que pone styles.css). Con «menos
-                 movimiento» o «ahorro de datos» se queda en esa imagen. Primero el AV1 (pesa menos); quien no
-                 lo reproduce (p. ej. un iPhone sin AV1) recibe el MP4 de siempre (H.264) -->
-            <div class="angel" aria-hidden="true">
-                <div class="angel-cuadro">
-                    <video class="fondo-video" id="fondoVideo" muted loop playsinline preload="none">
-                        <!-- Celular: versión recortada al centro y más liviana -->
-                        <source src="Video/fondo-movil-av1.mp4?v=352279cd" type='video/mp4; codecs="av01.0.05M.10"' media="(max-width: 768px)">
-                        <source src="Video/fondo-movil.mp4?v=290416b5" type="video/mp4" media="(max-width: 768px)">
-                        <source src="Video/fondo-av1.mp4?v=1b465d69" type='video/mp4; codecs="av01.0.08M.10"'>
-                        <source src="Video/fondo.mp4?v=df41ebbc" type="video/mp4">
-                    </video>
-                </div>
-            </div>
-
             <div class="ancho">
                 <div class="inicio-texto">
                     <h2 id="tituloInicio" tabindex="-1">Qué leer según la comunidad</h2>
@@ -155,6 +138,14 @@
                         <button class="boton-secundario" id="sorprendemeInicio" type="button" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>Sorpréndeme</button>
                     </div>
                 </div>
+
+                <!-- El copo (copo.svg, lo pone styles.css) y encima, en abanico, cinco obras aclamadas en las 4 comunidades.
+                     Cambian cada lunes: las elige scripts/populares.mjs y las pone catalogo.js -->
+                <section class="vitrina" aria-label="Obras aclamadas de esta semana">
+                    <div class="vitrina-cuadro">
+                        <ul class="abanico" id="abanico"></ul>
+                    </div>
+                </section>
 
                 <!-- Lo más popular: rota entre hoy, la semana, el mes y las más recientes en salir (ver catalogo.js y datos/populares.json) -->
                 <section class="inicio-populares" id="inicioPopulares" aria-labelledby="tituloPopulares">
@@ -435,7 +426,7 @@
                     <li>Si la obra tiene 5 reseñas o más, Gemma 4 (el modelo abierto de Google) lee las 8 más útiles y escribe un resumen corto de lo que opinan. De cada reseña lee sus frases clave: las que opinan de un tema y que el modelo de sentimiento marca como elogio o crítica, sin las partes marcadas como spoiler. Corre dentro de la misma tarea de GitHub, así que las reseñas no se mandan a ningún otro servicio. El resumen se rehace cuando llegan reseñas nuevas, y en la ficha siempre se avisa que lo hizo una IA.</li>
                     <li>La tendencia usa el registro diario de AniList: cuántos lectores sumó la obra en los últimos 7 días, cuántos la están leyendo y cuánta actividad tuvo (gente que la agrega o avanza capítulos). «En tendencia», en el catálogo, ordena por esa actividad de los últimos 7 días, y «Lo más popular» de Inicio muestra las obras con más actividad en el último día, los últimos 7 días y los últimos 30, con cuántos lectores sumaron en ese tiempo. Estos números se actualizan dos veces al día.</li>
                     <li>Las etiquetas y las recomendaciones («si te gustó…») también las votan los lectores de AniList. El porcentaje de cada etiqueta es qué tan de acuerdo están con ella. No se muestran etiquetas que cuentan la historia, ni recomendaciones de novelas u obras para adultos.</li>
-                    <li>Los sellos de la ficha: «Aclamada en las 4 comunidades» si AniList, MyAnimeList, Kitsu y MangaUpdates le ponen 8,3 o más (cada una con al menos 50 votos), y «Joya poco conocida» si su puntaje combinado es de 8,2 o más, con confianza media o alta, y está entre el tercio menos leído del catálogo.</li>
+                    <li>Los sellos de la ficha: «Aclamada en las 4 comunidades» si AniList, MyAnimeList, Kitsu y MangaUpdates le ponen 8,3 o más (cada una con al menos 50 votos), y «Joya poco conocida» si su puntaje combinado es de 8,2 o más, con confianza media o alta, y está entre el tercio menos leído del catálogo. Las cinco portadas de Inicio son obras aclamadas en las 4 comunidades y cambian cada lunes.</li>
                     <li>«Va mejorando» o «Va empeorando», bajo el puntaje de la ficha, compara el puntaje de hoy con el de hace unas 4 semanas (la tarea guarda uno por semana). Cuenta si se movió al menos medio punto de 100 y cambia el número que se ve; si no, dice «Estable».</li>
                     <li>Las colecciones del catálogo son atajos: «Aclamadas en todas partes» (las del sello), «Joyas poco conocidas» (las del otro sello), «Cortas y terminadas» (ya terminaron y tienen menos de 60 capítulos), «Dividen opiniones» (al menos 1 de cada 10 lectores de AniList les pone 4 o menos, con 500 votos o más) y «Van mejorando» (aparece cuando hay 3 o más).</li>
                 </ol>
@@ -451,7 +442,7 @@
                 <p>Cada obra tiene su propia página, y el botón «Compartir» de su ficha da ese enlace: al mandarlo por WhatsApp o Discord se ven su portada y su título, y Google la puede encontrar. Muestra lo mismo que la ficha, salvo los números que cambian cada día, y «Guardar en mi biblioteca» abre su ficha aquí.</p>
 
                 <h3>Créditos</h3>
-                <p>Datos: AniList, MyAnimeList, Kitsu, MangaUpdates y MangaDex. Portadas: AniList. Modelo de sentimiento: BERT multilingüe de NLP Town (licencia MIT). Resúmenes: Gemma 4 de Google (licencia Apache 2.0). Fondo animado: Blind Angel, de MoeWalls.</p>
+                <p>Datos: AniList, MyAnimeList, Kitsu, MangaUpdates y MangaDex. Portadas: AniList. Modelo de sentimiento: BERT multilingüe de NLP Town (licencia MIT). Resúmenes: Gemma 4 de Google (licencia Apache 2.0).</p>
             </div>
             </div>
         </section>
@@ -641,9 +632,9 @@
     <!-- Avisos cortos (por ejemplo, al terminar de entrar a tu cuenta) -->
     <div class="aviso-global" id="avisoGlobal" role="status" aria-live="polite" hidden></div>
 
-    <script src="sitio.js?v=8772a567" defer></script>
+    <script src="sitio.js?v=658d7bb7" defer></script>
     <script src="biblioteca.js?v=fba5a791" defer></script>
-    <script src="catalogo.js?v=019067d2" defer></script>
+    <script src="catalogo.js?v=e749632f" defer></script>
     <script src="cuenta.js?v=f1f3386d" defer></script>
     <script src="importar.js?v=68fb7151" defer></script>
 

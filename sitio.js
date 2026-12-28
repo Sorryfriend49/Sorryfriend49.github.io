@@ -1,5 +1,5 @@
 /* ===================================
-   FROZEN PROJECT: apartados y video del ángel
+   FROZEN PROJECT: los apartados
    Cada apartado tiene su dirección (#inicio, #catalogo, #biblioteca, #sobre), así se
    pueden compartir enlaces directos y el botón Atrás del celular funciona. La ficha de una obra
    se abre encima del apartado en el que estás (#catalogo?obra=berserk).
@@ -11,8 +11,6 @@
 
     const secciones = document.querySelectorAll('main > .seccion');
     const enlacesMenu = document.querySelectorAll('.nav-link');
-    const videoFondo = document.getElementById('fondoVideo');
-    const esCelular = window.matchMedia('(max-width: 768px)');
     const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let actual = null;      // apartado en el que estás
@@ -21,41 +19,6 @@
     // La posición de la página la llevan sitio.js y catalogo.js (al cerrar una ficha vuelves a donde
     // ibas); si además la moviera el navegador, daría un salto
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-
-    // ---------- El video del ángel ----------
-    // Está solo en Inicio, y no baja solo (preload="none" en index.html): empieza cuando Inicio está a la
-    // vista y la página ya cargó, para no competir con las portadas. Con «menos movimiento» o «ahorro de
-    // datos» nunca baja y queda su primer cuadro (lo pone styles.css). Se pausa en los otros apartados,
-    // con una ficha abierta y con la pestaña oculta.
-    const ahorroDeDatos = Boolean(navigator.connection && navigator.connection.saveData);
-    const videoQuieto = reducirMovimiento || ahorroDeDatos;
-    let paginaCargada = document.readyState === 'complete';
-    let videoPedido = false;
-
-    // Algunos navegadores viejos no hacen caso a media="" en <source> y eligen el primero: si quedó
-    // el del otro tamaño, se pone a mano el primero de los suyos que reproduzca
-    function elegirVideoSiHaceFalta(){
-        const movil = esCelular.matches;
-        const elegido = videoFondo.currentSrc || '';
-        if (elegido && elegido.includes('fondo-movil') === movil) return;
-        const suyo = [...videoFondo.querySelectorAll('source')]
-            .find(f => f.src.includes('fondo-movil') === movil && videoFondo.canPlayType(f.type));
-        if (suyo) videoFondo.src = suyo.src;
-    }
-
-    const seVeElVideo = () => actual === 'inicio' && !conFicha && !document.hidden;
-
-    function actualizarVideo(){
-        if (videoQuieto || !paginaCargada || !videoFondo) return;
-        const aLaVista = seVeElVideo();
-        if (!videoPedido){
-            if (!aLaVista) return;
-            videoPedido = true;
-            elegirVideoSiHaceFalta();
-        }
-        if (aLaVista) videoFondo.play().catch(() => {});
-        else videoFondo.pause();
-    }
 
     // "#catalogo?tipo=manhwa" -> { seccion: 'catalogo', params: tipo=manhwa }
     // Sin dirección es Inicio; una dirección desconocida no es un apartado (seccion: null).
@@ -85,8 +48,6 @@
             if (a.dataset.seccion === seccion) a.setAttribute('aria-current', 'page');
             else a.removeAttribute('aria-current');
         });
-
-        actualizarVideo();
 
         document.title = tituloDePagina(seccion);
 
@@ -158,21 +119,6 @@
     document.querySelectorAll('.nav-link, .titulo-link').forEach(a => a.addEventListener('click', () => {
         if (a.hash === (location.hash || '#inicio')) window.scrollTo(0, 0);
     }));
-
-    // Si el video arranca cuando no toca (p. ej. lo reanuda el navegador), se detiene
-    videoFondo.addEventListener('play', () => {
-        if (videoQuieto || !seVeElVideo()) videoFondo.pause();
-    });
-
-    // Ya cargó todo lo demás (estilos, scripts, el catálogo): ahora sí el video, en un rato libre
-    window.addEventListener('load', () => {
-        paginaCargada = true;
-        if (window.requestIdleCallback) window.requestIdleCallback(actualizarVideo, { timeout: 1500 });
-        else setTimeout(actualizarVideo, 300);
-    }, { once: true });
-
-    // Pestaña en segundo plano: pausa (ahorra batería); al volver, sigue donde iba
-    document.addEventListener('visibilitychange', actualizarVideo);
 
     alCambiarRuta(true);
 })();

@@ -1,6 +1,6 @@
 /* ===================================
    FROZEN PROJECT: las versiones de los archivos (?v=) y la caché del navegador
-   Los estilos, los scripts y el video se piden con la huella de su contenido, por ejemplo
+   Los estilos, los scripts y el copo de Inicio se piden con la huella de su contenido, por ejemplo
    styles.css?v=3f9a1c2b. Mientras un archivo no cambia, su dirección es la misma y el navegador lo
    guarda un año sin volver a preguntar; cuando cambia, cambia su huella y el navegador baja el nuevo.
    Este programa:
@@ -68,7 +68,7 @@ export async function ponerVersiones({ raiz, escribir = true } = {}){
         if (versiones.has(archivo)) return;
         if (enCurso.has(archivo)) throw new Error(`${quien} y ${archivo} se piden entre sí con ?v=`);
         enCurso.add(archivo);
-        // Si este también pide otros (styles.css pide las imágenes del video), primero van las de esos:
+        // Si este también pide otros (styles.css pide copo.svg), primero van las de esos:
         // cambian su contenido y, con él, su huella
         if (textos.has(archivo)) await ponerEn(archivo);
         const contenido = textos.has(archivo) ? textos.get(archivo) : await readFile(ruta(archivo)).catch(() => {

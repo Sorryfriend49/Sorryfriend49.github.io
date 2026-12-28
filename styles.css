@@ -9,7 +9,7 @@
 =================================== */
 
 /* ===================================
-   COLORES Y MEDIDAS (hielo y ángel, tomados del video)
+   COLORES Y MEDIDAS (hielo)
 =================================== */
 :root{
     color-scheme: dark;
@@ -61,16 +61,14 @@
     --orilla: 20px;              /* espacio a los lados */
     --suave: 180ms cubic-bezier(.2, .7, .2, 1);
 
-    /* El ángel en el PC. La zona de arriba deja ver la primera fila de portadas en casi cualquier
-       pantalla. La imagen se mide por el propio video (1920 × 804): el halo flota entre los 67 y los
-       120 px, y con esto queda a 10 px de la barra, siempre completo, y la cara sin nada encima */
-    --zona-angel: clamp(300px, calc(100vh - 501px), 460px);
-    --alto-angel: calc((var(--zona-angel) - 20px) / .4764);
+    /* La zona de arriba de Inicio en el PC: el lema y el abanico de portadas. Deja ver la primera fila de
+       «Lo más popular» en casi cualquier pantalla */
+    --zona-inicio: clamp(300px, calc(100vh - 501px), 460px);
 }
 
 @supports (height: 1svh){
     :root{
-        --zona-angel: clamp(300px, calc(100svh - 501px), 460px);
+        --zona-inicio: clamp(300px, calc(100svh - 501px), 460px);
     }
 }
 
@@ -113,7 +111,7 @@ body{
     }
 }
 
-img, video, svg{
+img, svg{
     display: block;
 }
 
@@ -642,61 +640,164 @@ option, optgroup{
     padding-top: 0;
 }
 
-/* El ángel: la capa sigue 220 px detrás de las portadas para que el cuerpo se pierda poco a poco */
-.angel{
+/* Cinco portadas en abanico sobre un copo de nieve. La capa va de lado a lado y sigue un poco detrás de
+   «Lo más popular», para que el copo se pierda sin un corte. --alto es lo que mide la portada del centro */
+.vitrina{
+    --alto: min(calc(var(--zona-inicio) * .74), 24vw);
     position: absolute;
-    inset: 0 0 auto;
-    height: calc(var(--zona-angel) + 220px);
+    z-index: 0;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: calc(var(--zona-inicio) + 190px);
+    margin-left: -50vw;
     overflow: hidden;
     pointer-events: none;
 }
 
-.angel-cuadro{
+.vitrina-cuadro{
     position: absolute;
-    top: calc(10px - var(--alto-angel) * .0833);
-    left: calc(65% - var(--alto-angel) * 1.20025);
-    height: var(--alto-angel);
-    width: calc(var(--alto-angel) * 2.38806);
-    /* Su primer cuadro, mientras llega el video (o si no llega) */
-    background: url("Video/fondo-poster.jpg?v=532d2da2") center / 100% 100% no-repeat;
-    background-image: image-set(url("Video/fondo-poster.webp?v=83a9dfcc") type("image/webp"), url("Video/fondo-poster.jpg?v=532d2da2") type("image/jpeg"));
+    top: calc(var(--zona-inicio) * .47);
+    left: min(calc(50% + 318px), calc(100% - var(--alto) - 16px));
 }
 
-.fondo-video{
+.vitrina-cuadro::before{
+    content: "";
+    position: absolute;
+    top: calc(var(--alto) * -1.24);
+    left: calc(var(--alto) * -1.24);
+    width: calc(var(--alto) * 2.48);
+    height: calc(var(--alto) * 2.48);
+    background: url("copo.svg?v=908939be") center / 100% 100% no-repeat;
+    opacity: .62;
+}
+
+/* Hacia abajo todo se pierde en el fondo: el copo y las esquinas de las portadas no chocan con lo que sigue */
+.vitrina::after{
+    content: "";
     position: absolute;
     inset: 0;
+    z-index: 3;
+    background: linear-gradient(180deg, rgba(3, 10, 19, 0) 60%, var(--fondo) 92%);
+}
+
+/* Cada portada gira desde un punto de más abajo, como cartas en la mano */
+.carta{
+    --giro: 0deg;
+    --talla: 1;
+    --sombra: 0;
+    position: absolute;
+    top: calc(var(--alto) / -2);
+    left: calc(var(--alto) / -3);
+    z-index: 2;
+    width: calc(var(--alto) * 2 / 3);
+    height: var(--alto);
+    transform: rotate(var(--giro)) scale(var(--talla));
+    transform-origin: 50% 205%;
+    animation: abrir-abanico 760ms cubic-bezier(.2, .8, .2, 1) backwards;
+    transition: transform var(--suave);
+}
+
+.carta:nth-child(1), .carta:nth-child(5){
+    --giro: -23deg;
+    --talla: .88;
+    --sombra: .34;
+    z-index: 0;
+}
+
+.carta:nth-child(2), .carta:nth-child(4){
+    --giro: -11.5deg;
+    --talla: .95;
+    --sombra: .16;
+    z-index: 1;
+}
+
+.carta:nth-child(4){
+    --giro: 11.5deg;
+}
+
+.carta:nth-child(5){
+    --giro: 23deg;
+}
+
+/* Se abre una sola vez, al llegar las portadas (catalogo.js) */
+@keyframes abrir-abanico{
+    from{
+        opacity: 0;
+        transform: rotate(0deg) scale(.84);
+    }
+}
+
+.abanico.abierto .carta{
+    animation: none;
+}
+
+.carta-enlace{
+    position: relative;
+    display: block;
+    height: 100%;
+    border: 1px solid rgba(230, 242, 248, .3);
+    border-radius: 14px;
+    background-color: var(--fondo-hondo);
+    background-image: linear-gradient(var(--color-placa, transparent), var(--color-placa, transparent));
+    box-shadow: 0 16px 40px rgba(2, 6, 13, .75);
+    overflow: hidden;
+    pointer-events: auto;
+}
+
+.carta:nth-child(3) .carta-enlace{
+    border-color: rgba(230, 242, 248, .6);
+}
+
+.carta-enlace img{
     width: 100%;
     height: 100%;
-    object-fit: fill;
+    object-fit: cover;
 }
 
-/* Los cuatro lados de la imagen se funden con el fondo: no se ve dónde termina */
-.angel-cuadro::after{
-    content: "";
-    position: absolute;
-    inset: -1px;
-    background:
-        linear-gradient(90deg, var(--fondo) 0%, rgba(3, 10, 19, .85) 10%, rgba(3, 10, 19, 0) 26%, rgba(3, 10, 19, 0) 74%, rgba(3, 10, 19, .85) 90%, var(--fondo) 100%),
-        linear-gradient(180deg, var(--fondo) 0%, rgba(3, 10, 19, 0) 8%, rgba(3, 10, 19, 0) 68%, rgba(3, 10, 19, .92) 92%, var(--fondo) 100%);
-}
-
-/* A la izquierda, para leer el texto; abajo, para que las portadas manden */
-.angel::after{
+.carta-enlace::after{
     content: "";
     position: absolute;
     inset: 0;
-    background:
-        linear-gradient(90deg, rgba(3, 10, 19, .88) 0%, rgba(3, 10, 19, .56) 28%, rgba(3, 10, 19, 0) 48%),
-        linear-gradient(180deg, rgba(3, 10, 19, .14) 0%, rgba(3, 10, 19, 0) 56%, rgba(3, 10, 19, .52) 72%, rgba(3, 10, 19, .94) 90%, var(--fondo) 100%);
+    background: rgba(3, 10, 19, var(--sombra));
+    transition: background var(--suave);
 }
 
+.carta-enlace:focus-visible{
+    outline-offset: -3px;
+}
+
+.carta:focus-within{
+    --sombra: 0;
+}
+
+@media (hover: hover){
+    .carta:hover{
+        --sombra: 0;
+        transform: rotate(var(--giro)) translateY(-12px) scale(var(--talla));
+    }
+}
+
+/* El lema va encima de la capa del abanico; lo que queda vacío a su alrededor no tapa las portadas */
 .inicio-texto{
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 12px;
     max-width: min(520px, calc(65vw - 180px));
-    height: var(--zona-angel);
+    height: var(--zona-inicio);
+    pointer-events: none;
+}
+
+.inicio-texto > *{
+    pointer-events: auto;
+}
+
+.inicio-populares, .inicio-para-ti, .vistas-recientes{
+    position: relative;
+    z-index: 1;
 }
 
 .inicio-texto h2{
@@ -3139,7 +3240,7 @@ body.ficha-abierta main > .seccion{
         --alto-menu: calc(64px + env(safe-area-inset-bottom, 0px));
         --orilla: 12px;
         --control: 16px;
-        --zona-angel: 290px;
+        --zona-inicio: 290px;
     }
 
     .solo-pc{
@@ -3266,27 +3367,18 @@ body.ficha-abierta main > .seccion{
     }
 
     /* ----- Inicio ----- */
-    .angel{
-        height: var(--zona-angel);
+    .vitrina{
+        --alto: 206px;
+        height: 330px;
     }
 
-    .angel-cuadro{
-        top: -29px;
-        left: calc(50% - 227.7px);
-        width: 450px;
-        height: 450px;
-        background-image: url("Video/fondo-movil-poster.jpg?v=edfa5003");
-        background-image: image-set(url("Video/fondo-movil-poster.webp?v=eb87afe5") type("image/webp"), url("Video/fondo-movil-poster.jpg?v=edfa5003") type("image/jpeg"));
+    .vitrina-cuadro{
+        top: 128px;
+        left: 50%;
     }
 
-    .angel-cuadro::after{
-        background:
-            linear-gradient(90deg, var(--fondo) 0%, rgba(3, 10, 19, 0) 14%, rgba(3, 10, 19, 0) 86%, var(--fondo) 100%),
-            linear-gradient(180deg, rgba(3, 10, 19, .1) 0%, rgba(3, 10, 19, 0) 12%, rgba(3, 10, 19, 0) 65%, var(--fondo) 100%);
-    }
-
-    .angel::after{
-        background: linear-gradient(180deg, rgba(3, 10, 19, 0) 0%, rgba(3, 10, 19, 0) 66%, rgba(3, 10, 19, .72) 80%, var(--fondo) 100%);
+    .vitrina-cuadro::before{
+        opacity: .5;
     }
 
     .seccion-inicio > .ancho{
@@ -3294,17 +3386,17 @@ body.ficha-abierta main > .seccion{
     }
 
     .inicio-texto{
-        display: block;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: var(--zona-inicio) auto;
+        gap: 0;
         max-width: none;
         height: auto;
     }
 
-    /* El título va sobre los hombros, sin tocar la cara */
+    /* El título va al pie del abanico, sin tapar la portada del centro */
     .inicio-texto h2{
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        height: var(--zona-angel);
+        align-self: end;
         padding: 0 6px 6px;
         font-size: 22px;
         line-height: 1.12;
@@ -3944,6 +4036,10 @@ body.ficha-abierta main > .seccion{
 
     .tarjeta:hover, a.mini-obra:hover, .boton-principal:hover{
         transform: none;
+    }
+
+    .carta:hover{
+        transform: rotate(var(--giro)) scale(var(--talla));
     }
 }
 

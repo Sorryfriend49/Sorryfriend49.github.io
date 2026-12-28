@@ -29,7 +29,7 @@ La página es un sitio estático (HTML, CSS y JavaScript, sin frameworks ni paso
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
 | `comunidad.yml` | De lunes a viernes, 4:17 a. m. | Trae el catálogo de AniList (con el orden de lectura y el anime), suma hasta 20 obras nuevas, calcula lo que opina la comunidad, revisa el último capítulo de las que siguen saliendo (en MangaUpdates o, si allí solo se cuentan por tomos, en MangaDex), escribe los resúmenes y arma la lista, las fichas, la página de cada obra y el mapa del sitio |
-| `populares.yml` | Todos los días, 5:41 a. m. y 5:41 p. m. | Actualiza la popularidad y la actividad de cada obra |
+| `populares.yml` | Todos los días, 5:41 a. m. y 5:41 p. m. | Actualiza la popularidad y la actividad de cada obra y, cada lunes, elige las cinco obras aclamadas que salen en Inicio |
 | `mantener-supabase.yml` | Todos los días, 9:23 a. m. | Evita que la base de datos gratuita se pause |
 | `medir-gemma.yml` | A mano | Mide qué tan rápido se escriben los resúmenes |
 | `k6.yml` | Después de cada cambio de código | Pone al día la huella de los archivos que cambiaron y revisa con pocos lectores simulados que la página en vivo responda bien |
@@ -57,12 +57,12 @@ Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.
 | `pruebas-k6/` | La prueba de humo con k6 que corre después de cada cambio de código (ver su README); no se publica |
 | `vendor/` | La librería de Supabase (supabase-js) |
 | `vercel.json` | Cuánto guarda el navegador cada archivo; lo escribe `scripts/versiones.mjs` (ver «Editar la página») |
-| `Video/` | El fondo animado: para PC (`fondo`) y para celular (`fondo-movil`), cada uno en AV1 (`-av1.mp4`, el más liviano) y en MP4 de siempre (H.264, para quien no reproduce AV1), más su primer cuadro (`-poster.webp` y `.jpg`). Si se cambia el video, hay que volver a sacar las cuatro versiones y los primeros cuadros |
+| `copo.svg` | El copo de nieve que va detrás de las portadas de Inicio; está dibujado con líneas (un brazo repetido seis veces), así que pesa muy poco y se ve nítido en cualquier tamaño |
 | `googleb0036672334535d5.html` | La verificación de Google Search Console (no borrar) |
 
 ## Editar la página
 
-Los estilos, los scripts y el video se piden con la huella de su contenido (`styles.css?v=a41d1639`). Mientras no cambian, el navegador los guarda un año y no vuelve a preguntar por ellos: al volver, una visita pide 3 archivos en vez de 12. Cuando uno cambia, cambia su huella y todos bajan el nuevo.
+Los estilos, los scripts y el copo de Inicio se piden con la huella de su contenido (`styles.css?v=a41d1639`). Mientras no cambian, el navegador los guarda un año y no vuelve a preguntar por ellos: al volver, una visita pide 3 archivos en vez de 11. Cuando uno cambia, cambia su huella y todos bajan el nuevo.
 
 Por eso, después de editar un archivo de la página:
 
@@ -107,6 +107,5 @@ node scripts/lista.mjs
 - **Datos:** [AniList](https://anilist.co), [MyAnimeList](https://myanimelist.net), [Kitsu](https://kitsu.app), [MangaUpdates](https://www.mangaupdates.com) y [MangaDex](https://mangadex.org) (solo los capítulos de las obras que MangaUpdates cuenta por tomos). Las obras y sus portadas pertenecen a sus autores y editoriales.
 - **Modelo de sentimiento:** [BERT multilingüe de NLP Town](https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment) (licencia MIT).
 - **Resúmenes:** [Gemma 4](https://ai.google.dev/gemma) de Google (licencia Apache 2.0).
-- **Fondo animado:** Blind Angel, de [MoeWalls](https://moewalls.com).
 - **Tipografías:** Space Grotesk y Poppins, de [Google Fonts](https://fonts.google.com).
 - **Cuentas:** [Supabase](https://supabase.com) y su librería supabase-js (licencia MIT).

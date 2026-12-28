@@ -13,8 +13,7 @@
 // pocos lectores, no una prueba de carga.
 //
 // Uso:
-//   k6 run pruebas-k6/humo.js                                    (la página en vivo, perfil PC)
-//   k6 run -e PERFIL=celular pruebas-k6/humo.js                  (la visita como desde un celular)
+//   k6 run pruebas-k6/humo.js                                    (la página en vivo)
 //   k6 run -e BASE_URL=http://127.0.0.1:8765 pruebas-k6/humo.js  (una copia local)
 // Al terminar deja resumen-k6.md y resumen-k6.json en la carpeta desde donde se corrió.
 
@@ -26,7 +25,6 @@ const HOST = BASE.replace(/^https?:\/\//, '').split('/')[0];
 const EN_VERCEL = /\.vercel\.app$/i.test(HOST);
 const MAX_EN_VERCEL = 5;
 const USUARIOS = Math.max(1, Math.min(Number(__ENV.USUARIOS) || 3, EN_VERCEL ? MAX_EN_VERCEL : 50));
-const PERFIL = __ENV.PERFIL === 'celular' ? 'celular' : 'pc';
 
 // Lo que da el plan Hobby (gratis) de Vercel cada mes: https://vercel.com/docs/plans/hobby
 const CUOTA_BYTES = 100e9;          // 100 GB de Fast Data Transfer
@@ -99,20 +97,8 @@ function archivosDeLaPortada(html, estilos){
     const icono = todas(/<link\b[^>]*\brel="icon"[^>]*>/gi, html)[0];
     if (icono) agregar((icono[0].match(/\bhref="([^"]+)"/i) || [])[1]);
     for (const m of todas(/<script\b[^>]*\bsrc="([^"]+)"/gi, html)) agregar(m[1]);
-    // El video de fondo, como al entrar a Inicio (si se entra directo a otro apartado no se baja):
-    // en el celular el liviano, en el PC el grande; el AV1, que es el que eligen Chrome, Edge,
-    // Firefox y Android. Y su primer cuadro, que lo pone styles.css (el WebP)
-    const video = (html.match(/<video\b[\s\S]*?<\/video>/i) || [''])[0];
-    const fuentes = todas(/<source\b[^>]*>/gi, video).map(m => ({
-        src: (m[0].match(/\bsrc="([^"]+)"/i) || [])[1],
-        movil: /max-width/i.test(m[0]),
-        av1: /av01/i.test(m[0])
-    }));
-    const delPerfil = fuentes.filter(f => f.movil === (PERFIL === 'celular'));
-    const fuente = delPerfil.find(f => f.av1) || delPerfil[0] || fuentes[0];
-    const cuadros = todas(/url\("([^"]+\.webp[^"]*)"\)/gi, estilos).map(m => m[1]);
-    agregar(cuadros.find(c => /fondo-movil/i.test(c) === (PERFIL === 'celular')));
-    if (fuente) agregar(fuente.src);
+    // Las imágenes que ponen los estilos (el copo de Inicio)
+    for (const m of todas(/url\("([^"]+)"\)/gi, estilos)) agregar(m[1]);
     // Lo que el catálogo baja apenas carga
     agregar('datos/lista.json');
     agregar('datos/populares.json');
@@ -216,10 +202,12 @@ export function revision(datos){
 
         const populares = http.get(`${BASE}/datos/populares.json`, { headers: conCabeceras(), tags: { tipo: 'datos' } });
         let generado = null;
-        try { generado = populares.json('generado') || populares.json('actualizado'); } catch (e) { generado = null; }
+        let vitrina = [];
+        try { generado = populares.json('generado') || populares.json('actualizado'); vitrina = populares.json('vitrina.obras') || []; } catch (e) { generado = null; }
         check(populares, {
             'populares.json: responde 200 y es JSON válido': r => r.status === 200 && Boolean(generado),
-            [`populares.json: actualizado hace menos de ${DIAS_POPULARES} días`]: () => generado && diasDesde(generado) < DIAS_POPULARES
+            [`populares.json: actualizado hace menos de ${DIAS_POPULARES} días`]: () => generado && diasDesde(generado) < DIAS_POPULARES,
+            'populares.json: trae las cinco portadas de Inicio, todas del catálogo': () => vitrina.length === 5 && vitrina.every(id => obras.some(o => o.id === id))
         });
     });
 
@@ -334,7 +322,7 @@ export function handleSummary(data){
     const lineas = [
         `## Prueba de humo de Frozen Project ${bien ? '✅' : '❌'}`,
         '',
-        `${BASE} · perfil ${PERFIL} · hasta ${USUARIOS} lectores a la vez · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`,
+        `${BASE} · hasta ${USUARIOS} lectores a la vez · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`,
         '',
         `**Revisiones:** ${chk.passes || 0} bien, ${chk.fails || 0} mal.`,
         ...(malos.length ? ['', '**Lo que falló:**', ...malos.map(c => `- ${c.name} (${c.fails} de ${c.passes + c.fails})`)] : []),
@@ -346,13 +334,13 @@ export function handleSummary(data){
         '',
         '**Cuánto cuesta una visita en el plan gratis de Vercel** (100 GB y 1 millón de peticiones al mes):',
         '',
-        `- Primera visita a Inicio (${PERFIL}, sin caché, con el video): ${kb(primera.bytes)} en ${primera.peticiones} peticiones → caben unas **${miles(caben(primera))} al mes** (lo que se acaba antes: ${limite(primera)}).`,
+        `- Primera visita a Inicio (sin caché): ${kb(primera.bytes)} en ${primera.peticiones} peticiones → caben unas **${miles(caben(primera))} al mes** (lo que se acaba antes: ${limite(primera)}).`,
         `- Visita repetida (otro día, con caché): ${kb(repetida.bytes)} en ${repetida.peticiones} peticiones → caben unas **${miles(caben(repetida))} al mes** (lo que se acaba antes: ${limite(repetida)}).`,
-        '- Quien entra directo a otro apartado (o pide menos movimiento o ahorro de datos) no baja el video. Cada ficha que se abre suma 1 petición de unos pocos KB. Las portadas (AniList) y las fuentes (Google) no cuentan para Vercel.'
+        '- Cada ficha que se abre suma 1 petición de unos pocos KB. Las portadas (AniList) y las fuentes (Google) no cuentan para Vercel.'
     ];
     const md = lineas.join('\n') + '\n';
     const json = {
-        ok: bien, base: BASE, perfil: PERFIL, usuarios: USUARIOS,
+        ok: bien, base: BASE, usuarios: USUARIOS,
         revisiones: { bien: chk.passes || 0, mal: chk.fails || 0, fallaron: malos.map(c => c.name) },
         umbralesFallidos: fallidos,
         tiempos: tiempos.reduce((t, { tipo, v }) => { t[tipo] = { mediana: v.med, p95: v['p(95)'], max: v.max }; return t; }, {}),
