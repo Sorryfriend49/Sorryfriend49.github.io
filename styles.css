@@ -89,6 +89,11 @@ html{
     text-size-adjust: 100%;
     /* Con el teclado, lo que recibe el foco no queda debajo de las barras */
     scroll-padding: calc(var(--alto-barra) + 14px) 0 calc(var(--alto-menu) + 14px);
+    /* Las barras de desplazamiento con los colores de la página (en Windows y Linux salen grises).
+       Se hereda: vale también para los filtros y los diálogos */
+    scrollbar-color: var(--borde-fuerte) transparent;
+    /* Su lugar queda reservado: la página no se corre de lado cuando aparece o desaparece */
+    scrollbar-gutter: stable;
 }
 
 body{
@@ -1152,7 +1157,14 @@ option, optgroup{
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    scrollbar-color: var(--borde-fuerte) transparent;
+}
+
+/* En el PC la barra de desplazamiento ocupa su lugar: con esto los botones no saltan a otra fila */
+@media (min-width: 769px){
+    .panel-cuerpo{
+        padding-right: 8px;
+        scrollbar-gutter: stable;
+    }
 }
 
 .titulo-filtro{
