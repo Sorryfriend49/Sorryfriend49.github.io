@@ -11,12 +11,12 @@
     {"source":"/Video/fondo-poster.webp","has":[{"type":"query","key":"v","value":{"eq":"83a9dfcc"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/Video/fondo.mp4","has":[{"type":"query","key":"v","value":{"eq":"df41ebbc"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/biblioteca.js","has":[{"type":"query","key":"v","value":{"eq":"fba5a791"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/catalogo.js","has":[{"type":"query","key":"v","value":{"eq":"c9fc3b81"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/cuenta.js","has":[{"type":"query","key":"v","value":{"eq":"25cc988b"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/catalogo.js","has":[{"type":"query","key":"v","value":{"eq":"019067d2"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/cuenta.js","has":[{"type":"query","key":"v","value":{"eq":"f1f3386d"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/importar.js","has":[{"type":"query","key":"v","value":{"eq":"68fb7151"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/obra.js","has":[{"type":"query","key":"v","value":{"eq":"f83ec450"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/sitio.js","has":[{"type":"query","key":"v","value":{"eq":"9b6ef18a"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/styles.css","has":[{"type":"query","key":"v","value":{"eq":"a41d1639"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/obra.js","has":[{"type":"query","key":"v","value":{"eq":"2bd3cdb9"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/sitio.js","has":[{"type":"query","key":"v","value":{"eq":"8772a567"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/styles.css","has":[{"type":"query","key":"v","value":{"eq":"3890d0bb"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/vendor/supabase.js","has":[{"type":"query","key":"v","value":{"eq":"8816af04"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}
   ]
 }

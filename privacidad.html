@@ -19,27 +19,37 @@
     <meta name="theme-color" content="#030a13">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="styles.css?v=a41d1639">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css?v=3890d0bb">
 </head>
 
 <body class="pagina-legal">
-    <header>
-        <h1><a href="./" class="titulo-link">Frozen Project</a></h1>
+    <header class="barra">
+        <div class="barra-interior">
+            <h1 class="marca"><a href="./" class="titulo-link"><span class="marca-simbolo" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg></span>Frozen Project</a></h1>
+            <nav class="menu" aria-label="Principal">
+                <ul class="nav-menu">
+                    <li><a class="nav-link" href="./#inicio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Inicio</span></a></li>
+                    <li><a class="nav-link" href="./#catalogo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Catálogo</span></a></li>
+                    <li><a class="nav-link" href="./#biblioteca"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="solo-pc">Mi biblioteca</span><span class="solo-celular">Biblioteca</span></a></li>
+                    <li><a class="nav-link" href="./#sobre"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>Sobre<span class="solo-pc"> el sitio</span></span></a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <article class="panel">
-            <div class="sobre-texto">
+        <div class="ancho">
+            <article class="sobre-texto">
                 <h2>Política de privacidad</h2>
-                <p class="nota-datos">Última actualización: 12 de diciembre de 2026 (las últimas fichas que abriste quedan en tu navegador, para «Vistas hace poco»)</p>
+                <p class="nota-datos">Última actualización: 28 de diciembre de 2026 (con el diseño nuevo, «Vistas hace poco» está en Inicio; no cambió nada de lo que se guarda en tu cuenta)</p>
 
                 <p>Frozen Project es un proyecto personal, gratuito y sin fines comerciales para encontrar qué leer en manga, manhwa y manhua. Aquí se explica qué datos se guardan cuando usas el sitio y qué puedes hacer con ellos.</p>
 
                 <h3>Si usas el sitio sin cuenta</h3>
                 <ul>
                     <li>No se te pide ningún dato. «Mi biblioteca» se guarda solo en tu navegador y no sale de tu dispositivo.</li>
-                    <li>También quedan solo en tu navegador las últimas fichas que abriste (para «Vistas hace poco», en el catálogo; «Borrar» las quita) y si plegaste «Tu perfil lector». Esto no se sube a tu cuenta.</li>
+                    <li>También quedan solo en tu navegador las últimas fichas que abriste (para «Vistas hace poco», en Inicio; «Borrar» las quita) y si dejaste abierto «Tu perfil lector». Esto no se sube a tu cuenta.</li>
                     <li>No hay publicidad, ni cookies de publicidad, ni herramientas para seguir lo que haces.</li>
                     <li>Las portadas vienen de AniList y las letras de Google Fonts. Al cargarlas, esos servicios reciben tu dirección IP, como pasa con cualquier página que muestra contenido de otro sitio. La página la sirve Vercel, que guarda registros técnicos de las visitas para que funcione.</li>
                 </ul>
@@ -77,8 +87,8 @@
                 <p>Si esta política cambia, se actualiza esta página con su nueva fecha. Si tienes una pregunta, escribe en <a href="https://github.com/Sorryfriend49/Sorryfriend49.github.io/issues" target="_blank" rel="noopener noreferrer">GitHub</a> (lo que escribas allí es público: no pongas datos personales).</p>
 
                 <p class="volver-sitio"><a class="boton-principal" href="./">Volver a Frozen Project</a></p>
-            </div>
-        </article>
+            </article>
+        </div>
     </main>
 </body>
 

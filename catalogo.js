@@ -3,12 +3,14 @@
    Lee datos/lista.json (la lista liviana del catálogo, ver scripts/lista.mjs), arma los
    filtros por tipo y género, ordena por popularidad, puntaje o fecha de salida, y abre la
    ficha de cada obra: lo que no viene en la lista (dónde leer, la opinión completa, el
-   resumen y las recomendaciones) se baja al abrirla, de datos/fichas/<id>.json. Los filtros viven en la dirección de la página, por ejemplo
+   resumen y las recomendaciones) se baja al abrirla, de datos/fichas/<id>.json. La ficha ocupa la
+   página, encima del apartado de donde vienes, y al volver sigues por donde ibas.
+   Los filtros viven en la dirección de la página, por ejemplo
    #catalogo?q=frieren&tipo=manga&generos=accion,fantasia&orden=fecha-desc
    así un enlace compartido abre el catálogo tal como lo dejaste. El buscador (q)
    encuentra cada obra por cualquiera de sus nombres: en español, inglés, romaji,
    su idioma original o sus otros títulos, sin importar tildes ni mayúsculas.
-   También pinta "Mi biblioteca" (#biblioteca?ver=leyendo) y los botones de la
+   También pinta el Inicio, "Mi biblioteca" (#biblioteca?ver=leyendo) y los botones de la
    ficha para guardar cada obra con su etiqueta; los datos los guarda biblioteca.js.
 =================================== */
 (() => {
@@ -28,9 +30,12 @@
     // Filtro «estado de la obra» del catálogo (?estado=…)
     const PUBLICACION = { 'en-publicacion': 'En publicación', 'terminado': 'Terminadas' };
     // Filtro «Salió» (?anio=…): desde ese año, o antes de 2000
-    const ANIOS = { '': 'Cualquier año', '2024': 'Desde 2024', '2020': 'Desde 2020', '2015': 'Desde 2015', '2010': 'Desde 2010', '2000': 'Desde 2000', 'antes-2000': 'Antes de 2000' };
+    const ANIOS = { '': 'Año', '2024': 'Desde 2024', '2020': 'Desde 2020', '2015': 'Desde 2015', '2010': 'Desde 2010', '2000': 'Desde 2000', 'antes-2000': 'Antes de 2000' };
     // Filtro «Extensión» (?largo=…), por capítulos: los de AniList si ya terminó; si sigue saliendo, los publicados hasta ahora
-    const LARGOS = { '': 'Cualquier extensión', 'cortas': 'Cortas: menos de 60 cap.', 'medianas': 'Medianas: de 60 a 150 cap.', 'largas': 'Largas: más de 150 cap.' };
+    const LARGOS = { '': 'Extensión', 'cortas': 'Cortas: menos de 60 cap.', 'medianas': 'Medianas: de 60 a 150 cap.', 'largas': 'Largas: más de 150 cap.' };
+    const anioCorto = a => !a ? ANIOS[''] : a === 'antes-2000' ? 'Antes 2000' : ANIOS[a];
+    const largoCorto = l => !l ? LARGOS[''] : LARGOS[l].split(':')[0];
+    const LARGOS_CORTOS = { 'cortas': 'Menos de 60 cap.', 'medianas': 'De 60 a 150 cap.', 'largas': 'Más de 150 cap.' };
     // Colecciones temáticas (?col=…): un atajo a un grupo de obras con algo en común. Las aclamadas y
     // las que dividen opiniones las marca scripts/lista.mjs (necesitan datos de la ficha); las demás
     // se calculan aquí. Una colección con menos de MIN_COLECCION obras no se muestra.
@@ -54,6 +59,10 @@
     const NOMBRES_TEMAS = {
         arte: 'el arte', historia: 'la historia', personajes: 'los personajes', ritmo: 'el ritmo', final: 'el final',
         accion: 'la acción', mundo: 'el mundo y su sistema', romance: 'el romance', humor: 'el humor', emocion: 'lo emotivo'
+    };
+    const TEMAS_CORTOS = {
+        arte: 'Arte', historia: 'Historia', personajes: 'Personajes', ritmo: 'Ritmo', final: 'Final',
+        accion: 'Acción', mundo: 'Mundo', romance: 'Romance', humor: 'Humor', emocion: 'Emoción'
     };
     // Frase bajo el reparto de votos: cuántos la recomiendan y si las notas coinciden o chocan
     const fraseReparto = d => {
@@ -183,10 +192,9 @@
     const $ = id => document.getElementById(id);
     const rejilla = $('rejilla');
     const conteo = $('conteo');
-    const filtros = $('filtros');
+    const hojaFiltros = $('hojaFiltros');       // los filtros, en el celular
     const zonaGeneros = $('zonaGeneros');
-    const listaOcultar = $('listaOcultar');
-    const quitarGeneros = $('quitarGeneros');
+    const filtrosActivos = $('filtrosActivos');
     const botonFiltros = $('botonFiltros');
     const cuentaFiltros = $('cuentaFiltros');
     const selectOrden = $('orden');
@@ -195,11 +203,12 @@
     const ficha = $('ficha');
     const enlaceMenuCatalogo = document.querySelector('.nav-link[data-seccion="catalogo"]');
     const enlaceMenuBiblioteca = document.querySelector('.nav-link[data-seccion="biblioteca"]');
-    const botonExplorar = document.querySelector('.inicio-texto .boton-principal');
+    const enlacesExplorar = [$('explorarCatalogo'), $('explorarDesdeBiblioteca')];
     const rejillaBib = $('rejillaBiblioteca');
     const filtroBib = $('filtroBiblioteca');
     const ordenBib = $('ordenBiblioteca');
     const botonesFicha = $('botonesBiblioteca');
+    const esCelular = window.matchMedia('(max-width: 768px)');
 
     let obras = [];
     let porId = new Map();
@@ -210,11 +219,15 @@
     let estado = { tipo: '', generos: [], orden: ORDEN_INICIAL, etiqueta: '', q: '', publicacion: '', anime: false, espanol: false, anio: '', largo: '', sin: [], col: '' };
     let indiceBusqueda = new Map();   // id -> nombres de la obra, ya normalizados para buscar
     let coincidencias = null;         // id -> { nivel, nombre, principal } mientras hay una búsqueda
-    let tarjetas = new Map();      // id -> { li, a, datos }
-    let chips = new Map();         // género -> { boton, cuenta }
+    let tarjetas = new Map();      // id -> { li, a, datos, alias, guardar } (se arman la primera vez que se ven)
+    const POR_TANDA = 30;          // las portadas del catálogo salen de 30 en 30 («Ver más»)
+    let limite = POR_TANDA;
+    let chips = new Map();         // género -> { boton, cuenta, lectura }
     let ordenPintado = '';         // ids en pantalla, para no mover tarjetas sin necesidad
-    let fichaAbierta = null;
-    let ignorarCierre = false;
+    let fichaAbierta = null;       // id de la obra que se está viendo
+    let seccionFicha = null;       // apartado que quedó debajo de la ficha
+    let alturaAntes = 0;           // y por dónde ibas en él
+    let seccionPintada = null;     // último apartado que se pintó
     let origenFicha = null;        // elemento que abrió la ficha, para devolverle el foco
     let ultimaObra = null;         // obra de la última ficha abierta (por si no hay elemento de origen)
     let volviendo = false;         // la ficha se cerró con history.back() y el navegador aún no vuelve
@@ -223,8 +236,8 @@
     let esperaVolver = 0;
     let vistaBib = { ...VISTA_BIB_INICIAL };
     let chipsBib = new Map();      // vista -> { boton, cuenta }
-    let tarjetasBib = new Map();   // id -> { li, a, marca, sinLeer, mio } (se reusan para no recargar portadas)
-    let ordenPintadoBib = '';
+    let tarjetasBib = new Map();   // id -> sus partes (se reusan para no recargar portadas)
+    let idsPintadosBib = [];
 
     // ---------- Textos ----------
     function textoFecha(iso){
@@ -258,14 +271,20 @@
 
     const ICONO_ESTRELLA = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
 
-    const ICONO_MAS = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    const trazo = (dibujo, tamano = 16, grosor = 2) => `<svg viewBox="0 0 24 24" width="${tamano}" height="${tamano}" fill="none" stroke="currentColor" stroke-width="${grosor}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dibujo}</svg>`;
+    const ICONO_MAS = trazo('<path d="M12 5v14M5 12h14"/>', 16, 2.3);
+    const ICONO_MENOS = trazo('<path d="M5 12h14"/>', 16, 2.3);
+    const ICONO_LISTO = trazo('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 16, 2.5);
+    const ICONO_CERRAR = trazo('<path d="M7 7l10 10M17 7L7 17"/>', 13, 2.6);
+    const ICONO_AFUERA = trazo('<path d="M14 5h5v5M19 5l-8.5 8.5M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/>', 14);
 
     const ICONO_CORAZON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 2.9 4.5 6.6 4.5c2.2 0 3.7 1.2 5.4 3.2 1.7-2 3.2-3.2 5.4-3.2 3.7 0 5.7 3.9 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 
-    function datoPuntaje(o){
+    // Puntaje sobre la portada, en su propia placa
+    function placaPuntaje(o){
         const p = puntaje(o);
         if (p == null) return null;
-        const span = crear('span', 'dato-puntaje');
+        const span = crear('span', 'placa-puntaje');
         span.innerHTML = ICONO_ESTRELLA;
         span.append(crear('span', 'solo-lectores', 'Puntaje '), textoPuntaje(p));
         return span;
@@ -392,10 +411,13 @@
         return '#biblioteca' + (partes.length ? '?' + partes.join('&') : '');
     }
 
-    // La ficha se abre encima del apartado en el que estás (catálogo o biblioteca)
-    const enBiblioteca = () => Frozen.ruta().seccion === 'biblioteca';
-    const hashObra = id => enBiblioteca() ? hashBiblioteca(vistaBib, id) : hashCatalogo(estado, id);
-    const hashSinFicha = () => enBiblioteca() ? hashBiblioteca() : hashCatalogo();
+    // La ficha se abre encima del apartado en el que estás: Inicio, el catálogo o la biblioteca
+    const seccionActual = () => Frozen.ruta().seccion;
+    const hashInicio = (obra = null) => '#inicio' + (obra ? '?obra=' + encodeURIComponent(obra) : '');
+    const hashDe = (seccion, obra = null) => seccion === 'biblioteca' ? hashBiblioteca(vistaBib, obra)
+        : seccion === 'inicio' ? hashInicio(obra) : hashCatalogo(estado, obra);
+    const hashObra = id => hashDe(seccionActual(), id);
+    const hashSinFicha = () => hashDe(seccionActual());
 
     function cambiarVistaBib(cambios){
         if (volviendo){
@@ -414,11 +436,11 @@
         Frozen.navegar(hashCatalogo({ ...estado, ...cambios }), { reemplazar: true });
     }
 
-    function volverAtras(){
+    function volverAtras(pasos = 1){
         volviendo = true;
         clearTimeout(esperaVolver);
         esperaVolver = setTimeout(terminarDeVolver, 1000);   // por si el navegador no avisa
-        history.back();
+        history.go(-pasos);
     }
 
     function terminarDeVolver(){
@@ -466,8 +488,9 @@
         && (sin === 'espanol' || cumpleEspanol(o, estado.espanol))
         && (sin === 'anio' || cumpleAnio(o, estado.anio)) && (sin === 'largo' || cumpleLargo(o, estado.largo)) && sinGeneros(o, estado.sin)
         && (sin === 'col' || cumpleColeccion(o, estado.col));
-    // Cuántos filtros de los que se pliegan en el celular hay puestos (cada género elegido u oculto cuenta uno)
+    // Cuántos filtros hay puestos dentro de la hoja del celular (cada género incluido o excluido cuenta uno)
     const filtrosPuestos = e => e.generos.length + e.sin.length + [e.publicacion, e.anime, e.espanol, e.anio, e.largo].filter(Boolean).length;
+    const SIN_FILTROS = { q: '', col: '', tipo: '', generos: [], etiqueta: '', publicacion: '', anime: false, espanol: false, anio: '', largo: '', sin: [] };
     // Con una búsqueda, primero las obras cuyo nombre empieza con lo escrito; después, el orden elegido
     const porRelevancia = (a, b) => coincidencias ? coincidencias.get(a.id).nivel - coincidencias.get(b.id).nivel : 0;
 
@@ -477,51 +500,79 @@
             .sort((a, b) => porRelevancia(a, b) || ORDENES[estado.orden](a, b) || a.titulo.localeCompare(b.titulo, 'es'));
     }
 
-    // ---------- Construir una vez ----------
-    function construirTarjetas(){
-        tarjetas = new Map(obras.map(o => {
-            const li = document.createElement('li');
-            const a = crear('a', 'obra');
-            a.dataset.obra = o.id;
-            const portada = crear('div', 'obra-portada');
-            colorDePlaca(portada, o);
-            const marca = crear('span', 'marca-biblioteca');
-            pintarMarca(marca, Biblioteca.obtener(o.id));
-            portada.append(imagenPortada(o, '(max-width: 768px) 46vw, 190px'), etiquetaTipo(o.tipo), marca);
-            const datos = crear('span', 'obra-datos');
-            const alias = crear('span', 'obra-alias');
-            alias.hidden = true;
-            a.append(portada, crear('span', 'obra-titulo', o.titulo), alias, datos);
-            // «+»: guardarla en tu biblioteca sin abrir su ficha (solo si todavía no está)
-            const guardar = crear('button', 'guardar-rapido');
-            guardar.type = 'button';
-            guardar.dataset.guardar = o.id;
-            guardar.title = 'Guardar en «Por leer»';
-            guardar.innerHTML = ICONO_MAS;
-            guardar.append(crear('span', 'solo-lectores', `Guardar ${o.titulo} en tu biblioteca, en «Por leer»`));
-            guardar.hidden = Boolean(Biblioteca.obtener(o.id));
-            li.className = 'tarjeta';
-            li.append(a, guardar);
-            return [o.id, { li, a, datos, marca, alias, guardar }];
-        }));
+    // ---------- Portadas: las del catálogo, las de Inicio y las de la biblioteca vacía ----------
+    const TAMANOS_REJILLA = '(max-width: 559px) 46vw, (max-width: 768px) 23vw, 210px';
+    const TAMANOS_TIRA = '(max-width: 559px) 132px, (max-width: 768px) 158px, 210px';
+
+    function armarTarjeta(o, tamanos){
+        const li = crear('li', 'tarjeta');
+        const a = crear('a', 'obra');
+        a.dataset.obra = o.id;
+        const portada = crear('span', 'obra-portada');
+        colorDePlaca(portada, o);
+        portada.append(imagenPortada(o, tamanos), etiquetaTipo(o.tipo));
+        const placa = placaPuntaje(o);
+        if (placa) portada.append(placa);
+        const texto = crear('span', 'obra-texto');
+        const alias = crear('span', 'obra-alias');
+        alias.hidden = true;
+        const datos = crear('span', 'obra-datos');
+        texto.append(crear('span', 'obra-titulo', o.titulo), alias, datos);
+        a.append(portada, texto);
+        // «+»: guardarla en tu biblioteca sin abrir su ficha; si ya está, «✓», y tocarlo la quita
+        const guardar = crear('button', 'guardar-rapido');
+        guardar.type = 'button';
+        guardar.dataset.guardar = o.id;
+        pintarGuardar(guardar, o);
+        li.append(a, guardar);
+        return { li, a, datos, alias, guardar };
     }
 
-    // Marca sobre la portada si la obra está en tu biblioteca: su etiqueta y un corazón si es favorita
-    function pintarMarca(marca, e){
-        marca.replaceChildren();
-        marca.hidden = !e;
-        if (!e) return;
-        marca.append(crear('span', 'solo-lectores', 'En tu biblioteca: '));
-        if (e.favorito){
-            const corazon = crear('span', 'marca-corazon');
-            corazon.innerHTML = ICONO_CORAZON;
-            corazon.append(crear('span', 'solo-lectores', e.estado ? 'favorita, ' : 'favorita'));
-            marca.append(corazon);
+    // Las del catálogo se arman la primera vez que se ven y se reusan (así no se recargan)
+    function tarjetaDe(o){
+        if (!tarjetas.has(o.id)) tarjetas.set(o.id, armarTarjeta(o, TAMANOS_REJILLA));
+        return tarjetas.get(o.id);
+    }
+
+    function pintarGuardar(boton, o){
+        const e = Biblioteca.obtener(o.id);
+        const donde = !e ? '' : e.estado ? `«${ETIQUETAS_BIB[e.estado]}»` : 'tus favoritas';
+        if (boton.dataset.donde === donde) return;
+        boton.dataset.donde = donde;
+        boton.classList.toggle('guardada', Boolean(e));
+        boton.title = e ? `En tu biblioteca, en ${donde}. Tócalo para quitarla` : 'Guardar en «Por leer»';
+        const circulo = crear('span', 'guardar-circulo');
+        circulo.innerHTML = e ? ICONO_LISTO : ICONO_MAS;
+        boton.replaceChildren(circulo, crear('span', 'solo-lectores',
+            e ? `Quitar ${o.titulo} de tu biblioteca (está en ${donde})` : `Guardar ${o.titulo} en tu biblioteca, en «Por leer»`));
+    }
+
+    // Todos los «+» y «✓» que hay en la página, al día con tu biblioteca
+    function pintarTodosLosGuardar(){
+        document.querySelectorAll('.guardar-rapido').forEach(b => {
+            const o = porId.get(b.dataset.guardar);
+            if (o) pintarGuardar(b, o);
+        });
+    }
+
+    // Bajo el título: el año (o la fecha, si ordenas por ella), dos géneros (o cuántos la leen, si
+    // ordenas por tendencia) y si tiene edición oficial en español
+    const dosGeneros = o => o.generos.map(g => GENEROS[g]).filter(Boolean).slice(0, 2).join(', ');
+    function pintarDatosTarjeta(t, o){
+        const porFecha = estado.orden === 'fecha-desc' || estado.orden === 'fecha-asc';
+        const leyendo = estado.orden === 'tendencia' ? actividad(o).leyendo : null;
+        const partes = [porFecha ? textoFechaCorta(o.inicio) : (o.inicio || '').slice(0, 4),
+            leyendo ? `${formatoLectores.format(leyendo)} leyendo` : dosGeneros(o)].filter(Boolean);
+        const nodos = [partes.join(' · ')];
+        if (o.es === 1){
+            const es = crear('abbr', null, 'ES');
+            es.title = 'Con edición o plataforma oficial en español';
+            nodos.push(partes.length ? ' · ' : '', es);
         }
-        if (e.estado) marca.append(ETIQUETAS_BIB[e.estado]);
-        marca.classList.toggle('solo-corazon', !e.estado);
+        t.datos.replaceChildren(...nodos);
     }
 
+    // Géneros: un toque incluye, otro excluye y el tercero quita
     function construirChips(){
         const presentes = [...new Set(obras.flatMap(o => o.generos))]
             .filter(g => GENEROS[g])
@@ -530,20 +581,13 @@
             const boton = crear('button', 'chip');
             boton.type = 'button';
             boton.dataset.genero = g;
-            boton.setAttribute('aria-pressed', 'false');
             const cuenta = crear('span', 'cuenta');
-            boton.append(crear('span', null, GENEROS[g]), cuenta);
-            return [g, { boton, cuenta }];
+            const lectura = crear('span', 'solo-lectores');
+            boton.append(crear('span', null, GENEROS[g]), cuenta, lectura);
+            return [g, { boton, cuenta, lectura }];
         }));
-        zonaGeneros.replaceChildren(...[...chips.values()].map(c => c.boton), quitarGeneros);
-        listaOcultar.replaceChildren(...presentes.map(g => {
-            const etiqueta = crear('label', 'chip chip-ocultar');
-            const casilla = document.createElement('input');
-            casilla.type = 'checkbox';
-            casilla.value = g;
-            etiqueta.append(casilla, crear('span', null, GENEROS[g]));
-            return etiqueta;
-        }));
+        zonaGeneros.replaceChildren(...[...chips.values()].map(c => c.boton));
+        $('ayudaGeneros').hidden = false;
     }
 
     // Colecciones temáticas: una fila de botones sobre los filtros (una a la vez; tocarla otra vez la quita).
@@ -552,7 +596,7 @@
     let colEnVista = '';                // la colección elegida la última vez que se pintó la fila
     function construirColecciones(){
         botonesColeccion = new Map(Object.entries(COLECCIONES).map(([clave, c]) => {
-            const boton = crear('button', 'chip chip-coleccion');
+            const boton = crear('button', 'chip');
             boton.type = 'button';
             boton.dataset.col = clave;
             boton.setAttribute('aria-pressed', 'false');
@@ -563,31 +607,30 @@
         $('botonesColecciones').replaceChildren(...[...botonesColeccion.values()].map(b => b.boton));
     }
 
+    // Al lado de un filtro: cuántas obras quedarían al tocarlo (o, si está puesto, cuántas hay)
+    function pintarCuenta(cuenta, n){
+        cuenta.replaceChildren(crear('span', 'solo-lectores', ', '), formatoNumero.format(n), crear('span', 'solo-lectores', n === 1 ? ' obra' : ' obras'));
+    }
+
     function pintarColecciones(){
         const base = obras.filter(o => cumpleFiltros(o, 'col'));
         botonesColeccion.forEach(({ boton, cuenta, total }, clave) => {
             const activa = estado.col === clave;
+            const n = base.filter(o => cumpleColeccion(o, clave)).length;
             boton.hidden = total < MIN_COLECCION && !activa;
             boton.setAttribute('aria-pressed', String(activa));
-            if (activa){
-                cuenta.replaceChildren();
-                boton.disabled = false;
-                return;
-            }
-            const n = base.filter(o => cumpleColeccion(o, clave)).length;
-            cuenta.replaceChildren(crear('span', 'solo-lectores', ', '), String(n), crear('span', 'solo-lectores', n === 1 ? ' obra' : ' obras'));
-            boton.disabled = n === 0;
+            boton.disabled = n === 0 && !activa;
+            pintarCuenta(cuenta, n);
         });
-        $('colecciones').hidden = ![...botonesColeccion.values()].some(b => !b.boton.hidden);
+        document.querySelector('.colecciones-grupo').hidden = ![...botonesColeccion.values()].some(b => !b.boton.hidden);
         // En el celular la fila se desliza: si la elegida quedó fuera (por ejemplo, al llegar con un
         // enlace), se desliza hasta ella (solo la fila, no la página)
         const elegida = estado.col && botonesColeccion.get(estado.col);
         if (elegida && estado.col !== colEnVista){
-            const fila = $('botonesColecciones');
-            const b = elegida.boton;
-            if (fila.scrollWidth > fila.clientWidth && (b.offsetLeft < fila.scrollLeft || b.offsetLeft + b.offsetWidth > fila.scrollLeft + fila.clientWidth)){
-                fila.scrollLeft = Math.max(0, b.offsetLeft - (parseFloat(getComputedStyle(fila).paddingLeft) || 0));
-            }
+            const fila = $('colecciones');
+            const marco = fila.getBoundingClientRect();
+            const boton = elegida.boton.getBoundingClientRect();
+            if (fila.scrollWidth > fila.clientWidth && (boton.left < marco.left || boton.right > marco.right)) fila.scrollLeft += boton.left - marco.left - 12;
         }
         colEnVista = estado.col;
         // Qué tienen en común las obras de la colección elegida
@@ -597,9 +640,12 @@
     }
 
     // ---------- Pintar ----------
+    const ponerAnio = conTextoCorto($('filtroAnio'));
+    const ponerLargo = conTextoCorto($('filtroLargo'));
     function pintarFiltros(){
         pintarColecciones();
-        document.querySelectorAll('#filtroTipo input').forEach(i => { i.checked = i.value === estado.tipo; });
+        document.querySelectorAll('.filtro-tipo input').forEach(i => { i.checked = i.value === estado.tipo; });
+        document.querySelectorAll('#filtroPublicacion input').forEach(i => { i.checked = i.value === estado.publicacion; });
         selectOrden.value = estado.orden;
 
         // El buscador muestra lo buscado, salvo mientras escribes en él
@@ -607,52 +653,37 @@
 
         // Cada género dice cuántas obras quedarían si lo sumas a lo que ya elegiste
         const base = obras.filter(o => cumpleFiltros(o));
-        chips.forEach(({ boton, cuenta }, g) => {
-            const activo = estado.generos.includes(g);
-            boton.setAttribute('aria-pressed', String(activo));
-            if (activo){
+        chips.forEach(({ boton, cuenta, lectura }, g) => {
+            const incluido = estado.generos.includes(g);
+            const excluido = estado.sin.includes(g);
+            boton.classList.toggle('incluido', incluido);
+            boton.classList.toggle('excluido', excluido);
+            lectura.textContent = incluido ? ', incluido' : excluido ? ', excluido' : '';
+            if (incluido || excluido){
                 cuenta.replaceChildren();
                 boton.disabled = false;
-            } else {
-                const n = base.filter(o => o.generos.includes(g)).length;
-                cuenta.replaceChildren(crear('span', 'solo-lectores', ', '), String(n), crear('span', 'solo-lectores', n === 1 ? ' obra' : ' obras'));
-                boton.disabled = n === 0;
+                return;
             }
+            const n = base.filter(o => o.generos.includes(g)).length;
+            pintarCuenta(cuenta, n);
+            boton.disabled = n === 0;
         });
-        // Excluir géneros: un género elegido no se puede excluir a la vez (y uno oculto queda sin obras arriba)
-        listaOcultar.querySelectorAll('input').forEach(i => {
-            i.checked = estado.sin.includes(i.value);
-            i.disabled = estado.generos.includes(i.value);
-        });
-        $('cuentaOcultos').textContent = estado.sin.length ? `(${estado.sin.length})` : '';
 
-        // Salió: cada opción dice cuántas obras quedarían
-        const selectAnio = $('filtroAnio');
-        selectAnio.value = estado.anio;
-        const sinAnio = obras.filter(o => cumpleFiltros(o, 'anio'));
-        [...selectAnio.options].forEach(op => {
-            if (!op.value){ op.textContent = ANIOS['']; return; }
-            const n = sinAnio.filter(o => cumpleAnio(o, op.value)).length;
-            op.textContent = `${ANIOS[op.value]} (${n})`;
-            op.disabled = n === 0 && op.value !== estado.anio;
-        });
-        // Extensión: lo mismo, por capítulos
-        const selectLargo = $('filtroLargo');
-        selectLargo.value = estado.largo;
-        const sinLargo = obras.filter(o => cumpleFiltros(o, 'largo'));
-        [...selectLargo.options].forEach(op => {
-            if (!op.value){ op.textContent = LARGOS['']; return; }
-            const n = sinLargo.filter(o => cumpleLargo(o, op.value)).length;
-            op.textContent = `${LARGOS[op.value]} (${n})`;
-            op.disabled = n === 0 && op.value !== estado.largo;
-        });
-        quitarGeneros.hidden = estado.generos.length === 0;
-        // Celular: el botón «Filtros» dice cuántos hay puestos, aunque estén plegados
-        const puestos = filtrosPuestos(estado);
-        cuentaFiltros.replaceChildren(...(puestos ? [crear('span', null, `(${puestos})`), crear('span', 'solo-lectores', puestos === 1 ? ' puesto' : ' puestos')] : []));
+        // Año y extensión: cada opción dice cuántas obras quedarían
+        const opciones = (select, poner, elegida, corto, textos, sin, cumple) => {
+            poner(elegida, corto);
+            const restantes = obras.filter(o => cumpleFiltros(o, sin));
+            [...select.options].forEach(op => {
+                if (!op.value){ op.textContent = textos['']; return; }
+                const n = restantes.filter(o => cumple(o, op.value)).length;
+                op.textContent = `${textos[op.value]} (${n})`;
+                op.disabled = n === 0 && op.value !== elegida;
+            });
+        };
+        opciones($('filtroAnio'), ponerAnio, estado.anio, anioCorto(estado.anio), ANIOS, 'anio', cumpleAnio);
+        opciones($('filtroLargo'), ponerLargo, estado.largo, largoCorto(estado.largo), LARGOS, 'largo', cumpleLargo);
 
-        // Estado de la obra, «Con anime» y «En español» (estos dos dicen cuántas quedarían, como los géneros)
-        document.querySelectorAll('#filtroPublicacion input').forEach(i => { i.checked = i.value === estado.publicacion; });
+        // «Con anime» y «En español»
         const interruptor = (boton, cuenta, activo, cuantas) => {
             boton.setAttribute('aria-pressed', String(activo));
             if (activo){
@@ -661,46 +692,99 @@
                 return;
             }
             const n = cuantas();
-            cuenta.replaceChildren(crear('span', 'solo-lectores', ', '), String(n), crear('span', 'solo-lectores', n === 1 ? ' obra' : ' obras'));
+            pintarCuenta(cuenta, n);
             boton.disabled = n === 0;
         };
         interruptor($('filtroAnime'), $('cuentaAnime'), estado.anime, () => obras.filter(o => cumpleFiltros(o, 'anime') && o.anime === 1).length);
         interruptor($('filtroEspanol'), $('cuentaEspanol'), estado.espanol, () => obras.filter(o => cumpleFiltros(o, 'espanol') && o.es === 1).length);
 
+        // Celular: el botón «Filtros» dice cuántos hay puestos dentro de la hoja
+        const puestos = filtrosPuestos(estado);
+        cuentaFiltros.replaceChildren(...(puestos ? [String(puestos), crear('span', 'solo-lectores', puestos === 1 ? ' puesto' : ' puestos')] : []));
+        $('limpiarFiltros').hidden = hashCatalogo() === hashCatalogo({ ...estado, ...SIN_FILTROS });
+        pintarActivos();
+    }
+
+    // Los filtros que tienes puestos, sobre las portadas: cada uno se quita al tocarlo (la colección no
+    // va aquí: ya se ve elegida justo arriba)
+    function pintarActivos(){
+        const items = [];
+        const poner = (texto, cambios, { excluye = false, idioma = '', lectura = '' } = {}) => {
+            const li = document.createElement('li');
+            const boton = crear('button', 'filtro-activo' + (excluye ? ' excluye' : ''));
+            boton.type = 'button';
+            const nombre = crear('span', null, texto);
+            if (idioma) nombre.lang = idioma;
+            boton.append(crear('span', 'solo-lectores', 'Quitar el filtro '), nombre, crear('span', 'solo-lectores', lectura));
+            boton.insertAdjacentHTML('beforeend', ICONO_CERRAR);
+            boton.addEventListener('click', () => {
+                const i = [...filtrosActivos.children].indexOf(li);
+                cambiarEstado(cambios);
+                // El botón desaparece: el foco pasa al que queda en su lugar o, si era el último, al título
+                const resto = filtrosActivos.querySelectorAll('button');
+                (resto[Math.min(i, resto.length - 1)] || $('tituloCatalogo')).focus({ preventScroll: true });
+            });
+            li.append(boton);
+            items.push(li);
+        };
+        if (estado.tipo) poner(TIPOS[estado.tipo], { tipo: '' });
+        if (estado.publicacion) poner(PUBLICACION[estado.publicacion], { publicacion: '' });
+        if (estado.anime) poner('Con anime', { anime: false });
+        if (estado.espanol) poner('En español', { espanol: false });
+        if (estado.anio) poner(ANIOS[estado.anio], { anio: '' });
+        if (estado.largo) poner(LARGOS_CORTOS[estado.largo], { largo: '' });
+        if (estado.q) poner(`«${estado.q}»`, { q: '' });
         const etiqueta = etiquetasConocidas.get(estado.etiqueta);
-        $('filtroEtiqueta').hidden = !etiqueta;
-        if (etiqueta){
-            const nombre = $('nombreEtiqueta');
-            nombre.textContent = etiqueta.nombre;
-            if (etiqueta.en) nombre.lang = 'en'; else nombre.removeAttribute('lang');
-        }
+        if (etiqueta) poner(etiqueta.nombre, { etiqueta: '' }, { idioma: etiqueta.en ? 'en' : '' });
+        estado.generos.forEach(g => poner(`+ ${GENEROS[g]}`, { generos: estado.generos.filter(x => x !== g) }));
+        estado.sin.forEach(g => poner(`− ${GENEROS[g]}`, { sin: estado.sin.filter(x => x !== g) }, { excluye: true, lectura: ' (excluido)' }));
+        filtrosActivos.replaceChildren(...items);
+        filtrosActivos.hidden = items.length === 0;
     }
 
     function pintarRejilla(lista){
+        const visibles = lista.slice(0, limite);
+        pintarVerMas(visibles.length, lista.length);
         if (!lista.length){
             ordenPintado = '';
             rejilla.replaceChildren(estadoVacio());
             return;
         }
-        lista.forEach(o => {
-            const t = tarjetas.get(o.id);
+        visibles.forEach(o => {
+            const t = tarjetaDe(o);
             t.a.href = hashCatalogo(estado, o.id);
-            const datos = [];
-            if (estado.orden === 'fecha-desc' || estado.orden === 'fecha-asc') datos.push(crear('span', null, textoFechaCorta(o.inicio)));
-            else datos.push(crear('span', null, o.inicio ? o.inicio.slice(0, 4) : ''));
-            if (estado.orden === 'populares') datos.push(crear('span', null, textoLectores(popularidad(o))));
-            else if (estado.orden === 'tendencia' && actividad(o).leyendo) datos.push(crear('span', null, `${formatoLectores.format(actividad(o).leyendo)} leyendo`));
-            else { const p = datoPuntaje(o); if (p) datos.push(p); }
-            t.datos.replaceChildren(...datos);
+            pintarDatosTarjeta(t, o);
             pintarAlias(t.alias, o);
+            pintarGuardar(t.guardar, o);
         });
-        // Solo se mueven las tarjetas si cambió la lista (así no se pierde el foco ni se recargan portadas)
-        const ids = lista.map(o => o.id).join('|');
-        if (ids !== ordenPintado){
-            rejilla.replaceChildren(...lista.map(o => tarjetas.get(o.id).li));
-            ordenPintado = ids;
-        }
+        // Solo se mueven las portadas si cambió la lista (así no se pierde el foco ni se recargan);
+        // con «Ver más» las que ya estaban se quedan y las nuevas se agregan al final
+        const ids = visibles.map(o => o.id).join('|');
+        if (ids === ordenPintado) return;
+        const ya = ordenPintado && ids.startsWith(ordenPintado + '|') ? ordenPintado.split('|').length : 0;
+        const nuevas = visibles.slice(ya).map(o => tarjetaDe(o).li);
+        if (ya) rejilla.append(...nuevas);
+        else rejilla.replaceChildren(...nuevas);
+        ordenPintado = ids;
     }
+
+    function pintarVerMas(visibles, total){
+        const faltan = total - visibles;
+        $('verMas').hidden = total <= POR_TANDA;
+        $('textoVerMas').textContent = faltan > 0 ? `Mostrando ${visibles} de ${total} obras` : `Mostrando las ${total} obras`;
+        const boton = $('botonVerMas');
+        boton.hidden = faltan <= 0;
+        boton.textContent = `Ver más (${Math.min(POR_TANDA, faltan)})`;
+    }
+
+    $('botonVerMas').addEventListener('click', () => {
+        const desde = limite;
+        limite += POR_TANDA;
+        pintarRejilla(resultados());
+        // El foco pasa a la primera portada nueva, para seguir desde ahí con el teclado
+        const primera = rejilla.children[desde] && rejilla.children[desde].querySelector('a');
+        if (primera) primera.focus({ preventScroll: true });
+    });
 
     // Si la búsqueda coincidió con otro nombre (p. ej. "Shingeki no Kyojin" para Attack on Titan), se muestra bajo el título
     function pintarAlias(alias, o){
@@ -794,9 +878,10 @@
     }
 
     function pintarConteo(n){
-        const total = obras.length;
-        conteo.textContent = n === total ? `${total} obras` : `${n} de ${total} obras`;
-        $('sorprendeme').disabled = n === 0;
+        const texto = `${formatoNumero.format(n)} ${n === 1 ? 'obra' : 'obras'}`;
+        conteo.textContent = texto;
+        $('verResultados').textContent = n ? `Ver ${texto}` : 'Ninguna obra con esos filtros';
+        $('sorprendeme').disabled = $('sorprendemeFiltros').disabled = n === 0;
     }
 
     function pintar(){
@@ -805,21 +890,14 @@
         pintarFiltros();
         pintarRejilla(lista);
         pintarConteo(lista.length);
-        pintarVistas();
-        // El menú y el botón del Inicio vuelven al catálogo con los mismos filtros
-        enlaceMenuCatalogo.href = hashCatalogo();
-        botonExplorar.href = hashCatalogo();
+        // El menú y «Explorar catálogo» vuelven al catálogo con los mismos filtros
+        [enlaceMenuCatalogo, ...enlacesExplorar].forEach(a => { a.href = hashCatalogo(); });
     }
 
-    // Quita los géneros elegidos. El botón que se usó desaparece, así que el foco
-    // pasa al primer género (o al título del catálogo) en vez de perderse
+    // Quita los géneros elegidos (el botón que se usó desaparece: el foco pasa al título del catálogo)
     function quitarTodosLosGeneros(){
         cambiarEstado({ generos: [] });
-        const activo = document.activeElement;
-        if (activo && activo !== document.body && activo.isConnected && activo.offsetParent !== null) return;
-        const chip = zonaGeneros.querySelector('.chip:not(:disabled)');
-        if (chip && chip.offsetParent !== null) chip.focus();
-        else $('tituloCatalogo').focus();
+        $('tituloCatalogo').focus();
     }
 
     // Quita la etiqueta; como su botón desaparece, el foco pasa al título del catálogo
@@ -836,21 +914,18 @@
     // «Nuevas»: las obras del catálogo que salieron más recientemente (por la fecha en que empezaron
     // a publicarse), sin importar cuándo llegaron a la página.
     const PERIODOS_BASE = [
-        { clave: 'hoy', boton: 'Hoy', titulo: 'Lo más popular de hoy', cuando: 'hoy' },
-        { clave: 'semana', boton: 'Semana', titulo: 'Lo más popular de la semana', cuando: 'esta semana' },
-        { clave: 'mes', boton: 'Mes', titulo: 'Lo más popular del mes', cuando: 'este mes' }
+        { clave: 'hoy', titulo: 'Lo más popular hoy' },
+        { clave: 'semana', titulo: 'Lo más popular esta semana' },
+        { clave: 'mes', titulo: 'Lo más popular este mes' }
     ];
-    const NUEVAS = { clave: 'nuevas', boton: 'Nuevas', titulo: 'Las más recientes en salir', nuevas: true };
+    const NUEVAS = { clave: 'nuevas', titulo: 'Las más recientes en salir', nuevas: true };
     const CUANTAS_NUEVAS = 6;
-    // «Para ti»: va primero si tienes favoritas u obras leídas o que estás leyendo (ver calcularParaTi)
-    const PARA_TI = { clave: 'para-ti', boton: 'Para ti', titulo: 'Para ti, según tu biblioteca', paraTi: true };
     const CUANTAS_PARA_TI = 6;
-    const MIN_PARA_TI = 3;          // con menos, la pestaña no aparece
+    const MIN_PARA_TI = 3;          // con menos, en su lugar salen las aclamadas en todas partes
     const POR_SEMILLA = 3;          // si tienes varias obras, como mucho 3 recomendaciones por la misma
     let PERIODOS_POP = PERIODOS_BASE;
     const INTERVALO_POP = 9500;
     const POR_TIPO_POP = 2;
-    const TAMANOS_MINI = '(max-width: 1279px) 96px, 54px';
     const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
     let populares = null;
     let periodoPop = 0;
@@ -873,13 +948,11 @@
         }
     }
 
-    // Cuándo salió: "Salió el 12 de noviembre", "Salió en marzo de 2025" o "Salió en 2024" (según lo que diga AniList)
-    function textoSalida(inicio){
+    // Fecha corta: "12 nov 2026", "mar 2025" o "2024" (según lo que diga AniList)
+    function textoFechaMedia(inicio){
         const [anio, mes, dia] = String(inicio || '').split('-').map(Number);
         if (!anio) return '';
-        if (!mes) return `Salió en ${anio}`;
-        if (!dia) return `Salió en ${MESES[mes - 1]} de ${anio}`;
-        return anio === new Date().getFullYear() ? `Salió el ${dia} de ${MESES[mes - 1]}` : `Salió el ${dia} de ${MESES[mes - 1]} de ${anio}`;
+        return dia ? `${dia} ${MESES_CORTOS[mes - 1]} ${anio}` : textoFechaCorta(inicio);
     }
     // Las más recientes en salir (las que todavía no salen no cuentan); el mismo día, las más populares
     function recientes(){
@@ -896,7 +969,6 @@
        los lectores de AniList (esas pistas vienen en la lista, en «rel»), y las parecidas por
        etiquetas y géneros. Pesan más las bien valoradas y las del tipo que más lees. Nunca salen
        obras que ya están en tu biblioteca, con la etiqueta que sea. */
-    let recomendadasParaTi = [];
     const pesoSemilla = e => e.favorito ? 3 : e.estado === 'leido' ? 2 : e.estado === 'leyendo' ? 1.5 : 0;
     // Qué tanto se parecen dos listas (de 0 a 1): las que comparten entre todas las que tienen
     function parecido(conjunto, lista){
@@ -960,11 +1032,10 @@
         return elegidas.map(c => ({ o: c.o, motivo: motivoParaTi(c.mejor) }));
     }
 
-    // Las obras de un periodo: 2 por tipo; si faltan, se completa con las más populares de siempre
+    // Las obras de un periodo: 2 de cada tipo; si faltan, se completa con las más populares de siempre
     function elegidasPop(periodo){
-        if (periodo && periodo.paraTi) return recomendadasParaTi.map(({ o, motivo }) => ({ o, nuevos: null, motivo }));
         if (periodo && periodo.nuevas) return recientes().map(o => ({ o, nuevos: null }));
-        return Object.keys(TIPOS).flatMap(tipo => {
+        const porTipo = Object.keys(TIPOS).map(tipo => {
             const lista = ((populares && periodo && populares.periodos[periodo.clave] && populares.periodos[periodo.clave][tipo]) || [])
                 .map(x => ({ o: porId.get(x.id), nuevos: Number.isFinite(x.nuevos) ? x.nuevos : null }))
                 .filter(x => x.o)
@@ -975,36 +1046,16 @@
             }
             return lista;
         });
+        // Alternadas (manga, manhwa, manhua…): así en el celular se ven los tres tipos sin deslizar tanto
+        return Array.from({ length: POR_TIPO_POP }, (_, i) => porTipo.map(l => l[i])).flat().filter(Boolean);
     }
 
-    function itemPopular({ o, nuevos, motivo }, periodo){
-        const li = document.createElement('li');
-        const a = crear('a', 'mini-obra');
-        a.href = hashCatalogo({ tipo: '', generos: [], orden: ORDEN_INICIAL }, o.id);
-        a.dataset.obra = o.id;
-        const portada = crear('span', 'mini-portada');
-        colorDePlaca(portada, o);
-        portada.append(imagenPortada(o, TAMANOS_MINI));
-        const texto = crear('span', 'mini-texto');
-        const datos = crear('span', 'mini-datos');
-        if (motivo){
-            // Por qué se recomienda («Porque te gustó …»); si no cabe, se lee entero al pasar el mouse
-            const porQue = crear('span', 'lectores motivo', motivo);
-            porQue.title = motivo;
-            datos.append(etiquetaTipo(o.tipo), porQue);
-            texto.append(crear('span', 'mini-titulo', o.titulo), datos);
-            a.append(portada, texto);
-            li.append(a);
-            return li;
-        }
-        const cifra = periodo && periodo.nuevas ? textoSalida(o.inicio)
-            : periodo && nuevos > 0
-                ? `+${formatoLectores.format(nuevos)} ${nuevos === 1 ? 'lector' : 'lectores'} ${periodo.cuando}`
+    function itemPopular({ o, nuevos }, periodo){
+        const { li, a, datos } = armarTarjeta(o, TAMANOS_TIRA);
+        a.href = hashInicio(o.id);
+        datos.textContent = periodo && periodo.nuevas ? textoFechaMedia(o.inicio)
+            : periodo && nuevos > 0 ? `+${formatoLectores.format(nuevos)} ${nuevos === 1 ? 'lector' : 'lectores'}`
                 : textoLectores(popularidad(o));
-        datos.append(etiquetaTipo(o.tipo), crear('span', 'lectores', cifra));
-        texto.append(crear('span', 'mini-titulo', o.titulo), datos);
-        a.append(portada, texto);
-        li.append(a);
         return li;
     }
 
@@ -1013,7 +1064,7 @@
         elegidasPop(periodo).forEach(({ o }) => {
             const img = new Image();
             img.referrerPolicy = 'no-referrer';
-            img.sizes = TAMANOS_MINI;
+            img.sizes = TAMANOS_TIRA;
             img.srcset = `${o.portada} 230w, ${portadaGrande(o)} 460w`;
             img.src = o.portada;
         });
@@ -1104,8 +1155,6 @@
 
     let relojToque = 0;
     function prepararRotacion(){
-        $('periodosPopulares').hidden = false;
-        $('pausaPopulares').hidden = false;
         pintarBotonPausa();
         $('periodosPopulares').addEventListener('click', ev => {
             const b = ev.target.closest('button[data-periodo]');
@@ -1137,49 +1186,81 @@
         panelPop.addEventListener('touchstart', tocar, { passive: true });
         $('listaPopulares').addEventListener('scroll', tocar, { passive: true });
         document.addEventListener('visibilitychange', () => pausarPor('oculta', document.visibilityState === 'hidden'));
-        window.addEventListener('frozen:ruta', e => pausarPor('apartado', e.detail.seccion !== 'inicio'));
+        const fueraDeInicio = ruta => ruta.seccion !== 'inicio' || ruta.params.has('obra');
+        window.addEventListener('frozen:ruta', e => pausarPor('apartado', fueraDeInicio(e.detail)));
         pausasPop.clear();
         if (document.visibilityState === 'hidden') pausasPop.add('oculta');
-        if (Frozen.ruta().seccion !== 'inicio') pausasPop.add('apartado');
+        if (fueraDeInicio(Frozen.ruta())) pausasPop.add('apartado');
         menosMovimiento.addEventListener('change', () => {
             if (menosMovimiento.matches){ pausaUsuario = true; pintarBotonPausa(); actualizarRelojPop(); }
         });
     }
 
-    // Qué pestañas hay: «Para ti» (si tienes con qué), hoy, la semana, el mes y «Nuevas» (si hay)
-    function armarPeriodos(){
-        recomendadasParaTi = calcularParaTi();
-        const paraTi = recomendadasParaTi.length >= MIN_PARA_TI;
-        PERIODOS_POP = [...(paraTi ? [PARA_TI] : []), ...PERIODOS_BASE, ...(recientes().length ? [NUEVAS] : [])];
-        const fila = $('periodosPopulares');
-        fila.querySelector('[data-periodo="nuevas"]').hidden = !PERIODOS_POP.includes(NUEVAS);
-        fila.querySelector('[data-periodo="para-ti"]').hidden = !paraTi;
-        fila.classList.toggle('cinco', PERIODOS_POP.length >= 5);     // más juntas, para que quepan en una fila
-    }
-
+    let rotacionLista = false;
     function pintarPopulares(datosPopulares){
         populares = datosPopulares;
         if (!obras.length) return;
-        armarPeriodos();
-        if (populares) prepararRotacion();
+        PERIODOS_POP = [...PERIODOS_BASE, ...(recientes().length ? [NUEVAS] : [])];
+        $('periodosPopulares').querySelector('[data-periodo="nuevas"]').hidden = !PERIODOS_POP.includes(NUEVAS);
+        $('periodosPopulares').hidden = $('pausaPopulares').hidden = !populares;
+        if (populares && !rotacionLista){
+            rotacionLista = true;
+            prepararRotacion();
+        }
         mostrarPeriodo(0);
-        panelPop.hidden = false;
     }
 
-    // Si cambia tu biblioteca (aquí, en otra pestaña o desde tu cuenta), «Para ti» se rehace. Si la
-    // estás viendo, se pinta al día; si la pestaña aparece o desaparece, las demás siguen donde iban.
-    if (Biblioteca) Biblioteca.alCambiar(() => {
-        if (!obras.length || panelPop.hidden) return;
-        const actual = populares ? PERIODOS_POP[periodoPop] : null;
-        const firma = () => recomendadasParaTi.map(x => x.o.id + '|' + x.motivo).join('\n');
-        const antes = firma();
-        armarPeriodos();
-        if (!populares) return;
-        const i = actual ? PERIODOS_POP.findIndex(p => p.clave === actual.clave) : 0;
-        if (i === -1) mostrarPeriodo(0);
-        else if (actual.paraTi && firma() !== antes) mostrarPeriodo(i);
-        else periodoPop = i;
-    });
+    // ---------- Inicio: «Para ti», o las aclamadas mientras tu biblioteca no da para recomendar ----------
+    let paraTiViejo = true;        // tu biblioteca cambió y todavía no se rehace
+    let ordenParaTi = '';
+    function filaParaTi({ o, motivo }){
+        const li = document.createElement('li');
+        const a = crear('a', 'para-ti');
+        a.href = hashInicio(o.id);
+        a.dataset.obra = o.id;
+        const portada = crear('span', 'para-ti-portada');
+        colorDePlaca(portada, o);
+        portada.append(imagenPortada(o, '58px'));
+        const texto = crear('span', 'para-ti-texto');
+        const porQue = crear('span', 'para-ti-motivo', motivo);
+        porQue.title = motivo;             // si no cabe, se lee entero al pasar el mouse
+        texto.append(crear('span', 'para-ti-titulo', o.titulo), porQue, crear('span', 'para-ti-datos', [TIPOS[o.tipo], dosGeneros(o)].filter(Boolean).join(' · ')));
+        a.append(portada, texto);
+        const p = puntaje(o);
+        if (p != null){
+            const nota = crear('span', 'para-ti-puntaje');
+            nota.append(crear('span', 'solo-lectores', 'Puntaje '), textoPuntaje(p));
+            a.append(nota);
+        }
+        li.append(a);
+        return li;
+    }
+
+    const aclamadas = () => obras.filter(o => op(o).acl === 1).sort(ORDENES.valorados);
+
+    function pintarParaTi(){
+        paraTiViejo = false;
+        const recomendadas = calcularParaTi();
+        const paraTi = recomendadas.length >= MIN_PARA_TI;
+        const lista = paraTi ? recomendadas : aclamadas().filter(o => !Biblioteca.obtener(o.id)).slice(0, CUANTAS_PARA_TI)
+            .map(o => ({ o, motivo: 'Aclamada en las 4 comunidades' }));
+        $('inicioParaTi').hidden = lista.length < MIN_PARA_TI;
+        const titulo = $('tituloParaTi');
+        const enlace = $('enlaceParaTi');
+        if (paraTi) titulo.replaceChildren('Para ti', crear('span', 'solo-pc', ', según tu biblioteca'));
+        else titulo.textContent = COLECCIONES.aclamadas.nombre;
+        enlace.textContent = paraTi ? 'Ver mi biblioteca' : 'Ver colección';
+        enlace.href = paraTi ? '#biblioteca' : hashCatalogo({ ...estado, ...SIN_FILTROS, orden: ORDEN_INICIAL, col: 'aclamadas' });
+        const firma = lista.map(x => x.o.id + '|' + x.motivo).join('\n');
+        if (firma === ordenParaTi) return;
+        ordenParaTi = firma;
+        $('listaParaTi').replaceChildren(...lista.map(filaParaTi));
+    }
+
+    function pintarInicio(){
+        if (paraTiViejo) pintarParaTi();
+        pintarVistas();
+    }
 
     function pintarFechaDatos(fecha){
         let texto = fecha ? `Catálogo con datos de AniList del ${textoFecha(fecha)}.` : 'Catálogo con datos de AniList.';
@@ -1205,13 +1286,7 @@
             boton.dataset.ver = ver;
             boton.setAttribute('aria-pressed', 'false');
             const cuenta = crear('span', 'cuenta');
-            const texto = crear('span', null, nombre);
-            if (ver === 'favoritos'){
-                const corazon = crear('span', 'chip-icono');
-                corazon.innerHTML = ICONO_CORAZON;
-                boton.append(corazon);
-            }
-            boton.append(texto, cuenta);
+            boton.append(crear('span', null, nombre), cuenta);
             return [ver, { boton, cuenta }];
         }));
         filtroBib.replaceChildren(...[...chipsBib.values()].map(c => c.boton));
@@ -1222,140 +1297,247 @@
         .map(([id, e]) => ({ o: porId.get(id), e }))
         .filter(x => x.o);
 
+    // Una obra guardada: su etiqueta, cuánto llevas, y el capítulo y la nota para cambiarlos ahí mismo
+    // Una lista desplegable angosta: abierta muestra cada opción completa; cerrada, un texto corto que sí
+    // cabe (la nota: «9 · Excelente» en la lista y «9/10» cerrada)
+    function conTextoCorto(select){
+        const caja = crear('span', 'con-corto');
+        const corto = crear('span', 'texto-corto');
+        corto.setAttribute('aria-hidden', 'true');
+        select.replaceWith(caja);
+        caja.append(select, corto);
+        return (valor, texto) => { select.value = valor; corto.textContent = texto; };
+    }
+    function armarNota(select, vacia){
+        const notas = Object.keys(NOTAS).map(Number).sort((a, b) => b - a);     // de la mejor a la peor, como en MyAnimeList
+        select.replaceChildren(new Option('Sin nota', ''), ...notas.map(n => new Option(`${n} · ${NOTAS[n]}`, String(n))));
+        const poner = conTextoCorto(select);
+        poner('', vacia);
+        return n => poner(n ? String(n) : '', n ? `${n}/10` : vacia);
+    }
+
     function tarjetaBiblioteca({ o, e }){
         let t = tarjetasBib.get(o.id);
         if (!t){
-            const li = document.createElement('li');
-            const a = crear('a', 'obra');
-            a.dataset.obra = o.id;
-            const portada = crear('div', 'obra-portada');
+            const li = crear('li', 'guardada-obra');
+            li.dataset.id = o.id;
+            // La portada también abre la ficha, pero para el teclado y los lectores de pantalla basta el título
+            const portada = crear('a', 'guardada-portada');
+            portada.dataset.obra = o.id;
+            portada.tabIndex = -1;
+            portada.setAttribute('aria-hidden', 'true');
             colorDePlaca(portada, o);
-            const marca = crear('span', 'marca-biblioteca');
             const sinLeer = crear('span', 'marca-sin-leer');
-            portada.append(imagenPortada(o, '(max-width: 768px) 46vw, 190px'), etiquetaTipo(o.tipo), marca, sinLeer);
-            const datos = crear('span', 'obra-datos');
-            datos.append(crear('span', null, o.inicio ? o.inicio.slice(0, 4) : ''));
-            const p = datoPuntaje(o);
-            if (p) datos.append(p);
-            const mio = crear('span', 'obra-mio');
-            a.append(portada, crear('span', 'obra-titulo', o.titulo), datos, mio);
-            li.append(a);
-            t = { li, a, marca, sinLeer, mio };
+            portada.append(imagenPortada(o, '76px'), sinLeer);
+            const texto = crear('div', 'guardada-texto');
+            const a = crear('a', 'guardada-titulo', o.titulo);
+            a.dataset.obra = o.id;
+            a.title = o.titulo;
+            const datos = crear('p', 'guardada-datos');
+            const avance = crear('div', 'avance');
+            avance.setAttribute('aria-hidden', 'true');
+            const relleno = crear('span');
+            avance.append(relleno);
+            const mandos = crear('div', 'guardada-mandos');
+            const contador = crear('div', 'contador');
+            const boton = (paso, icono, nombre) => {
+                const b = crear('button', 'contador-boton');
+                b.type = 'button';
+                b.dataset.sumar = paso;
+                b.setAttribute('aria-label', `${nombre}: ${o.titulo}`);
+                b.innerHTML = icono;
+                return b;
+            };
+            const menos = boton('-1', ICONO_MENOS, 'Un capítulo menos');
+            const capitulo = crear('span', 'contador-texto');
+            contador.append(menos, capitulo, boton('1', ICONO_MAS, 'Un capítulo más'));
+            const nota = crear('select', 'nota-select');
+            nota.setAttribute('aria-label', `Tu nota: ${o.titulo}`);
+            mandos.append(contador, nota);
+            const ponerNota = armarNota(nota, '—');
+            texto.append(a, datos, avance, mandos);
+            li.append(portada, texto);
+            t = { li, a, portada, sinLeer, datos, relleno, menos, capitulo, ponerNota };
             tarjetasBib.set(o.id, t);
         }
-        t.a.href = hashBiblioteca(vistaBib, o.id);
-        pintarMarca(t.marca, e);
+        t.a.href = t.portada.href = hashBiblioteca(vistaBib, o.id);
         pintarProgresoTarjeta(t, o, e);
         return t.li;
     }
 
-    // Bajo la portada, por qué capítulo vas y tu nota ("Cap. 45/120", "Tu nota: 9"); sobre ella,
-    // cuántos capítulos salieron después del tuyo ("+3")
+    // Por qué capítulo vas; si ya la leíste y no lo anotaste, todos los que tiene
+    const totalDe = o => Number.isFinite(o.cap) && o.cap > 0 ? o.cap : 0;
+    const capituloDe = (o, e) => e.capitulo || (e.estado === 'leido' ? totalDe(o) : 0);
+
+    // Su etiqueta, el puntaje de la comunidad, tu capítulo, tu nota y cuántos salieron después del tuyo («+3»)
     function pintarProgresoTarjeta(t, o, e){
-        const partes = [];
-        if (e.capitulo){
-            const total = Number.isFinite(o.cap) && o.cap >= e.capitulo ? o.cap : null;
-            const visible = crear('span', null, `Cap. ${formatoNumero.format(e.capitulo)}${total ? '/' + formatoNumero.format(total) : ''}`);
-            visible.setAttribute('aria-hidden', 'true');
-            const leido = crear('span', 'solo-lectores', `Vas en el capítulo ${formatoNumero.format(e.capitulo)}${total ? ' de ' + formatoNumero.format(total) : ''}. `);
-            const parte = crear('span');
-            parte.append(visible, leido);
-            partes.push(parte);
+        const datos = [];
+        if (e.estado) datos.push(crear('span', 'etiqueta-estado', ETIQUETAS_BIB[e.estado]));
+        if (e.favorito){
+            const corazon = crear('span', 'marca-corazon');
+            corazon.innerHTML = ICONO_CORAZON;
+            corazon.title = 'Favorita';
+            corazon.append(crear('span', 'solo-lectores', 'Favorita'));
+            datos.push(corazon);
         }
-        if (e.nota) partes.push(crear('span', null, `Tu nota: ${e.nota}`));
-        t.mio.replaceChildren(...partes);
-        t.mio.hidden = !partes.length;
+        const p = puntaje(o);
+        if (p != null) datos.push(crear('span', null, `Comunidad ${textoPuntaje(p)}`));
 
         const n = capitulosSinLeer(o, e);
         t.sinLeer.hidden = !n;
-        if (!n){
-            t.sinLeer.replaceChildren();
-            return;
+        t.sinLeer.textContent = n ? '+' + formatoNumero.format(n) : '';
+        if (n){
+            const texto = `${formatoNumero.format(n)} ${n === 1 ? 'capítulo' : 'capítulos'} sin leer`;
+            t.sinLeer.title = texto;
+            datos.push(crear('span', 'solo-lectores', texto));
         }
-        const texto = `${formatoNumero.format(n)} ${n === 1 ? 'capítulo' : 'capítulos'} sin leer`;
-        const visible = crear('span', null, '+' + formatoNumero.format(n));
+        t.datos.replaceChildren(...datos);
+
+        const capitulo = capituloDe(o, e);
+        const total = totalDe(o);
+        const visible = crear('span', null, `${formatoNumero.format(capitulo)}${total && total >= capitulo ? '/' + formatoNumero.format(total) : ''}`);
         visible.setAttribute('aria-hidden', 'true');
-        t.sinLeer.replaceChildren(visible, crear('span', 'solo-lectores', `. ${texto}`));
-        t.sinLeer.title = texto;
+        t.capitulo.replaceChildren(visible, crear('span', 'solo-lectores', textoCapitulo(o, capitulo)));
+        t.menos.setAttribute('aria-disabled', String(!capitulo));
+        t.relleno.style.width = total ? Math.min(100, Math.round(100 * capitulo / total)) + '%' : '0';
+        t.ponerNota(e.nota);
     }
 
-    function estadoVacioBiblioteca(total){
+    const textoCapitulo = (o, n) => n ? `Vas en el capítulo ${formatoNumero.format(n)}${textoTotalCapitulos(o, n) ? ' ' + textoTotalCapitulos(o, n) : ''}.` : 'Sin capítulo marcado.';
+
+    // Ninguna con la etiqueta elegida (la biblioteca vacía tiene su propio recuadro en index.html)
+    function estadoVacioBiblioteca(){
         const li = crear('li', 'estado-lista');
-        if (!total){
-            li.append(crear('strong', null, 'Tu biblioteca está vacía.'),
-                crear('span', null, 'Abre una obra del catálogo y elige una etiqueta: Leyendo, Por leer, Leído…'), document.createElement('br'));
-            const a = crear('a', 'boton-principal', 'Explorar el catálogo');
-            a.href = hashCatalogo();
-            li.append(a);
-        } else {
-            const nombre = VISTAS_BIB[vistaBib.ver];
-            li.append(crear('strong', null, vistaBib.ver === 'favoritos' ? 'Todavía no tienes obras favoritas.' : `No tienes obras con la etiqueta «${nombre}».`),
-                crear('span', null, vistaBib.ver === 'favoritos' ? 'En la ficha de una obra, toca «Favorito».' : 'En la ficha de una obra puedes cambiarle la etiqueta.'),
-                document.createElement('br'));
-            const boton = crear('button', 'boton-secundario', 'Ver todas');
-            boton.type = 'button';
-            boton.addEventListener('click', () => {
-                cambiarVistaBib({ ver: 'todas' });
-                $('tituloBiblioteca').focus();
-            });
-            li.append(boton);
-        }
+        const favoritas = vistaBib.ver === 'favoritos';
+        li.append(crear('strong', null, favoritas ? 'Todavía no tienes obras favoritas.' : `No tienes obras con la etiqueta «${VISTAS_BIB[vistaBib.ver]}».`),
+            crear('span', null, favoritas ? 'En la ficha de una obra, toca «Favorita».' : 'En la ficha de una obra puedes cambiarle la etiqueta.'),
+            document.createElement('br'));
+        const boton = crear('button', 'boton-secundario', 'Ver todas');
+        boton.type = 'button';
+        boton.addEventListener('click', () => {
+            cambiarVistaBib({ ver: 'todas' });
+            $('tituloBiblioteca').focus();
+        });
+        li.append(boton);
         return li;
     }
 
-    function pintarBiblioteca(){
+    /* Pinta la biblioteca. Si solo cambió una obra mientras la mirabas (su capítulo, su nota o algo en su
+       ficha), la lista no se reordena: las demás se quedan en su lugar y no se te mueven bajo el dedo.
+       reordenar: false deja el orden que hay; quedarse: true deja también las que ya no son de la
+       etiqueta elegida (p. ej., al sumar un capítulo en «Por leer», pasa a «Leyendo» sin desaparecer) */
+    let empezando = false;         // se están viendo las obras «Para empezar»
+    function pintarBiblioteca({ reordenar = true, quedarse = false } = {}){
         const entradas = entradasBiblioteca();
+        const total = entradas.length;
         pintarPerfil(entradas);
+        pintarTotales(entradas);
         chipsBib.forEach(({ boton, cuenta }, ver) => {
             const n = entradas.filter(x => cumpleVista(x.e, ver)).length;
             boton.setAttribute('aria-pressed', String(ver === vistaBib.ver));
             boton.classList.toggle('vacia', n === 0);
-            cuenta.replaceChildren(crear('span', 'solo-lectores', ', '), String(n), crear('span', 'solo-lectores', n === 1 ? ' obra' : ' obras'));
+            pintarCuenta(cuenta, n);
         });
-        rejillaBib.closest('.seccion').classList.toggle('con-obras', entradas.length > 0);
         ordenBib.value = vistaBib.orden;
 
-        const lista = entradas
+        let lista = entradas
             .filter(x => cumpleVista(x.e, vistaBib.ver))
             .sort((a, b) => ORDENES_BIB[vistaBib.orden](a, b) || a.o.titulo.localeCompare(b.o.titulo, 'es'));
-        const total = entradas.length;
-        $('conteoBiblioteca').textContent = !total ? '' : (lista.length === total ? `${total} ${total === 1 ? 'obra' : 'obras'}` : `${lista.length} de ${total} obras`);
+        if (!reordenar && idsPintadosBib.length){
+            const todas = new Map(entradas.map(x => [x.o.id, x]));
+            const quedan = idsPintadosBib.map(id => todas.get(id)).filter(x => x && (quedarse || cumpleVista(x.e, vistaBib.ver)));
+            const estaban = new Set(idsPintadosBib);
+            lista = [...lista.filter(x => !estaban.has(x.o.id)), ...quedan];
+        }
+        const cuantas = `${lista.length} ${lista.length === 1 ? 'obra' : 'obras'}`;
+        const texto = !total ? '' : lista.length === total ? cuantas : `${lista.length} de ${total} obras`;
+        if ($('conteoBiblioteca').textContent !== texto) $('conteoBiblioteca').textContent = texto;
 
-        if (!lista.length){
-            ordenPintadoBib = '';
-            rejillaBib.replaceChildren(estadoVacioBiblioteca(total));
+        // Vacía: cómo empezar y seis obras aclamadas (que siguen ahí aunque guardes la primera)
+        if (!total && !empezando) pintarEmpezar();
+        $('bibliotecaVacia').hidden = total > 0;
+        $('paraEmpezar').hidden = !empezando;
+        $('mandosBiblioteca').hidden = rejillaBib.hidden = total === 0;
+
+        const ids = lista.map(x => x.o.id);
+        if (!total){
+            rejillaBib.replaceChildren();
+        } else if (!lista.length){
+            rejillaBib.replaceChildren(estadoVacioBiblioteca());
         } else {
             const items = lista.map(tarjetaBiblioteca);
-            const ids = lista.map(x => x.o.id).join('|');
-            if (ids !== ordenPintadoBib){
-                rejillaBib.replaceChildren(...items);
-                ordenPintadoBib = ids;
-            }
+            if (ids.join('|') !== idsPintadosBib.join('|') || rejillaBib.children.length !== items.length) rejillaBib.replaceChildren(...items);
         }
+        idsPintadosBib = ids;
         $('avisoAlmacenamiento').hidden = Biblioteca.disponible();
         enlaceMenuBiblioteca.href = hashBiblioteca();
     }
 
+    // Arriba, en el PC: cuántas tienes, vas leyendo, leíste y son favoritas
+    function pintarTotales(entradas){
+        const cuantas = ver => entradas.filter(x => cumpleVista(x.e, ver)).length;
+        const total = entradas.length;
+        const datos = [[total, total === 1 ? 'obra' : 'obras'], [cuantas('leyendo'), 'leyendo'],
+            [cuantas('leido'), cuantas('leido') === 1 ? 'leída' : 'leídas'], [cuantas('favoritos'), cuantas('favoritos') === 1 ? 'favorita' : 'favoritas']]
+            .filter(([n]) => n > 0);
+        $('totalesBiblioteca').hidden = !datos.length;
+        $('totalesBiblioteca').replaceChildren(...datos.map(([n, texto]) => {
+            const li = document.createElement('li');
+            li.append(crear('strong', null, formatoNumero.format(n)), texto);
+            return li;
+        }));
+    }
+
+    function pintarEmpezar(){
+        empezando = true;
+        $('listaEmpezar').replaceChildren(...aclamadas().slice(0, 6).map(o => {
+            const t = armarTarjeta(o, TAMANOS_TIRA);
+            t.a.href = hashBiblioteca(vistaBib, o.id);
+            pintarDatosTarjeta(t, o);
+            return t.li;
+        }));
+    }
+
+    // Cambiar el capítulo y la nota sin salir de la lista
+    let cambioEnLista = false;
+    function cambiarEnLista(hacer){
+        cambioEnLista = true;
+        try { return hacer(); } finally { cambioEnLista = false; }
+    }
+    rejillaBib.addEventListener('click', ev => {
+        const boton = ev.target.closest('[data-sumar]');
+        if (!boton) return;
+        const id = boton.closest('[data-id]').dataset.id;
+        const o = porId.get(id);
+        const e = Biblioteca.obtener(id);
+        if (!o || !e) return;
+        const antes = capituloDe(o, e);
+        const n = limitarCapitulo(antes + Number(boton.dataset.sumar));
+        if (n === antes) return;                 // ya está en 0 (o en el máximo)
+        cambiarEnLista(() => cambiarCapitulo(id, n));
+        $('anuncioBiblioteca').textContent = `${o.titulo}: ${textoCapitulo(o, n)}`;
+    });
+    rejillaBib.addEventListener('change', ev => {
+        const nota = ev.target.closest('.nota-select');
+        if (!nota) return;
+        const id = nota.closest('[data-id]').dataset.id;
+        cambiarEnLista(() => Biblioteca.poner(id, { nota: Number(nota.value) || null }));
+        avisarFlotante(nota.value ? `Tu nota para «${porId.get(id).titulo}»: ${nota.value}/10.` : `Quitaste tu nota de «${porId.get(id).titulo}».`);
+    });
+
     // ---------- Mi biblioteca (botones de la ficha) ----------
     function construirBotonesFicha(){
-        const botones = Object.entries(ETIQUETAS_BIB).map(([clave, nombre]) => {
-            const b = crear('button', 'chip', nombre);
+        const boton = (nombre, dato, valor) => {
+            const b = crear('button', 'boton-etiqueta');
             b.type = 'button';
-            b.dataset.estado = clave;
+            b.dataset[dato] = valor;
             b.setAttribute('aria-pressed', 'false');
+            b.append(crear('span', null, nombre));
             return b;
-        });
-        const favorito = crear('button', 'chip chip-favorito');
-        favorito.type = 'button';
-        favorito.dataset.favorito = 'si';
-        favorito.setAttribute('aria-pressed', 'false');
-        const corazon = crear('span', 'chip-icono');
-        corazon.innerHTML = ICONO_CORAZON;
-        favorito.append(corazon, crear('span', null, 'Favorito'));
-        botonesFicha.replaceChildren(...botones, favorito);
-        // Tu nota: de la mejor a la peor, como en MyAnimeList
-        const notas = Object.keys(NOTAS).map(Number).sort((a, b) => b - a);
-        campoNota.replaceChildren(new Option('Sin nota', ''), ...notas.map(n => new Option(`${n} · ${NOTAS[n]}`, String(n))));
+        };
+        const favorita = boton('Favorita', 'favorito', 'si');
+        favorita.insertAdjacentHTML('afterbegin', ICONO_CORAZON);
+        botonesFicha.replaceChildren(...Object.entries(ETIQUETAS_BIB).map(([clave, nombre]) => boton(nombre, 'estado', clave)), favorita);
     }
 
     function pintarBotonesFicha(id){
@@ -1363,7 +1545,7 @@
         botonesFicha.querySelectorAll('[data-estado]').forEach(b => b.setAttribute('aria-pressed', String(Boolean(e && e.estado === b.dataset.estado))));
         botonesFicha.querySelector('[data-favorito]').setAttribute('aria-pressed', String(Boolean(e && e.favorito)));
         $('quitarDeBiblioteca').hidden = !e;
-        $('fichaBiblioteca').classList.toggle('guardada', Boolean(e));
+        $('etiquetaMiBiblioteca').textContent = !e ? '' : e.estado ? ETIQUETAS_BIB[e.estado] : 'Favorita';
         pintarProgresoFicha(id, e);
     }
 
@@ -1372,9 +1554,11 @@
     const progresoFicha = $('progresoBiblioteca');
     const campoCapitulo = $('capituloBiblioteca');
     const campoNota = $('notaBiblioteca');
+    const ponerNotaFicha = armarNota(campoNota, 'Nota');
     const anuncioCapitulo = $('anuncioCapitulo');
     const MAX_CAPITULO = Biblioteca.MAX_CAPITULO || 99999;
     const limitarCapitulo = n => Math.min(Math.max(Math.floor(n), 0), MAX_CAPITULO);
+    const SIN_GUARDAR = 'Este navegador no deja guardar datos: se borrará al cerrar la página.';
 
     // "de 120" si ya terminó; "de 120 publicados" si sigue saliendo (nada si no se sabe o ya vas más allá)
     function textoTotalCapitulos(o, capitulo){
@@ -1398,7 +1582,7 @@
         $('capituloMenos').setAttribute('aria-disabled', String(!capitulo));
         $('capituloMas').setAttribute('aria-disabled', String(capitulo >= MAX_CAPITULO));
         $('totalCapitulos').textContent = textoTotalCapitulos(porId.get(id), capitulo);
-        campoNota.value = e.nota ? String(e.nota) : '';
+        ponerNotaFicha(e.nota);
     }
 
     // Lo escrito en el campo (aunque todavía no se haya guardado), o null si no es un número
@@ -1410,28 +1594,34 @@
         return Number.isFinite(n) ? limitarCapitulo(n) : null;
     }
 
-    function ponerCapitulo(id, n){
+    // Cambia tu capítulo (en la ficha o en Mi biblioteca) y avisa lo que haga falta. Devuelve si salió un aviso
+    function cambiarCapitulo(id, n){
         const antes = Biblioteca.obtener(id);
-        if (!antes) return;
+        const o = porId.get(id);
+        if (!antes || !o) return false;
         const cambios = { capitulo: n || null };
         // Si estaba en «Por leer» y ya vas en un capítulo, pasa a «Leyendo»
         const empezo = n > 0 && antes.estado === 'por-leer';
         if (empezo) cambios.estado = 'leyendo';
         const despues = Biblioteca.poner(id, cambios);
-        if (!despues) return;
+        if (!despues) return false;
+        const ultimo = o.estado === 'terminado' && o.cap > 0 && n === o.cap && despues.estado !== 'leido';
+        if (ultimo){
+            avisarFlotante(`Llegaste al último capítulo de «${o.titulo}».`, { boton: 'Marcar como leído', foco: id, alTocar: () => {
+                Biblioteca.poner(id, { estado: 'leido' });
+                return `«${o.titulo}» está en «Leído».`;
+            } });
+        } else if (empezo) avisarFlotante(`«${o.titulo}» pasó a «Leyendo»: vas en el capítulo ${formatoNumero.format(n)}.`);
+        else if (!Biblioteca.disponible()) avisarFlotante(SIN_GUARDAR);
+        else return false;
+        return true;
+    }
+
+    function ponerCapitulo(id, n){
+        const conAviso = cambiarCapitulo(id, n);
         campoCapitulo.value = n ? String(n) : '';
-        const o = porId.get(id);
-        const total = textoTotalCapitulos(o, n);
-        const ultimo = Boolean(o && o.estado === 'terminado' && o.cap > 0 && n === o.cap && despues.estado !== 'leido');
-        // Un solo aviso a la vez: el de la caja (que también se ve) o, si no hay, el de los lectores de
-        // pantalla. Cambiar el capítulo borra el aviso anterior, que ya no diría lo que pasa ahora.
-        const aviso = [
-            empezo ? `Ahora está en «Leyendo»: vas en el capítulo ${formatoNumero.format(n)}.` : '',
-            ultimo ? 'Llegaste al último capítulo. Si ya la terminaste, márcala como «Leído».' : ''
-        ].filter(Boolean).join(' ');
-        avisarFicha(aviso);
-        anuncioCapitulo.textContent = aviso ? '' : (n ? `Vas en el capítulo ${formatoNumero.format(n)}${total ? ' ' + total : ''}.` : 'Sin capítulo marcado.');
-        if (!Biblioteca.disponible()) avisarFicha('Este navegador no deja guardar datos: se borrará al cerrar la página.');
+        // Un solo aviso a la vez: el de abajo (que también se ve) o, si no hay, el de los lectores de pantalla
+        anuncioCapitulo.textContent = conAviso ? '' : textoCapitulo(porId.get(id), n);
     }
 
     function sumarCapitulo(paso){
@@ -1448,8 +1638,8 @@
     $('capituloMenos').addEventListener('click', () => sumarCapitulo(-1));
     $('capituloMas').addEventListener('click', () => sumarCapitulo(1));
 
-    // Guarda el número escrito: con Enter, al salir del campo o al cerrar la ficha (en todos los
-    // navegadores, aunque alguno no avise del cambio al cerrarla)
+    // Guarda el número escrito: con Enter, al salir del campo, al cerrar la ficha o al pasar a otra
+    // (en todos los navegadores, aunque alguno no avise del cambio)
     function guardarCapituloEscrito(){
         const id = progresoFicha.dataset.obra;
         const e = id && Biblioteca.obtener(id);
@@ -1475,83 +1665,77 @@
         guardarCapituloEscrito();
         if (matchMedia('(pointer: coarse)').matches) campoCapitulo.blur();     // en el celular, cierra el teclado
     });
-    ficha.addEventListener('close', guardarCapituloEscrito);
 
     campoNota.addEventListener('change', () => {
         const id = progresoFicha.dataset.obra;
         if (!id || !Biblioteca.obtener(id)) return;
         Biblioteca.poner(id, { nota: Number(campoNota.value) || null });
-        avisarFicha('');
-        if (!Biblioteca.disponible()) avisarFicha('Este navegador no deja guardar datos: se borrará al cerrar la página.');
+        avisarFlotante(!Biblioteca.disponible() ? SIN_GUARDAR : campoNota.value ? `Guardaste tu nota: ${campoNota.value}/10.` : 'Quitaste tu nota.');
     });
-
-    function avisarFicha(texto){
-        $('avisoBiblioteca').textContent = texto;
-    }
 
     botonesFicha.addEventListener('click', ev => {
         const boton = ev.target.closest('button');
         if (!boton || !fichaAbierta) return;
         const id = fichaAbierta;
         const antes = Biblioteca.obtener(id);
-        let despues;
+        let texto;
         if (boton.dataset.estado){
             const clave = boton.dataset.estado;
-            const quitar = Boolean(antes && antes.estado === clave);
-            despues = Biblioteca.poner(id, { estado: quitar ? null : clave });
-            if (!despues) avisarFicha('La quitaste de tu biblioteca.');
-            else if (quitar) avisarFicha(`Le quitaste la etiqueta «${ETIQUETAS_BIB[clave]}»; sigue en tu biblioteca como favorita.`);
-            else avisarFicha(antes ? `Ahora está en «${ETIQUETAS_BIB[clave]}».` : `Guardada en tu biblioteca: «${ETIQUETAS_BIB[clave]}».`);
-        } else if (boton.dataset.favorito){
+            if (antes && antes.estado === clave){
+                // Tocar la que ya tiene la quita; si no es favorita, sale de tu biblioteca
+                if (!antes.favorito){ quitarConDeshacer(id); return; }
+                Biblioteca.poner(id, { estado: null });
+                texto = `Le quitaste la etiqueta «${ETIQUETAS_BIB[clave]}»; sigue en tu biblioteca como favorita.`;
+            } else {
+                Biblioteca.poner(id, { estado: clave });
+                texto = antes ? `Ahora está en «${ETIQUETAS_BIB[clave]}».` : `Guardada en tu biblioteca: «${ETIQUETAS_BIB[clave]}».`;
+            }
+        } else {
+            if (antes && antes.favorito && !antes.estado){ quitarConDeshacer(id); return; }
             const favorita = !(antes && antes.favorito);
-            despues = Biblioteca.poner(id, { favorito: favorita });
-            if (favorita) avisarFicha(antes ? 'La marcaste como favorita.' : 'Guardada en tu biblioteca como favorita.');
-            else avisarFicha(despues ? 'Ya no es favorita.' : 'La quitaste de tu biblioteca.');
+            Biblioteca.poner(id, { favorito: favorita });
+            texto = !favorita ? 'Ya no es favorita.' : antes ? 'La marcaste como favorita.' : 'Guardada en tu biblioteca como favorita.';
         }
-        if (!Biblioteca.disponible()) avisarFicha('Este navegador no deja guardar datos: se borrará al cerrar la página.');
+        avisarFlotante(Biblioteca.disponible() ? texto : SIN_GUARDAR);
     });
 
     $('quitarDeBiblioteca').addEventListener('click', () => {
         if (!fichaAbierta) return;
-        Biblioteca.quitar(fichaAbierta);
-        avisarFicha('La quitaste de tu biblioteca.');
+        quitarConDeshacer(fichaAbierta);
         // El botón desaparece: el foco pasa al primer botón de etiqueta
         const primero = botonesFicha.querySelector('button');
-        if (primero) primero.focus();
+        if (primero) primero.focus({ preventScroll: true });
     });
 
-    // Cualquier cambio (aquí, en la ficha o en otra pestaña) pone al día marcas, ficha y biblioteca
-    Biblioteca.alCambiar(id => {
+    // Cualquier cambio (aquí, en la ficha, en otra pestaña o desde tu cuenta) pone al día lo que se ve
+    Biblioteca.alCambiar((id, origen) => {
+        paraTiViejo = true;
         if (!datosListos) return;
-        const ids = id ? [id] : [...tarjetas.keys()];
-        ids.forEach(x => {
-            const t = tarjetas.get(x);
-            if (!t) return;
-            const e = Biblioteca.obtener(x);
-            pintarMarca(t.marca, e);
-            // Si el «+» desaparece con el foco encima, el foco pasa a su portada
-            if (e && !t.guardar.hidden && document.activeElement === t.guardar) t.a.focus();
-            t.guardar.hidden = Boolean(e);
-        });
-        if (fichaAbierta) pintarBotonesFicha(fichaAbierta);
-        pintarBiblioteca();
+        pintarTodosLosGuardar();
+        const seccion = seccionActual();
+        if (fichaAbierta) pintarBotonesFicha(fichaAbierta);       // lo de abajo se pinta al volver
+        else if (seccion === 'biblioteca') pintarBiblioteca({ reordenar: !(id && origen === 'local'), quedarse: cambioEnLista });
+        else if (seccion === 'inicio') pintarInicio();
     });
 
-    // ---------- Guardar sin abrir la ficha (el «+» de las portadas del catálogo) ----------
-    // La guarda en «Por leer» (lo más común: la viste y la quieres para después) y avisa abajo, con
-    // «Deshacer» por si fue sin querer. La etiqueta se cambia después desde su ficha.
-    let ultimaGuardada = null;     // { id, cambiada }: lo que «Deshacer» puede quitar
-    let filtrosAntes = null;       // o la dirección del catálogo con los filtros que se quitaron
+    // ---------- Avisos abajo de la pantalla ----------
+    // Dicen lo que acabas de hacer y, cuando se puede, traen un botón («Deshacer» o «Marcar como leído»).
+    // alTocar: lo que hace ese botón; si devuelve un texto, se muestra. foco: la obra a la que vuelve el foco.
+    let alTocarAviso = null;
+    let focoAviso = null;
     let esperaFlotante = 0;
     const avisoFlotante = $('avisoFlotante');
-    const deshacerFlotante = $('deshacerFlotante');
+    const botonFlotante = $('deshacerFlotante');
 
-    function avisarFlotante(texto, { deshacer = false } = {}){
+    function avisarFlotante(texto, { boton = 'Deshacer', alTocar = null, foco = null } = {}){
         $('textoFlotante').textContent = texto;
-        deshacerFlotante.hidden = !deshacer;
+        botonFlotante.textContent = boton;
+        botonFlotante.hidden = !alTocar;
+        alTocarAviso = alTocar;
+        focoAviso = foco;
         avisoFlotante.classList.add('visible');
         clearTimeout(esperaFlotante);
-        esperaFlotante = setTimeout(cerrarFlotante, deshacer ? 8000 : 4000);
+        esperaFlotante = setTimeout(cerrarFlotante, alTocar ? 8000 : 4000);
     }
 
     // Se va solo, pero no mientras tienes el mouse o el foco encima (salvo con Esc: ya)
@@ -1560,115 +1744,134 @@
             esperaFlotante = setTimeout(cerrarFlotante, 2000);
             return;
         }
+        clearTimeout(esperaFlotante);
         avisoFlotante.classList.remove('visible');
-        deshacerFlotante.hidden = true;
-        $('textoFlotante').textContent = '';
-        ultimaGuardada = null;
-        filtrosAntes = null;
+        alTocarAviso = null;
+        focoAviso = null;
     }
 
+    // ---------- Guardar sin abrir la ficha (el «+» de las portadas) ----------
+    // La guarda en «Por leer» (lo más común: la viste y la quieres para después). Si ya está en tu
+    // biblioteca, el «✓» la quita. Las dos cosas se pueden deshacer desde el aviso.
     function guardarRapido(id){
         const o = porId.get(id);
-        if (!o || Biblioteca.obtener(id)) return;
+        if (!o) return;
+        if (Biblioteca.obtener(id)){
+            quitarConDeshacer(id);
+            return;
+        }
         const entrada = Biblioteca.poner(id, { estado: 'por-leer' });
         if (!entrada) return;
-        ultimaGuardada = { id, cambiada: entrada.cambiada };
-        filtrosAntes = null;
-        avisarFlotante(`Guardaste «${o.titulo}» en «Por leer».` +
-            (Biblioteca.disponible() ? '' : ' Este navegador no deja guardar datos: se borrará al cerrar la página.'), { deshacer: true });
+        avisarFlotante(`Guardaste «${o.titulo}» en «Por leer».` + (Biblioteca.disponible() ? '' : ' ' + SIN_GUARDAR), { foco: id, alTocar: () => {
+            const actual = Biblioteca.obtener(id);
+            // Solo si sigue como la dejó el «+» (si ya la cambiaste en su ficha, no se toca)
+            if (!actual || actual.cambiada !== entrada.cambiada) return actual ? 'No se quitó: ya la habías cambiado en su ficha.' : 'Ya no estaba en tu biblioteca.';
+            Biblioteca.quitar(id);
+            return 'Listo: ya no está en tu biblioteca.';
+        } });
     }
 
-    rejilla.addEventListener('click', e => {
-        const boton = e.target.closest('[data-guardar]');
+    function quitarConDeshacer(id){
+        const o = porId.get(id);
+        const antes = Biblioteca.obtener(id);
+        if (!o || !antes) return;
+        Biblioteca.quitar(id);
+        avisarFlotante(`Quitaste «${o.titulo}» de tu biblioteca.`, { foco: id, alTocar: () => {
+            if (Biblioteca.obtener(id)) return 'Ya estaba otra vez en tu biblioteca.';
+            Biblioteca.poner(id, { estado: antes.estado, favorito: antes.favorito, capitulo: antes.capitulo || null, nota: antes.nota || null });
+            return 'Listo: volvió a tu biblioteca como estaba.';
+        } });
+    }
+
+    document.querySelector('main').addEventListener('click', e => {
+        const boton = e.target.closest('.guardar-rapido');
         if (boton) guardarRapido(boton.dataset.guardar);
     });
 
-    // El foco, al cerrar el aviso o tocar «Deshacer» (el botón desaparece): al «+» de esa portada, a la
-    // portada o, si no se ven (por ejemplo, si ya pasaste a Mi biblioteca), al título del apartado
+    // El foco, al cerrar el aviso o tocar su botón (que desaparece): al «+» de esa obra, a su lugar en la
+    // biblioteca o, si no se ven, al título de lo que tienes a la vista
+    const seVe = el => Boolean(el && el.isConnected && el.offsetParent !== null);
     function devolverFoco(id){
-        const t = id && tarjetas.get(id);
-        const visible = el => Boolean(el && el.isConnected && !el.hidden && el.offsetParent !== null);
-        if (t && visible(t.guardar)) t.guardar.focus();
-        else if (t && visible(t.a)) t.a.focus();
-        else {
-            const titulo = document.querySelector('.seccion:not([hidden]) h2[tabindex="-1"]');
-            if (titulo) titulo.focus({ preventScroll: true });
-        }
+        const enBib = id && tarjetasBib.get(id);
+        const destino = fichaAbierta ? botonesFicha.querySelector('[aria-pressed="true"]') || botonesFicha.querySelector('button')
+            : [...document.querySelectorAll('.guardar-rapido')].find(b => b.dataset.guardar === id && seVe(b))
+                || (enBib && seVe(enBib.a) ? enBib.a : document.querySelector('.seccion:not([hidden]) h2[tabindex="-1"]'));
+        if (destino) destino.focus({ preventScroll: true });
     }
 
-    deshacerFlotante.addEventListener('click', () => {
-        if (filtrosAntes){
-            devolverFiltros();
-            return;
-        }
-        if (!ultimaGuardada) return;
-        const { id, cambiada } = ultimaGuardada;
-        const actual = Biblioteca.obtener(id);
-        // Solo si sigue como la dejó el «+» (si ya la cambiaste en su ficha, no se toca)
-        const quitar = Boolean(actual && actual.cambiada === cambiada);
-        if (quitar) Biblioteca.quitar(id);
-        ultimaGuardada = null;
-        avisarFlotante(quitar ? 'Listo: ya no está en tu biblioteca.'
-            : actual ? 'No se quitó: ya la habías cambiado en su ficha.' : 'Ya no estaba en tu biblioteca.');
-        devolverFoco(id);
+    botonFlotante.addEventListener('click', () => {
+        const hacer = alTocarAviso;
+        const foco = focoAviso;
+        if (!hacer) return;
+        alTocarAviso = null;
+        const resultado = hacer();
+        if (resultado) avisarFlotante(resultado);
+        else cerrarFlotante({ ya: true });
+        devolverFoco(foco);
     });
 
     // Esc cierra el aviso enseguida (y el foco no se pierde)
     avisoFlotante.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
         e.preventDefault();
-        if (avisoFlotante.contains(document.activeElement)) devolverFoco(ultimaGuardada && ultimaGuardada.id);
-        clearTimeout(esperaFlotante);
+        if (avisoFlotante.contains(document.activeElement)) devolverFoco(focoAviso);
         cerrarFlotante({ ya: true });
     });
 
-    // ---------- Volver a tocar «Catálogo» en el menú ----------
-    // El menú te lleva al catálogo con los filtros que tenías puestos. Si ya estás en él (sin una ficha
-    // abierta), tocarlo otra vez quita la búsqueda y todos los filtros; el orden se queda. Abajo sale
-    // «Deshacer» por si fue sin querer, y Atrás también los devuelve.
+    // ---------- Quitar la búsqueda y todos los filtros ----------
+    // Con «Limpiar», o volviendo a tocar «Catálogo» en el menú cuando ya estás en él (el menú te lleva al
+    // catálogo con los filtros que tenías puestos). El orden se queda. Abajo sale «Deshacer» por si fue
+    // sin querer, y Atrás también los devuelve. Devuelve false si no había nada que quitar.
+    function limpiarFiltros(){
+        const antes = hashCatalogo();
+        const limpio = hashCatalogo({ ...estado, ...SIN_FILTROS });
+        if (antes === limpio || volviendo) return false;
+        const busqueda = Boolean(estado.q);
+        const filtros = hashCatalogo({ ...estado, q: '' }) !== limpio;
+        clearTimeout(esperaBusqueda);
+        Frozen.navegar(limpio, { estado: { catalogoLimpio: true } });
+        inputBuscar.value = '';
+        window.scrollTo(0, 0);
+        avisarFlotante(`Catálogo completo: quitaste ${busqueda && filtros ? 'la búsqueda y los filtros' : busqueda ? 'la búsqueda' : 'los filtros'}.`, { alTocar: () => {
+            // Si no tocaste nada después, es como Atrás (el historial queda como estaba); si ya cambiaste
+            // algo, los filtros de antes reemplazan a los de ahora
+            const ruta = Frozen.ruta();
+            if (ruta.seccion !== 'catalogo' || ruta.params.has('obra')) return '';
+            if (history.state && history.state.catalogoLimpio) volverAtras();
+            else Frozen.navegar(antes, { reemplazar: true });
+            return 'Listo: el catálogo quedó como estaba.';
+        } });
+        return true;
+    }
+
     enlaceMenuCatalogo.addEventListener('click', e => {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const ruta = Frozen.ruta();
-        if (!datosListos || volviendo || ruta.seccion !== 'catalogo' || ruta.params.has('obra')) return;
-        const antes = hashCatalogo();
-        const limpio = hashCatalogo({ ...estado, q: '', col: '', tipo: '', generos: [], etiqueta: '', publicacion: '', anime: false, espanol: false, anio: '', largo: '', sin: [] });
-        if (antes === limpio) return;              // no hay nada que quitar
-        e.preventDefault();
-        const busqueda = Boolean(estado.q);
-        const filtros = hashCatalogo({ ...estado, q: '' }) !== limpio;
-        Frozen.navegar(limpio, { estado: { catalogoLimpio: true } });
-        window.scrollTo(0, 0);
-        ultimaGuardada = null;
-        filtrosAntes = antes;
-        avisarFlotante(`Catálogo completo: quitaste ${busqueda && filtros ? 'la búsqueda y los filtros' : busqueda ? 'la búsqueda' : 'los filtros'}.`, { deshacer: true });
+        if (!datosListos || ruta.seccion !== 'catalogo' || ruta.params.has('obra')) return;
+        if (limpiarFiltros()) e.preventDefault();
+        else if (hashCatalogo() === location.hash){
+            e.preventDefault();                    // ya estás ahí y no hay nada que quitar: sube al principio
+            window.scrollTo(0, 0);
+        }
     });
 
-    // «Deshacer»: si no tocaste nada después, es como Atrás (el historial queda como estaba);
-    // si ya cambiaste algo, los filtros de antes reemplazan a los de ahora
-    function devolverFiltros(){
-        const hash = filtrosAntes;
-        filtrosAntes = null;
-        const ruta = Frozen.ruta();
-        if (ruta.seccion === 'catalogo' && !ruta.params.has('obra')){
-            if (history.state && history.state.catalogoLimpio) volverAtras();
-            else Frozen.navegar(hash, { reemplazar: true });
-            avisarFlotante('Listo: el catálogo quedó como estaba.');
-        } else {
-            cerrarFlotante({ ya: true });
-        }
-        devolverFoco(null);
-    }
+    $('limpiarFiltros').addEventListener('click', () => {
+        limpiarFiltros();
+        // El botón desaparece: el foco queda en los filtros
+        const primero = $('contenidoFiltros').querySelector('.opcion input:checked') || $('tituloCatalogo');
+        primero.focus({ preventScroll: true });
+    });
 
-    // ---------- Tu perfil lector (arriba de Mi biblioteca, desde 5 obras) ----------
+    // ---------- Tu perfil lector (en Mi biblioteca, desde 5 obras) ----------
     // Cuántas tienes, leíste y vas leyendo, unos cuantos capítulos, tus géneros, qué tipo lees más y tu
-    // nota contra la de la comunidad. Se puede plegar (y se recuerda plegado en este navegador).
+    // nota contra la de la comunidad. Es una línea que se abre (y si la dejas abierta, se recuerda).
     const MIN_PERFIL = 5;
     const MIN_NOTAS_PERFIL = 3;
-    const CLAVE_PERFIL = 'frozen-project:perfil-plegado';
+    const CLAVE_PERFIL = 'frozen-project:perfil-abierto';
     const perfil = $('perfilLector');
-    try { if (localStorage.getItem(CLAVE_PERFIL) === '1') perfil.open = false; } catch (error){ /* abierto */ }
+    try { perfil.open = localStorage.getItem(CLAVE_PERFIL) === '1'; } catch (error){ /* cerrado */ }
     perfil.addEventListener('toggle', () => {
-        try { if (perfil.open) localStorage.removeItem(CLAVE_PERFIL); else localStorage.setItem(CLAVE_PERFIL, '1'); } catch (error){ /* no se recuerda */ }
+        try { if (perfil.open) localStorage.setItem(CLAVE_PERFIL, '1'); else localStorage.removeItem(CLAVE_PERFIL); } catch (error){ /* no se recuerda */ }
     });
 
     // Porcentajes enteros que suman 100 (al que más le falta por redondear, se le suma el punto)
@@ -1797,7 +2000,6 @@
     // ---------- Lo que opina la comunidad (dentro de la ficha) ----------
     const formatoPorcentaje = new Intl.NumberFormat('es', { style: 'percent', maximumFractionDigits: 1 });
 
-    // Opinión de la comunidad en la ficha. f: la ficha de la obra (null mientras baja, { fallo: true } si no bajó)
     /* Sellos de la ficha (con datos reales, 24-11-2026: 36 aclamadas y 22 joyas de 251 obras)
        - «Aclamada en las 4 comunidades»: AniList, MyAnimeList, Kitsu y MangaUpdates le ponen 8,3 o más
          (cada una con al menos 50 votos). Lo marca scripts/lista.mjs en la lista (o.op.acl), así sale
@@ -1818,170 +2020,187 @@
         return sellos;
     }
 
+    // Junto al título: el tipo, el estado, si está en español y los sellos
+    function pintarEtiquetas(o){
+        const nodos = [etiquetaTipo(o.tipo)];
+        if (ESTADOS[o.estado]) nodos.push(crear('span', 'etiqueta-estado', ESTADOS[o.estado]));
+        if (o.es === 1){
+            const es = crear('span', 'etiqueta-estado', 'En español');
+            es.title = 'Con edición o plataforma oficial en español';
+            nodos.push(es);
+        }
+        sellosDe(o).forEach(s => {
+            const sello = crear('span', `sello sello-${s.clave}`);
+            sello.title = s.ayuda;
+            sello.innerHTML = s.icono;
+            sello.append(crear('span', null, s.texto), crear('span', 'solo-lectores', `: ${s.ayuda}`));
+            nodos.push(sello);
+        });
+        $('fichaEtiquetas').replaceChildren(...nodos);
+    }
+
+    // Lo que opina la comunidad: el puntaje, el de cada comunidad, el reparto de votos y cómo va.
+    // f: la ficha de la obra (null mientras baja, { fallo: true } si no bajó)
     function pintarComunidad(o, f){
         const c = f && !f.fallo ? f.comunidad : null;
         const p = puntaje(o);
-        const nodos = [];
+        const cifras = crear('div', 'opinion-cifras');
 
         // Puntaje: combinado de varias comunidades si ya está calculado; si no, el de AniList
-        const fila = crear('div', 'comunidad');
-        if (p != null){
-            const grande = crear('span', 'puntaje', textoPuntaje(p));
-            grande.append(crear('small', null, '/10'));
-            fila.append(grande);
-        }
-        const explicacion = crear('p');
+        const grande = crear('div', 'opinion-puntaje');
         const deDonde = Array.isArray(op(o).fuentes) ? op(o).fuentes.map(x => NOMBRES_FUENTES[x]).filter(Boolean) : [];
-        if (deDonde.length){
-            explicacion.append(`Combinado de ${enumerar(deDonde)}.`, document.createElement('br'),
-                `${formatoLectores.format(op(o).votos || 0)} votos. Confianza ${op(o).confianza}.`);
-        } else {
-            explicacion.append(p == null ? 'Todavía no tiene puntaje.' : 'Promedio de los lectores de AniList.');
+        if (p != null){
+            const numero = crear('p', 'puntaje');
+            numero.append(crear('strong', null, textoPuntaje(p)), crear('span', null, '/10'));
+            numero.title = deDonde.length ? `Combinado de ${enumerar(deDonde)}` : 'Promedio de los lectores de AniList';
+            grande.append(numero);
         }
-        const leyendoAhora = actividad(o).leyendo;
-        explicacion.append(document.createElement('br'),
-            `${formatoLectores.format(popularidad(o))} la tienen en su lista de AniList (puesto ${puestoPopularidad.get(o.id)} de ${obras.length} en popularidad)` +
-            (leyendoAhora ? ` y ${formatoLectores.format(leyendoAhora)} la están leyendo.` : '.'));
-        fila.append(explicacion);
-        nodos.push(fila);
+        const puesto = `n.º ${puestoPopularidad.get(o.id)} en popularidad`;
+        const votos = crear('p', 'opinion-votos', p == null ? `Todavía no tiene puntaje · ${puesto}`
+            : op(o).votos ? `${formatoLectores.format(op(o).votos)} votos · ${puesto}` : puesto);
+        votos.title = `${formatoNumero.format(popularidad(o))} personas la tienen en su lista de AniList: es la ${puestoPopularidad.get(o.id)} de ${obras.length}`;
+        grande.append(votos);
+        cifras.append(grande);
 
-        // Va mejorando o empeorando: su puntaje de hace un mes, más o menos, contra el de hoy
+        // Puntaje en cada comunidad (de la última vez que se renovó la obra)
+        const fuentes = ['anilist', 'myanimelist', 'kitsu', 'mangaupdates'].map(x => [x, c && c.fuentes && c.fuentes[x]]).filter(([, d]) => d && Number.isFinite(d.puntaje));
+        const lista = crear('ul', 'por-fuente');
+        lista.setAttribute('aria-label', 'Puntaje en cada comunidad');
+        if (fuentes.length) lista.append(...fuentes.map(([fuente, d]) => {
+            const li = document.createElement('li');
+            li.append(crear('span', 'fuente', NOMBRES_FUENTES[fuente] || fuente), ' ', crear('strong', null, textoPuntaje(d.puntaje)), ' ',
+                crear('span', 'votos', `${formatoLectores.format(d.votos)} votos`));
+            return li;
+        }));
+        else if (f) lista.append(crear('li', 'sin-enlaces', deDonde.length > 1 ? `Combinado de ${enumerar(deDonde)}.` : 'Solo con el promedio de AniList, por ahora.'));
+        cifras.append(lista);
+
+        // Reparto de votos: cuántos le pusieron cada nota, del 1 al 10
+        // (mientras llega la ficha, sin barras, para que nada salte)
+        const d = f ? c && c.distribucion : { barras: Array(10).fill(0) };
+        if (d && Array.isArray(d.barras)){
+            const maximo = Math.max(...d.barras, 1);
+            const grafico = crear('div', 'reparto');
+            if (f){
+                grafico.setAttribute('role', 'img');
+                grafico.setAttribute('aria-label', 'Votos en AniList, del 1 al 10: ' + d.barras.map((b, i) => `${i + 1}: ${formatoPorcentaje.format(b / 100)}`).join(', '));
+            } else grafico.setAttribute('aria-hidden', 'true');
+            const barras = crear('div', 'reparto-barras');
+            const ejes = crear('div', 'reparto-ejes');
+            d.barras.forEach((b, i) => {
+                const barra = crear('span', f && i >= 6 ? 'barra-voto gusta' : 'barra-voto');
+                barra.style.height = Math.max(4, Math.round(100 * b / maximo)) + '%';
+                barra.title = `${i + 1}: ${formatoPorcentaje.format(b / 100)}`;
+                barras.append(barra);
+                ejes.append(crear('span', null, String(i + 1)));
+            });
+            grafico.append(barras, ejes);
+            cifras.append(grafico);
+        }
+
+        // Al pie: a cuántos les gusta, si va mejorando y los detalles
+        const pie = crear('div', 'opinion-pie');
+        if (!f) pie.append(crear('p', 'opinion-frase', 'Cargando la opinión de la comunidad…'));
+        else if (d && Array.isArray(d.barras)) pie.append(crear('p', 'opinion-frase', fraseReparto(d)));
         const cambio = cambioPuntaje(o);
         if (cambio){
             const semanas = Math.max(2, Math.round(cambio.dias / 7));
-            const linea = crear('p', 'dato-opinion evolucion evolucion-' + (cambio.sube > 0 ? 'sube' : cambio.sube < 0 ? 'baja' : 'igual'));
-            const icono = crear('span', 'evolucion-icono', cambio.sube > 0 ? '▲' : cambio.sube < 0 ? '▼' : '●');
+            const linea = crear('p', 'evolucion evolucion-' + (cambio.sube > 0 ? 'sube' : cambio.sube < 0 ? 'baja' : 'igual'));
+            const icono = crear('span', 'evolucion-icono', cambio.sube > 0 ? '▲' : '▼');
             icono.setAttribute('aria-hidden', 'true');
             // («también» solo si se ve el mismo número: 85,4 y 85,7 son «estable», pero se ven 8,5 y 8,6)
             const igual = textoPuntaje(cambio.antes) === textoPuntaje(p);
             linea.append(icono, cambio.sube > 0 ? `Va mejorando: hace ${semanas} semanas tenía ${textoPuntaje(cambio.antes)}.`
                 : cambio.sube < 0 ? `Va empeorando: hace ${semanas} semanas tenía ${textoPuntaje(cambio.antes)}.`
                     : `Estable: hace ${semanas} semanas ${igual ? 'también ' : ''}tenía ${textoPuntaje(cambio.antes)}.`);
-            nodos.push(linea);
+            pie.append(linea);
         }
-
-        // Sellos: «Aclamada en las 4 comunidades» y «Joya poco conocida»
-        const sellos = sellosDe(o);
-        if (sellos.length){
-            const lista = crear('ul', 'sellos');
-            lista.append(...sellos.map(s => {
-                const li = crear('li', `sello sello-${s.clave}`);
-                li.title = s.ayuda;
-                li.innerHTML = s.icono;
-                li.append(crear('span', null, s.texto), crear('span', 'solo-lectores', `: ${s.ayuda}`));
-                return li;
-            }));
-            nodos.push(lista);
+        const detalle = crear('p', 'opinion-detalle');
+        const partes = [];
+        if (op(o).confianza) partes.push(`Confianza ${op(o).confianza}`);
+        const leyendo = actividad(o).leyendo;
+        if (leyendo) partes.push(`${formatoLectores.format(leyendo)} la están leyendo`);
+        // Tendencia: lectores ganados (o perdidos) en los últimos días
+        const t = tendenciaDe(o);
+        if (t && Number.isFinite(t.lectores)){
+            const dias = Number.isFinite(t.dias) ? t.dias : 7;
+            partes.push(Math.abs(t.lectores) < 0.0005 ? `los mismos lectores que hace ${dias} días`
+                : `${t.lectores > 0 ? '+' : '−'}${formatoPorcentaje.format(Math.abs(t.lectores))} de lectores en ${dias} días`);
         }
+        // La fecha en que se renovó esta obra por completo (con los niveles, cada una tiene la suya)
+        const fecha = c ? String(c.revisada || (comunidad && comunidad.generado) || '').slice(0, 10) : '';
+        if (fecha) partes.push(`actualizado el ${textoFecha(fecha)}`);
+        const comoSeCalcula = crear('a', null, 'Cómo se calcula');
+        comoSeCalcula.href = '#sobre';
+        detalle.append(partes.length ? partes.join(' · ') + ' · ' : '', comoSeCalcula);
+        pie.append(detalle);
 
-        if (!f) nodos.push(crear('p', 'dato-opinion', 'Cargando la opinión de la comunidad…'));
-        else if (f.fallo) nodos.push(avisoSinFicha(o));
+        $('fichaComunidad').replaceChildren(cifras, pie);
+    }
 
-        // Resumen de lo que dicen las reseñas, escrito por IA (Gemma 4) en la tarea de GitHub
-        if (c && c.resumen && c.resumen.texto){
-            nodos.push(crear('p', 'resumen-ia', c.resumen.texto),
-                crear('p', 'nota-ia', `Resumen hecho con IA (${c.resumen.modelo || 'Gemma 4'}, de Google) a partir de ${c.resumen.resenas} reseñas de AniList. Puede equivocarse.`));
+    // Resumen de lo que dicen las reseñas, escrito por IA (Gemma 4) en la tarea de GitHub, y a su lado
+    // qué temas elogian y critican
+    function pintarResenas(o, f){
+        const caja = $('fichaResenas');
+        const c = f && !f.fallo ? f.comunidad : null;
+        const resumen = c && c.resumen && c.resumen.texto ? c.resumen : null;
+        const r = (c && c.resenas) || { n: 0 };
+        $('notaResumen').textContent = resumen ? `Sin spoilers · IA ${resumen.modelo || 'Gemma 4'}` : '';
+        caja.classList.remove('resenas-solo-texto');
+        if (!f || f.fallo){
+            caja.classList.add('resenas-solo-texto');
+            caja.replaceChildren(!f ? crear('p', 'sin-enlaces', 'Cargando lo que dicen las reseñas…') : avisoSinFicha(o));
+            return;
         }
-
-        if (c){
-            // Reparto de votos: cuántos le pusieron cada nota, del 1 al 10
-            const d = c.distribucion;
-            if (d && Array.isArray(d.barras)){
-                const maximo = Math.max(...d.barras, 1);
-                const grafico = crear('div', 'reparto');
-                grafico.setAttribute('role', 'img');
-                grafico.setAttribute('aria-label', 'Votos en AniList, del 1 al 10: ' +
-                    d.barras.map((b, i) => `${i + 1}: ${formatoPorcentaje.format(b / 100)}`).join(', '));
-                d.barras.forEach((b, i) => {
-                    const barra = crear('span', i >= 6 ? 'barra gusta' : 'barra');
-                    barra.style.height = Math.max(2, Math.round(100 * b / maximo)) + '%';
-                    grafico.append(barra);
-                });
-                const ejes = crear('div', 'reparto-ejes');
-                ejes.setAttribute('aria-hidden', 'true');
-                ejes.append(crear('span', null, '1'), crear('span', null, '10'));
-                nodos.push(grafico, ejes,
-                    crear('p', 'dato-opinion', fraseReparto(d)));
-            }
-
-            // Reseñas: cuántas son positivas y qué temas se elogian o critican
-            const r = c.resenas || { n: 0 };
-            if (!r.n){
-                nodos.push(crear('p', 'dato-opinion', 'Todavía no tiene reseñas en AniList.'));
-            } else {
-                const partes = [[r.positivas, 'positiva', 'positivas'], [r.negativas, 'negativa', 'negativas'], [r.mixtas, 'mixta', 'mixtas']]
-                    .filter(([x]) => x > 0).map(([x, una, varias]) => `${x} ${x === 1 ? una : varias}`);
-                nodos.push(crear('p', 'dato-opinion', `${r.n === 1 ? 'Una reseña' : r.n + ' reseñas'} en AniList: ${enumerar(partes)}.`));
-                const temas = Array.isArray(r.temas) ? r.temas.filter(t => Array.isArray(t) && NOMBRES_TEMAS[t[0]]) : [];
-                if (temas.length) nodos.push(barrasTemas(temas, r.n));
-                else {
-                    if (r.elogian && r.elogian.length) nodos.push(crear('p', 'dato-opinion', `Lo más elogiado: ${enumerar(r.elogian.map(t => NOMBRES_TEMAS[t] || t))}.`));
-                    if (r.critican && r.critican.length) nodos.push(crear('p', 'dato-opinion', `Lo más criticado: ${enumerar(r.critican.map(t => NOMBRES_TEMAS[t] || t))}.`));
-                }
-            }
-
-            // Tendencia: lectores ganados (o perdidos) en los últimos días
-            const tendencia = tendenciaDe(o);
-            if (tendencia && Number.isFinite(tendencia.lectores)){
-                const v = tendencia.lectores;
-                const dias = Number.isFinite(tendencia.dias) ? tendencia.dias : 7;
-                nodos.push(crear('p', 'dato-opinion', Math.abs(v) < 0.0005
-                    ? `Los mismos lectores que hace ${dias} días.`
-                    : `${v > 0 ? '+' : '−'}${formatoPorcentaje.format(Math.abs(v))} de lectores en los últimos ${dias} días.`));
-            }
-
-            // Puntaje en cada comunidad (de la última vez que se renovó la obra)
-            const lista = crear('ul', 'por-fuente');
-            Object.entries(c.fuentes || {}).forEach(([fuente, datos]) => {
-                if (!datos || !Number.isFinite(datos.puntaje)) return;
-                const li = document.createElement('li');
-                li.append(crear('span', null, NOMBRES_FUENTES[fuente] || fuente), crear('strong', null, textoPuntaje(datos.puntaje)),
-                    crear('span', 'votos', `${formatoLectores.format(datos.votos)} votos`));
-                lista.append(li);
-            });
-            if (lista.children.length) nodos.push(lista);
-
-            // La fecha en que se renovó esta obra por completo (con los niveles, cada una tiene la suya)
-            const fechaObra = String(c.revisada || (comunidad && comunidad.generado) || '').slice(0, 10);
-            if (fechaObra){
-                const nota = crear('p', 'opinion-fecha', `Actualizado el ${textoFecha(fechaObra)}. `);
-                const enlace = crear('a', null, 'Cómo se calcula');
-                enlace.href = '#sobre';
-                nota.append(enlace);
-                nodos.push(nota);
-            }
+        const texto = crear('div', 'resenas-texto');
+        if (resumen) texto.append(crear('p', 'resumen-ia', resumen.texto));
+        // Cuántas reseñas hay y qué tal son: «De 19 reseñas de AniList, 16 son positivas, 2 negativas y 1 mixta»
+        const partes = [[r.positivas, 'positiva', 'positivas'], [r.negativas, 'negativa', 'negativas'], [r.mixtas, 'mixta', 'mixtas']]
+            .filter(([x]) => x > 0).map(([x, una, varias], i) => `${x} ${i ? '' : x === 1 ? 'es ' : 'son '}${x === 1 ? una : varias}`);
+        const cuantas = !r.n ? 'Todavía no tiene reseñas en AniList.'
+            : r.n === 1 ? `Tiene una sola reseña en AniList, y ${partes[0].slice(2)}.` : `De ${r.n} reseñas de AniList, ${enumerar(partes)}.`;
+        texto.append(crear('p', resumen ? 'nota-ia' : 'sin-enlaces', resumen
+            ? `Lo escribió una IA (${resumen.modelo || 'Gemma 4'}, de Google) con las reseñas más útiles de AniList, y puede equivocarse. ${cuantas}`
+            : r.n ? `${cuantas} Todavía no hay un resumen.` : cuantas));
+        const temas = Array.isArray(r.temas) ? r.temas.filter(t => Array.isArray(t) && NOMBRES_TEMAS[t[0]]) : [];
+        if (!temas.length){
+            if (r.elogian && r.elogian.length) texto.append(crear('p', 'nota-ia', `Lo más elogiado: ${enumerar(r.elogian.map(t => NOMBRES_TEMAS[t] || t))}.`));
+            if (r.critican && r.critican.length) texto.append(crear('p', 'nota-ia', `Lo más criticado: ${enumerar(r.critican.map(t => NOMBRES_TEMAS[t] || t))}.`));
+            caja.classList.add('resenas-solo-texto');
         }
-        $('fichaComunidad').replaceChildren(...nodos);
+        caja.replaceChildren(texto, ...(temas.length ? [barrasTemas(temas)] : []));
     }
 
     /* Qué elogian y qué critican las reseñas, de un vistazo: por cada tema, una barra con las reseñas que
-       lo elogian (azul) y las que lo critican (durazno); el tema más comentado llena su barra y los demás,
+       lo elogian (claro) y las que lo critican (oscuro); el tema más comentado llena su barra y los demás,
        en proporción. Cada reseña cuenta una vez por tema (lo arma scripts/analisis.mjs).
-       temas: [['historia', 9, 2], …]; total: cuántas reseñas se leyeron */
-    function barrasTemas(temas, total){
+       temas: [['historia', 9, 2], …] */
+    function barrasTemas(temas){
         const bloque = crear('div', 'temas-resenas');
-        bloque.append(crear('p', 'temas-titulo', 'Qué elogian y qué critican'));
+        const titulo = crear('h3', 'temas-titulo');
+        titulo.append('Qué elogian', crear('span', 'muestra-elogio'), ' y qué critican', crear('span', 'muestra-critica'));
         const lista = crear('ul', 'temas-lista');
         const maximo = Math.max(1, ...temas.map(([, aFavor, enContra]) => aFavor + enContra));
-        const ancho = n => Math.round(1000 * n / maximo) / 10 + '%';
-        temas.forEach(([tema, aFavor, enContra]) => {
+        const parte = (clase, n) => {
+            const s = crear('span', clase);
+            s.style.width = Math.round(1000 * n / maximo) / 10 + '%';
+            return s;
+        };
+        lista.append(...temas.map(([tema, aFavor, enContra]) => {
             const li = crear('li', 'tema');
-            const nombre = NOMBRES_TEMAS[tema];
+            li.title = `${aFavor} ${aFavor === 1 ? 'reseña lo elogia' : 'reseñas lo elogian'} y ${enContra} ${enContra === 1 ? 'lo critica' : 'lo critican'}`;
             const barra = crear('span', 'tema-barra');
             barra.setAttribute('aria-hidden', 'true');
-            const elogio = crear('span', 'tema-elogio');
-            elogio.style.width = ancho(aFavor);
-            const critica = crear('span', 'tema-critica');
-            critica.style.width = ancho(enContra);
-            barra.append(elogio, critica);
+            if (aFavor) barra.append(parte('tema-elogio', aFavor));
+            if (enContra) barra.append(parte('tema-critica', enContra));
             const cifras = crear('span', 'tema-cifras');
-            if (aFavor) cifras.append(crear('span', 'cifra-elogio', `${aFavor} ${aFavor === 1 ? 'elogio' : 'elogios'}`));
-            if (aFavor && enContra) cifras.append(crear('span', 'separador', ' · '));
-            if (enContra) cifras.append(crear('span', 'cifra-critica', `${enContra} ${enContra === 1 ? 'crítica' : 'críticas'}`));
-            li.append(crear('span', 'tema-nombre', nombre.charAt(0).toUpperCase() + nombre.slice(1)), barra, cifras);
-            lista.append(li);
-        });
-        bloque.append(lista, crear('p', 'nota-ia', `De ${total} reseñas de AniList: cada una cuenta una vez por tema.`));
+            const punto = crear('span', null, ' · ');
+            punto.setAttribute('aria-hidden', 'true');
+            cifras.append(crear('span', 'solo-lectores', 'elogios: '), String(aFavor), crear('span', 'solo-lectores', ', críticas: '), punto, String(enContra));
+            li.append(crear('span', 'tema-nombre', TEMAS_CORTOS[tema]), barra, cifras);
+            return li;
+        }));
+        bloque.append(titulo, lista);
         return bloque;
     }
 
@@ -1991,15 +2210,43 @@
         const boton = crear('button', 'boton-secundario', 'Reintentar');
         boton.type = 'button';
         boton.addEventListener('click', () => {
-            pintarComunidad(o, null);
-            pintarDondeLeer(o, null);
+            pintarFicha(o, null);
             completarFicha(o);
+            $('fichaTitulo').focus({ preventScroll: true });      // el botón desaparece
         });
         aviso.append(boton);
         return aviso;
     }
 
-    // ---------- Recomendaciones de los lectores ("si te gustó…") ----------
+    // ---------- Portadas chicas de la ficha: recomendadas, del mismo autor y orden de lectura ----------
+    // Las del catálogo abren su ficha; las demás, su página de AniList (y lo dicen).
+    // x: { anilist, titulo, portada } de una obra que puede no estar en el catálogo; datos: lo que va bajo el título
+    function miniObra({ propia = null, x = null, datos = [], paso = 0, aqui = false }){
+        const li = document.createElement('li');
+        const el = crear(aqui ? 'div' : 'a', aqui ? 'mini-obra aqui' : 'mini-obra');
+        const portada = crear('span', 'mini-portada');
+        const tamanos = '(max-width: 768px) 30vw, 170px';
+        if (propia){
+            if (!aqui){
+                el.href = hashObra(propia.id);
+                el.dataset.obra = propia.id;
+            }
+            colorDePlaca(portada, propia);
+            portada.append(imagenPortada(propia, tamanos));
+        } else {
+            el.href = `https://anilist.co/manga/${x.anilist}`;
+            el.target = '_blank';
+            el.rel = 'noopener noreferrer';
+            if (x.portada) portada.append(imagenPortada({ portada: x.portada }, tamanos));
+        }
+        if (paso) portada.append(crear('span', 'paso', String(paso)));
+        const linea = [...datos, ...(aqui ? ['Estás aquí'] : propia ? [] : ['En AniList'])].filter(Boolean).join(' · ');
+        el.append(portada, crear('span', 'mini-titulo', propia ? propia.titulo : x.titulo));
+        if (linea) el.append(crear('span', 'mini-datos', linea));
+        li.append(el);
+        return li;
+    }
+
     // «Más de …»: otras obras del catálogo de las mismas personas (lo arma scripts/lista.mjs).
     // Un bloque por grupo; si quien escribe y quien dibuja comparten las mismas obras, van juntos.
     function pintarMismoAutor(o, f){
@@ -2011,24 +2258,8 @@
             const autores = (Array.isArray(g.autores) ? g.autores : []).filter(Boolean);
             if (!otras.length || !autores.length) continue;
             const lista = crear('ul', 'recomendadas');
-            lista.append(...otras.map(obra => {
-                const li = document.createElement('li');
-                const a = crear('a', 'mini-obra');
-                a.href = hashObra(obra.id);
-                a.dataset.obra = obra.id;
-                const portada = crear('span', 'mini-portada');
-                colorDePlaca(portada, obra);
-                portada.append(imagenPortada(obra, '54px'));
-                const datos = crear('span', 'mini-datos');
-                datos.append(etiquetaTipo(obra.tipo));
-                if (obra.inicio) datos.append(crear('span', null, obra.inicio.slice(0, 4)));
-                const texto = crear('span', 'mini-texto');
-                texto.append(crear('span', 'mini-titulo', obra.titulo), datos);
-                a.append(portada, texto);
-                li.append(a);
-                return li;
-            }));
-            partes.push(crear('h3', null, `Más de ${enumerar(autores)}`), lista);
+            lista.append(...otras.map(obra => miniObra({ propia: obra, datos: [TIPOS[obra.tipo], (obra.inicio || '').slice(0, 4)] })));
+            partes.push(crear('h2', null, `Más de ${enumerar(autores)}`), lista);
         }
         bloque.replaceChildren(...partes);
         bloque.hidden = partes.length === 0;
@@ -2044,89 +2275,84 @@
         a.rel = 'noopener noreferrer';
         return a;
     };
+    const ANIMES_A_LA_VISTA = 2;       // los demás salen con «+3 más»
     function pintarAnime(o, f){
         const bloque = $('bloqueAnime');
         const a = (f && !f.fallo && f.anime) || null;
         const animes = a && Array.isArray(a.obras) ? a.obras.filter(x => x && x.titulo && Number.isInteger(x.anilist)) : [];
+        bloque.hidden = animes.length === 0;
         if (!animes.length){
             bloque.replaceChildren();
-            bloque.hidden = true;
             return;
         }
-        const lista = crear('ul', 'lista-anime');
-        lista.append(...animes.map(x => {
+        const fila = crear('div', 'anime-fila');
+        const lista = crear('ul', 'animes');
+        const chips = animes.map(x => {
             const li = document.createElement('li');
-            li.append(enlaceAfuera(x.titulo, `https://anilist.co/anime/${x.anilist}`));
-            const datos = [x.formato, x.anio, x.episodios && `${formatoNumero.format(x.episodios)} episodios`, x.estado].filter(Boolean);
-            if (datos.length) li.append(' ', crear('span', 'anime-datos', datos.join(' · ')));
+            const enlace = enlaceAfuera('', `https://anilist.co/anime/${x.anilist}`);
+            enlace.className = 'anime';
+            enlace.append(crear('strong', null, x.titulo));
+            const datos = [x.formato, x.anio, x.episodios && `${formatoNumero.format(x.episodios)} ep.`, x.estado].filter(Boolean);
+            if (datos.length) enlace.append(' ', crear('span', 'anime-datos', datos.join(' · ')));
+            li.append(enlace);
             return li;
-        }));
-        const partes = [crear('h3', null, 'Anime'), lista];
-        if (a.mas > 0){
-            const mas = crear('p', 'nota-ficha');
-            mas.append(enlaceAfuera(`y ${a.mas} más en AniList`, `https://anilist.co/manga/${o.ids.anilist}`));
-            partes.push(mas);
-        }
+        });
+        lista.append(...chips);
+        // Las primeras dos a la vista; las demás, al tocar «+3 más» (y las que no caben en la lista, en AniList)
+        const escondidas = animes.length > ANIMES_A_LA_VISTA + 1 ? chips.slice(ANIMES_A_LA_VISTA) : [];
+        const enAniList = () => {
+            const li = document.createElement('li');
+            const mas = enlaceAfuera(`y ${a.mas} más en AniList`, `https://anilist.co/manga/${o.ids.anilist}`);
+            mas.className = 'enlace-seccion';
+            li.append(mas);
+            return li;
+        };
+        if (escondidas.length){
+            escondidas.forEach(li => { li.hidden = true; });
+            const li = document.createElement('li');
+            const boton = crear('button', 'enlace-seccion', `+${escondidas.length + (a.mas > 0 ? a.mas : 0)} más`);
+            boton.type = 'button';
+            boton.addEventListener('click', () => {
+                escondidas.forEach(x => { x.hidden = false; });
+                if (a.mas > 0) li.replaceWith(enAniList()); else li.remove();
+                escondidas[0].querySelector('a').focus({ preventScroll: true });
+            });
+            li.append(boton);
+            lista.append(li);
+        } else if (a.mas > 0) lista.append(enAniList());
+        fila.append(lista);
+
         // Dónde verlo: solo si ya se estrenó alguna (las que están por estrenar no tienen dónde)
         const ver = Array.isArray(a.ver) ? a.ver.filter(s => s && s.sitio && /^https:\/\//.test(s.url || '')) : [];
         const otros = Array.isArray(a.otros) ? a.otros.filter(Boolean) : [];
-        if (ver.length || otros.length || animes.some(x => x.estado !== 'por estrenar')){
-            const grupo = crear('div', 'grupo-lectura');
-            grupo.append(crear('h4', null, 'Dónde verlo'));
-            if (ver.length){
-                const sitios = crear('ul', 'donde-leer');
-                sitios.append(...ver.map(s => {
-                    const li = document.createElement('li');
-                    li.append(enlaceAfuera(s.sitio, s.url));
-                    return li;
-                }));
-                grupo.append(sitios, crear('p', 'nota-ficha', 'Según AniList. Lo que tiene cada servicio cambia según el país.'));
-            } else if (otros.length){
-                grupo.append(crear('p', 'sin-enlaces', `No lo encontramos en servicios que lleguen a Latinoamérica o España. AniList lo ubica en ${enumerar(otros)}.`));
-            } else {
-                grupo.append(crear('p', 'sin-enlaces', 'No encontramos dónde verlo oficialmente.'));
-            }
-            partes.push(grupo);
+        const partes = [crear('h2', null, 'Anime y dónde verlo'), fila];
+        if (ver.length){
+            const sitios = crear('ul', 'donde-ver');
+            const rotulo = crear('li', 'donde-ver-titulo', 'Ver en:');
+            sitios.append(rotulo, ...ver.map(s => {
+                const li = document.createElement('li');
+                const enlace = enlaceAfuera(s.sitio, s.url);
+                enlace.insertAdjacentHTML('beforeend', ICONO_AFUERA);
+                li.append(enlace);
+                return li;
+            }));
+            fila.append(sitios);
+            partes.push(crear('p', 'nota-ficha', 'Según AniList. Lo que tiene cada servicio cambia según el país.'));
+        } else if (otros.length){
+            partes.push(crear('p', 'nota-ficha', `No lo encontramos en servicios que lleguen a Latinoamérica o España. AniList lo ubica en ${enumerar(otros)}.`));
+        } else if (animes.some(x => x.estado !== 'por estrenar')){
+            partes.push(crear('p', 'nota-ficha', 'No encontramos dónde verlo oficialmente.'));
         }
         bloque.replaceChildren(...partes);
-        bloque.hidden = false;
     }
 
     // ---------- Orden de lectura: precuelas y secuelas en orden, e historias relacionadas ----------
-    // Las del catálogo abren su ficha; las demás, su página de AniList (como «Si te gustó…»).
     // La obra que estás viendo va en su lugar, marcada con «Estás aquí».
     function miniRelacionada(n, { aqui = false, paso = 0, relacion = '' } = {}){
-        const propia = porAniList.get(n.anilist);
-        const li = document.createElement('li');
-        const el = crear(aqui ? 'div' : 'a', aqui ? 'mini-obra aqui' : 'mini-obra');
-        const portada = crear('span', 'mini-portada');
-        const texto = crear('span', 'mini-texto');
-        const datos = crear('span', 'mini-datos');
-        if (propia){
-            if (!aqui){
-                el.href = hashObra(propia.id);
-                el.dataset.obra = propia.id;
-            }
-            colorDePlaca(portada, propia);
-            portada.append(imagenPortada(propia, '46px'));
-        } else {
-            el.href = `https://anilist.co/manga/${n.anilist}`;
-            el.target = '_blank';
-            el.rel = 'noopener noreferrer';
-            if (n.portada) portada.append(imagenPortada({ portada: n.portada }, '46px'));
-        }
-        if (paso) portada.append(crear('span', 'paso', String(paso)));
+        const propia = porAniList.get(n.anilist) || null;
         const anio = propia ? (propia.inicio || '').slice(0, 4) : (n.anio ? String(n.anio) : '');
-        datos.append(etiquetaTipo(propia ? propia.tipo : (TIPOS[n.tipo] ? n.tipo : 'manga')));
-        if (anio) datos.append(crear('span', null, anio));
-        if (n.formato === 'one-shot') datos.append(crear('span', null, 'one-shot'));
-        if (relacion) datos.append(crear('span', null, relacion));
-        if (aqui) datos.append(crear('span', 'aqui-texto', 'Estás aquí'));
-        else if (!propia) datos.append(crear('span', 'fuera', 'en AniList'));
-        texto.append(crear('span', 'mini-titulo', propia ? propia.titulo : n.titulo), datos);
-        el.append(portada, texto);
-        li.append(el);
-        return li;
+        const tipo = TIPOS[propia ? propia.tipo : n.tipo] || TIPOS.manga;
+        return miniObra({ propia, x: n, paso, aqui, datos: aqui ? [] : [relacion, n.formato === 'one-shot' ? 'one-shot' : relacion ? '' : tipo, anio] });
     }
 
     function pintarLectura(o, f){
@@ -2140,12 +2366,12 @@
             const lista = crear('ol', 'recomendadas orden-lectura');
             lista.setAttribute('role', 'list');      // Safari no la anuncia como lista sin viñetas
             lista.append(...orden.map((n, i) => miniRelacionada(n, { aqui: n.anilist === o.ids.anilist, paso: i + 1 })));
-            partes.push(crear('h3', null, 'Orden de lectura'), lista);
+            partes.push(crear('h2', null, 'Orden de lectura'), lista);
         }
         if (relacionadas.length){
             const lista = crear('ul', 'recomendadas');
             lista.append(...relacionadas.map(n => miniRelacionada(n, { relacion: n.relacion })));
-            partes.push(crear('h3', null, 'Historias relacionadas'), lista);
+            partes.push(crear('h2', null, 'Historias relacionadas'), lista);
             if (l.masRelacionadas > 0){
                 const mas = crear('p', 'nota-ficha');
                 mas.append(enlaceAfuera(`y ${l.masRelacionadas} más en AniList`, `https://anilist.co/manga/${o.ids.anilist}`));
@@ -2164,13 +2390,6 @@
     const enlaceObra = o => ID_PAGINA.test(o.id)
         ? new URL(`/obra/${o.id}/`, location.origin).href
         : new URL(`${location.pathname}#catalogo?obra=${encodeURIComponent(o.id)}`, location.origin).href;
-    let temporizadorCompartir = null;
-    function avisarCompartir(texto){
-        const aviso = $('avisoCompartir');
-        aviso.textContent = texto;
-        clearTimeout(temporizadorCompartir);
-        if (texto) temporizadorCompartir = setTimeout(() => { aviso.textContent = ''; }, 5000);
-    }
     $('fichaCompartir').addEventListener('click', async () => {
         const o = porId.get(fichaAbierta);
         if (!o) return;
@@ -2185,19 +2404,18 @@
         }
         try {
             await navigator.clipboard.writeText(url);
-            avisarCompartir('Enlace copiado');
+            avisarFlotante('Enlace copiado: al mandarlo se ven su portada y su título.');
         } catch (error){
-            avisarCompartir(`No se pudo copiar; el enlace es ${url}`);
+            avisarFlotante(`No se pudo copiar; el enlace es ${url}`);
         }
     });
 
-    // ---------- Sorpréndeme: una obra al azar entre las que cumplen tus filtros ----------
-    // Si entre ellas hay al menos 3 bien valoradas (7,5 o más), sale una de esas.
-    // No repite ninguna de las últimas 10.
+    // ---------- Sorpréndeme: una obra al azar ----------
+    // En el catálogo, entre las que cumplen tus filtros; en Inicio, entre todas. Si hay al menos 3 bien
+    // valoradas (7,5 o más), sale una de esas. No repite ninguna de las últimas 10.
     const ultimasSorpresas = [];
-    $('sorprendeme').addEventListener('click', () => {
-        const lista = resultados();
-        if (!lista.length) return;
+    function sorprender(lista, boton){
+        if (!lista.length || volviendo) return;
         const buenas = lista.filter(o => (puntaje(o) || 0) >= 75);
         let opciones = buenas.length >= 3 ? buenas : lista;
         const nuevas = opciones.filter(o => !ultimasSorpresas.includes(o.id));
@@ -2206,8 +2424,14 @@
         ultimasSorpresas.push(elegida.id);
         if (ultimasSorpresas.length > 10) ultimasSorpresas.shift();
         // Como al tocar una obra: Atrás cierra la ficha y el foco vuelve a este botón
-        origenFicha = $('sorprendeme');
-        Frozen.navegar(hashCatalogo(estado, elegida.id), { estado: { ficha: true } });
+        origenFicha = boton;
+        Frozen.navegar(hashObra(elegida.id), { estado: { ficha: true, hondo: 1 } });
+    }
+    $('sorprendeme').addEventListener('click', () => sorprender(resultados(), $('sorprendeme')));
+    $('sorprendemeInicio').addEventListener('click', () => sorprender(obras, $('sorprendemeInicio')));
+    $('sorprendemeFiltros').addEventListener('click', () => {
+        hojaFiltros.close();
+        sorprender(resultados(), botonFiltros);
     });
 
     // ---------- Tecla «/»: lleva al buscador del catálogo ----------
@@ -2218,47 +2442,26 @@
         if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
         if (document.querySelector('dialog[open]')) return;
         e.preventDefault();
-        if (Frozen.ruta().seccion !== 'catalogo') Frozen.navegar(hashCatalogo());
+        if (fichaAbierta || Frozen.ruta().seccion !== 'catalogo') Frozen.navegar(hashCatalogo());
+        window.scrollTo(0, 0);
         inputBuscar.focus();
         inputBuscar.select();
     });
 
+    // «Si te gustó…»: las que recomiendan los lectores de AniList
     function pintarRecomendadas(o, f){
         const c = f && !f.fallo ? f.comunidad : null;
-        const recs = (c && Array.isArray(c.recomendaciones)) ? c.recomendaciones : [];
-        const lista = $('fichaRecomendadas');
+        const recs = (c && Array.isArray(c.recomendaciones)) ? c.recomendaciones.filter(r => r && r.anilist) : [];
         $('bloqueRecomendadas').hidden = recs.length === 0;
-        lista.replaceChildren(...recs.map(r => {
-            const propia = porAniList.get(r.anilist);      // si está en el catálogo, abre su ficha
-            const li = document.createElement('li');
-            const a = crear('a', 'mini-obra');
-            const portada = crear('span', 'mini-portada');
-            const datos = crear('span', 'mini-datos');
-            const texto = crear('span', 'mini-texto');
-            if (propia){
-                a.href = hashObra(propia.id);
-                a.dataset.obra = propia.id;
-                colorDePlaca(portada, propia);
-                portada.append(imagenPortada(propia, '54px'));
-                texto.append(crear('span', 'mini-titulo', propia.titulo), datos);
-                datos.append(etiquetaTipo(propia.tipo), crear('span', null, `${formatoLectores.format(r.votos)} votos`));
-            } else {
-                a.href = `https://anilist.co/manga/${r.anilist}`;
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-                if (r.portada) portada.append(imagenPortada({ portada: r.portada }, '54px'));
-                texto.append(crear('span', 'mini-titulo', r.titulo), datos);
-                datos.append(etiquetaTipo(r.tipo), crear('span', null, `${formatoLectores.format(r.votos)} votos`),
-                    crear('span', 'fuera', 'en AniList'));
-            }
-            a.append(portada, texto);
-            li.append(a);
-            return li;
+        $('fichaRecomendadas').replaceChildren(...recs.map(r => {
+            const item = miniObra({ propia: porAniList.get(r.anilist) || null, x: r });
+            if (r.votos) item.firstElementChild.title = `${formatoNumero.format(r.votos)} ${r.votos === 1 ? 'voto' : 'votos'} de lectores de AniList`;
+            return item;
         }));
     }
 
     // ---------- Vistas hace poco: las últimas fichas que abriste (solo en este navegador) ----------
-    // Una fila sobre las portadas del catálogo, para volver a una obra que estabas comparando.
+    // En Inicio, para volver a una obra que estabas comparando.
     // Aparece desde 2 obras; «Borrar» la vacía. Las tarjetas se reusan (así el foco puede volver a ellas).
     const CLAVE_VISTAS = 'frozen-project:vistas';
     const MAX_VISTAS = 12;
@@ -2276,7 +2479,6 @@
     function anotarVista(id){
         vistas = [id, ...vistas.filter(x => x !== id)].slice(0, MAX_VISTAS);
         try { localStorage.setItem(CLAVE_VISTAS, JSON.stringify(vistas)); } catch (error){ /* sin almacenamiento: queda mientras la página está abierta */ }
-        pintarVistas();
     }
 
     function tarjetaVista(o){
@@ -2285,15 +2487,18 @@
             const li = document.createElement('li');
             const a = crear('a', 'vista-obra');
             a.dataset.obra = o.id;
+            a.href = hashInicio(o.id);
             const portada = crear('span', 'vista-portada');
             colorDePlaca(portada, o);
-            portada.append(imagenPortada(o, '64px'));
-            a.append(portada, crear('span', 'vista-titulo', o.titulo));
+            portada.append(imagenPortada(o, '44px'));
+            const texto = crear('span', 'vista-texto');
+            const p = puntaje(o);
+            texto.append(crear('span', 'vista-titulo', o.titulo), crear('span', 'vista-datos', [TIPOS[o.tipo], p == null ? '' : textoPuntaje(p)].filter(Boolean).join(' · ')));
+            a.append(portada, texto);
             li.append(a);
             t = { li, a };
             tarjetasVistas.set(o.id, t);
         }
-        t.a.href = hashCatalogo(estado, o.id);
         return t.li;
     }
 
@@ -2313,7 +2518,8 @@
         vistas = [];
         try { localStorage.removeItem(CLAVE_VISTAS); } catch (error){ /* nada que borrar */ }
         pintarVistas();
-        $('tituloCatalogo').focus();     // el botón desaparece con la fila
+        avisarFlotante('Se borraron las vistas hace poco.');
+        $('tituloInicio').focus({ preventScroll: true });     // el botón desaparece con la fila
     });
     // Si abres fichas en otra pestaña, esta se pone al día
     window.addEventListener('storage', e => {
@@ -2351,33 +2557,53 @@
     document.addEventListener('focusin', e => adelantarFicha(obraDe(e)));
 
     // ---------- Ficha de una obra ----------
-    function fila(dl, termino, valor){
-        if (valor == null || valor === '') return;
-        dl.append(crear('dt', null, termino), crear('dd', null, String(valor)));
-    }
+    // Ocupa la página, debajo de la barra, y el apartado de donde vienes espera escondido: al volver
+    // sigues por donde ibas, con tus filtros. «Volver» sale del todo aunque hayas pasado de una ficha a
+    // otra; Atrás va una por una. (history.state.hondo: cuántas fichas hay apiladas; sin él, llegaste
+    // directo con un enlace y no hay a dónde regresar en el historial.)
+    let esperaFicha = 0;
+    const TEXTO_VOLVER = { inicio: 'Volver a Inicio', catalogo: 'Volver al catálogo', biblioteca: 'Volver a Mi biblioteca' };
 
-    function abrirFicha(id){
+    // En el celular cada caja va en el orden en que se decide si leerla (también para los lectores de
+    // pantalla, por eso se mueven de verdad y no solo a la vista); en el PC, en dos columnas
+    function acomodarFicha(){
+        const [biblioteca, leer, datos, anime] = ['fichaBiblioteca', 'cajaLeer', 'cajaDatos', 'bloqueAnime'].map($);
+        if (esCelular.matches){
+            datos.before(biblioteca);
+            datos.after(leer, anime);
+        } else {
+            $('fichaLado').append(biblioteca, leer);
+            document.querySelector('#fichaPrincipal > .ficha-fuente').before(anime);
+        }
+    }
+    acomodarFicha();
+    esCelular.addEventListener('change', acomodarFicha);
+
+    function abrirFicha(id, seccion, { enfocar = true } = {}){
         const o = porId.get(id);
         if (!o){
-            // Enlace a una obra que ya no está: se queda en el catálogo (o en la biblioteca)
+            // Enlace a una obra que ya no está: se queda en el apartado
             Frozen.navegar(hashSinFicha(), { reemplazar: true });
             return;
         }
-        if (fichaAbierta === id && ficha.open) return;
-        if (fichaAbierta !== id) avisarFicha('');
+        if (fichaAbierta === id && seccionFicha === seccion) return;
+        guardarCapituloEscrito();               // lo que quedó escrito en la ficha anterior
+        if (!fichaAbierta) alturaAntes = window.scrollY;
+        else if (seccionFicha !== seccion) alturaAntes = 0;
         fichaAbierta = id;
+        seccionFicha = seccion;
         ultimaObra = id;
         anotarVista(id);
-        pintarBotonesFicha(id);
 
         const portada = $('fichaPortada');
         portada.style.removeProperty('--color-placa');
         colorDePlaca(portada, o);
-        const img = imagenPortada(o, '(max-width: 768px) 104px, 210px');
+        const img = imagenPortada(o, '(max-width: 559px) 104px, (max-width: 768px) 150px, 264px');
         img.loading = 'eager';
         img.alt = `Portada de ${o.titulo}`;
         portada.replaceChildren(img);
 
+        $('textoVolver').textContent = TEXTO_VOLVER[seccion] || TEXTO_VOLVER.catalogo;
         $('fichaTitulo').textContent = o.titulo;
         // Otros títulos: el romanizado y el original (este marcado con su idioma, para los lectores de pantalla)
         const igual = (a, b) => a.toLowerCase() === b.toLowerCase();
@@ -2391,42 +2617,32 @@
             partes.push(original);
         }
         const otrosTitulos = $('fichaOtrosTitulos');
-        otrosTitulos.replaceChildren(...partes.flatMap((p, i) => i ? [' / ', p] : [p]));
+        otrosTitulos.replaceChildren(...partes.flatMap((p, i) => i ? [' · ', p] : [p]));
         otrosTitulos.hidden = partes.length === 0;
-
-        const etiquetas = [etiquetaTipo(o.tipo)];
-        if (ESTADOS[o.estado]) etiquetas.push(crear('span', 'etiqueta-estado', ESTADOS[o.estado]));
-        $('fichaEtiquetas').replaceChildren(...etiquetas);
-
-        // Lo que trae la lista se ve al instante; lo demás llega con la ficha de la obra
-        pintarDatos(o, null);
-        pintarComunidad(o, null);
-        pintarDondeLeer(o, null);
-        pintarAnime(o, null);
-        pintarLectura(o, null);
-        pintarMismoAutor(o, null);
-        pintarRecomendadas(o, null);
-        avisarCompartir('');
-
+        pintarEtiquetas(o);
+        pintarBotonesFicha(id);
         $('fichaAniList').href = `https://anilist.co/manga/${o.ids.anilist}`;
+        // Lo que trae la lista se ve al instante; lo demás llega con la ficha de la obra (casi siempre ya
+        // bajó: ver «Fichas»). Mientras tanto las cajas de abajo guardan silencio, para que aparezcan una
+        // sola vez y completas en vez de saltar; si tarda más de medio segundo, se ve lo que hay.
+        pintarFicha(o, null);
+        ficha.classList.remove('sin-obra');
+        ficha.classList.add('llegando');
+        clearTimeout(esperaFicha);
+        esperaFicha = setTimeout(() => ficha.classList.remove('llegando'), 500);
 
-        if (!ficha.open){
-            ficha.showModal();
-            document.body.classList.add('ficha-abierta');
-        }
-        ficha.scrollTop = 0;
+        ficha.hidden = false;
+        document.body.classList.add('ficha-abierta');
+        window.scrollTo(0, 0);
+        if (enfocar) $('fichaTitulo').focus({ preventScroll: true });
         Frozen.cambiarTitulo(o.titulo);
         completarFicha(o);
     }
 
-    // Cuando llega la ficha (si sigue abierta la misma obra), se completa todo
-    async function completarFicha(o){
-        let f;
-        try { f = await cargarFicha(o.id); }
-        catch (error){ f = { fallo: true }; }
-        if (fichaAbierta !== o.id || !ficha.open) return;
+    function pintarFicha(o, f){
         pintarDatos(o, f);
         pintarComunidad(o, f);
+        pintarResenas(o, f);
         pintarDondeLeer(o, f);
         pintarAnime(o, f);
         pintarLectura(o, f);
@@ -2434,11 +2650,33 @@
         pintarRecomendadas(o, f);
     }
 
+    // Cuando llega la ficha (si sigue abierta la misma obra), se completa todo
+    async function completarFicha(o){
+        let f;
+        try { f = await cargarFicha(o.id); }
+        catch (error){ f = { fallo: true }; }
+        if (fichaAbierta !== o.id) return;
+        pintarFicha(o, f);
+        clearTimeout(esperaFicha);
+        ficha.classList.remove('llegando');
+    }
+
+    // Si llegas directo a una ficha con un enlace, su lugar se ve desde el principio (y no el apartado de abajo)
+    function reservarFicha(){
+        const ruta = Frozen.ruta();
+        if (!ruta.params.has('obra') || !TEXTO_VOLVER[ruta.seccion]) return;
+        $('textoVolver').textContent = TEXTO_VOLVER[ruta.seccion];
+        $('fichaTitulo').textContent = 'Cargando…';
+        ficha.classList.add('llegando', 'sin-obra');
+        ficha.hidden = false;
+        document.body.classList.add('ficha-abierta');
+    }
+
     // Quién la creó: "Tatsuki Fujimoto", o con lo que hizo cada uno si son varios
-    // ("Chugong (historia original) y DUBU (arte)"). El nombre no se corta entre dos líneas,
+    // ("Chugong (historia original) y DUBU (arte)"); si todos hacen historia y arte, sobra decirlo. El nombre no se corta entre dos líneas,
     // lo que hizo va en un tono más suave y el nombre original aparece al pasar el mouse.
     function textoAutores(autores){
-        const solo = autores.length === 1 && autores[0].rol === 'historia y arte';
+        const solo = autores.every(a => a.rol === 'historia y arte');
         const partes = [];
         autores.forEach((a, i) => {
             if (i) partes.push(document.createTextNode(i === autores.length - 1 ? ' y ' : ', '));
@@ -2466,6 +2704,19 @@
         return `unas ${formatoNumero.format(Math.round(horas / 5) * 5)} horas`;
     }
 
+    // Un dato con su nombre. valor: un texto o los nodos que lo forman
+    function ponerDato(dl, termino, ...valor){
+        const caja = crear('div', 'dato');
+        const dd = document.createElement('dd');
+        dd.append(...valor);
+        caja.append(crear('dt', null, termino), dd);
+        dl.append(caja);
+        return caja;
+    }
+    function fila(dl, termino, valor){
+        if (valor != null && valor !== '') ponerDato(dl, termino, String(valor));
+    }
+
     // Quién la creó, fechas, capítulos, tomos, tiempo de lectura, géneros y etiquetas (los autores,
     // el fin, los capítulos y los tomos vienen en la ficha)
     // Mientras llega la ficha (f es null), «Creado por», «Capítulos», «Tomos» (en el manga casi todas
@@ -2473,46 +2724,40 @@
     // así, al llegar, los géneros y las etiquetas no saltan hacia abajo. Si no se pudo cargar
     // (f.fallo), solo quedan los datos que ya había.
     function filaCargando(dl, termino){
-        const dt = crear('dt', null, termino);
-        const dd = document.createElement('dd');
-        dd.append(crear('span', 'dato-cargando'));
-        dt.setAttribute('aria-hidden', 'true');
-        dd.setAttribute('aria-hidden', 'true');
-        dl.append(dt, dd);
+        const caja = ponerDato(dl, termino, crear('span', 'dato-cargando'));
+        caja.setAttribute('aria-hidden', 'true');
     }
 
     function pintarDatos(o, f){
         const dl = $('fichaDatos');
         dl.replaceChildren();
         if (!f) filaCargando(dl, 'Creado por');
-        else if (Array.isArray(f.autores) && f.autores.length){
-            const dd = document.createElement('dd');
-            dd.append(...textoAutores(f.autores));
-            dl.append(crear('dt', null, 'Creado por'), dd);
-        }
-        fila(dl, 'Salió', textoFecha(o.inicio));
+        else if (Array.isArray(f.autores) && f.autores.length) ponerDato(dl, 'Creado por', ...textoAutores(f.autores));
+        fila(dl, 'Salió', textoFechaMedia(o.inicio));
         if (!f){
             filaCargando(dl, 'Capítulos');
             if (o.tipo === 'manga') filaCargando(dl, 'Tomos');
             filaCargando(dl, 'Para leerla');
         }
         // Si ya tiene fecha para su final (Seraph of the End: 4 de diciembre de 2026), «Termina»
-        if (f && f.fin) fila(dl, String(f.fin) > new Date().toISOString().slice(0, 10) ? 'Termina' : 'Terminó', textoFecha(f.fin));
+        if (f && f.fin) fila(dl, String(f.fin) > new Date().toISOString().slice(0, 10) ? 'Termina' : 'Terminó', textoFechaMedia(f.fin));
         // Capítulos y tomos: los de AniList si ya terminó; si sigue saliendo, los publicados
         // hasta ahora según MangaUpdates, Kitsu o MangaDex (los actualiza la tarea de lunes a viernes)
         const c = (f && f.comunidad) || {};
         const publicados = c.publicados || {};
-        const hastaAhora = o.estado === 'terminado' ? '' : ' hasta ahora';
-        const numero = n => formatoNumero.format(n);
+        // «hasta ahora» va una sola vez, en el primero de los tres que aparezca
+        let hastaAhora = o.estado === 'terminado' ? '' : ' hasta ahora';
+        const conHasta = texto => { const t = texto + hastaAhora; hastaAhora = ''; return t; };
         if (f){
-            if (f.capitulos) fila(dl, 'Capítulos', numero(f.capitulos));
-            else if (publicados.ultimo) fila(dl, 'Capítulos', numero(publicados.ultimo) + hastaAhora);
-            if (f.tomos) fila(dl, 'Tomos', numero(f.tomos));
-            else if (publicados.tomos) fila(dl, 'Tomos', numero(publicados.tomos) + hastaAhora);
+            if (f.capitulos) fila(dl, 'Capítulos', formatoNumero.format(f.capitulos));
+            else if (publicados.ultimo) fila(dl, 'Capítulos', conHasta(formatoNumero.format(publicados.ultimo)));
+            if (f.tomos) fila(dl, 'Tomos', formatoNumero.format(f.tomos));
+            else if (publicados.tomos) fila(dl, 'Tomos', conHasta(formatoNumero.format(publicados.tomos)));
             const lectura = textoLectura(o.tipo, f.tomos || publicados.tomos, f.capitulos || publicados.ultimo);
-            if (lectura) fila(dl, 'Para leerla', lectura + hastaAhora);
+            if (lectura) fila(dl, 'Para leerla', conHasta(lectura));
         }
-        fila(dl, 'Géneros', o.generos.map(g => GENEROS[g]).filter(Boolean).join(', '));
+        const generos = o.generos.map(g => GENEROS[g]).filter(Boolean).join(', ');
+        if (generos) ponerDato(dl, 'Géneros', generos).classList.add('dato-generos');
 
         // Etiquetas votadas por los lectores: cada una lleva al catálogo filtrado por ella
         // (con su porcentaje de acuerdo cuando llega la ficha; mientras tanto, solo sus nombres)
@@ -2526,13 +2771,14 @@
                 const nombre = crear('span', null, e.nombre);
                 if (e.en) nombre.lang = 'en';
                 a.append(nombre);
+                a.title = 'Ver más obras con esta etiqueta';
                 if (Number.isFinite(e.voto)) a.append(crear('span', 'voto', `${e.voto} %`));
                 li.append(a);
                 lista.append(li);
             });
-            const dd = document.createElement('dd');
-            dd.append(lista);
-            dl.append(crear('dt', null, 'Etiquetas'), dd);
+            const caja = ponerDato(dl, 'Etiquetas', lista);
+            caja.classList.add('dato-etiquetas');
+            caja.firstElementChild.className = 'solo-lectores';
         }
     }
 
@@ -2558,15 +2804,14 @@
                 const lista = crear('ul', 'donde-leer');
                 g.enlaces.forEach(e => {
                     const li = document.createElement('li');
-                    const a = crear('a', null, e.sitio);
-                    a.href = e.url;
-                    a.target = '_blank';
-                    a.rel = 'noopener noreferrer';
-                    if (g.conIdioma && IDIOMAS[e.idioma]) a.append(crear('span', 'idioma', `(${IDIOMAS[e.idioma]})`));
+                    const a = enlaceAfuera('', e.url);
+                    a.append(crear('span', 'sitio', e.sitio));
+                    if (g.conIdioma && IDIOMAS[e.idioma]) a.append(crear('span', 'idioma', IDIOMAS[e.idioma]));
+                    a.insertAdjacentHTML('beforeend', ICONO_AFUERA);
                     li.append(a);
                     lista.append(li);
                 });
-                bloque.append(crear('h4', null, g.titulo), lista);
+                bloque.append(crear('h3', null, g.titulo), lista);
                 return bloque;
             }));
         } else {
@@ -2578,60 +2823,61 @@
         }
     }
 
-    // Cierra la ficha porque cambió la dirección (Atrás, otro apartado...)
-    function cerrarFichaPorRuta(){
+    // Cierra la ficha porque cambió la dirección (Volver, Atrás, otro apartado…). Si quedó a la vista el
+    // apartado del que venías, sigue por donde ibas
+    function cerrarFicha(seccion){
+        if (!fichaAbierta) return;
+        guardarCapituloEscrito();
         fichaAbierta = null;
-        if (ficha.open){
-            ignorarCierre = true;
-            ficha.close();
-        }
+        ficha.hidden = true;
         document.body.classList.remove('ficha-abierta');
+        if (seccion === seccionFicha) window.scrollTo(0, alturaAntes);
     }
 
-    // La persona cerró la ficha (×, Esc o tocando afuera): la dirección vuelve a como estaba.
-    // El aviso "close" llega un instante después; si para entonces la ficha ya se volvió
-    // a abrir (Atrás y Adelante muy rápido), no se toca nada.
-    ficha.addEventListener('close', () => {
-        const porRuta = ignorarCierre;
-        ignorarCierre = false;
-        if (ficha.open) return;
-        document.body.classList.remove('ficha-abierta');
-        fichaAbierta = null;
-        if (porRuta) return;
-        if (!Frozen.ruta().params.has('obra')) return;
-        if (history.state && history.state.ficha) volverAtras();
+    function volverDeFicha(){
+        if (volviendo) return;
+        const hondo = history.state && history.state.hondo;
+        if (hondo) volverAtras(hondo);
         else Frozen.navegar(hashSinFicha(), { reemplazar: true });
+    }
+    $('fichaCerrar').addEventListener('click', volverDeFicha);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !e.defaultPrevented && fichaAbierta && !document.querySelector('dialog[open]')) volverDeFicha();
     });
 
-    $('fichaCerrar').addEventListener('click', () => ficha.close());
-    ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
-
     // ---------- Seguir la dirección ----------
-    function aplicarRuta(ruta){
+    function aplicarRuta(ruta, { inicial = false } = {}){
         if (!datosListos) return;
         const obra = ruta.params.get('obra');
+        const veniaDeFicha = Boolean(fichaAbierta);
         if (ruta.seccion === 'catalogo'){
+            const antes = hashCatalogo();
             estado = estadoDesdeParams(ruta.params);
+            if (hashCatalogo() !== antes){       // otros filtros: desde el principio
+                limite = POR_TANDA;
+                alturaAntes = 0;
+            }
             pintar();
         } else if (ruta.seccion === 'biblioteca'){
+            const antes = hashBiblioteca();
             vistaBib = vistaDesdeParams(ruta.params);
-            pintarBiblioteca();
-        }
-        if (obra && (ruta.seccion === 'catalogo' || ruta.seccion === 'biblioteca')) abrirFicha(obra);
-        else cerrarFichaPorRuta();
-        // Al cerrar una ficha, el foco regresa a la portada que la abrió (o, si llegaste
-        // directo a la ficha con un enlace, a esa misma obra en el catálogo o la biblioteca).
-        // Si se cerró porque fuiste a otro apartado (p. ej. «Cómo se calcula» lleva a «Sobre el
-        // sitio»), o esa portada ya no se ve, el foco va al título del apartado que quedó a la vista.
+            if (seccionPintada !== 'biblioteca') empezando = false;
+            // Al abrir una ficha o volver de ella, la lista sigue en el orden en que la dejaste
+            pintarBiblioteca({ reordenar: seccionPintada !== 'biblioteca' || hashBiblioteca() !== antes || !(obra || veniaDeFicha) });
+        } else if (ruta.seccion === 'inicio' && !obra) pintarInicio();
+        seccionPintada = ruta.seccion;
+
+        if (obra && TEXTO_VOLVER[ruta.seccion]) abrirFicha(obra, ruta.seccion, { enfocar: !inicial });
+        else cerrarFicha(ruta.seccion);
+        // Al cerrar una ficha, el foco regresa a la portada que la abrió (o, si llegaste directo a la ficha
+        // con un enlace, a esa misma obra en el catálogo o la biblioteca). Si se cerró porque fuiste a otro
+        // apartado (p. ej. «Cómo se calcula» lleva a «Sobre el sitio»), o esa portada ya no se ve, el foco
+        // va al título del apartado que quedó a la vista.
         if (!obra && ultimaObra){
-            const visible = el => el && el.isConnected && el.offsetParent !== null;
             const tarjeta = ruta.seccion === 'biblioteca' ? tarjetasBib.get(ultimaObra) : tarjetas.get(ultimaObra);
-            if (visible(origenFicha)) origenFicha.focus({ preventScroll: true });
-            else if (tarjeta && visible(tarjeta.a)) tarjeta.a.focus();
-            else {
-                const titulo = document.querySelector(`.seccion[data-seccion="${ruta.seccion}"] h2[tabindex="-1"]`);
-                if (titulo) titulo.focus({ preventScroll: true });
-            }
+            const destino = seVe(origenFicha) ? origenFicha : tarjeta && seVe(tarjeta.a) ? tarjeta.a
+                : document.querySelector(`.seccion[data-seccion="${ruta.seccion}"] h2[tabindex="-1"]`);
+            if (destino) destino.focus({ preventScroll: true });
             origenFicha = null;
             ultimaObra = null;
         }
@@ -2648,17 +2894,11 @@
         if (volviendo) return;          // la ficha anterior todavía se está cerrando
         // Si la tocaste dentro de otra ficha (recomendadas, del mismo autor, orden de lectura), ese
         // enlace desaparece al cambiar la ficha: el foco, al cerrar, vuelve a lo que abrió la primera
-        if (!ficha.open) origenFicha = a;
-        Frozen.navegar(a.getAttribute('href'), { estado: { ficha: true } });
+        if (!fichaAbierta) origenFicha = a;
+        const debajo = fichaAbierta ? history.state && history.state.hondo : 0;
+        Frozen.navegar(a.getAttribute('href'), { estado: { ficha: true, hondo: debajo == null ? null : debajo + 1 } });
     }
-    rejilla.addEventListener('click', alTocarObra);
-    rejillaBib.addEventListener('click', alTocarObra);
-    $('listaPopulares').addEventListener('click', alTocarObra);
-    $('fichaRecomendadas').addEventListener('click', alTocarObra);
-    $('bloqueMismoAutor').addEventListener('click', alTocarObra);
-    $('bloqueLectura').addEventListener('click', alTocarObra);
-    $('listaVistas').addEventListener('click', alTocarObra);
-    $('quitarEtiqueta').addEventListener('click', quitarEtiqueta);
+    document.querySelector('main').addEventListener('click', alTocarObra);
 
     // ---------- Controles ----------
     $('filtroPublicacion').addEventListener('change', e => {
@@ -2668,13 +2908,7 @@
     $('filtroEspanol').addEventListener('click', () => cambiarEstado({ espanol: !estado.espanol }));
     $('filtroAnio').addEventListener('change', e => cambiarEstado({ anio: e.target.value }));
     $('filtroLargo').addEventListener('change', e => cambiarEstado({ largo: e.target.value }));
-    listaOcultar.addEventListener('change', () => {
-        cambiarEstado({ sin: [...listaOcultar.querySelectorAll('input:checked')].map(i => i.value) });
-    });
-
-    $('filtroTipo').addEventListener('change', e => {
-        if (e.target.name === 'tipo') cambiarEstado({ tipo: e.target.value });
-    });
+    document.querySelectorAll('.filtro-tipo').forEach(grupo => grupo.addEventListener('change', e => cambiarEstado({ tipo: e.target.value })));
 
     selectOrden.addEventListener('change', () => cambiarEstado({ orden: selectOrden.value }));
 
@@ -2697,16 +2931,6 @@
             borrarBusqueda();
         }
     });
-    // Atajo: "/" lleva al buscador cuando estás en el catálogo
-    document.addEventListener('keydown', e => {
-        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || ficha.open) return;
-        if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-        if (Frozen.ruta().seccion !== 'catalogo') return;
-        e.preventDefault();
-        inputBuscar.focus();
-        inputBuscar.select();
-    });
-
     $('botonesColecciones').addEventListener('click', e => {
         const boton = e.target.closest('[data-col]');
         if (!boton || boton.disabled) return;
@@ -2717,35 +2941,63 @@
         const boton = e.target.closest('.chip');
         if (!boton || boton.disabled) return;
         const g = boton.dataset.genero;
-        const generos = estado.generos.includes(g)
-            ? estado.generos.filter(x => x !== g)
-            : [...estado.generos, g];
-        cambiarEstado({ generos });
+        if (estado.generos.includes(g)) cambiarEstado({ generos: estado.generos.filter(x => x !== g), sin: [...estado.sin, g] });
+        else if (estado.sin.includes(g)) cambiarEstado({ sin: estado.sin.filter(x => x !== g) });
+        else cambiarEstado({ generos: [...estado.generos, g] });
     });
 
-    quitarGeneros.addEventListener('click', quitarTodosLosGeneros);
-
-    // Celular: «Filtros» despliega el estado, el anime, el español, el año, la extensión y los géneros
-    function abrirFiltros(abrir){
-        filtros.classList.toggle('filtros-abiertos', abrir);
-        botonFiltros.setAttribute('aria-expanded', String(abrir));
+    // En el PC los filtros están siempre a la vista, a un lado; en el celular, el mismo contenido va en una
+    // hoja que sube desde abajo
+    function acomodarFiltros(){
+        if (hojaFiltros.open) hojaFiltros.close();
+        (esCelular.matches ? hojaFiltros : $('panelFiltros')).append($('contenidoFiltros'));
     }
-    botonFiltros.addEventListener('click', () => abrirFiltros(!filtros.classList.contains('filtros-abiertos')));
+    acomodarFiltros();
+    esCelular.addEventListener('change', acomodarFiltros);
+    botonFiltros.addEventListener('click', () => { if (!hojaFiltros.open) hojaFiltros.showModal(); });
+    // Al ver las obras, desde la primera
+    $('verResultados').addEventListener('click', () => {
+        hojaFiltros.close();
+        window.scrollTo(0, 0);
+    });
+    $('cerrarFiltros').addEventListener('click', () => hojaFiltros.close());
+
+    // Traer tu lista de AniList o MyAnimeList, y guardar o cargar una copia
+    const dialogoListas = $('dialogoListas');
+    [$('abrirListas'), $('traerMiLista')].forEach(b => b.addEventListener('click', () => {
+        if (!dialogoListas.open) dialogoListas.showModal();
+    }));
+    $('cerrarListas').addEventListener('click', () => dialogoListas.close());
+    // Tocar afuera de un diálogo o de la hoja de filtros los cierra (si el toque empezó afuera)
+    [dialogoListas, hojaFiltros].forEach(d => {
+        let empezoAfuera = false;
+        const afuera = e => {
+            const r = d.getBoundingClientRect();
+            return e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+        };
+        d.addEventListener('pointerdown', e => { empezoAfuera = d.open && afuera(e); });
+        d.addEventListener('click', e => { if (empezoAfuera && d.open && afuera(e)) d.close(); });
+    });
 
     // ---------- Cargar los datos ----------
     function mostrarError(){
-        const li = crear('li', 'estado-lista');
-        li.append(crear('strong', null, 'No se pudo cargar el catálogo.'), crear('span', null, 'Revisa tu conexión y vuelve a intentarlo.'), document.createElement('br'));
-        const boton = crear('button', 'boton-secundario', 'Reintentar');
-        boton.type = 'button';
-        boton.addEventListener('click', reintentar);
-        li.append(boton);
-        rejilla.replaceChildren(li);
+        const aviso = () => {
+            const li = crear('li', 'estado-lista');
+            li.append(crear('strong', null, 'No se pudo cargar el catálogo.'), crear('span', null, 'Revisa tu conexión y vuelve a intentarlo.'), document.createElement('br'));
+            const boton = crear('button', 'boton-secundario', 'Reintentar');
+            boton.type = 'button';
+            boton.addEventListener('click', reintentar);
+            li.append(boton);
+            return li;
+        };
+        [rejilla, rejillaBib, $('listaPopulares')].forEach(lista => lista.replaceChildren(aviso()));
+        rejillaBib.hidden = false;
+        ordenPintado = '';
         conteo.textContent = '';
-        const enBib = li.cloneNode(true);
-        enBib.querySelector('button').addEventListener('click', reintentar);
-        rejillaBib.replaceChildren(enBib);
-        if (!datosListos) listaOcultar.replaceChildren(crear('p', 'ayuda-filtro', 'No se pudieron cargar los géneros.'));
+        // Si venías directo a una ficha, se ve el apartado de abajo, que dice qué pasó
+        ficha.hidden = true;
+        document.body.classList.remove('ficha-abierta');
+        if (!datosListos) zonaGeneros.replaceChildren(crear('p', 'ayuda-filtro', 'No se pudieron cargar los géneros.'));
     }
 
     // «Reintentar» desaparece al empezar a cargar: el foco pasa al título del apartado
@@ -2756,9 +3008,23 @@
     }
 
     async function cargar(){
-        rejilla.replaceChildren(crear('li', 'estado-lista', 'Cargando el catálogo…'));
+        const fantasmas = cuantos => Array.from({ length: cuantos }, () => {
+            const li = crear('li', 'tarjeta fantasma');
+            li.setAttribute('aria-hidden', 'true');
+            li.append(crear('span', 'obra-portada'));
+            return li;
+        });
+        rejilla.replaceChildren(...fantasmas(10));
+        $('listaPopulares').replaceChildren(...fantasmas(6));
+        conteo.textContent = 'Cargando…';
+        // Lo que tienes guardado se sabe desde ya: la biblioteca vacía no espera al catálogo
+        const guardadas = Biblioteca.todas().length;
         rejillaBib.replaceChildren(crear('li', 'estado-lista', 'Cargando tu biblioteca…'));
-        if (!datosListos) listaOcultar.replaceChildren(crear('p', 'ayuda-filtro', 'Cargando los géneros…'));
+        $('bibliotecaVacia').hidden = guardadas > 0;
+        $('mandosBiblioteca').hidden = rejillaBib.hidden = guardadas === 0;
+        perfil.hidden = guardadas < MIN_PERFIL;
+        construirChipsBiblioteca();
+        if (!datosListos) zonaGeneros.replaceChildren(crear('p', 'ayuda-filtro', 'Cargando los géneros…'));
         try {
             const [respuesta, datosPopulares] = await Promise.all([fetch('datos/lista.json', { cache: 'no-cache' }), cargarPopulares()]);
             if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
@@ -2774,24 +3040,24 @@
             porAniList = new Map(obras.filter(o => o.ids && o.ids.anilist).map(o => [o.ids.anilist, o]));
             etiquetasConocidas = new Map(Object.entries(datos.etiquetas || {}).map(([id, e]) => [id, { nombre: (e && e.nombre) || id, en: Boolean(e && e.en) }]));
             puestoPopularidad = new Map([...obras].sort(ORDENES.populares).map((o, i) => [o.id, i + 1]));
-            construirTarjetas();
+            tarjetas = new Map();
+            ordenPintado = '';
             construirIndiceBusqueda();
             construirChips();
             construirColecciones();
-            construirChipsBiblioteca();
             pintarPopulares(datosPopulares);
             pintarFechaDatos(datos.actualizado);
             datosListos = true;
-
-            const ruta = Frozen.ruta();
-            // Si llegas con filtros puestos (por ejemplo desde un enlace), en celular se ven desplegados
-            if (ruta.seccion === 'catalogo' && filtrosPuestos(estadoDesdeParams(ruta.params))) abrirFiltros(true);
-            aplicarRuta(ruta);
+            $('sorprendemeInicio').disabled = false;
+            // Los enlaces de Inicio y del menú quedan listos aunque llegues a otro apartado
+            pintarInicio();
+            aplicarRuta(Frozen.ruta(), { inicial: true });
         } catch (error){
             mostrarError();
         }
     }
 
     construirBotonesFicha();
+    reservarFicha();
     cargar();
 })();

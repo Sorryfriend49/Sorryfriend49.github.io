@@ -61,10 +61,10 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta name="theme-color" content="#030a13">
 
-    <!-- FUENTES (Baloo 2 para títulos, Poppins para el texto) -->
+    <!-- FUENTES (Space Grotesk para títulos, Poppins para el texto) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 
     <!-- VISTA PREVIA AL COMPARTIR (WhatsApp, Discord, Telegram, Facebook, X) -->
     <link rel="canonical" href="https://frozen-project.vercel.app/">
@@ -99,286 +99,317 @@
          archivo se corre node scripts/versiones.mjs, y si se olvida, GitHub lo corrige al subirlo.
          Las páginas de cada obra (obra/<id>/) se ponen al día solas con la tarea de lunes a viernes, o al
          momento con node scripts/paginas.mjs. -->
-    <link rel="stylesheet" href="styles.css?v=a41d1639">
+    <link rel="stylesheet" href="styles.css?v=3890d0bb">
 </head>
 
 <body>
 
-    <!-- FONDO GLOBAL: video fijo. Nítido en Inicio, difuminado en los demás apartados.
-         No baja solo: sitio.js lo empieza cuando Inicio está a la vista y la página ya cargó
-         (mientras, se ve su primer cuadro, que pone styles.css). Con «menos movimiento» o
-         «ahorro de datos» se queda en esa imagen. Primero el AV1 (pesa menos); quien no lo
-         reproduce (p. ej. un iPhone sin AV1) recibe el MP4 de siempre (H.264) -->
-    <div class="fondo-global" aria-hidden="true">
-        <video class="fondo-video" id="fondoVideo" muted loop playsinline preload="none">
-            <!-- Celular: versión recortada al centro y más liviana -->
-            <source src="Video/fondo-movil-av1.mp4?v=352279cd" type='video/mp4; codecs="av01.0.05M.10"' media="(max-width: 768px)">
-            <source src="Video/fondo-movil.mp4?v=290416b5" type="video/mp4" media="(max-width: 768px)">
-            <source src="Video/fondo-av1.mp4?v=1b465d69" type='video/mp4; codecs="av01.0.08M.10"'>
-            <source src="Video/fondo.mp4?v=df41ebbc" type="video/mp4">
-        </video>
-    </div>
-
-    <header>
-        <h1><a href="#inicio" class="titulo-link">Frozen Project</a></h1>
-        <!-- CUENTA (opcional): entrar con Google o Discord para guardar la biblioteca en la nube (ver cuenta.js) -->
-        <button class="boton-cuenta" id="botonCuenta" type="button" aria-haspopup="dialog" aria-controls="dialogoCuenta" aria-label="Entrar a tu cuenta (opcional)">
-            <span class="boton-cuenta-avatar" id="avatarCuenta" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <span class="boton-cuenta-texto" id="textoCuenta" aria-hidden="true">Entrar</span>
-        </button>
+    <!-- BARRA: el nombre, el menú y la cuenta. En el celular el menú queda abajo, al alcance del pulgar -->
+    <header class="barra">
+        <div class="barra-interior">
+            <h1 class="marca"><a href="#inicio" class="titulo-link"><span class="marca-simbolo" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg></span>Frozen Project</a></h1>
+            <nav class="menu" aria-label="Principal">
+                <ul class="nav-menu">
+                    <li><a class="nav-link" href="#inicio" data-seccion="inicio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Inicio</span></a></li>
+                    <li><a class="nav-link" href="#catalogo" data-seccion="catalogo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Catálogo</span></a></li>
+                    <li><a class="nav-link" href="#biblioteca" data-seccion="biblioteca"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="solo-pc">Mi biblioteca</span><span class="solo-celular">Biblioteca</span></a></li>
+                    <li><a class="nav-link" href="#sobre" data-seccion="sobre"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>Sobre<span class="solo-pc"> el sitio</span></span></a></li>
+                </ul>
+            </nav>
+            <!-- CUENTA (opcional): entrar con Google o Discord para guardar la biblioteca en la nube (ver cuenta.js) -->
+            <button class="boton-cuenta" id="botonCuenta" type="button" aria-haspopup="dialog" aria-controls="dialogoCuenta" aria-label="Entrar a tu cuenta (opcional)">
+                <span class="boton-cuenta-avatar" id="avatarCuenta" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+                <span class="boton-cuenta-texto" id="textoCuenta" aria-hidden="true">Entrar</span>
+            </button>
+        </div>
     </header>
-
-    <nav aria-label="Principal">
-        <ul class="nav-menu">
-            <li><a class="nav-link" href="#inicio" data-seccion="inicio">Inicio</a></li>
-            <li><a class="nav-link" href="#catalogo" data-seccion="catalogo">Catálogo</a></li>
-            <li><a class="nav-link" href="#biblioteca" data-seccion="biblioteca">Mi biblioteca</a></li>
-            <li><a class="nav-link" href="#sobre" data-seccion="sobre">Sobre el sitio</a></li>
-        </ul>
-    </nav>
 
     <main>
 
-        <!-- INICIO: el ángel al centro, el lema a un lado y lo más popular al otro -->
+        <!-- INICIO: el ángel arriba, sin nada encima de la cara, y debajo lo más popular con portadas grandes -->
         <section class="seccion seccion-inicio" data-seccion="inicio" aria-labelledby="tituloInicio">
-            <div class="inicio-texto">
-                <h2 id="tituloInicio" tabindex="-1">Reseñas y recomendaciones de manga, manhwa y manhua</h2>
-                <p>Encuentra qué leer según lo que opina la comunidad: búscala por su nombre, filtra por género y ordena por popularidad o fecha de salida.</p>
-                <a class="boton-principal" href="#catalogo">Explorar el catálogo</a>
+
+            <!-- El ángel: el video solo va en Inicio. No baja solo: sitio.js lo empieza cuando Inicio está a la
+                 vista y la página ya cargó (mientras, se ve su primer cuadro, que pone styles.css). Con «menos
+                 movimiento» o «ahorro de datos» se queda en esa imagen. Primero el AV1 (pesa menos); quien no
+                 lo reproduce (p. ej. un iPhone sin AV1) recibe el MP4 de siempre (H.264) -->
+            <div class="angel" aria-hidden="true">
+                <div class="angel-cuadro">
+                    <video class="fondo-video" id="fondoVideo" muted loop playsinline preload="none">
+                        <!-- Celular: versión recortada al centro y más liviana -->
+                        <source src="Video/fondo-movil-av1.mp4?v=352279cd" type='video/mp4; codecs="av01.0.05M.10"' media="(max-width: 768px)">
+                        <source src="Video/fondo-movil.mp4?v=290416b5" type="video/mp4" media="(max-width: 768px)">
+                        <source src="Video/fondo-av1.mp4?v=1b465d69" type='video/mp4; codecs="av01.0.08M.10"'>
+                        <source src="Video/fondo.mp4?v=df41ebbc" type="video/mp4">
+                    </video>
+                </div>
             </div>
-            <!-- Lo más popular: rota entre «Para ti» (si tienes biblioteca), hoy, la semana, el mes y las más recientes en salir (ver catalogo.js y datos/populares.json) -->
-            <section class="inicio-populares" id="inicioPopulares" aria-labelledby="tituloPopulares" hidden>
-                <div class="populares-cabecera">
-                    <h3 id="tituloPopulares">Lo más popular de cada tipo</h3>
-                    <button class="pausa-populares" id="pausaPopulares" type="button" aria-pressed="false" aria-label="Pausar el cambio automático" hidden>
-                        <svg class="icono-pausa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
-                        <svg class="icono-seguir" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-                    </button>
+
+            <div class="ancho">
+                <div class="inicio-texto">
+                    <h2 id="tituloInicio" tabindex="-1">Qué leer según la comunidad</h2>
+                    <p>Puntajes combinados de AniList, MyAnimeList, Kitsu y MangaUpdates, reseñas sin spoilers y tu biblioteca en un solo lugar.</p>
+                    <div class="inicio-botones">
+                        <a class="boton-principal" id="explorarCatalogo" href="#catalogo">Explorar catálogo</a>
+                        <!-- Sorpréndeme: abre una obra al azar entre las bien valoradas (ver catalogo.js) -->
+                        <button class="boton-secundario" id="sorprendemeInicio" type="button" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>Sorpréndeme</button>
+                    </div>
                 </div>
-                <div class="periodos-populares" id="periodosPopulares" role="group" aria-label="Qué mostrar" hidden>
-                    <!-- «Para ti»: solo si tu biblioteca tiene favoritas u obras leídas o que estás leyendo -->
-                    <button type="button" data-periodo="para-ti" aria-pressed="false" hidden>Para ti</button>
-                    <button type="button" data-periodo="hoy" aria-pressed="true">Hoy</button>
-                    <button type="button" data-periodo="semana" aria-pressed="false">Semana</button>
-                    <button type="button" data-periodo="mes" aria-pressed="false">Mes</button>
-                    <button type="button" data-periodo="nuevas" aria-pressed="false" hidden>Nuevas</button>
-                </div>
-                <ul class="mini-lista" id="listaPopulares"></ul>
-            </section>
+
+                <!-- Lo más popular: rota entre hoy, la semana, el mes y las más recientes en salir (ver catalogo.js y datos/populares.json) -->
+                <section class="inicio-populares" id="inicioPopulares" aria-labelledby="tituloPopulares">
+                    <div class="fila-titulo">
+                        <h3 id="tituloPopulares">Lo más popular hoy</h3>
+                        <div class="populares-mandos">
+                            <div class="periodos-populares" id="periodosPopulares" role="group" aria-label="Qué mostrar">
+                                <button type="button" data-periodo="hoy" aria-pressed="true">Hoy</button>
+                                <button type="button" data-periodo="semana" aria-pressed="false">Semana</button>
+                                <button type="button" data-periodo="mes" aria-pressed="false">Mes</button>
+                                <button type="button" data-periodo="nuevas" aria-pressed="false">Nuevas</button>
+                            </div>
+                            <button class="boton-icono pausa-populares" id="pausaPopulares" type="button" aria-pressed="false" aria-label="Pausar el cambio automático">
+                                <svg class="icono-pausa" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                                <svg class="icono-seguir" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <ul class="tira" id="listaPopulares">
+                        <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                        <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                        <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                        <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                        <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                        <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                    </ul>
+                </section>
+
+                <!-- «Para ti», según tu biblioteca; si todavía no tiene con qué, las aclamadas en todas partes -->
+                <section class="inicio-para-ti" id="inicioParaTi" aria-labelledby="tituloParaTi" hidden>
+                    <div class="fila-titulo">
+                        <h3 id="tituloParaTi"></h3>
+                        <a class="boton-secundario boton-fila" id="enlaceParaTi" href="#biblioteca"></a>
+                    </div>
+                    <ul class="lista-para-ti" id="listaParaTi"></ul>
+                </section>
+
+                <!-- Vistas hace poco: las últimas fichas que abriste, guardadas solo en este navegador (ver catalogo.js) -->
+                <section class="vistas-recientes" id="vistasRecientes" aria-labelledby="tituloVistas" hidden>
+                    <div class="fila-titulo">
+                        <h3 id="tituloVistas">Vistas hace poco</h3>
+                        <button class="enlace-seccion" id="borrarVistas" type="button">Borrar</button>
+                    </div>
+                    <ul class="vistas-lista" id="listaVistas"></ul>
+                </section>
+            </div>
         </section>
 
         <!-- CATÁLOGO: las obras salen de datos/lista.json y cada ficha de datos/fichas/ (ver catalogo.js) -->
-        <section class="seccion panel" data-seccion="catalogo" aria-labelledby="tituloCatalogo" hidden>
-            <div class="catalogo-cabecera">
-                <h2 id="tituloCatalogo" tabindex="-1">Catálogo</h2>
-                <div class="catalogo-resumen">
-                    <p class="conteo" id="conteo" aria-live="polite"></p>
-                    <!-- Sorpréndeme: abre una obra al azar entre las que cumplen tus filtros (ver catalogo.js).
-                         Empieza desactivado: se activa cuando carga el catálogo -->
-                    <button class="chip" id="sorprendeme" type="button" disabled>
-                        <svg class="chip-icono" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
-                        Sorpréndeme
-                    </button>
-                </div>
-            </div>
+        <section class="seccion" data-seccion="catalogo" aria-labelledby="tituloCatalogo" hidden>
+            <div class="ancho">
+                <h2 id="tituloCatalogo" class="solo-lectores" tabindex="-1">Catálogo</h2>
 
-            <!-- Colecciones temáticas: un atajo a un grupo de obras con algo en común (ver catalogo.js) -->
-            <div class="colecciones" id="colecciones" role="group" aria-labelledby="tituloColecciones" hidden>
-                <span class="colecciones-titulo" id="tituloColecciones">Colecciones</span>
-                <div class="colecciones-botones" id="botonesColecciones"></div>
-            </div>
-            <p class="ayuda-coleccion" id="ayudaColeccion" hidden></p>
+                <div class="catalogo" id="filtros">
 
-            <div class="filtros" id="filtros">
-                <div class="fila-filtros">
-                    <fieldset class="segmentado" id="filtroTipo">
-                        <legend class="solo-lectores">Tipo de obra</legend>
-                        <label><input type="radio" name="tipo" value="" checked><span>Todos</span></label>
-                        <label><input type="radio" name="tipo" value="manga"><span>Manga</span></label>
-                        <label><input type="radio" name="tipo" value="manhwa"><span>Manhwa</span></label>
-                        <label><input type="radio" name="tipo" value="manhua"><span>Manhua</span></label>
-                    </fieldset>
-
-                    <!-- Buscador: encuentra la obra por cualquiera de sus nombres (ver catalogo.js) -->
-                    <div class="buscador" role="search">
-                        <label for="buscar" class="solo-lectores">Buscar en el catálogo por nombre</label>
-                        <svg class="buscador-icono" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                        <input type="search" id="buscar" placeholder="Buscar por nombre…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="80" aria-keyshortcuts="/">
-                        <kbd class="atajo" aria-hidden="true" title="Atajo: tecla /">/</kbd>
-                    </div>
-
-                    <div class="orden">
-                        <label for="orden">Ordenar por</label>
-                        <select id="orden">
-                            <option value="populares">Más populares</option>
-                            <option value="valorados">Mejor valoradas</option>
-                            <option value="tendencia">En tendencia</option>
-                            <optgroup label="Fecha de salida">
-                                <option value="fecha-desc">Más recientes</option>
-                                <option value="fecha-asc">Más antiguas</option>
-                            </optgroup>
-                        </select>
-                    </div>
-
-                    <!-- Solo en celular: despliega los demás filtros (estado, anime, español, año, extensión y géneros) y dice cuántos hay puestos -->
-                    <button class="boton-filtros" id="botonFiltros" type="button" aria-expanded="false" aria-controls="filtrosExtra zonaGeneros ocultarGeneros">
-                        Filtros <span id="cuentaFiltros"></span>
-                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </button>
-                </div>
-
-                <!-- Estado de la obra, obras con anime y con edición oficial en español (?estado=…&anime=1&es=1) -->
-                <div class="fila-filtros fila-extra" id="filtrosExtra">
-                    <fieldset class="segmentado" id="filtroPublicacion">
-                        <legend class="solo-lectores">Estado de la obra</legend>
-                        <label><input type="radio" name="publicacion" value="" checked><span>Todas</span></label>
-                        <label><input type="radio" name="publicacion" value="en-publicacion"><span>En publicación</span></label>
-                        <label><input type="radio" name="publicacion" value="terminado"><span>Terminadas</span></label>
-                    </fieldset>
-                    <button class="chip" id="filtroAnime" type="button" aria-pressed="false">
-                        <span>Con anime</span><span class="cuenta" id="cuentaAnime"></span>
-                    </button>
-                    <button class="chip" id="filtroEspanol" type="button" aria-pressed="false" aria-describedby="ayudaEspanol">
-                        <span>En español</span><span class="cuenta" id="cuentaEspanol"></span>
-                    </button>
-                    <span class="ayuda-filtro" id="ayudaEspanol">Con edición o plataforma oficial en español</span>
-                    <!-- Salió (?anio=…) y extensión por capítulos (?largo=…): juntos en su fila; en el celular, uno bajo el otro -->
-                    <div class="filtros-selectores">
-                        <div class="orden filtro-anio">
-                            <label for="filtroAnio">Salió</label>
-                            <select id="filtroAnio">
-                                <option value="">Cualquier año</option>
-                                <option value="2024">Desde 2024</option>
-                                <option value="2020">Desde 2020</option>
-                                <option value="2015">Desde 2015</option>
-                                <option value="2010">Desde 2010</option>
-                                <option value="2000">Desde 2000</option>
-                                <option value="antes-2000">Antes de 2000</option>
-                            </select>
+                    <!-- FILTROS: en el PC, a un lado y siempre a la vista; en el celular, este mismo contenido va en
+                         una hoja que sube desde abajo (#hojaFiltros, al final de la página; ver catalogo.js) -->
+                    <aside class="panel-filtros" id="panelFiltros" aria-labelledby="tituloFiltros">
+                        <div class="contenido-filtros" id="contenidoFiltros">
+                        <div class="panel-cabecera">
+                            <h3 id="tituloFiltros">Filtros</h3>
+                            <button class="enlace-seccion" id="limpiarFiltros" type="button" hidden>Limpiar</button>
+                            <button class="boton-icono solo-celular" id="cerrarFiltros" type="button" aria-label="Cerrar los filtros"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                         </div>
-                        <div class="orden filtro-largo">
-                            <label for="filtroLargo">Extensión</label>
-                            <select id="filtroLargo">
-                                <option value="">Cualquier extensión</option>
-                                <option value="cortas">Cortas: menos de 60 cap.</option>
-                                <option value="medianas">Medianas: de 60 a 150 cap.</option>
-                                <option value="largas">Largas: más de 150 cap.</option>
-                            </select>
+                        <div class="panel-cuerpo">
+                            <fieldset class="grupo-filtro filtro-tipo solo-pc">
+                                <legend class="titulo-filtro">Tipo</legend>
+                                <div class="chips">
+                                    <label class="opcion"><input type="radio" name="tipo" value="" checked><span>Todos</span></label>
+                                    <label class="opcion"><input type="radio" name="tipo" value="manga"><span>Manga</span></label>
+                                    <label class="opcion"><input type="radio" name="tipo" value="manhwa"><span>Manhwa</span></label>
+                                    <label class="opcion"><input type="radio" name="tipo" value="manhua"><span>Manhua</span></label>
+                                </div>
+                            </fieldset>
+                            <!-- Estado de la obra (?estado=…), con anime y con edición oficial en español (?anime=1&es=1) -->
+                            <fieldset class="grupo-filtro" id="filtroPublicacion">
+                                <legend class="titulo-filtro">Estado y opciones</legend>
+                                <div class="chips">
+                                    <label class="opcion"><input type="radio" name="publicacion" value="" checked><span>Todas</span></label>
+                                    <label class="opcion"><input type="radio" name="publicacion" value="en-publicacion"><span>Publicando</span></label>
+                                    <label class="opcion"><input type="radio" name="publicacion" value="terminado"><span>Terminadas</span></label>
+                                    <button class="chip" id="filtroAnime" type="button" aria-pressed="false"><span>Con anime</span><span class="cuenta" id="cuentaAnime"></span></button>
+                                    <button class="chip" id="filtroEspanol" type="button" aria-pressed="false" title="Con edición o plataforma oficial en español"><span>En español</span><span class="cuenta" id="cuentaEspanol"></span></button>
+                                </div>
+                            </fieldset>
+                            <!-- Salió (?anio=…) y extensión por capítulos (?largo=…) -->
+                            <div class="grupo-filtro" role="group" aria-labelledby="tituloAnioLargo">
+                                <p class="titulo-filtro" id="tituloAnioLargo">Año y extensión</p>
+                                <div class="par-selectores">
+                                    <select class="selector" id="filtroAnio" aria-label="Año de salida">
+                                        <option value="">Año</option>
+                                        <option value="2024">Desde 2024</option>
+                                        <option value="2020">Desde 2020</option>
+                                        <option value="2015">Desde 2015</option>
+                                        <option value="2010">Desde 2010</option>
+                                        <option value="2000">Desde 2000</option>
+                                        <option value="antes-2000">Antes de 2000</option>
+                                    </select>
+                                    <select class="selector" id="filtroLargo" aria-label="Extensión, por capítulos">
+                                        <option value="">Extensión</option>
+                                        <option value="cortas">Cortas: menos de 60 cap.</option>
+                                        <option value="medianas">Medianas: de 60 a 150 cap.</option>
+                                        <option value="largas">Largas: más de 150 cap.</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!-- Géneros: un toque incluye (?generos=…), otro excluye (?sin=…) y el tercero lo quita. Se llena con catalogo.js -->
+                            <div class="grupo-filtro" role="group" aria-labelledby="tituloGeneros" aria-describedby="ayudaGeneros">
+                                <p class="titulo-filtro" id="tituloGeneros">Géneros (incluir / excluir)</p>
+                                <div class="chips" id="zonaGeneros"><p class="ayuda-filtro">Cargando los géneros…</p></div>
+                                <p class="ayuda-filtro" id="ayudaGeneros" hidden>Un toque lo incluye, otro lo excluye y el tercero lo quita.</p>
+                            </div>
                         </div>
+                        <div class="panel-pie solo-celular">
+                            <!-- Sorpréndeme, con los filtros que elegiste (en el PC está arriba, junto al orden) -->
+                            <button class="boton-icono" id="sorprendemeFiltros" type="button" aria-label="Sorpréndeme: abrir una de estas obras al azar" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg></button>
+                            <button class="boton-principal" id="verResultados" type="button">Ver las obras</button>
+                        </div>
+                        </div>
+                    </aside>
+
+                    <div class="catalogo-principal">
+                        <div class="catalogo-mandos">
+                            <!-- Buscador: encuentra la obra por cualquiera de sus nombres (ver catalogo.js) -->
+                            <div class="buscador" role="search">
+                                <label for="buscar" class="solo-lectores">Buscar en el catálogo por nombre</label>
+                                <svg class="buscador-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+                                <input type="search" id="buscar" placeholder="Buscar por nombre…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="80" aria-keyshortcuts="/">
+                                <kbd class="atajo solo-pc" aria-hidden="true" title="Atajo: tecla /">/</kbd>
+                            </div>
+                            <!-- Solo en el celular: abre la hoja de filtros y dice cuántos hay puestos -->
+                            <button class="boton-secundario boton-filtros solo-celular" id="botonFiltros" type="button" aria-haspopup="dialog" aria-controls="hojaFiltros"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros<span id="cuentaFiltros"></span></button>
+                            <div class="orden">
+                                <label class="solo-lectores" for="orden">Ordenar por</label>
+                                <select id="orden">
+                                    <option value="populares">Más populares</option>
+                                    <option value="valorados">Mejor valoradas</option>
+                                    <option value="tendencia">En tendencia</option>
+                                    <optgroup label="Fecha de salida">
+                                        <option value="fecha-desc">Más recientes</option>
+                                        <option value="fecha-asc">Más antiguas</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <!-- Sorpréndeme: abre una obra al azar entre las que cumplen tus filtros (ver catalogo.js).
+                                 Empieza desactivado: se activa cuando carga el catálogo -->
+                            <button class="boton-secundario boton-sorpresa" id="sorprendeme" type="button" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg><span>Sorpréndeme</span></button>
+                            <p class="conteo" id="conteo" aria-live="polite">Cargando…</p>
+
+                            <!-- Colecciones temáticas: un atajo a un grupo de obras con algo en común (ver catalogo.js).
+                                 En el celular, la misma fila empieza con el tipo de obra y se desliza -->
+                            <div class="colecciones" id="colecciones">
+                                <fieldset class="filtro-tipo solo-celular">
+                                    <legend class="solo-lectores">Tipo</legend>
+                                    <label class="opcion"><input type="radio" name="tipo-celular" value="" checked><span>Todos</span></label>
+                                    <label class="opcion"><input type="radio" name="tipo-celular" value="manga"><span>Manga</span></label>
+                                    <label class="opcion"><input type="radio" name="tipo-celular" value="manhwa"><span>Manhwa</span></label>
+                                    <label class="opcion"><input type="radio" name="tipo-celular" value="manhua"><span>Manhua</span></label>
+                                </fieldset>
+                                <div class="colecciones-grupo" role="group" aria-labelledby="tituloColecciones">
+                                    <span class="colecciones-titulo" id="tituloColecciones">Colecciones</span>
+                                    <div class="colecciones-botones" id="botonesColecciones"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="ayuda-coleccion" id="ayudaColeccion" hidden></p>
+
+                        <!-- Los filtros que tienes puestos: cada uno se quita al tocarlo -->
+                        <ul class="filtros-activos" id="filtrosActivos" aria-label="Filtros puestos" hidden></ul>
+
+                        <ul class="rejilla" id="rejilla" aria-label="Obras">
+                            <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                            <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                            <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                            <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                            <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                            <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                            <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                            <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                            <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                            <li class="tarjeta fantasma" aria-hidden="true"><span class="obra-portada"></span></li>
+                        </ul>
+                        <!-- Las obras salen de 30 en 30 -->
+                        <div class="ver-mas" id="verMas" hidden>
+                            <p id="textoVerMas"></p>
+                            <button class="boton-secundario" id="botonVerMas" type="button">Ver más</button>
+                        </div>
+
+                        <p class="nota-datos" id="notaDatos"></p>
                     </div>
                 </div>
-
-                <div class="generos-zona" id="zonaGeneros" role="group" aria-label="Géneros">
-                    <button class="quitar-generos" id="quitarGeneros" type="button" hidden>Quitar géneros</button>
-                </div>
-
-                <!-- Excluir géneros: no se muestran las obras con alguno de estos (?sin=…). Se llena con catalogo.js -->
-                <details class="ocultar-generos" id="ocultarGeneros">
-                    <summary>Excluir géneros <span id="cuentaOcultos"></span></summary>
-                    <div class="ocultar-lista" id="listaOcultar" role="group" aria-label="Géneros que no quieres ver"><p class="ayuda-filtro">Cargando los géneros…</p></div>
-                </details>
-
-                <!-- Etiqueta elegida desde la ficha de una obra (las votan los lectores de AniList) -->
-                <div class="filtro-etiqueta" id="filtroEtiqueta" hidden>
-                    <span>Etiqueta: <strong id="nombreEtiqueta"></strong></span>
-                    <button class="quitar-generos" id="quitarEtiqueta" type="button">Quitar etiqueta</button>
-                </div>
             </div>
-
-            <!-- Vistas hace poco: las últimas fichas que abriste, guardadas solo en este navegador (ver catalogo.js) -->
-            <section class="vistas-recientes" id="vistasRecientes" aria-labelledby="tituloVistas" hidden>
-                <div class="vistas-cabecera">
-                    <h3 id="tituloVistas">Vistas hace poco</h3>
-                    <button class="quitar-generos" id="borrarVistas" type="button">Borrar</button>
-                </div>
-                <ul class="vistas-lista" id="listaVistas"></ul>
-            </section>
-
-            <ul class="rejilla" id="rejilla" aria-label="Obras">
-                <li class="estado-lista">Cargando el catálogo…</li>
-            </ul>
-
-            <p class="nota-datos" id="notaDatos"></p>
         </section>
 
-        <!-- MI BIBLIOTECA: las obras que guardas desde su ficha (biblioteca.js guarda, catalogo.js pinta) -->
-        <section class="seccion panel" data-seccion="biblioteca" aria-labelledby="tituloBiblioteca" hidden>
-            <div class="catalogo-cabecera">
-                <h2 id="tituloBiblioteca" tabindex="-1">Mi biblioteca</h2>
-                <p class="conteo" id="conteoBiblioteca" aria-live="polite"></p>
-            </div>
-            <p class="biblioteca-intro">Guarda obras desde su ficha con una etiqueta (Leyendo, Por leer, Leído, En pausa o Abandonado), o con el «+» de su portada en el catálogo (queda en «Por leer»); marca tus favoritas y anota por qué capítulo vas y tu nota del 1 al 10. Si en una que lees ya salieron capítulos después del tuyo, su portada te avisa cuántos (+3).</p>
-            <p class="aviso-almacenamiento" id="avisoAlmacenamiento" hidden>Este navegador no deja guardar datos de la página (pasa, por ejemplo, en modo incógnito). Lo que agregues se borrará al cerrarla.</p>
+        <!-- MI BIBLIOTECA: las obras que guardas (biblioteca.js guarda, catalogo.js pinta) -->
+        <section class="seccion" data-seccion="biblioteca" aria-labelledby="tituloBiblioteca" hidden>
+            <div class="ancho">
+                <div class="biblioteca-cabecera" id="cabeceraBiblioteca">
+                    <div class="biblioteca-titulo">
+                        <h2 id="tituloBiblioteca" tabindex="-1">Mi biblioteca</h2>
+                        <!-- cuenta.js cambia este texto según si entraste a tu cuenta -->
+                        <p class="biblioteca-nube" id="textoNube">Se guarda solo en este navegador. Con tu cuenta la tienes en todos tus dispositivos.</p>
+                    </div>
+                    <ul class="totales" id="totalesBiblioteca" aria-label="Cuántas tienes"></ul>
+                    <button class="boton-principal" id="entrarDesdeBiblioteca" type="button"><span class="solo-pc">Entrar para sincronizar</span><span class="solo-celular">Sincronizar</span></button>
+                </div>
+                <p class="solo-lectores" id="conteoBiblioteca" aria-live="polite"></p>
+                <p class="solo-lectores" id="anuncioBiblioteca" aria-live="polite"></p>
+                <p class="aviso-almacenamiento" id="avisoAlmacenamiento" hidden>Este navegador no deja guardar datos de la página (pasa, por ejemplo, en modo incógnito). Lo que agregues se borrará al cerrarla.</p>
 
-            <!-- Tu perfil lector: aparece desde 5 obras guardadas y se puede plegar (ver catalogo.js) -->
-            <details class="perfil-lector" id="perfilLector" open hidden>
-                <summary>Tu perfil lector</summary>
-                <div class="perfil-contenido" id="perfilContenido"></div>
-            </details>
-
-            <div class="filtros">
-                <div class="fila-filtros">
+                <div class="biblioteca-mandos" id="mandosBiblioteca">
                     <div class="zona-etiquetas" id="filtroBiblioteca" role="group" aria-label="Ver por etiqueta"></div>
-                    <div class="orden">
-                        <label for="ordenBiblioteca">Ordenar por</label>
-                        <select id="ordenBiblioteca">
-                            <option value="recientes">Movidas hace poco</option>
-                            <option value="titulo">Título (A a la Z)</option>
-                            <option value="valorados">Mejor valoradas</option>
-                            <option value="sin-leer">Capítulos sin leer</option>
-                            <option value="mi-nota">Tu nota</option>
-                        </select>
+                    <div class="biblioteca-derecha">
+                        <div class="orden">
+                            <label class="solo-lectores" for="ordenBiblioteca">Ordenar por</label>
+                            <select id="ordenBiblioteca">
+                                <option value="recientes">Movidas hace poco</option>
+                                <option value="titulo">Título (A a la Z)</option>
+                                <option value="valorados">Mejor valoradas</option>
+                                <option value="sin-leer">Capítulos sin leer</option>
+                                <option value="mi-nota">Tu nota</option>
+                            </select>
+                        </div>
+                        <button class="boton-secundario" id="abrirListas" type="button" aria-haspopup="dialog" aria-controls="dialogoListas"><span class="solo-pc">Importar o guardar copia</span><span class="solo-celular">Importar</span></button>
                     </div>
                 </div>
-            </div>
 
-            <ul class="rejilla" id="rejillaBiblioteca" aria-label="Obras de mi biblioteca">
-                <li class="estado-lista">Cargando tu biblioteca…</li>
-            </ul>
-
-            <div class="biblioteca-copia">
-                <h3>Llévala a otro celular o computador</h3>
-                <!-- cuenta.js cambia este texto según si entraste a tu cuenta -->
-                <p id="textoNube">Entra con Google o Discord y tu biblioteca se guarda en tu cuenta: la tendrás en todos tus celulares y computadores. Sin cuenta también funciona, pero queda solo en este navegador. También puedes guardar una copia y cargarla en otro lado.</p>
-                <div class="botones-copia">
-                    <button class="boton-principal" id="entrarDesdeBiblioteca" type="button">Entrar para sincronizarla</button>
-                    <button class="boton-secundario" id="guardarCopia" type="button">Guardar una copia</button>
-                    <button class="boton-secundario" id="cargarCopia" type="button">Cargar una copia</button>
-                    <input type="file" id="archivoCopia" accept="application/json,.json" hidden>
-                </div>
-                <p class="aviso-copia" id="avisoCopia" role="status" aria-live="polite"></p>
-            </div>
-
-            <!-- Traer tu lista de AniList o MyAnimeList (ver importar.js) -->
-            <div class="biblioteca-copia biblioteca-importar">
-                <h3>Trae tu lista de AniList o MyAnimeList</h3>
-                <p>Entran las obras de tu lista que ya están en el catálogo, cada una con su etiqueta, el capítulo por el que vas y tu nota. Tus favoritos de AniList también llegan como favoritos. A las que ya tenías solo se les agrega lo que les falte, salvo que marques la opción de abajo.</p>
-                <form class="importar-anilist" id="formAniList" novalidate>
-                    <label for="usuarioAniList">Tu usuario de AniList (la lista tiene que ser pública)</label>
-                    <div class="fila-importar">
-                        <input type="text" id="usuarioAniList" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="Tu usuario">
-                        <button class="boton-secundario" id="traerAniList" type="submit">Traer de AniList</button>
-                    </div>
-                </form>
-                <div class="botones-copia">
-                    <button class="boton-secundario" id="cargarMal" type="button">Cargar archivo de MyAnimeList</button>
-                    <input type="file" id="archivoMal" accept=".xml,.gz,application/xml,text/xml,application/gzip" hidden>
-                </div>
-                <details class="ayuda-importar">
-                    <summary>¿Cómo saco el archivo de MyAnimeList?</summary>
-                    <ol>
-                        <li>Con tu sesión iniciada en MyAnimeList, entra a <a href="https://myanimelist.net/panel.php?go=export" target="_blank" rel="noopener noreferrer">exportar lista</a>.</li>
-                        <li>Elige tu lista de manga y expórtala.</li>
-                        <li>Carga aquí el archivo que se descarga (.xml.gz), tal cual: se lee en tu navegador y no se sube a ningún lado.</li>
-                    </ol>
+                <!-- Tu perfil lector: aparece desde 5 obras guardadas y se abre al tocarlo (ver catalogo.js) -->
+                <details class="perfil-lector" id="perfilLector" hidden>
+                    <summary>Tu perfil lector</summary>
+                    <div class="perfil-contenido" id="perfilContenido"></div>
                 </details>
-                <label class="opcion-importar"><input type="checkbox" id="cambiarExistentes"> Cambiar también las que ya tengo en mi biblioteca</label>
-                <p class="aviso-copia" id="avisoImportar" role="status" aria-live="polite"></p>
+
+                <ul class="lista-biblioteca" id="rejillaBiblioteca" aria-label="Obras de mi biblioteca">
+                    <li class="estado-lista">Cargando tu biblioteca…</li>
+                </ul>
+
+                <!-- Con la biblioteca vacía: explorar, traer tu lista y seis obras para empezar -->
+                <div class="biblioteca-vacia" id="bibliotecaVacia" hidden>
+                    <p>Tu biblioteca está vacía. Guarda las obras que estás leyendo, las que quieres empezar o tus favoritas.</p>
+                    <div class="biblioteca-vacia-botones">
+                        <a class="boton-principal" id="explorarDesdeBiblioteca" href="#catalogo">Explorar el catálogo</a>
+                        <button class="boton-secundario" id="traerMiLista" type="button" aria-haspopup="dialog" aria-controls="dialogoListas">Traer mi lista</button>
+                    </div>
+                </div>
+                <section class="para-empezar" id="paraEmpezar" aria-labelledby="tituloEmpezar" hidden>
+                    <div class="fila-titulo"><h3 id="tituloEmpezar">Para empezar: aclamadas en todas partes</h3></div>
+                    <ul class="tira" id="listaEmpezar"></ul>
+                </section>
             </div>
         </section>
 
         <!-- SOBRE EL SITIO -->
-        <section class="seccion panel" data-seccion="sobre" aria-labelledby="tituloSobre" hidden>
+        <section class="seccion" data-seccion="sobre" aria-labelledby="tituloSobre" hidden>
+            <div class="ancho">
             <div class="sobre-texto">
                 <h2 id="tituloSobre" tabindex="-1">Sobre el sitio</h2>
                 <p>Frozen Project es un catálogo para encontrar qué leer en manga (Japón), manhwa (Corea) y manhua (China). No se basa en una sola opinión: cada obra muestra lo que piensa la comunidad de lectores.</p>
@@ -412,8 +443,8 @@
 
                 <h3>Tu biblioteca y tu cuenta</h3>
                 <p>«Mi biblioteca» funciona sin cuenta: se guarda en tu navegador y nadie más la ve. Si quieres tenerla en todos tus dispositivos, entra con Google o Discord (botón «Entrar», arriba): se guarda también en tu cuenta y se sincroniza sola. Entrar es opcional y gratis; solo se guarda tu nombre, tu correo, tu foto de perfil y tu biblioteca, y puedes borrar tu cuenta cuando quieras. Más detalles en la <a href="privacidad.html">política de privacidad</a> y los <a href="terminos.html">términos</a>.</p>
-                <p>En la ficha de cada obra de tu biblioteca puedes anotar por qué capítulo vas (con − y +, o escribiendo el número) y tu nota del 1 al 10. Si la estás leyendo o la pausaste y ya salieron capítulos después del tuyo, su portada en «Mi biblioteca» muestra cuántos (+3), y puedes ordenarla por «Capítulos sin leer». Los capítulos publicados de las obras que siguen saliendo se revisan en MangaUpdates (o en MangaDex, si MangaUpdates solo las cuenta por tomos) cada mañana de lunes a viernes, así que el aviso llega al día hábil siguiente. Al traer tu lista de AniList o MyAnimeList también llegan tu capítulo y tu nota.</p>
-                <p>Con el «+» de cada portada del catálogo, la obra queda en «Por leer» sin abrir su ficha (abajo aparece «Deshacer», por si fue sin querer). Desde 5 obras, arriba de «Mi biblioteca» está «Tu perfil lector»: cuántas leíste y vas leyendo, unos cuantos capítulos, tus géneros, qué tipo lees más y tu nota media contra la de la comunidad; se puede plegar. «Vistas hace poco», en el catálogo, muestra las últimas fichas que abriste para volver a una; se guarda solo en este navegador y «Borrar» la vacía. El menú te devuelve al catálogo con los filtros que tenías; si ya estás en él, tocar «Catálogo» otra vez quita la búsqueda y los filtros (el orden se queda), y «Deshacer» o Atrás los devuelven.</p>
+                <p>En «Mi biblioteca», o en la ficha de cada obra, puedes anotar por qué capítulo vas (con − y +; en la ficha también puedes escribir el número) y tu nota del 1 al 10. Si la estás leyendo o la pausaste y ya salieron capítulos después del tuyo, su portada en «Mi biblioteca» muestra cuántos (+3), y puedes ordenarla por «Capítulos sin leer». Los capítulos publicados de las obras que siguen saliendo se revisan en MangaUpdates (o en MangaDex, si MangaUpdates solo las cuenta por tomos) cada mañana de lunes a viernes, así que el aviso llega al día hábil siguiente. Al traer tu lista de AniList o MyAnimeList también llegan tu capítulo y tu nota.</p>
+                <p>Con el «+» de cada portada, la obra queda en «Por leer» sin abrir su ficha; al tocarlo otra vez se quita (abajo aparece «Deshacer», por si fue sin querer). Desde 5 obras, «Mi biblioteca» tiene «Tu perfil lector», que se abre al tocarlo: cuántas leíste y vas leyendo, unos cuantos capítulos, tus géneros, qué tipo lees más y tu nota media contra la de la comunidad. «Vistas hace poco», en Inicio, muestra las últimas fichas que abriste para volver a una; se guarda solo en este navegador y «Borrar» la vacía. En los géneros del catálogo, un toque los incluye, otro los excluye y el tercero los quita. El menú te devuelve al catálogo con los filtros que tenías; si ya estás en él, tocar «Catálogo» otra vez quita la búsqueda y los filtros (el orden se queda), y «Deshacer» o Atrás los devuelven.</p>
                 <p>Si tienes favoritas u obras leídas o que estás leyendo, en Inicio aparece «Para ti»: obras de la misma historia, del mismo autor, las que recomiendan los lectores de AniList y las parecidas por etiquetas y géneros, primero las mejor valoradas. Se calcula en tu navegador con lo que ya tienes guardado, y nunca te recomienda una obra que ya está en tu biblioteca.</p>
 
                 <h3>Compartir una obra</h3>
@@ -422,14 +453,92 @@
                 <h3>Créditos</h3>
                 <p>Datos: AniList, MyAnimeList, Kitsu, MangaUpdates y MangaDex. Portadas: AniList. Modelo de sentimiento: BERT multilingüe de NLP Town (licencia MIT). Resúmenes: Gemma 4 de Google (licencia Apache 2.0). Fondo animado: Blind Angel, de MoeWalls.</p>
             </div>
+            </div>
+        </section>
+
+        <!-- FICHA DE UNA OBRA: ocupa la página, debajo de la barra. Se llena con catalogo.js.
+             En el PC va en dos columnas; en el celular, catalogo.js pone cada caja en su lugar -->
+        <section class="ficha" id="ficha" aria-labelledby="fichaTitulo" hidden>
+            <div class="ancho">
+                <div class="ficha-barra">
+                    <button class="boton-secundario ficha-volver" id="fichaCerrar" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span id="textoVolver">Volver al catálogo</span></button>
+                    <!-- Compartir: en el celular abre su menú; en el PC copia el enlace de la página de la obra (obra/<id>/) -->
+                    <button class="boton-secundario ficha-compartir" id="fichaCompartir" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4.1M8.3 13.2l7.4 4.1"/></svg><span>Compartir</span></button>
+                </div>
+
+                <div class="ficha-cuerpo">
+                    <div class="ficha-cabecera">
+                        <h1 id="fichaTitulo" tabindex="-1"></h1>
+                        <p class="otros-titulos" id="fichaOtrosTitulos"></p>
+                        <div class="etiquetas" id="fichaEtiquetas"></div>
+                    </div>
+
+                    <div class="ficha-lado" id="fichaLado">
+                        <!-- La portada se agrega al abrir la ficha -->
+                        <div class="ficha-portada" id="fichaPortada"></div>
+
+                        <!-- Mi biblioteca: etiqueta, favorito, capítulo y nota de esta obra -->
+                        <div class="caja caja-biblioteca" id="fichaBiblioteca" role="group" aria-labelledby="tituloMiBiblioteca">
+                            <div class="caja-titulo"><h2 id="tituloMiBiblioteca">Mi biblioteca</h2><span class="caja-nota" id="etiquetaMiBiblioteca"></span></div>
+                            <div class="botones-biblioteca" id="botonesBiblioteca"></div>
+                            <!-- Tu capítulo y tu nota: solo cuando la obra ya está en tu biblioteca (ver catalogo.js) -->
+                            <div class="progreso-biblioteca" id="progresoBiblioteca" hidden>
+                                <div class="fila-progreso">
+                                    <label class="solo-lectores" for="capituloBiblioteca">Vas en el capítulo</label>
+                                    <div class="contador">
+                                        <button class="contador-boton" id="capituloMenos" type="button" aria-label="Un capítulo menos" aria-controls="capituloBiblioteca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                                        <input class="contador-numero" id="capituloBiblioteca" type="number" inputmode="numeric" min="0" max="99999" step="1" placeholder="0" aria-describedby="totalCapitulos">
+                                        <button class="contador-boton" id="capituloMas" type="button" aria-label="Un capítulo más" aria-controls="capituloBiblioteca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                                    </div>
+                                    <label class="solo-lectores" for="notaBiblioteca">Tu nota</label>
+                                    <select class="nota-select" id="notaBiblioteca"><option value="">Nota</option></select>
+                                </div>
+                                <p class="contador-total" id="totalCapitulos"></p>
+                                <span class="solo-lectores" id="anuncioCapitulo" aria-live="polite"></span>
+                            </div>
+                            <button class="enlace-seccion" id="quitarDeBiblioteca" type="button" hidden>Quitar de mi biblioteca</button>
+                        </div>
+
+                        <div class="caja caja-leer" id="cajaLeer">
+                            <h2>Dónde leer</h2>
+                            <div id="fichaDondeLeer"></div>
+                        </div>
+                    </div>
+
+                    <div class="ficha-principal" id="fichaPrincipal">
+                        <div class="caja caja-opinion">
+                            <h2 class="solo-lectores">Lo que opina la comunidad</h2>
+                            <div class="opinion" id="fichaComunidad"></div>
+                        </div>
+                        <div class="caja caja-resumen">
+                            <div class="caja-titulo"><h2>Resumen de reseñas</h2><span class="caja-nota" id="notaResumen"></span></div>
+                            <div class="resenas" id="fichaResenas"></div>
+                        </div>
+                        <div class="caja caja-datos" id="cajaDatos">
+                            <h2>Datos y etiquetas</h2>
+                            <dl class="datos" id="fichaDatos"></dl>
+                        </div>
+
+                        <div class="caja caja-recomendadas" id="bloqueRecomendadas" hidden>
+                            <h2>Si te gustó, los lectores recomiendan</h2>
+                            <ul class="recomendadas" id="fichaRecomendadas"></ul>
+                        </div>
+                        <!-- Orden de lectura e historias relacionadas (scripts/relaciones.mjs); «Más de …»: otras obras
+                             del catálogo de las mismas personas (scripts/lista.mjs); anime y dónde verlo -->
+                        <div class="caja caja-lectura" id="bloqueLectura" hidden></div>
+                        <div class="caja caja-autor" id="bloqueMismoAutor" hidden></div>
+                        <div class="caja caja-anime" id="bloqueAnime" hidden></div>
+
+                        <p class="ficha-fuente">Datos y portada de <a id="fichaAniList" href="https://anilist.co" target="_blank" rel="noopener noreferrer">esta obra en AniList</a>.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
     </main>
 
     <!-- Subir: aparece al bajar en el catálogo, la biblioteca y «Sobre el sitio» (ver sitio.js) -->
-    <button class="boton-subir" id="botonSubir" type="button" aria-label="Volver arriba" hidden>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
+    <button class="boton-subir" id="botonSubir" type="button" aria-label="Volver arriba" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>
 
     <!-- Aviso abajo al guardar con el «+» de una portada, con «Deshacer» (ver catalogo.js) -->
     <div class="aviso-flotante" id="avisoFlotante">
@@ -437,134 +546,105 @@
         <button class="boton-flotante" id="deshacerFlotante" type="button" hidden>Deshacer</button>
     </div>
 
-    <!-- FICHA DE UNA OBRA: se llena con catalogo.js -->
-    <dialog class="ficha" id="ficha" aria-labelledby="fichaTitulo">
-        <button class="ficha-cerrar" id="fichaCerrar" type="button" aria-label="Cerrar">&times;</button>
-        <div class="ficha-cuerpo">
-            <!-- La portada se agrega al abrir la ficha -->
-            <div class="ficha-portada" id="fichaPortada"></div>
-            <div class="ficha-cabecera">
-                <h2 id="fichaTitulo"></h2>
-                <p class="otros-titulos" id="fichaOtrosTitulos"></p>
-                <div class="etiquetas" id="fichaEtiquetas"></div>
-                <!-- Compartir: en el celular abre su menú; en el PC copia el enlace de la página de la obra (obra/<id>/) -->
-                <div class="ficha-acciones">
-                    <button class="chip" id="fichaCompartir" type="button">
-                        <svg class="chip-icono" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-                        Compartir
-                    </button>
-                    <span class="aviso-compartir" id="avisoCompartir" role="status" aria-live="polite"></span>
+    <!-- LOS FILTROS EN EL CELULAR: una hoja que sube desde abajo (su contenido viene de #panelFiltros) -->
+    <dialog class="hoja-filtros" id="hojaFiltros" aria-labelledby="tituloFiltros"></dialog>
+
+    <!-- TU LISTA: traerla de AniList o MyAnimeList (importar.js) y guardar o cargar una copia (catalogo.js) -->
+    <dialog class="dialogo" id="dialogoListas" aria-labelledby="tituloListas">
+        <div class="dialogo-cabecera">
+            <h2 id="tituloListas">Importar o guardar copia</h2>
+            <button class="boton-icono dialogo-cerrar" id="cerrarListas" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+
+        <div class="dialogo-parte">
+            <h3>Trae tu lista de AniList o MyAnimeList</h3>
+            <p>Entran las obras de tu lista que ya están en el catálogo, cada una con su etiqueta, el capítulo por el que vas y tu nota. Tus favoritos de AniList también llegan como favoritos. A las que ya tenías solo se les agrega lo que les falte, salvo que marques la opción de abajo.</p>
+            <form class="importar-anilist" id="formAniList" novalidate>
+                <label for="usuarioAniList">Tu usuario de AniList (la lista tiene que ser pública)</label>
+                <div class="fila-importar">
+                    <input type="text" id="usuarioAniList" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="Tu usuario">
+                    <button class="boton-principal" id="traerAniList" type="submit">Traer de AniList</button>
                 </div>
+            </form>
+            <div class="botones-copia">
+                <button class="boton-secundario" id="cargarMal" type="button">Cargar archivo de MyAnimeList</button>
+                <input type="file" id="archivoMal" accept=".xml,.gz,application/xml,text/xml,application/gzip" hidden>
             </div>
-            <div class="ficha-detalles">
-                <!-- Mi biblioteca: etiqueta y favorito de esta obra (se guarda en este navegador) -->
-                <div class="mi-biblioteca" id="fichaBiblioteca" role="group" aria-labelledby="tituloMiBiblioteca">
-                    <div class="mi-biblioteca-cabecera">
-                        <p class="mi-biblioteca-titulo" id="tituloMiBiblioteca">Mi biblioteca</p>
-                        <button class="quitar-generos" id="quitarDeBiblioteca" type="button" hidden>Quitar de mi biblioteca</button>
-                    </div>
-                    <div class="botones-biblioteca" id="botonesBiblioteca"></div>
-                    <!-- Tu capítulo y tu nota: solo cuando la obra ya está en tu biblioteca (ver catalogo.js) -->
-                    <div class="progreso-biblioteca" id="progresoBiblioteca" hidden>
-                        <div class="campo-progreso">
-                            <label class="etiqueta-progreso" for="capituloBiblioteca">Vas en el capítulo</label>
-                            <div class="contador">
-                                <button class="contador-boton" id="capituloMenos" type="button" aria-label="Un capítulo menos" aria-controls="capituloBiblioteca">
-                                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-                                </button>
-                                <input class="contador-numero" id="capituloBiblioteca" type="number" inputmode="numeric" min="0" max="99999" step="1" placeholder="0" aria-describedby="totalCapitulos">
-                                <button class="contador-boton" id="capituloMas" type="button" aria-label="Un capítulo más" aria-controls="capituloBiblioteca">
-                                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-                                </button>
-                                <span class="contador-total" id="totalCapitulos"></span>
-                            </div>
-                            <span class="solo-lectores" id="anuncioCapitulo" aria-live="polite"></span>
-                        </div>
-                        <div class="campo-progreso">
-                            <label class="etiqueta-progreso" for="notaBiblioteca">Tu nota</label>
-                            <select class="nota-select" id="notaBiblioteca"><option value="">Sin nota</option></select>
-                        </div>
-                    </div>
-                    <p class="aviso-biblioteca" id="avisoBiblioteca" role="status" aria-live="polite"></p>
-                </div>
+            <details class="ayuda-importar">
+                <summary>¿Cómo saco el archivo de MyAnimeList?</summary>
+                <ol>
+                    <li>Con tu sesión iniciada en MyAnimeList, entra a <a href="https://myanimelist.net/panel.php?go=export" target="_blank" rel="noopener noreferrer">exportar lista</a>.</li>
+                    <li>Elige tu lista de manga y expórtala.</li>
+                    <li>Carga aquí el archivo que se descarga (.xml.gz), tal cual: se lee en tu navegador y no se sube a ningún lado.</li>
+                </ol>
+            </details>
+            <label class="opcion-importar"><input type="checkbox" id="cambiarExistentes"> Cambiar también las que ya tengo en mi biblioteca</label>
+            <p class="aviso-copia" id="avisoImportar" role="status" aria-live="polite"></p>
+        </div>
 
-                <dl id="fichaDatos"></dl>
-
-                <h3>Lo que opina la comunidad</h3>
-                <div class="opinion" id="fichaComunidad"></div>
-
-                <h3>Dónde leer</h3>
-                <div id="fichaDondeLeer"></div>
-
-                <!-- Anime y dónde verlo; orden de lectura e historias relacionadas (scripts/relaciones.mjs) -->
-                <div id="bloqueAnime" hidden></div>
-                <div id="bloqueLectura" hidden></div>
-
-                <!-- «Más de …»: otras obras del catálogo de las mismas personas (scripts/lista.mjs) -->
-                <div id="bloqueMismoAutor" hidden></div>
-
-                <div id="bloqueRecomendadas" hidden>
-                    <h3>Si te gustó, los lectores recomiendan</h3>
-                    <ul class="recomendadas" id="fichaRecomendadas"></ul>
-                </div>
-
-                <p class="ficha-fuente">Datos y portada de <a id="fichaAniList" href="https://anilist.co" target="_blank" rel="noopener noreferrer">esta obra en AniList</a>.</p>
+        <div class="dialogo-parte">
+            <h3>Copia de tu biblioteca</h3>
+            <p>Un archivo con tus obras, para guardarlo o cargarlo en otro navegador sin usar una cuenta.</p>
+            <div class="botones-copia">
+                <button class="boton-secundario" id="guardarCopia" type="button">Guardar una copia</button>
+                <button class="boton-secundario" id="cargarCopia" type="button">Cargar una copia</button>
+                <input type="file" id="archivoCopia" accept="application/json,.json" hidden>
             </div>
+            <p class="aviso-copia" id="avisoCopia" role="status" aria-live="polite"></p>
         </div>
     </dialog>
 
     <!-- TU CUENTA: entrar con Google o Discord (ver cuenta.js) -->
-    <dialog class="ficha dialogo-cuenta" id="dialogoCuenta" aria-labelledby="tituloCuenta">
-        <button class="ficha-cerrar" id="cerrarCuenta" type="button" aria-label="Cerrar">&times;</button>
-        <div class="cuenta-cuerpo">
+    <dialog class="dialogo dialogo-cuenta" id="dialogoCuenta" aria-labelledby="tituloCuenta">
+        <div class="dialogo-cabecera">
             <h2 id="tituloCuenta">Guarda tu biblioteca en tu cuenta</h2>
-
-            <!-- Sin sesión -->
-            <div id="cuentaFuera">
-                <p class="cuenta-intro">Entra y tu biblioteca te sigue a cualquier celular o computador. Es gratis y opcional: sin cuenta, todo sigue funcionando en este navegador.</p>
-                <div class="cuenta-proveedores">
-                    <div class="boton-google" id="botonGoogle"></div>
-                    <button class="boton-proveedor boton-discord" id="entrarDiscord" type="button">Continuar con Discord</button>
-                </div>
-                <p class="cuenta-alterno" id="googleAlterno" hidden>¿No aparece el botón de Google? <button class="enlace" id="entrarGoogleRedireccion" type="button">Entra con Google por aquí</button>.</p>
-                <p class="cuenta-letra-chica">Solo guardamos tu nombre, tu correo, tu foto de perfil y tu biblioteca. Al entrar aceptas los <a href="terminos.html">términos</a> y la <a href="privacidad.html">política de privacidad</a>.</p>
-            </div>
-
-            <!-- Con sesión -->
-            <div id="cuentaDentro" hidden>
-                <div class="cuenta-perfil">
-                    <span class="cuenta-foto" id="fotoPerfil" aria-hidden="true"></span>
-                    <div>
-                        <p class="cuenta-nombre" id="nombrePerfil"></p>
-                        <p class="cuenta-detalle" id="detallePerfil"></p>
-                    </div>
-                </div>
-                <p class="cuenta-estado" id="estadoSync" role="status" aria-live="polite"></p>
-                <div class="cuenta-acciones">
-                    <a class="boton-principal" id="irBiblioteca" href="#biblioteca">Ver mi biblioteca</a>
-                    <button class="boton-secundario" id="sincronizarAhora" type="button">Sincronizar ahora</button>
-                    <button class="boton-secundario" id="cerrarSesion" type="button">Cerrar sesión</button>
-                    <button class="boton-peligro" id="cerrarIgual" type="button" hidden>Cerrar sesión igual</button>
-                </div>
-                <p class="cuenta-letra-chica">Al cerrar sesión, tu biblioteca se borra de este navegador, pero sigue guardada en tu cuenta.</p>
-                <details class="cuenta-borrar" id="zonaBorrar">
-                    <summary>Borrar mi cuenta</summary>
-                    <p>Se borran tu cuenta y la biblioteca guardada en ella, para siempre. Si quieres conservar la biblioteca, antes guarda una copia desde «Mi biblioteca».</p>
-                    <button class="boton-peligro" id="borrarCuenta" type="button">Sí, borrar mi cuenta</button>
-                </details>
-            </div>
-
-            <p class="aviso-cuenta" id="avisoCuenta" role="status" aria-live="polite"></p>
+            <button class="boton-icono dialogo-cerrar" id="cerrarCuenta" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
+        <!-- Sin sesión -->
+        <div id="cuentaFuera">
+            <p class="cuenta-intro">Entra y tu biblioteca te sigue a cualquier celular o computador. Es gratis y opcional: sin cuenta, todo sigue funcionando en este navegador.</p>
+            <div class="cuenta-proveedores">
+                <div class="boton-google" id="botonGoogle"></div>
+                <button class="boton-proveedor boton-discord" id="entrarDiscord" type="button">Continuar con Discord</button>
+            </div>
+            <p class="cuenta-alterno" id="googleAlterno" hidden>¿No aparece el botón de Google? <button class="enlace" id="entrarGoogleRedireccion" type="button">Entra con Google por aquí</button>.</p>
+            <p class="cuenta-letra-chica">Solo guardamos tu nombre, tu correo, tu foto de perfil y tu biblioteca. Al entrar aceptas los <a href="terminos.html">términos</a> y la <a href="privacidad.html">política de privacidad</a>.</p>
+        </div>
+
+        <!-- Con sesión -->
+        <div id="cuentaDentro" hidden>
+            <div class="cuenta-perfil">
+                <span class="cuenta-foto" id="fotoPerfil" aria-hidden="true"></span>
+                <div>
+                    <p class="cuenta-nombre" id="nombrePerfil"></p>
+                    <p class="cuenta-detalle" id="detallePerfil"></p>
+                </div>
+            </div>
+            <p class="cuenta-estado" id="estadoSync" role="status" aria-live="polite"></p>
+            <div class="cuenta-acciones">
+                <a class="boton-principal" id="irBiblioteca" href="#biblioteca">Ver mi biblioteca</a>
+                <button class="boton-secundario" id="sincronizarAhora" type="button">Sincronizar ahora</button>
+                <button class="boton-secundario" id="cerrarSesion" type="button">Cerrar sesión</button>
+                <button class="boton-peligro" id="cerrarIgual" type="button" hidden>Cerrar sesión igual</button>
+            </div>
+            <p class="cuenta-letra-chica">Al cerrar sesión, tu biblioteca se borra de este navegador, pero sigue guardada en tu cuenta.</p>
+            <details class="cuenta-borrar" id="zonaBorrar">
+                <summary>Borrar mi cuenta</summary>
+                <p>Se borran tu cuenta y la biblioteca guardada en ella, para siempre. Si quieres conservar la biblioteca, antes guarda una copia desde «Mi biblioteca».</p>
+                <button class="boton-peligro" id="borrarCuenta" type="button">Sí, borrar mi cuenta</button>
+            </details>
+        </div>
+
+        <p class="aviso-cuenta" id="avisoCuenta" role="status" aria-live="polite"></p>
     </dialog>
 
     <!-- Avisos cortos (por ejemplo, al terminar de entrar a tu cuenta) -->
     <div class="aviso-global" id="avisoGlobal" role="status" aria-live="polite" hidden></div>
 
-    <script src="sitio.js?v=9b6ef18a" defer></script>
+    <script src="sitio.js?v=8772a567" defer></script>
     <script src="biblioteca.js?v=fba5a791" defer></script>
-    <script src="catalogo.js?v=c9fc3b81" defer></script>
-    <script src="cuenta.js?v=25cc988b" defer></script>
+    <script src="catalogo.js?v=019067d2" defer></script>
+    <script src="cuenta.js?v=f1f3386d" defer></script>
     <script src="importar.js?v=68fb7151" defer></script>
 
 </body>

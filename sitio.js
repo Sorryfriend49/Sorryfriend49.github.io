@@ -1,8 +1,9 @@
 /* ===================================
-   FROZEN PROJECT: apartados y video de fondo
+   FROZEN PROJECT: apartados y video del ángel
    Cada apartado tiene su dirección (#inicio, #catalogo, #biblioteca, #sobre), así se
-   pueden compartir enlaces directos y el botón Atrás del celular funciona.
-   catalogo.js escucha el evento "frozen:ruta" para pintar el catálogo y la biblioteca.
+   pueden compartir enlaces directos y el botón Atrás del celular funciona. La ficha de una obra
+   se abre encima del apartado en el que estás (#catalogo?obra=berserk).
+   catalogo.js escucha el evento "frozen:ruta" para pintar el catálogo, la biblioteca y la ficha.
 =================================== */
 (() => {
     const NOMBRE_SITIO = 'Frozen Project';
@@ -14,14 +15,18 @@
     const esCelular = window.matchMedia('(max-width: 768px)');
     const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let actual = null;   // apartado visible ahora
+    let actual = null;      // apartado en el que estás
+    let conFicha = false;   // con la ficha de una obra encima
 
-    // ---------- El video de fondo ----------
-    // No baja solo (preload="none" en index.html): empieza cuando Inicio está a la vista y la página
-    // ya cargó, para no competir con el catálogo. Con «menos movimiento» o «ahorro de datos» nunca
-    // baja y queda su primer cuadro (lo pone styles.css). Ya cargado, en el PC sigue corriendo
-    // difuminado en los otros apartados; en el celular se pausa (casi no se nota el movimiento y así
-    // no se recalcula el desenfoque en cada cuadro); en ambos, se pausa con la pestaña oculta.
+    // La posición de la página la llevan sitio.js y catalogo.js (al cerrar una ficha vuelves a donde
+    // ibas); si además la moviera el navegador, daría un salto
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+    // ---------- El video del ángel ----------
+    // Está solo en Inicio, y no baja solo (preload="none" en index.html): empieza cuando Inicio está a la
+    // vista y la página ya cargó, para no competir con las portadas. Con «menos movimiento» o «ahorro de
+    // datos» nunca baja y queda su primer cuadro (lo pone styles.css). Se pausa en los otros apartados,
+    // con una ficha abierta y con la pestaña oculta.
     const ahorroDeDatos = Boolean(navigator.connection && navigator.connection.saveData);
     const videoQuieto = reducirMovimiento || ahorroDeDatos;
     let paginaCargada = document.readyState === 'complete';
@@ -38,16 +43,18 @@
         if (suyo) videoFondo.src = suyo.src;
     }
 
+    const seVeElVideo = () => actual === 'inicio' && !conFicha && !document.hidden;
+
     function actualizarVideo(){
         if (videoQuieto || !paginaCargada || !videoFondo) return;
-        const enInicio = actual === 'inicio';
+        const aLaVista = seVeElVideo();
         if (!videoPedido){
-            if (!enInicio || document.hidden) return;
+            if (!aLaVista) return;
             videoPedido = true;
             elegirVideoSiHaceFalta();
         }
-        if (document.hidden || (esCelular.matches && !enInicio)) videoFondo.pause();
-        else videoFondo.play().catch(() => {});
+        if (aLaVista) videoFondo.play().catch(() => {});
+        else videoFondo.pause();
     }
 
     // "#catalogo?tipo=manhwa" -> { seccion: 'catalogo', params: tipo=manhwa }
@@ -71,13 +78,7 @@
         actual = seccion;
 
         secciones.forEach(s => {
-            const visible = s.dataset.seccion === seccion;
-            s.hidden = !visible;
-            if (visible && cambia){
-                s.classList.remove('entra');
-                void s.offsetWidth;          // reinicia la animación de entrada
-                s.classList.add('entra');
-            }
+            s.hidden = s.dataset.seccion !== seccion;
         });
 
         enlacesMenu.forEach(a => {
@@ -85,21 +86,19 @@
             else a.removeAttribute('aria-current');
         });
 
-        // Video nítido solo en Inicio; difuminado en los demás apartados
-        document.body.classList.toggle('difuminado', seccion !== 'inicio');
         actualizarVideo();
 
         document.title = tituloDePagina(seccion);
 
         if (cambia){
             window.scrollTo(0, 0);
-            revisarSubir();
             // Para lectores de pantalla y teclado: el foco va al título del apartado nuevo
             if (enfocar){
                 const titulo = document.querySelector(`.seccion[data-seccion="${seccion}"] h2`);
                 if (titulo) titulo.focus({ preventScroll: true });
             }
         }
+        revisarSubir();
     }
 
     function alCambiarRuta(inicial = false){
@@ -108,7 +107,8 @@
             if (!inicial) return;            // p. ej. un enlace interno que no es apartado
             ruta.seccion = 'inicio';         // enlaces viejos como #contenido abren Inicio
         }
-        mostrar(ruta.seccion, { enfocar: !inicial });
+        conFicha = ruta.params.has('obra');
+        mostrar(ruta.seccion, { enfocar: !inicial && !conFicha });
         window.dispatchEvent(new CustomEvent('frozen:ruta', { detail: ruta }));
     }
 
@@ -135,13 +135,13 @@
     window.addEventListener('hashchange', () => alCambiarRuta());
 
     // ===== SUBIR =====
-    // Aparece cuando bajaste más de una pantalla y media (no en Inicio, que cabe en una).
+    // Aparece cuando bajaste más de una pantalla y media (en la ficha no: ahí está «Volver»).
     // Al usarlo, el foco vuelve al título del apartado (para quien navega con teclado).
     const botonSubir = document.getElementById('botonSubir');
     let revisionPendiente = false;
     function revisarSubir(){
         revisionPendiente = false;
-        if (botonSubir) botonSubir.hidden = actual === 'inicio' || window.scrollY < window.innerHeight * 1.5;
+        if (botonSubir) botonSubir.hidden = conFicha || window.scrollY < window.innerHeight * 1.5;
     }
     window.addEventListener('scroll', () => {
         if (revisionPendiente) return;
@@ -154,22 +154,14 @@
         if (titulo) titulo.focus({ preventScroll: true });
     });
 
-    // ===== VIDEO DE FONDO =====
-    // El video empieza justo debajo del menú para que el halo no quede tapado
-    const cabecera = document.querySelector('header');
-    const menu = document.querySelector('nav');
-    function ajustarAltoCabecera(){
-        const alto = cabecera.offsetHeight + menu.offsetHeight;
-        document.documentElement.style.setProperty('--alto-cabecera', alto + 'px');
-    }
-    ajustarAltoCabecera();
-    window.addEventListener('resize', ajustarAltoCabecera);
-    window.addEventListener('load', ajustarAltoCabecera);
-    if (document.fonts) document.fonts.ready.then(ajustarAltoCabecera);
+    // Tocar en el menú (o en el nombre del sitio) el apartado en el que ya estás sube al principio
+    document.querySelectorAll('.nav-link, .titulo-link').forEach(a => a.addEventListener('click', () => {
+        if (a.hash === (location.hash || '#inicio')) window.scrollTo(0, 0);
+    }));
 
     // Si el video arranca cuando no toca (p. ej. lo reanuda el navegador), se detiene
     videoFondo.addEventListener('play', () => {
-        if (videoQuieto || document.hidden || (esCelular.matches && actual !== 'inicio')) videoFondo.pause();
+        if (videoQuieto || !seVeElVideo()) videoFondo.pause();
     });
 
     // Ya cargó todo lo demás (estilos, scripts, el catálogo): ahora sí el video, en un rato libre

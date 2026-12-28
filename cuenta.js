@@ -160,16 +160,17 @@
         $('estadoSync').classList.toggle('error', estado === 'error');
         $('sincronizarAhora').disabled = estado === 'sincronizando';
 
-        // El recuadro "Llévala a otro celular o computador" de Mi biblioteca
+        // La frase bajo el título de Mi biblioteca (en el celular solo se ve con sesión: ver styles.css)
         const nube = $('textoNube');
         const entrar = $('entrarDesdeBiblioteca');
         if (!nube || !entrar) return;
+        nube.classList.toggle('con-cuenta', Boolean(usuario));
         if (usuario){
             const { proveedor } = datosUsuario(usuario);
-            nube.textContent = `Tu biblioteca se guarda en tu cuenta${proveedor ? ` de ${proveedor}` : ''} y se sincroniza sola en todos tus dispositivos. ${t}`;
+            nube.textContent = `Se sincroniza sola con tu cuenta${proveedor ? ` de ${proveedor}` : ''}. ${t}`;
             entrar.hidden = true;
         } else {
-            nube.textContent = 'Entra con Google o Discord y tu biblioteca se guarda en tu cuenta: la tendrás en todos tus celulares y computadores. Sin cuenta también funciona, pero queda solo en este navegador. También puedes guardar una copia y cargarla en otro lado.';
+            nube.textContent = 'Se guarda solo en este navegador. Con tu cuenta la tienes en todos tus dispositivos.';
             entrar.hidden = false;
         }
     }

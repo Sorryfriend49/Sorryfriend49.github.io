@@ -55,12 +55,20 @@ export const NOMBRES_TEMAS = {
     arte: 'el arte', historia: 'la historia', personajes: 'los personajes', ritmo: 'el ritmo', final: 'el final',
     accion: 'la acción', mundo: 'el mundo y su sistema', romance: 'el romance', humor: 'el humor', emocion: 'lo emotivo'
 };
+const TEMAS_CORTOS = {
+    arte: 'Arte', historia: 'Historia', personajes: 'Personajes', ritmo: 'Ritmo', final: 'Final',
+    accion: 'Acción', mundo: 'Mundo', romance: 'Romance', humor: 'Humor', emocion: 'Emoción'
+};
+const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const trazo = (dibujo, tamano = 20, grosor = 2) => `<svg viewBox="0 0 24 24" width="${tamano}" height="${tamano}" fill="none" stroke="currentColor" stroke-width="${grosor}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dibujo}</svg>`;
 const ICONO_ESTRELLA = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
 const ICONO_JOYA = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M2.5 9h19M9 3.5L12 9l3-5.5M12 9v12" fill="none" stroke="rgba(3,10,19,.55)" stroke-width="1.2"/></svg>';
-const ICONO_COMPARTIR = '<svg class="chip-icono" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const ICONO_COMPARTIR = trazo('<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4.1M8.3 13.2l7.4 4.1"/>', 18);
 
 const formatoNumero = new Intl.NumberFormat('es');
+const ICONO_AFUERA = trazo('<path d="M14 5h5v5M19 5l-8.5 8.5M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/>', 14);
+const ICONO_ATRAS = trazo('<path d="M15 18l-6-6 6-6"/>', 18, 2.2);
 const formatoLectores = new Intl.NumberFormat('es', { notation: 'compact' });
 const formatoPuntaje = new Intl.NumberFormat('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const formatoPorcentaje = new Intl.NumberFormat('es', { style: 'percent', maximumFractionDigits: 1 });
@@ -76,6 +84,14 @@ export function textoFecha(iso){
     if (!m) return String(a);
     if (!d) return `${MESES[m - 1]} de ${a}`;
     return `${d} de ${MESES[m - 1]} de ${a}`;
+}
+
+// Fecha corta: "12 nov 2026", "mar 2025" o "2024" (igual que en catalogo.js)
+export function textoFechaMedia(iso){
+    if (!iso) return '';
+    const [a, m, d] = String(iso).split('-').map(Number);
+    if (!m) return String(a);
+    return d ? `${d} ${MESES_CORTOS[m - 1]} ${a}` : `${MESES_CORTOS[m - 1]} ${a}`;
 }
 
 // Frase bajo el reparto de votos (igual que en catalogo.js)
@@ -187,12 +203,12 @@ function otrosTitulos(o){
     const partes = [];
     if (romaji && !igual(romaji, o.titulo)) partes.push(html`${romaji}`);
     if (nativo && !igual(nativo, o.titulo) && !(romaji && igual(nativo, romaji))) partes.push(html`<span lang="${IDIOMA_ORIGINAL[o.tipo]}">${nativo}</span>`);
-    return partes.length ? html`<p class="otros-titulos">${partes.map((p, i) => i ? html` / ${p}` : p)}</p>` : '';
+    return partes.length ? html`<p class="otros-titulos">${partes.map((p, i) => i ? html` · ${p}` : p)}</p>` : '';
 }
 
 // "Tatsuki Fujimoto", o con lo que hizo cada uno si son varios ("Chugong (historia original) y DUBU (arte)")
 function textoAutores(autores){
-    const solo = autores.length === 1 && autores[0].rol === 'historia y arte';
+    const solo = autores.every(a => a.rol === 'historia y arte');       // si todos hacen todo, sobra decirlo
     return autores.map((a, i) => {
         const separador = i ? (i === autores.length - 1 ? ' y ' : ', ') : '';
         const nombre = a.nativo ? html`<span class="autor" title="${a.nativo}">${a.nombre}</span>` : html`<span class="autor">${a.nombre}</span>`;
@@ -217,33 +233,35 @@ export function textoLectura(tipo, tomos, capitulos){
 
 function datosDeLaObra(o, f, contexto){
     const filas = [];
-    const fila = (termino, valor) => { if (valor !== null && valor !== undefined && valor !== '') filas.push(html`<dt>${termino}</dt><dd>${valor}</dd>`); };
+    const fila = (termino, valor, clase = 'dato') => { if (valor !== null && valor !== undefined && valor !== '') filas.push(html`<div class="${clase}"><dt>${termino}</dt><dd>${valor}</dd></div>`); };
     const autores = (f && Array.isArray(f.autores) ? f.autores : []).filter(a => a && a.nombre);
     if (autores.length) fila('Creado por', textoAutores(autores));
-    fila('Salió', textoFecha(o.inicio));
+    fila('Salió', textoFechaMedia(o.inicio));
     // Si ya tiene fecha para su final (Seraph of the End: 4 de diciembre de 2026), «Termina»
-    if (f && f.fin) fila(String(f.fin) > contexto.hoy ? 'Termina' : 'Terminó', textoFecha(f.fin));
+    if (f && f.fin) fila(String(f.fin) > contexto.hoy ? 'Termina' : 'Terminó', textoFechaMedia(f.fin));
     // Capítulos y tomos: los de AniList si ya terminó; si sigue saliendo, los publicados hasta ahora
     const c = (f && f.comunidad) || {};
     const publicados = c.publicados || {};
-    const hastaAhora = o.estado === 'terminado' ? '' : ' hasta ahora';
+    // «hasta ahora» va una sola vez, en el primero de los tres que aparezca
+    let hastaAhora = o.estado === 'terminado' ? '' : ' hasta ahora';
+    const conHasta = texto => { const t = texto + hastaAhora; hastaAhora = ''; return t; };
     if (f){
         if (f.capitulos) fila('Capítulos', formatoNumero.format(f.capitulos));
-        else if (publicados.ultimo) fila('Capítulos', formatoNumero.format(publicados.ultimo) + hastaAhora);
+        else if (publicados.ultimo) fila('Capítulos', conHasta(formatoNumero.format(publicados.ultimo)));
         if (f.tomos) fila('Tomos', formatoNumero.format(f.tomos));
-        else if (publicados.tomos) fila('Tomos', formatoNumero.format(publicados.tomos) + hastaAhora);
+        else if (publicados.tomos) fila('Tomos', conHasta(formatoNumero.format(publicados.tomos)));
         const lectura = textoLectura(o.tipo, f.tomos || publicados.tomos, f.capitulos || publicados.ultimo);
-        if (lectura) fila('Para leerla', lectura + hastaAhora);
+        if (lectura) fila('Para leerla', conHasta(lectura));
     }
-    fila('Géneros', o.generos.map(g => GENEROS[g]).filter(Boolean).join(', '));
+    fila('Géneros', o.generos.map(g => GENEROS[g]).filter(Boolean).join(', '), 'dato dato-generos');
     // Etiquetas votadas por los lectores: cada una lleva al catálogo filtrado por ella
     const etiquetas = (Array.isArray(c.etiquetas) ? c.etiquetas
         : (op(o).etiquetas || []).map(id => ({ id, ...(contexto.etiquetas.get(id) || { nombre: id }) })))
         .filter(e => e && e.id && e.nombre).slice(0, 8);
     if (etiquetas.length){
-        fila('Etiquetas', html`<ul class="etiquetas-votadas">${etiquetas.map(e => html`<li><a href="/#catalogo?etiqueta=${encodeURIComponent(e.id)}">${e.en ? html`<span lang="en">${e.nombre}</span>` : html`<span>${e.nombre}</span>`}${Number.isFinite(e.voto) ? html`<span class="voto">${e.voto} %</span>` : ''}</a></li>`)}</ul>`);
+        filas.push(html`<div class="dato dato-etiquetas"><dt class="solo-lectores">Etiquetas</dt><dd>${html`<ul class="etiquetas-votadas">${etiquetas.map(e => html`<li><a href="/#catalogo?etiqueta=${encodeURIComponent(e.id)}">${e.en ? html`<span lang="en">${e.nombre}</span>` : html`<span>${e.nombre}</span>`}${Number.isFinite(e.voto) ? html`<span class="voto">${e.voto} %</span>` : ''}</a></li>`)}</ul>`}</dd></div>`);
     }
-    return html`<dl>${filas}</dl>`;
+    return html`<section class="caja caja-datos"><h2>Datos y etiquetas</h2><dl class="datos">${filas}</dl></section>`;
 }
 
 /* Sellos (como en catalogo.js):
@@ -269,83 +287,60 @@ export function sellosDe(o, c, contexto){
 
 /* Qué elogian y qué critican las reseñas: una barra por tema con las que lo elogian y las que lo
    critican; el tema más comentado llena su barra (igual que barrasTemas de catalogo.js) */
-export function barrasTemas(temas, total){
+export function barrasTemas(temas){
     const maximo = Math.max(1, ...temas.map(([, aFavor, enContra]) => aFavor + enContra));
-    const ancho = n => Math.round(1000 * n / maximo) / 10 + '%';
-    const filas = temas.map(([tema, aFavor, enContra]) => {
-        const nombre = NOMBRES_TEMAS[tema];
-        const cifras = [
-            aFavor ? html`<span class="cifra-elogio">${aFavor} ${aFavor === 1 ? 'elogio' : 'elogios'}</span>` : '',
-            aFavor && enContra ? html`<span class="separador"> · </span>` : '',
-            enContra ? html`<span class="cifra-critica">${enContra} ${enContra === 1 ? 'crítica' : 'críticas'}</span>` : ''
-        ];
-        return html`<li class="tema"><span class="tema-nombre">${nombre.charAt(0).toUpperCase() + nombre.slice(1)}</span><span class="tema-barra" aria-hidden="true"><span class="tema-elogio" style="width:${ancho(aFavor)}"></span><span class="tema-critica" style="width:${ancho(enContra)}"></span></span><span class="tema-cifras">${cifras}</span></li>`;
-    });
-    return html`<div class="temas-resenas"><p class="temas-titulo">Qué elogian y qué critican</p><ul class="temas-lista">${filas}</ul><p class="nota-ia">De ${total} reseñas de AniList: cada una cuenta una vez por tema.</p></div>`;
+    const parte = (clase, n) => n ? html`<span class="${clase}" style="width:${Math.round(1000 * n / maximo) / 10 + '%'}"></span>` : '';
+    const filas = temas.map(([tema, aFavor, enContra]) =>
+        html`<li class="tema"><span class="tema-nombre">${TEMAS_CORTOS[tema]}</span><span class="tema-barra" aria-hidden="true">${parte('tema-elogio', aFavor)}${parte('tema-critica', enContra)}</span><span class="tema-cifras"><span class="solo-lectores">elogios: </span>${aFavor}<span class="solo-lectores">, críticas: </span><span aria-hidden="true"> · </span>${enContra}</span></li>`);
+    return html`<div class="temas-resenas"><h3 class="temas-titulo">Qué elogian<span class="muestra-elogio"></span> y qué critican<span class="muestra-critica"></span></h3><ul class="temas-lista">${filas}</ul></div>`;
 }
 
-function opinion(o, f, contexto){
+// El tipo, el estado, si está en español y los sellos, bajo el título
+function etiquetasDeLaObra(o, f, contexto){
+    const estado = ESTADOS[o.estado];
+    return html`<div class="etiquetas">${etiquetaTipo(o.tipo)}${estado ? span('etiqueta-estado', estado) : ''}${o.es === 1 ? html`<span class="etiqueta-estado" title="Con edición o plataforma oficial en español">En español</span>` : ''}${sellosDe(o, (f && f.comunidad) || null, contexto).map(s =>
+        html`<span class="sello sello-${s.clave}" title="${s.ayuda}">${crudo(s.icono)}<span>${s.texto}</span><span class="solo-lectores">: ${s.ayuda}</span></span>`)}</div>`;
+}
+
+// Puntaje, el de cada comunidad y el reparto de votos (sin los números que cambian cada día)
+function opinion(o, f){
     const c = (f && f.comunidad) || null;
     const p = puntaje(o);
-    const partes = [];
-
-    // Puntaje: combinado de varias comunidades si ya está calculado; si no, el de AniList
     const deDonde = Array.isArray(op(o).fuentes) ? op(o).fuentes.map(x => NOMBRES_FUENTES[x]).filter(Boolean) : [];
-    const explicacion = deDonde.length
-        ? html`Combinado de ${enumerar(deDonde)}.${op(o).confianza ? html`<br>Confianza ${op(o).confianza}.` : ''}`
-        : (p == null ? 'Todavía no tiene puntaje.' : 'Promedio de los lectores de AniList.');
-    partes.push(html`<div class="comunidad">${p != null ? html`<span class="puntaje">${textoPuntaje(p)}<small>/10</small></span>` : ''}<p>${explicacion}</p></div>`);
-
-    const sellos = sellosDe(o, c, contexto);
-    if (sellos.length){
-        partes.push(html`<ul class="sellos">${sellos.map(s => html`<li class="sello sello-${s.clave}" title="${s.ayuda}">${crudo(s.icono)}<span>${s.texto}</span><span class="solo-lectores">: ${s.ayuda}</span></li>`)}</ul>`);
+    const explicacion = p == null ? 'Todavía no tiene puntaje.' : !deDonde.length ? 'Promedio de los lectores de AniList'
+        : `Puntaje combinado${op(o).confianza ? ` · confianza ${op(o).confianza}` : ''}`;
+    const fuentes = ['anilist', 'myanimelist', 'kitsu', 'mangaupdates'].map(x => [x, c && c.fuentes && c.fuentes[x]]).filter(([, x]) => x && Number.isFinite(x.puntaje));
+    const d = c && c.distribucion;
+    let reparto = '';
+    if (d && Array.isArray(d.barras) && d.barras.length){
+        const barras = d.barras.map(b => Number.isFinite(b) ? b : 0);
+        const maximo = Math.max(...barras, 1);
+        const etiqueta = 'Votos en AniList, del 1 al 10: ' + barras.map((b, i) => `${i + 1}: ${formatoPorcentaje.format(b / 100)}`).join(', ');
+        reparto = html`<div class="reparto" role="img" aria-label="${etiqueta}"><div class="reparto-barras">${barras.map((b, i) =>
+            html`<span class="${i >= 6 ? 'barra-voto gusta' : 'barra-voto'}" style="height:${Math.max(4, Math.round(100 * b / maximo))}%"></span>`)}</div><div class="reparto-ejes">${barras.map((b, i) => html`<span>${i + 1}</span>`)}</div></div>`;
     }
+    const frase = d && Number.isFinite(d.gusta) ? html`<p class="opinion-frase">${fraseReparto(d)}</p>` : '';
+    const detalle = html`<p class="opinion-detalle">${c && c.revisada ? `Actualizado el ${textoFecha(String(c.revisada).slice(0, 10))} · ` : ''}<a href="/#sobre">Cómo se calcula</a></p>`;
+    return html`<section class="caja caja-opinion" aria-label="Lo que opina la comunidad"><div class="opinion"><div class="opinion-cifras"><div class="opinion-puntaje">${p != null ? html`<p class="puntaje"><strong>${textoPuntaje(p)}</strong><span>/10</span></p>` : ''}<p class="opinion-votos">${explicacion}</p></div>${fuentes.length ? html`<ul class="por-fuente" aria-label="Puntaje en cada comunidad">${fuentes.map(([fuente, x]) =>
+        html`<li><span class="fuente">${NOMBRES_FUENTES[fuente]}</span> <strong>${textoPuntaje(x.puntaje)}</strong>${Number.isFinite(x.votos) ? html` <span class="votos">${formatoLectores.format(x.votos)} votos</span>` : ''}</li>`)}</ul>` : ''}${reparto}</div><div class="opinion-pie">${frase}${detalle}</div></div></section>`;
+}
 
-    // Resumen de lo que dicen las reseñas, escrito por IA (Gemma 4) en la tarea de GitHub
-    if (c && c.resumen && c.resumen.texto){
-        partes.push(html`<p class="resumen-ia">${c.resumen.texto}</p>`,
-            html`<p class="nota-ia">Resumen hecho con IA (${c.resumen.modelo || 'Gemma 4'}, de Google) a partir de ${c.resumen.resenas} reseñas de AniList. Puede equivocarse.</p>`);
-    }
-
-    if (c){
-        // Reparto de votos: cuántos le pusieron cada nota, del 1 al 10
-        const d = c.distribucion;
-        if (d && Array.isArray(d.barras) && d.barras.length){
-            const barras = d.barras.map(b => Number.isFinite(b) ? b : 0);
-            const maximo = Math.max(...barras, 1);
-            const etiqueta = 'Votos en AniList, del 1 al 10: ' + barras.map((b, i) => `${i + 1}: ${formatoPorcentaje.format(b / 100)}`).join(', ');
-            partes.push(html`<div class="reparto" role="img" aria-label="${etiqueta}">${barras.map((b, i) => html`<span class="${i >= 6 ? 'barra gusta' : 'barra'}" style="height:${Math.max(2, Math.round(100 * b / maximo))}%"></span>`)}</div>`,
-                html`<div class="reparto-ejes" aria-hidden="true"><span>1</span><span>10</span></div>`);
-            if (Number.isFinite(d.gusta)) partes.push(html`<p class="dato-opinion">${fraseReparto(d)}</p>`);
-        }
-
-        // Reseñas: cuántas son positivas y qué temas se elogian o critican
-        const r = c.resenas || { n: 0 };
-        if (!r.n){
-            partes.push(html`<p class="dato-opinion">Todavía no tiene reseñas en AniList.</p>`);
-        } else {
-            const tipos = [[r.positivas, 'positiva', 'positivas'], [r.negativas, 'negativa', 'negativas'], [r.mixtas, 'mixta', 'mixtas']]
-                .filter(([x]) => x > 0).map(([x, una, varias]) => `${x} ${x === 1 ? una : varias}`);
-            partes.push(html`<p class="dato-opinion">${r.n === 1 ? 'Una reseña' : r.n + ' reseñas'} en AniList: ${enumerar(tipos)}.</p>`);
-            // Qué elogian y qué critican, en barras (como barrasTemas de catalogo.js); sin el detalle, en texto
-            const temas = Array.isArray(r.temas) ? r.temas.filter(t => Array.isArray(t) && NOMBRES_TEMAS[t[0]]) : [];
-            if (temas.length) partes.push(barrasTemas(temas, r.n));
-            else {
-                if (Array.isArray(r.elogian) && r.elogian.length) partes.push(html`<p class="dato-opinion">Lo más elogiado: ${enumerar(r.elogian.map(t => NOMBRES_TEMAS[t] || t))}.</p>`);
-                if (Array.isArray(r.critican) && r.critican.length) partes.push(html`<p class="dato-opinion">Lo más criticado: ${enumerar(r.critican.map(t => NOMBRES_TEMAS[t] || t))}.</p>`);
-            }
-        }
-
-        // Puntaje en cada comunidad (de la última vez que se renovó la obra)
-        const fuentes = Object.entries(c.fuentes || {}).filter(([, x]) => x && Number.isFinite(x.puntaje));
-        if (fuentes.length){
-            partes.push(html`<ul class="por-fuente">${fuentes.map(([fuente, x]) => html`<li><span>${NOMBRES_FUENTES[fuente] || fuente}</span><strong>${textoPuntaje(x.puntaje)}</strong>${Number.isFinite(x.votos) ? html`<span class="votos">${formatoLectores.format(x.votos)} votos</span>` : ''}</li>`)}</ul>`);
-        }
-
-        // La fecha en que se renovó esta obra por completo
-        if (c.revisada) partes.push(html`<p class="opinion-fecha">Actualizado el ${textoFecha(String(c.revisada).slice(0, 10))}. <a href="/#sobre">Cómo se calcula</a></p>`);
-    }
-    return html`<h2>Lo que opina la comunidad</h2><div class="opinion">${partes}</div>`;
+// Resumen de lo que dicen las reseñas, escrito por IA (Gemma 4) en la tarea de GitHub, y qué elogian y critican
+function resenas(f){
+    const c = (f && f.comunidad) || null;
+    const resumen = c && c.resumen && c.resumen.texto ? c.resumen : null;
+    const r = (c && c.resenas) || { n: 0 };
+    const tipos = [[r.positivas, 'positiva', 'positivas'], [r.negativas, 'negativa', 'negativas'], [r.mixtas, 'mixta', 'mixtas']]
+        .filter(([x]) => x > 0).map(([x, una, varias], i) => `${x} ${i ? '' : x === 1 ? 'es ' : 'son '}${x === 1 ? una : varias}`);
+    const cuantas = !r.n ? 'Todavía no tiene reseñas en AniList.'
+        : r.n === 1 ? `Tiene una sola reseña en AniList, y ${tipos[0].slice(2)}.` : `De ${r.n} reseñas de AniList, ${enumerar(tipos)}.`;
+    const temas = Array.isArray(r.temas) ? r.temas.filter(t => Array.isArray(t) && NOMBRES_TEMAS[t[0]]) : [];
+    const modelo = resumen ? resumen.modelo || 'Gemma 4' : '';
+    const texto = resumen
+        ? html`<p class="resumen-ia">${resumen.texto}</p><p class="nota-ia">Lo escribió una IA (${modelo}, de Google) con las reseñas más útiles de AniList, y puede equivocarse. ${cuantas}</p>`
+        : html`<p class="sin-enlaces">${r.n ? `${cuantas} Todavía no hay un resumen.` : cuantas}</p>`;
+    const sinBarras = temas.length ? '' : html`${Array.isArray(r.elogian) && r.elogian.length ? html`<p class="nota-ia">Lo más elogiado: ${enumerar(r.elogian.map(t => NOMBRES_TEMAS[t] || t))}.</p>` : ''}${Array.isArray(r.critican) && r.critican.length ? html`<p class="nota-ia">Lo más criticado: ${enumerar(r.critican.map(t => NOMBRES_TEMAS[t] || t))}.</p>` : ''}`;
+    return html`<section class="caja caja-resumen"><div class="caja-titulo"><h2>Resumen de reseñas</h2>${resumen ? html`<span class="caja-nota">Sin spoilers · IA ${modelo}</span>` : ''}</div><div class="${temas.length ? 'resenas' : 'resenas resenas-solo-texto'}"><div class="resenas-texto">${texto}${sinBarras}</div>${temas.length ? barrasTemas(temas) : ''}</div></section>`;
 }
 
 // Dónde leer: solo lugares oficiales, agrupados por idioma
@@ -362,11 +357,11 @@ function dondeLeer(f){
     }
     if (grupos.length){
         partes.push(grupos.map(g => html`<div class="grupo-lectura"><h3>${g.titulo}</h3><ul class="donde-leer">${g.enlaces.map(e =>
-            html`<li><a href="${e.url}"${afuera}>${e.sitio}${g.conIdioma && IDIOMAS[e.idioma] ? html`<span class="idioma">(${IDIOMAS[e.idioma]})</span>` : ''}</a></li>`)}</ul></div>`));
+            html`<li><a href="${e.url}"${afuera}><span class="sitio">${e.sitio}</span>${g.conIdioma && IDIOMAS[e.idioma] ? span('idioma', IDIOMAS[e.idioma]) : ''}${crudo(ICONO_AFUERA)}</a></li>`)}</ul></div>`));
     } else {
         partes.push(html`<p class="sin-enlaces">No encontramos dónde leerla oficialmente.</p>`);
     }
-    return html`<h2>Dónde leer</h2><div>${partes}</div>`;
+    return html`<section class="caja caja-leer"><h2>Dónde leer</h2>${partes}</section>`;
 }
 
 // Anime: sus adaptaciones (cada una lleva a su página de AniList) y dónde verlas
@@ -374,49 +369,37 @@ function anime(o, f){
     const a = (f && f.anime) || null;
     const animes = a && Array.isArray(a.obras) ? a.obras.filter(x => x && x.titulo && Number.isInteger(x.anilist)) : [];
     if (!animes.length) return '';
-    const partes = [html`<h2>Anime</h2>`, html`<ul class="lista-anime">${animes.map(x => {
-        const datos = [x.formato, x.anio, x.episodios && `${formatoNumero.format(x.episodios)} episodios`, x.estado].filter(Boolean);
-        return html`<li>${enlaceAfuera(x.titulo, `https://anilist.co/anime/${x.anilist}`)}${datos.length ? html` <span class="anime-datos">${datos.join(' · ')}</span>` : ''}</li>`;
-    })}</ul>`];
-    if (a.mas > 0 && Number.isInteger(o.ids.anilist)) partes.push(html`<p class="nota-ficha">${enlaceAfuera(`y ${a.mas} más en AniList`, `https://anilist.co/manga/${o.ids.anilist}`)}</p>`);
+    const lista = animes.map(x => {
+        const datos = [x.formato, x.anio, x.episodios && `${formatoNumero.format(x.episodios)} ep.`, x.estado].filter(Boolean);
+        return html`<li><a class="anime" href="${`https://anilist.co/anime/${x.anilist}`}"${afuera}><strong>${x.titulo}</strong>${datos.length ? html` <span class="anime-datos">${datos.join(' · ')}</span>` : ''}</a></li>`;
+    });
+    if (a.mas > 0 && Number.isInteger(o.ids.anilist)) lista.push(html`<li><a class="enlace-seccion" href="${`https://anilist.co/manga/${o.ids.anilist}`}"${afuera}>y ${a.mas} más en AniList</a></li>`);
     // Dónde verlo: solo si ya se estrenó alguna (las que están por estrenar no tienen dónde)
     const ver = Array.isArray(a.ver) ? a.ver.filter(s => s && s.sitio && esHttps(s.url)) : [];
     const otros = Array.isArray(a.otros) ? a.otros.filter(Boolean) : [];
-    if (ver.length || otros.length || animes.some(x => x.estado !== 'por estrenar')){
-        let contenido;
-        if (ver.length){
-            contenido = html`<ul class="donde-leer">${ver.map(s => html`<li>${enlaceAfuera(s.sitio, s.url)}</li>`)}</ul><p class="nota-ficha">Según AniList. Lo que tiene cada servicio cambia según el país.</p>`;
-        } else if (otros.length){
-            contenido = html`<p class="sin-enlaces">No lo encontramos en servicios que lleguen a Latinoamérica o España. AniList lo ubica en ${enumerar(otros)}.</p>`;
-        } else {
-            contenido = html`<p class="sin-enlaces">No encontramos dónde verlo oficialmente.</p>`;
-        }
-        partes.push(html`<div class="grupo-lectura"><h3>Dónde verlo</h3>${contenido}</div>`);
-    }
-    return html`${partes}`;
+    const sitios = ver.length ? html`<ul class="donde-ver"><li class="donde-ver-titulo">Ver en:</li>${ver.map(s => html`<li><a href="${s.url}"${afuera}>${s.sitio}${crudo(ICONO_AFUERA)}</a></li>`)}</ul>` : '';
+    const nota = ver.length ? 'Según AniList. Lo que tiene cada servicio cambia según el país.'
+        : otros.length ? `No lo encontramos en servicios que lleguen a Latinoamérica o España. AniList lo ubica en ${enumerar(otros)}.`
+            : animes.some(x => x.estado !== 'por estrenar') ? 'No encontramos dónde verlo oficialmente.' : '';
+    return html`<section class="caja caja-anime"><h2>Anime y dónde verlo</h2><div class="anime-fila"><ul class="animes">${lista}</ul>${sitios}</div>${nota ? html`<p class="nota-ficha">${nota}</p>` : ''}</section>`;
 }
 
-// Una obra en miniatura: las del catálogo llevan a su página; las demás, a AniList
-function mini({ titulo, href, afueraDelCatalogo = false, portada, color, datos, aqui = false, paso = 0 }){
-    const imagen = esWeb(portada) ? html`<img src="${portada}" alt="" width="230" height="345" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
-    const contenido = html`<span class="mini-portada"${placa(color)}>${imagen}${paso ? html`<span class="paso">${paso}</span>` : ''}</span><span class="mini-texto"><span class="mini-titulo">${titulo}</span><span class="mini-datos">${datos}</span></span>`;
+// Una obra en miniatura: las del catálogo llevan a su página; las demás, a AniList (y lo dicen)
+function mini({ propia = null, x = null, datos = [], paso = 0, aqui = false }){
+    const portada = propia ? propia.portada : x.portada;
+    const imagen = esWeb(portada) ? html`<img src="${portada}"${propia ? html` srcset="${portada} 230w, ${portadaGrande(propia)} 460w" sizes="(max-width: 768px) 30vw, 170px"` : ''} alt="" width="230" height="345" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
+    const linea = [...datos, ...(aqui ? ['Estás aquí'] : propia ? [] : ['En AniList'])].filter(Boolean).join(' · ');
+    const contenido = html`<span class="mini-portada"${propia ? placa(propia.color) : ''}>${imagen}${paso ? html`<span class="paso">${paso}</span>` : ''}</span><span class="mini-titulo">${propia ? propia.titulo : x.titulo}</span>${linea ? html`<span class="mini-datos">${linea}</span>` : ''}`;
     if (aqui) return html`<li><div class="mini-obra aqui">${contenido}</div></li>`;
-    return html`<li><a class="mini-obra" href="${href}"${afueraDelCatalogo ? afuera : ''}>${contenido}</a></li>`;
+    return propia ? html`<li><a class="mini-obra" href="${direccionObra(propia.id)}">${contenido}</a></li>`
+        : html`<li><a class="mini-obra" href="${`https://anilist.co/manga/${x.anilist}`}"${afuera}>${contenido}</a></li>`;
 }
 
 function miniRelacionada(n, contexto, { aqui = false, paso = 0, relacion = '' } = {}){
-    const propia = contexto.porAniList.get(n.anilist);
+    const propia = contexto.porAniList.get(n.anilist) || null;
     const anio = propia ? String(propia.inicio || '').slice(0, 4) : (n.anio ? String(n.anio) : '');
-    const datos = [
-        etiquetaTipo(propia ? propia.tipo : (TIPOS[n.tipo] ? n.tipo : 'manga')),
-        anio ? span(null, anio) : '',
-        n.formato === 'one-shot' ? span(null, 'one-shot') : '',
-        relacion ? span(null, relacion) : '',
-        aqui ? span('aqui-texto', 'Estás aquí') : (!propia ? span('fuera', 'en AniList') : '')
-    ];
-    return propia
-        ? mini({ titulo: propia.titulo, href: direccionObra(propia.id), portada: propia.portada, color: propia.color, datos, aqui, paso })
-        : mini({ titulo: n.titulo, href: `https://anilist.co/manga/${n.anilist}`, afueraDelCatalogo: true, portada: n.portada, datos, paso });
+    const tipo = TIPOS[propia ? propia.tipo : n.tipo] || TIPOS.manga;
+    return mini({ propia, x: n, paso, aqui, datos: aqui ? [] : [relacion, n.formato === 'one-shot' ? 'one-shot' : relacion ? '' : tipo, anio] });
 }
 
 // Orden de lectura (precuelas y secuelas en orden) e historias relacionadas
@@ -427,13 +410,13 @@ function lectura(o, f, contexto){
     const relacionadas = l && Array.isArray(l.relacionadas) ? l.relacionadas.filter(valida) : [];
     const partes = [];
     if (orden.length >= 2 && orden.some(n => n.anilist === o.ids.anilist)){
-        partes.push(html`<h2>Orden de lectura</h2><ol class="recomendadas orden-lectura" role="list">${orden.map((n, i) => miniRelacionada(n, contexto, { aqui: n.anilist === o.ids.anilist, paso: i + 1 }))}</ol>`);
+        partes.push(html`<h2>Orden de lectura</h2><ol class="recomendadas" role="list">${orden.map((n, i) => miniRelacionada(n, contexto, { aqui: n.anilist === o.ids.anilist, paso: i + 1 }))}</ol>`);
     }
     if (relacionadas.length){
         partes.push(html`<h2>Historias relacionadas</h2><ul class="recomendadas">${relacionadas.map(n => miniRelacionada(n, contexto, { relacion: n.relacion }))}</ul>`);
         if (l.masRelacionadas > 0 && Number.isInteger(o.ids.anilist)) partes.push(html`<p class="nota-ficha">${enlaceAfuera(`y ${l.masRelacionadas} más en AniList`, `https://anilist.co/manga/${o.ids.anilist}`)}</p>`);
     }
-    return html`${partes}`;
+    return partes.length ? html`<section class="caja caja-lectura">${partes}</section>` : '';
 }
 
 // «Más de …»: otras obras del catálogo de las mismas personas
@@ -444,12 +427,9 @@ function masDelAutor(o, f, contexto){
         const otras = (Array.isArray(g.obras) ? g.obras : []).map(id => contexto.porId.get(id)).filter(x => x && x.id !== o.id);
         const autores = (Array.isArray(g.autores) ? g.autores : []).filter(Boolean);
         if (!otras.length || !autores.length) continue;
-        partes.push(html`<h2>Más de ${enumerar(autores)}</h2><ul class="recomendadas">${otras.map(x => mini({
-            titulo: x.titulo, href: direccionObra(x.id), portada: x.portada, color: x.color,
-            datos: [etiquetaTipo(x.tipo), x.inicio ? span(null, String(x.inicio).slice(0, 4)) : '']
-        }))}</ul>`);
+        partes.push(html`<h2>Más de ${enumerar(autores)}</h2><ul class="recomendadas">${otras.map(x => mini({ propia: x, datos: [TIPOS[x.tipo], String(x.inicio || '').slice(0, 4)] }))}</ul>`);
     }
-    return html`${partes}`;
+    return partes.length ? html`<section class="caja caja-autor">${partes}</section>` : '';
 }
 
 // Si te gustó, los lectores recomiendan (las del catálogo llevan a su página; las demás, a AniList)
@@ -457,14 +437,8 @@ function recomendadas(f, contexto){
     const recs = (f && f.comunidad && Array.isArray(f.comunidad.recomendaciones) ? f.comunidad.recomendaciones : [])
         .filter(r => r && Number.isInteger(r.anilist) && (contexto.porAniList.has(r.anilist) || r.titulo));
     if (!recs.length) return '';
-    return html`<h2>Si te gustó, los lectores recomiendan</h2><ul class="recomendadas">${recs.map(r => {
-        const propia = contexto.porAniList.get(r.anilist);
-        const votos = span(null, `${formatoLectores.format(r.votos || 0)} votos`);
-        return propia
-            ? mini({ titulo: propia.titulo, href: direccionObra(propia.id), portada: propia.portada, color: propia.color, datos: [etiquetaTipo(propia.tipo), votos] })
-            : mini({ titulo: r.titulo, href: `https://anilist.co/manga/${r.anilist}`, afueraDelCatalogo: true, portada: r.portada,
-                datos: [etiquetaTipo(TIPOS[r.tipo] ? r.tipo : 'manga'), votos, span('fuera', 'en AniList')] });
-    })}</ul>`;
+    return html`<section class="caja caja-recomendadas"><h2>Si te gustó, los lectores recomiendan</h2><ul class="recomendadas">${recs.map(r =>
+        mini({ propia: contexto.porAniList.get(r.anilist) || null, x: r }))}</ul></section>`;
 }
 
 // ---------- La página entera ----------
@@ -474,8 +448,6 @@ export function armarPagina(o, f, contexto){
     const corta = descripcion(o, f, { maximo: MAX_DESCRIPCION });
     const grande = portadaGrande(o);
     const tipo = TIPOS[o.tipo];
-    const estado = ESTADOS[o.estado];
-    const fondo = esColor(o.color) ? html` style="--color-obra:${o.color}38"` : '';
     const anilist = Number.isInteger(o.ids && o.ids.anilist) ? o.ids.anilist : null;
     // (al final se quitan las líneas que quedan vacías cuando una parte no aplica a esta obra)
     return `<!DOCTYPE html>
@@ -514,55 +486,61 @@ export function armarPagina(o, f, contexto){
     <link rel="preconnect" href="https://s4.anilist.co">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
     ${html`<link rel="stylesheet" href="/${contexto.estilos}">`}
-    <script src="/obra.js?v=f83ec450" defer></script>
+    <script src="/obra.js?v=2bd3cdb9" defer></script>
 </head>
 
 <body class="pagina-obra">
-    ${html`<div class="fondo-obra" aria-hidden="true"${fondo}></div>`}
-
-    <header>
-        <p class="titulo-sitio"><a href="/" class="titulo-link">Frozen Project</a></p>
+    <header class="barra">
+        <div class="barra-interior">
+            <p class="marca"><a href="/" class="titulo-link"><span class="marca-simbolo" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg></span>Frozen Project</a></p>
+            <nav class="menu" aria-label="Principal">
+                <ul class="nav-menu">
+                    <li><a class="nav-link" href="/#inicio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Inicio</span></a></li>
+                    <li><a class="nav-link" href="/#catalogo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Catálogo</span></a></li>
+                    <li><a class="nav-link" href="/#biblioteca"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="solo-pc">Mi biblioteca</span><span class="solo-celular">Biblioteca</span></a></li>
+                    <li><a class="nav-link" href="/#sobre"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>Sobre<span class="solo-pc"> el sitio</span></span></a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <nav aria-label="Principal">
-        <ul class="nav-menu">
-            <li><a class="nav-link" href="/#inicio">Inicio</a></li>
-            <li><a class="nav-link" href="/#catalogo">Catálogo</a></li>
-            <li><a class="nav-link" href="/#biblioteca">Mi biblioteca</a></li>
-            <li><a class="nav-link" href="/#sobre">Sobre el sitio</a></li>
-        </ul>
-    </nav>
-
     <main>
-        <article class="ficha-pagina" aria-labelledby="tituloObra">
-            <div class="ficha-cuerpo">
-                ${html`<div class="ficha-portada"${placa(o.color)}><img src="${o.portada}" srcset="${o.portada} 230w, ${grande} 460w" sizes="(max-width: 768px) 104px, 210px" alt="Portada de ${o.titulo}" width="230" height="345" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"></div>`}
-                <div class="ficha-cabecera">
-                    ${html`<h1 id="tituloObra">${o.titulo}</h1>`}
-                    ${otrosTitulos(o)}
-                    ${html`<div class="etiquetas">${etiquetaTipo(o.tipo)}${estado ? span('etiqueta-estado', estado) : ''}</div>`}
+        <article class="ficha ficha-pagina" aria-labelledby="tituloObra">
+            <div class="ancho">
+                <div class="ficha-barra">
+                    <a class="boton-secundario ficha-volver" href="/#catalogo">${ICONO_ATRAS}<span>Ir al catálogo</span></a>
+                    <!-- Compartir: en el celular abre su menú; en el PC copia el enlace (obra.js) -->
+                    <button class="boton-secundario ficha-compartir" id="compartir" type="button" hidden>${ICONO_COMPARTIR}<span>Compartir</span></button>
                 </div>
-                <!-- Guardar abre su ficha en el catálogo. Compartir: en el celular abre su menú; en el PC copia el enlace (obra.js) -->
-                <div class="ficha-acciones">
-                    ${html`<a class="boton-principal" href="${fichaEnCatalogo(o.id)}">Guardar en mi biblioteca</a>`}
-                    <button class="chip" id="compartir" type="button" hidden>${ICONO_COMPARTIR} Compartir</button>
-                    <span class="aviso-compartir" id="avisoCompartir" role="status" aria-live="polite"></span>
-                </div>
-                <div class="ficha-detalles">
-                    ${datosDeLaObra(o, f, contexto)}
-                    ${opinion(o, f, contexto)}
-                    ${dondeLeer(f)}
-                    ${anime(o, f)}
-                    ${lectura(o, f, contexto)}
-                    ${masDelAutor(o, f, contexto)}
-                    ${recomendadas(f, contexto)}
-                    ${anilist ? html`<p class="ficha-fuente">Datos y portada de <a href="https://anilist.co/manga/${anilist}"${afuera}>esta obra en AniList</a>.</p>` : ''}
+                <div class="ficha-cuerpo">
+                    <div class="ficha-cabecera">
+                        ${html`<h1 id="tituloObra">${o.titulo}</h1>`}
+                        ${otrosTitulos(o)}
+                        ${etiquetasDeLaObra(o, f, contexto)}
+                    </div>
+                    <div class="ficha-lado">
+                        ${html`<div class="ficha-portada"${placa(o.color)}><img src="${o.portada}" srcset="${o.portada} 230w, ${grande} 460w" sizes="(max-width: 559px) 104px, (max-width: 768px) 150px, 264px" alt="Portada de ${o.titulo}" width="230" height="345" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"></div>`}
+                        <!-- Guardar abre su ficha en el catálogo, donde se elige la etiqueta -->
+                        <div class="ficha-acciones">${html`<a class="boton-principal" href="${fichaEnCatalogo(o.id)}">Guardar en mi biblioteca</a>`}</div>
+                        ${dondeLeer(f)}
+                    </div>
+                    <div class="ficha-principal">
+                        ${opinion(o, f)}
+                        ${resenas(f)}
+                        ${datosDeLaObra(o, f, contexto)}
+                        ${recomendadas(f, contexto)}
+                        ${lectura(o, f, contexto)}
+                        ${masDelAutor(o, f, contexto)}
+                        ${anime(o, f)}
+                        ${anilist ? html`<p class="ficha-fuente">Datos y portada de <a href="https://anilist.co/manga/${anilist}"${afuera}>esta obra en AniList</a>.</p>` : ''}
+                    </div>
                 </div>
             </div>
         </article>
     </main>
+    <div class="aviso-flotante" id="avisoCompartir" role="status" aria-live="polite"></div>
 </body>
 
 </html>

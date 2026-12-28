@@ -108,5 +108,5 @@ node scripts/lista.mjs
 - **Modelo de sentimiento:** [BERT multilingüe de NLP Town](https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment) (licencia MIT).
 - **Resúmenes:** [Gemma 4](https://ai.google.dev/gemma) de Google (licencia Apache 2.0).
 - **Fondo animado:** Blind Angel, de [MoeWalls](https://moewalls.com).
-- **Tipografías:** Baloo 2 y Poppins, de [Google Fonts](https://fonts.google.com).
+- **Tipografías:** Space Grotesk y Poppins, de [Google Fonts](https://fonts.google.com).
 - **Cuentas:** [Supabase](https://supabase.com) y su librería supabase-js (licencia MIT).

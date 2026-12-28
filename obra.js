@@ -21,8 +21,9 @@
     let temporizador = 0;
     function avisar(texto){
         aviso.textContent = texto;
+        aviso.classList.add('visible');
         clearTimeout(temporizador);
-        if (texto) temporizador = setTimeout(() => { aviso.textContent = ''; }, 5000);
+        temporizador = setTimeout(() => aviso.classList.remove('visible'), 5000);
     }
 
     boton.hidden = false;
@@ -37,7 +38,7 @@
         }
         try {
             await navigator.clipboard.writeText(url);
-            avisar('Enlace copiado');
+            avisar('Enlace copiado: al mandarlo se ven su portada y su título.');
         } catch (error){
             avisar(`No se pudo copiar; el enlace es ${url}`);
         }
