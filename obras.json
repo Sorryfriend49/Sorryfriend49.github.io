@@ -2903,7 +2903,8 @@
         "史上最高の領地設計士",
         "史诗级领地设计师",
         "ยอดสถาปนิกผู้พิทักษ์อาณาจักร",
-        "Niezrównany Inżynier"
+        "Niezrównany Inżynier",
+        "The Greatest Estate Developer -El mejor ingeniero del mundo-"
       ],
       "tipo": "manhwa",
       "estado": "terminado",
@@ -38149,6 +38150,7 @@
             "anilist": 204738,
             "titulo": "Ruri Dragon",
             "formato": "serie",
+            "anio": 2027,
             "estado": "por estrenar"
           }
         ]
@@ -53201,8 +53203,14 @@
             "titulo": "PSYREN",
             "formato": "serie",
             "anio": 2026,
-            "episodios": 10,
-            "estado": "en emisión"
+            "episodios": 10
+          },
+          {
+            "anilist": 221732,
+            "titulo": "PSYЯEN: Kagetora Dakkan-hen",
+            "formato": "serie",
+            "anio": 2027,
+            "estado": "por estrenar"
           }
         ],
         "estrenado": true,
