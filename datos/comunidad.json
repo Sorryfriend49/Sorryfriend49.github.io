@@ -12053,7 +12053,13 @@
         "lectores": 0.0032,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que la obra es muy entretenida para quienes disfrutan de temas psicológicos oscuros y personajes complejos. Se menciona que la serie explora ideas profundas y que el manejo de la acción y el sombreado es muy efectivo. Algunos señalan que el arte es un punto que puede generar opiniones divididas.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-28"
+      },
       "capitulos": {
         "ultimo": 84,
         "tomos": 12
@@ -51849,7 +51855,13 @@
         "lectores": 0.0055,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que la obra retrata de manera realista y compleja la naturaleza de las relaciones. Señalan que el manga aborda la profundidad emocional y los desafíos de las dinámicas románticas. Además, valoran el desarrollo de los personajes a través de diferentes etapas de la historia.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-28"
+      },
       "capitulos": {
         "ultimo": 31,
         "tomos": 14
@@ -86027,7 +86039,13 @@
         "lectores": 0.003,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la forma en que el conflicto central surge de interpretaciones no intencionadas de la creación del protagonista. Se menciona que el estilo artístico logra replicar de manera notable el estilo de otro autor. Los lectores aprecian la profundidad con la que se aborda la ansiedad generada por expectativas no deseadas.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-28"
+      },
       "capitulos": {
         "ultimo": 1,
         "tomos": null
