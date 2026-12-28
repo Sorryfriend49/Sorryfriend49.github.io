@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28T21:09:12.446Z",
+  "actualizado": "2026-12-28T21:52:34.900Z",
   "dia": "2026-12-28",
   "metodo": "Actividad diaria de AniList (gente que agrega la obra o avanza capítulos) en el último día, los últimos 7 días y los últimos 30 días.",
   "periodos": {
@@ -8,81 +8,81 @@
         {
           "id": "dandadan",
           "actividad": 1364,
-          "nuevos": 0
+          "nuevos": 44
         },
         {
           "id": "the-mortifying-ordeal-of-being-seen",
           "actividad": 531,
-          "nuevos": 0
+          "nuevos": 22
         },
         {
           "id": "one-piece",
           "actividad": 414,
-          "nuevos": 0
+          "nuevos": 83
         },
         {
           "id": "blue-lock",
           "actividad": 331,
-          "nuevos": 0
+          "nuevos": 53
         },
         {
           "id": "osananajimi-wo-miru-me-ga-kawatte-shimatta",
           "actividad": 168,
-          "nuevos": 0
+          "nuevos": 14
         }
       ],
       "manhwa": [
         {
           "id": "too-many-heroes-for-the-demon-lord",
           "actividad": 725,
-          "nuevos": 0
+          "nuevos": 32
         },
         {
           "id": "the-regressed-mercenary-has-a-plan",
           "actividad": 661,
-          "nuevos": 0
+          "nuevos": 39
         },
         {
           "id": "absolute-regression",
           "actividad": 649,
-          "nuevos": 0
+          "nuevos": 54
         },
         {
           "id": "the-extras-academy-survival-guide",
           "actividad": 624,
-          "nuevos": 0
+          "nuevos": 38
         },
         {
           "id": "the-novels-extra",
           "actividad": 548,
-          "nuevos": 0
+          "nuevos": 30
         }
       ],
       "manhua": [
         {
           "id": "i-am-the-fated-villain",
           "actividad": 130,
-          "nuevos": 0
+          "nuevos": 16
         },
         {
           "id": "the-devil-butler",
           "actividad": 124,
-          "nuevos": 0
+          "nuevos": 27
         },
         {
           "id": "rebirth-of-the-ultimate-master",
           "actividad": 117,
-          "nuevos": 0
+          "nuevos": 15
         },
         {
           "id": "necromancer-the-ultimate-scourge",
           "actividad": 103,
-          "nuevos": 0
+          "nuevos": 17
         },
         {
           "id": "log-into-the-future",
           "actividad": 73,
-          "nuevos": 0
+          "nuevos": 11
         }
       ]
     },
@@ -91,81 +91,81 @@
         {
           "id": "one-piece",
           "actividad": 8586,
-          "nuevos": 394
+          "nuevos": 457
         },
         {
           "id": "blue-lock",
           "actividad": 4250,
-          "nuevos": 323
+          "nuevos": 365
         },
         {
           "id": "dandadan",
           "actividad": 3634,
-          "nuevos": 311
+          "nuevos": 347
         },
         {
           "id": "kagurabachi",
           "actividad": 2825,
-          "nuevos": 338
+          "nuevos": 409
         },
         {
           "id": "osoraku-kanojo-wa-ore-no-aniki-wo-neratteru",
           "actividad": 2761,
-          "nuevos": 262
+          "nuevos": 293
         }
       ],
       "manhwa": [
         {
           "id": "omniscient-reader",
           "actividad": 7157,
-          "nuevos": 445
+          "nuevos": 510
         },
         {
           "id": "overgeared",
           "actividad": 6878,
-          "nuevos": 353
+          "nuevos": 445
         },
         {
           "id": "pick-me-up",
           "actividad": 6168,
-          "nuevos": 264
+          "nuevos": 303
         },
         {
           "id": "absolute-regression",
           "actividad": 6122,
-          "nuevos": 310
+          "nuevos": 354
         },
         {
           "id": "the-stellar-swordmaster",
           "actividad": 5669,
-          "nuevos": 311
+          "nuevos": 342
         }
       ],
       "manhua": [
         {
           "id": "the-devil-butler",
           "actividad": 4622,
-          "nuevos": 105
+          "nuevos": 119
         },
         {
           "id": "lucky-me-i-secretly-cultivated-for-1-000-years",
           "actividad": 2065,
-          "nuevos": 137
+          "nuevos": 152
         },
         {
           "id": "necromancer-the-ultimate-scourge",
           "actividad": 1844,
-          "nuevos": 70
+          "nuevos": 119
         },
         {
           "id": "rebirth-of-the-ultimate-master",
           "actividad": 1570,
-          "nuevos": 61
+          "nuevos": 77
         },
         {
           "id": "shut-up-evil-dragon-i-dont-want-to-raise-a-child-with-you-anymore",
           "actividad": 1493,
-          "nuevos": 136
+          "nuevos": 152
         }
       ]
     },
@@ -174,81 +174,81 @@
         {
           "id": "one-piece",
           "actividad": 38777,
-          "nuevos": 2161
+          "nuevos": 2240
         },
         {
           "id": "kagurabachi",
           "actividad": 15379,
-          "nuevos": 1688
+          "nuevos": 1715
         },
         {
           "id": "blue-lock",
           "actividad": 13936,
-          "nuevos": 1566
+          "nuevos": 1606
         },
         {
           "id": "dandadan",
           "actividad": 13740,
-          "nuevos": 1318
+          "nuevos": 1344
         },
         {
           "id": "ichi-the-witch",
           "actividad": 13522,
-          "nuevos": 1107
+          "nuevos": 1136
         }
       ],
       "manhwa": [
         {
           "id": "overgeared",
           "actividad": 40907,
-          "nuevos": 2699
+          "nuevos": 2776
         },
         {
           "id": "omniscient-reader",
           "actividad": 31145,
-          "nuevos": 2724
+          "nuevos": 2790
         },
         {
           "id": "pick-me-up",
           "actividad": 24814,
-          "nuevos": 1761
+          "nuevos": 1793
         },
         {
           "id": "absolute-regression",
           "actividad": 24442,
-          "nuevos": 1962
+          "nuevos": 1991
         },
         {
           "id": "the-stellar-swordmaster",
           "actividad": 22019,
-          "nuevos": 1917
+          "nuevos": 1946
         }
       ],
       "manhua": [
         {
           "id": "the-devil-butler",
           "actividad": 19356,
-          "nuevos": 555
+          "nuevos": 567
         },
         {
           "id": "log-into-the-future",
           "actividad": 8224,
-          "nuevos": 447
+          "nuevos": 461
         },
         {
           "id": "i-am-the-fated-villain",
           "actividad": 7886,
-          "nuevos": 413
+          "nuevos": 424
         },
         {
           "id": "necromancer-the-ultimate-scourge",
           "actividad": 7846,
-          "nuevos": 503
+          "nuevos": 515
         },
         {
           "id": "lucky-me-i-secretly-cultivated-for-1-000-years",
           "actividad": 7525,
-          "nuevos": 559
+          "nuevos": 569
         }
       ]
     }
