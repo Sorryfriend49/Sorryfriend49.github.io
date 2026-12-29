@@ -38,36 +38,25 @@
             : `${SECCIONES[seccion]} | ${NOMBRE_SITIO}`;
     }
 
-    function mostrar(seccion, { enfocar = false } = {}){
+    // Deja a la vista un apartado y dice si es otro
+    function mostrar(seccion){
         const cambia = seccion !== actual;
         actual = seccion;
+
+        const enlaceAntes = document.querySelector('.nav-link[aria-current="page"]');
+        const enlaceAhora = [...enlacesMenu].find(a => a.dataset.seccion === seccion);
+        deslizarMarca(enlaceAntes, enlaceAhora, '::after', 14);     // la raya, en el PC
+        deslizarMarca(enlaceAntes, enlaceAhora, '::before');        // la píldora, en el celular
 
         secciones.forEach(s => {
             s.hidden = s.dataset.seccion !== seccion;
         });
-
-        const enlaceAntes = document.querySelector('.nav-link[aria-current="page"]');
-        let enlaceAhora = null;
         enlacesMenu.forEach(a => {
-            if (a.dataset.seccion === seccion){
-                a.setAttribute('aria-current', 'page');
-                enlaceAhora = a;
-            } else a.removeAttribute('aria-current');
+            if (a === enlaceAhora) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
         });
-        deslizarMarca(enlaceAntes, enlaceAhora, '::after', 14);     // la raya, en el PC
-        deslizarMarca(enlaceAntes, enlaceAhora, '::before');        // la píldora, en el celular
-
         document.title = tituloDePagina(seccion);
-
-        if (cambia){
-            window.scrollTo(0, 0);
-            // Para lectores de pantalla y teclado: el foco va al título del apartado nuevo
-            if (enfocar){
-                const titulo = document.querySelector(`.seccion[data-seccion="${seccion}"] h2`);
-                if (titulo) titulo.focus({ preventScroll: true });
-            }
-        }
-        revisarSubir();
+        return cambia;
     }
 
     // directo: sin animar el paso (por ejemplo, con la tecla «/», que lleva el cursor al buscador)
@@ -77,7 +66,7 @@
             if (!inicial) return;            // p. ej. un enlace interno que no es apartado
             ruta.seccion = 'inicio';         // enlaces viejos como #contenido abren Inicio
         }
-        const cambiar = () => {
+        const cambiar = alMostrar => {
             // Si la dirección cambió otra vez mientras se preparaba el paso, vale la última
             const ultima = leerRuta();
             if (ultima.seccion) ruta = ultima;
@@ -85,8 +74,21 @@
             if (!inicial) raiz.classList.add('ya-abrio');
             if (actual === 'inicio' && !obraActual) raiz.classList.add('ya-vio-inicio');
             obraActual = ruta.params.get('obra');
-            mostrar(ruta.seccion, { enfocar: !inicial && !obraActual });
+            const cambia = mostrar(ruta.seccion);
+            if (alMostrar) alMostrar();
+            if (cambia && obraActual) window.scrollTo(0, 0);     // antes: la ficha recuerda por dónde ibas
             window.dispatchEvent(new CustomEvent('frozen:ruta', { detail: ruta }));
+            // Al final, con todo pintado: subir y mover el foco obligan al navegador a acomodar la página, y
+            // a medio cambiar la acomodaría dos veces
+            if (cambia && !obraActual){
+                window.scrollTo(0, 0);
+                // Para lectores de pantalla y teclado: el foco va al título del apartado nuevo, salvo que
+                // catalogo.js ya lo haya dejado en la obra que estabas viendo
+                const seccion = document.querySelector(`.seccion[data-seccion="${ruta.seccion}"]`);
+                const titulo = seccion.querySelector('h2');
+                if (!inicial && titulo && !seccion.contains(document.activeElement)) titulo.focus({ preventScroll: true });
+            }
+            revisarSubir();
         };
         const cambio = tipoDeCambio(ruta);
         const animar = cambio && !inicial && !directo && !yaAnimado;
@@ -100,12 +102,13 @@
     /* El navegador (View Transitions) toma una foto de lo que se ve, la página cambia de una vez y la foto se
        apaga encima mientras lo nuevo entra. styles.css («MOVIMIENTO») dice cómo: <html data-cambio="…"> dura
        todo el paso y data-entra="…" se pone cuando la página ya cambió.
-       La portada de la obra lleva nombre propio, y por eso viaja desde donde la tocaste hasta su ficha y, al
-       cerrarla, de vuelta. De lo nuevo no se toma foto: es la página misma, y por eso responde desde el primer
-       instante. Si vuelves con Atrás o vas a otra parte a mitad de camino, la animación se salta. Con «menos
-       movimiento», o si el navegador no sabe hacerlo, el cambio es directo. */
+       La portada de la obra lleva nombre propio, y por eso viaja desde donde la tocaste hasta su ficha
+       (data-viaja) y, al cerrarla, de vuelta. De lo nuevo no se toma foto: es la página misma, y por eso
+       responde desde el primer instante. Si vuelves con Atrás o vas a otra parte a mitad de camino, la
+       animación se salta. Con «menos movimiento», o si el navegador no sabe hacerlo, el cambio es directo. */
     const ORDEN = Object.keys(SECCIONES);       // de izquierda a derecha, como en el menú
-    const LO_QUE_SIGUE = 760;                   // lo que tarda en terminar de entrar la ficha (styles.css)
+    const LO_QUE_SIGUE = 620;                   // lo que tarda en terminar de entrar la ficha (styles.css)
+    const YA_CASI = 190;                        // al volver, cuando la portada ya casi llegó a su lugar
     // Lo más que se espera por la foto. Si a este equipo le cuesta (dos seguidas por encima), se deja de
     // tomarla: primero responder. El menú aguanta menos, porque ahí la foto solo suaviza el cambio
     const TOPE_FOTO = { apartado: 80, ficha: 160 };
@@ -123,19 +126,37 @@
         return obraActual ? 'ficha-cierra' : '';
     }
 
-    // La portada que viaja. Si es una del abanico, las otras cuatro también llevan nombre: así sale de
-    // entre ellas y vuelve a meterse en su lugar (data-abanico: cuál es)
+    // La portada que viaja: al abrir, desde la que tocaste hasta la de la ficha
     let viajera = null;
-    function nombrar(el){
-        if (viajera) viajera.style.viewTransitionName = '';
+    let hueco = null;
+    let espera = null;
+    function aLaVista(el){
         const r = el && el.isConnected ? el.getBoundingClientRect() : null;
-        const aLaVista = r && r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
-        viajera = aLaVista ? el : null;
-        if (!viajera) return;
-        viajera.style.viewTransitionName = 'portada';
-        if (viajera.matches('svg')) raiz.dataset.dado = '';      // salió de «Sorpréndeme»
-        const carta = viajera.closest('.carta');
-        if (carta) raiz.dataset.abanico = String([...carta.parentElement.children].indexOf(carta) + 1);
+        return Boolean(r && r.width && r.height && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth);
+    }
+    function nombrar(el){
+        soltar();
+        if (!aLaVista(el)) return false;
+        viajera = el;
+        el.style.viewTransitionName = 'portada';
+        return true;
+    }
+    // Al volver, el nombre no lo lleva la portada sino un hueco puesto encima: la de verdad se queda en la
+    // página, detrás de lo que la tape (las otras del abanico, sus etiquetas), y se deja ver cuando la que
+    // viaja ya casi llegó y empieza a apagarse
+    function aterrizar(el){
+        if (!aLaVista(el)) return;
+        hueco = document.createElement('span');
+        hueco.className = 'hueco-portada';
+        hueco.style.viewTransitionName = 'portada';
+        el.append(hueco);
+        espera = el.animate([{ opacity: 0 }, { opacity: 0 }], YA_CASI);
+    }
+    function soltar(){
+        if (viajera) viajera.style.viewTransitionName = '';
+        if (hueco) hueco.remove();
+        if (espera) espera.cancel();
+        viajera = hueco = espera = null;
     }
 
     let vezPaso = 0;
@@ -149,44 +170,48 @@
         const vez = ++vezPaso;
         const empezo = performance.now();
         const clase = cambio.split('-')[0];      // 'apartado' o 'ficha'
-        const portada = momento => window.Frozen.portada ? window.Frozen.portada(momento, cambio) : null;
-        const entrar = () => {
-            if (vez === vezPaso) raiz.dataset.entra = cambio;
-            cambiar();
-        };
+        const portada = momento => clase === 'ficha' && window.Frozen.portada ? window.Frozen.portada(momento, cambio) : null;
+        const entrar = () => cambiar(() => { if (vez === vezPaso) raiz.dataset.entra = cambio; });
         const terminar = () => setTimeout(() => {
             if (vez !== vezPaso) return;         // ya empezó otro
-            nombrar(null);
+            soltar();
             raiz.style.viewTransitionName = '';
-            ['cambio', 'entra', 'abanico', 'dado'].forEach(dato => delete raiz.dataset[dato]);
+            ['cambio', 'entra', 'viaja'].forEach(dato => delete raiz.dataset[dato]);
         }, Math.max(0, LO_QUE_SIGUE - (performance.now() - empezo)));
 
         // Sin foto, lo nuevo igual entra animado; solo falta la portada que viaja
         if (!document.startViewTransition || fotosLentas[clase] > 1){
+            soltar();
+            delete raiz.dataset.cambio;
+            delete raiz.dataset.viaja;
             entrar();
             terminar();
             return;
         }
-        delete raiz.dataset.abanico;
-        delete raiz.dataset.dado;
         raiz.dataset.cambio = cambio;
         raiz.style.viewTransitionName = '';      // la foto es de la página como está…
-        nombrar(portada('antes'));
+        const sale = nombrar(portada('antes'));
+        if (sale) raiz.dataset.viaja = '';
+        else delete raiz.dataset.viaja;
         preparando = true;
         const este = paso = document.startViewTransition(() => {
             preparando = false;
             fotosLentas[clase] = performance.now() - empezo > TOPE_FOTO[clase] ? fotosLentas[clase] + 1 : 0;
             if (vez === vezPaso){
-                nombrar(null);
+                soltar();
                 raiz.style.viewTransitionName = 'none';      // …y lo nuevo es la página misma, sin foto
             }
             entrar();
-            if (vez === vezPaso) nombrar(portada('despues'));
+            if (vez !== vezPaso || !sale) return;
+            if (cambio === 'ficha-cierra') aterrizar(portada('despues'));
+            else if (!nombrar(portada('despues'))) delete raiz.dataset.viaja;
         });
         setTimeout(() => { if (preparando && paso === este) este.skipTransition(); }, TOPE_FOTO[clase]);
-        este.ready.catch(() => {});              // se saltó: empezó otro, tardó la foto o la pestaña se escondió
+        // Se saltó: empezó otro, tardó la foto o la pestaña se escondió. La portada ya no viaja: entra sola
+        este.ready.catch(() => { if (vez === vezPaso) delete raiz.dataset.viaja; });
         este.finished.catch(() => {}).then(() => {
             if (paso === este) paso = null;
+            if (vez === vezPaso && espera) espera.cancel();
             terminar();
         });
     }
@@ -203,15 +228,16 @@
     });
 
     // La marca de lo que está elegido (la raya o la píldora del menú, la de «Hoy · Semana · Mes») se
-    // desliza desde donde estaba. "marca" es el ::before o el ::after que la dibuja; "margen", lo que deja a los lados
+    // desliza desde donde estaba. "marca" es el ::before o el ::after que la dibuja; "margen", lo que deja a los
+    // lados. Se llama antes de cambiar el elegido: mide con la página quieta y la mueve apenas termina el cambio
     function deslizarMarca(antes, ahora, marca, margen = 0){
         if (!antes || !ahora || antes === ahora || menosMovimiento.matches || !ahora.animate) return;
         const a = antes.getBoundingClientRect(), b = ahora.getBoundingClientRect();
         if (!a.width || !b.width) return;
-        ahora.animate([
+        queueMicrotask(() => ahora.animate([
             { transformOrigin: '0 0', transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scaleX(${(a.width - margen * 2) / (b.width - margen * 2)})` },
             { transformOrigin: '0 0', transform: 'none' }
-        ], { duration: 300, easing: 'cubic-bezier(.2, .8, .2, 1)', pseudoElement: marca });
+        ], { duration: 240, easing: 'cubic-bezier(.2, .8, .2, 1)', pseudoElement: marca }));
     }
 
     // Lo que usa catalogo.js

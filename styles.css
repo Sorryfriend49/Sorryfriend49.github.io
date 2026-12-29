@@ -624,6 +624,7 @@ option, optgroup{
 }
 
 .obra-portada, .mini-portada, .vista-portada, .para-ti-portada, .guardada-portada, .ficha-portada{
+    position: relative;
     background-color: var(--color-placa, var(--fondo-hondo));
 }
 
@@ -671,7 +672,7 @@ option, optgroup{
     height: calc(var(--alto) * 2.48);
     background: url("copo.svg?v=908939be") center / 100% 100% no-repeat;
     opacity: .62;
-    animation: cristalizar 1.2s cubic-bezier(.25, .6, .3, 1) backwards;
+    animation: cristalizar 900ms cubic-bezier(.25, .6, .3, 1) backwards;
 }
 
 /* Al abrir la página, el copo crece desde el centro hacia las puntas, como el hielo; después salen de ahí
@@ -712,13 +713,15 @@ option, optgroup{
     height: var(--alto);
     transform: rotate(var(--giro)) scale(var(--talla));
     transform-origin: 50% 205%;
-    animation: abrir-abanico 820ms var(--curva) var(--espera, 0ms) backwards;
+    animation: abrir-abanico 600ms var(--curva) backwards, encender 180ms linear backwards;
+    animation-delay: calc(var(--espera, 0ms) + var(--turno, 0ms));
     transition: transform var(--suave);
 }
 
 .carta:nth-child(1), .carta:nth-child(5){
     --giro: -23deg;
     --talla: .88;
+    --turno: 90ms;
     --sombra: .34;
     z-index: 0;
 }
@@ -726,6 +729,7 @@ option, optgroup{
 .carta:nth-child(2), .carta:nth-child(4){
     --giro: -11.5deg;
     --talla: .95;
+    --turno: 45ms;
     --sombra: .16;
     z-index: 1;
 }
@@ -738,12 +742,10 @@ option, optgroup{
     --giro: 23deg;
 }
 
-/* Se abre una sola vez, al llegar las portadas (catalogo.js; --espera deja crecer antes el copo) */
+/* Se abre una sola vez, al llegar las portadas, desde la del centro hacia afuera (catalogo.js; --espera deja
+   crecer antes el copo) */
 @keyframes abrir-abanico{
-    from{
-        opacity: 0;
-        transform: rotate(0deg) scale(.84);
-    }
+    from{ transform: rotate(calc(var(--giro) * .3)) scale(.86); }
 }
 
 .abanico.abierto .carta{
@@ -4075,7 +4077,7 @@ body.ficha-abierta main > .seccion{
 
 ::view-transition-old(root){
     mix-blend-mode: normal;
-    animation: apagar 120ms linear both;
+    animation: apagar 90ms linear both;
 }
 
 @keyframes apagar{
@@ -4086,35 +4088,10 @@ body.ficha-abierta main > .seccion{
     from{ opacity: 0; }
 }
 
-/* ----- Por el menú: lo nuevo entra desde el lado al que vas ----- */
-[data-entra="apartado-derecha"]{ --lado: 1; }
-[data-entra="apartado-izquierda"]{ --lado: -1; }
-
-/* (clip: como entra corrido, el celular haría por un instante la página más ancha. Solo mientras entra:
-   dejarlo puesto frena la carga de las portadas que siguen en las filas que se deslizan) */
-[data-entra^="apartado"] main{
-    overflow-x: clip;
-}
-
-[data-entra^="apartado"] main > .seccion{
-    animation: entrar-de-lado 300ms var(--curva);
-}
-
-@keyframes entrar-de-lado{
-    from{
-        opacity: 0;
-        transform: translateX(calc(var(--lado) * 36px));
-    }
-}
-
-/* ----- La ficha: su portada viaja desde donde la tocaste, y lo demás sale de detrás de ella ----- */
-[data-entra^="ficha"] main > .seccion, [data-entra^="ficha"] .ficha{
-    animation: encender 190ms linear;
-}
-
-/* Mientras viaja, la barra de arriba y el menú de abajo van por encima de ella (y quietos: se ve el de
-   verdad, no su foto). En el celular la ficha los tapa: el menú se esconde bajando y vuelve subiendo */
-[data-cambio^="ficha"] .barra{
+/* La barra de arriba y el menú del celular se quedan quietos y por encima: se ve el de verdad, no su foto
+   (en la foto seguiría la marca vieja). La ficha, en el celular, los tapa: ahí la barra le cede el lugar a
+   «Volver» y el menú se esconde bajando; al cerrar, vuelven */
+[data-cambio] .barra{
     view-transition-name: barra;
 }
 
@@ -4133,20 +4110,20 @@ body.ficha-abierta main > .seccion{
 
 ::view-transition-old(barra):only-child{
     display: block;
-    animation: apagar 120ms linear both;
+    animation: apagar 70ms linear both;
 }
 
 ::view-transition-new(barra):only-child{
-    animation: encender 190ms linear both;
+    animation: encender 130ms linear 60ms both;
 }
 
 ::view-transition-old(menu):only-child{
     display: block;
-    animation: esconder-menu 220ms cubic-bezier(.4, 0, 1, 1) both;
+    animation: esconder-menu 200ms cubic-bezier(.4, 0, 1, 1) both;
 }
 
 ::view-transition-new(menu):only-child{
-    animation: esconder-menu 280ms var(--curva) reverse both;
+    animation: esconder-menu 260ms var(--curva) reverse both;
 }
 
 @keyframes esconder-menu{
@@ -4154,87 +4131,128 @@ body.ficha-abierta main > .seccion{
     to{ transform: translateY(100%); }
 }
 
-::view-transition-group(portada){
-    z-index: 50;
-    animation-duration: 420ms;
-    animation-timing-function: cubic-bezier(.25, .8, .2, 1);
+/* ----- Por el menú: lo nuevo entra desde el lado al que vas ----- */
+/* (clip: como entra corrido, el celular haría por un instante la página más ancha. Solo mientras entra:
+   dejarlo puesto frena la carga de las portadas que siguen en las filas que se deslizan) */
+[data-entra^="apartado"] main{
+    overflow-x: clip;
 }
 
-[data-cambio="ficha-cierra"]::view-transition-group(portada){
-    animation-duration: 320ms;       /* irse es más corto que llegar */
+[data-entra="apartado-derecha"] main > .seccion{
+    animation: entrar-por-la-derecha 260ms var(--curva) 30ms backwards;
+}
+
+[data-entra="apartado-izquierda"] main > .seccion{
+    animation: entrar-por-la-izquierda 260ms var(--curva) 30ms backwards;
+}
+
+@keyframes entrar-por-la-derecha{
+    from{
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+
+@keyframes entrar-por-la-izquierda{
+    from{
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+}
+
+/* ----- La ficha: su portada viaja desde donde la tocaste, y lo demás sale de detrás de ella ----- */
+/* (de una obra a otra, «Volver» y «Compartir» no parpadean: solo cambia lo de abajo) */
+[data-entra^="ficha"] main > .seccion, [data-entra="ficha-abre"] .ficha{
+    animation: encender 150ms linear 40ms backwards;
+}
+
+::view-transition-group(portada){
+    z-index: 50;
+    animation-duration: 360ms;
+    animation-timing-function: cubic-bezier(.25, .8, .2, 1);
 }
 
 ::view-transition-old(portada), ::view-transition-new(portada){
     width: 100%;
     height: 100%;
     object-fit: cover;
-    animation-duration: 220ms;
+    mix-blend-mode: normal;
+}
+
+/* La que tocaste se queda debajo mientras la de la ficha aparece encima: así no se transparenta en el camino */
+::view-transition-old(portada){
+    animation: apagar 60ms linear 200ms both;
+}
+
+::view-transition-new(portada){
+    animation: encender 130ms linear 60ms both;
+}
+
+/* Al volver llega más rápido y, ya casi en su lugar, se apaga sobre la de verdad (el hueco que lleva el
+   nombre está vacío: ver aterrizar, en sitio.js) */
+[data-cambio="ficha-cierra"]::view-transition-group(portada){
+    animation-duration: 280ms;
+}
+
+[data-cambio="ficha-cierra"]::view-transition-old(portada){
+    animation: apagar 90ms linear 190ms both;
+}
+
+[data-cambio="ficha-cierra"]::view-transition-new(portada){
+    animation: none;
+}
+
+::view-transition-old(portada):only-child{
+    animation: apagar 90ms linear both;      /* no tiene a dónde ir */
+}
+
+.hueco-portada{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Sin una portada que viaje (con «Sorpréndeme», desde un enlace de texto o en un navegador que no sabe
+   hacerlo), la de la ficha sale como una carta del mazo */
+[data-entra="ficha-abre"]:not([data-viaja]) .ficha-portada, [data-entra="ficha-otra"]:not([data-viaja]) .ficha-portada{
+    transform-origin: 50% 130%;
+    animation: sacar-carta 380ms var(--curva) 40ms backwards;
+}
+
+@keyframes sacar-carta{
+    from{
+        opacity: 0;
+        transform: rotate(-9deg) scale(.92);
+    }
 }
 
 [data-entra="ficha-abre"] :is(.ficha-cabecera, .ficha-principal > .caja),
 [data-entra="ficha-otra"] :is(.ficha-cabecera, .ficha-principal > .caja){
-    animation: salir-de-la-portada 440ms var(--curva) var(--tras, 0ms) backwards;
+    animation: salir-de-la-portada 300ms var(--curva) var(--tras, 120ms) backwards;
 }
 
 [data-entra="ficha-abre"] .ficha-lado > .caja, [data-entra="ficha-otra"] .ficha-lado > .caja{
-    animation: bajar-de-la-portada 440ms var(--curva) 120ms backwards;
+    animation: bajar-de-la-portada 300ms var(--curva) 200ms backwards;
 }
 
 /* Una caja tras otra */
-.ficha-principal > .caja:nth-child(1){ --tras: 60ms; }
-.ficha-principal > .caja:nth-child(2){ --tras: 110ms; }
-.ficha-principal > .caja:nth-child(3){ --tras: 160ms; }
-.ficha-principal > .caja:nth-child(n+4){ --tras: 210ms; }
+.ficha-principal > .caja:nth-child(1){ --tras: 150ms; }
+.ficha-principal > .caja:nth-child(2){ --tras: 185ms; }
+.ficha-principal > .caja:nth-child(3){ --tras: 220ms; }
+.ficha-principal > .caja:nth-child(n+4){ --tras: 255ms; }
 
 @keyframes salir-de-la-portada{
     from{
         opacity: 0;
-        transform: translateX(-32px);
+        transform: translateX(-16px);
     }
 }
 
 @keyframes bajar-de-la-portada{
     from{
         opacity: 0;
-        transform: translateY(-24px);
+        transform: translateY(-16px);
     }
-}
-
-/* De «Sorpréndeme»: la portada crece desde el dado y, al cerrar, se encoge hasta él (el dado no se agranda:
-   se vería borroso) */
-[data-dado][data-cambio="ficha-abre"]::view-transition-old(portada),
-[data-dado][data-cambio="ficha-cierra"]::view-transition-new(portada){
-    display: none;
-}
-
-[data-dado][data-cambio="ficha-abre"]::view-transition-new(portada),
-[data-dado][data-cambio="ficha-cierra"]::view-transition-old(portada){
-    animation: none;
-}
-
-/* Del abanico: la portada sale de entre las otras cuatro y vuelve a meterse en su lugar, detrás de las que
-   la tapaban (data-abanico dice cuál es; los números de z-index siguen a los de .carta) */
-[data-abanico] .carta:nth-child(1) .carta-enlace{ view-transition-name: carta-1; }
-[data-abanico] .carta:nth-child(2) .carta-enlace{ view-transition-name: carta-2; }
-[data-abanico] .carta:nth-child(3) .carta-enlace{ view-transition-name: carta-3; }
-[data-abanico] .carta:nth-child(4) .carta-enlace{ view-transition-name: carta-4; }
-[data-abanico] .carta:nth-child(5) .carta-enlace{ view-transition-name: carta-5; }
-
-::view-transition-group(carta-1), ::view-transition-group(carta-5){ z-index: 10; }
-::view-transition-group(carta-2), ::view-transition-group(carta-4){ z-index: 20; }
-::view-transition-group(carta-3){ z-index: 30; }
-[data-abanico="1"]::view-transition-group(portada), [data-abanico="5"]::view-transition-group(portada){ z-index: 11; }
-[data-abanico="2"]::view-transition-group(portada), [data-abanico="4"]::view-transition-group(portada){ z-index: 21; }
-[data-abanico="3"]::view-transition-group(portada){ z-index: 31; }
-
-::view-transition-old(carta-1), ::view-transition-old(carta-2), ::view-transition-old(carta-3),
-::view-transition-old(carta-4), ::view-transition-old(carta-5){
-    animation: apagar 120ms linear both;
-}
-
-::view-transition-new(carta-1), ::view-transition-new(carta-2), ::view-transition-new(carta-3),
-::view-transition-new(carta-4), ::view-transition-new(carta-5){
-    animation: encender 190ms linear both;
 }
 
 /* ----- En la ficha, los votos crecen desde abajo como cristales y los temas se llenan ----- */
@@ -4244,23 +4262,23 @@ body.ficha-abierta main > .seccion{
 
 .reparto[role="img"] .barra-voto{
     transform-origin: bottom;
-    animation: crecer-barra 480ms var(--curva) var(--tras) backwards;
+    animation: crecer-barra 340ms var(--curva) var(--tras) backwards;
 }
 
 /* Una barra tras otra, de izquierda a derecha */
-.barra-voto:nth-child(1){ --tras: 140ms; }
-.barra-voto:nth-child(2){ --tras: 162ms; }
-.barra-voto:nth-child(3){ --tras: 184ms; }
-.barra-voto:nth-child(4){ --tras: 206ms; }
-.barra-voto:nth-child(5){ --tras: 228ms; }
-.barra-voto:nth-child(6){ --tras: 250ms; }
-.barra-voto:nth-child(7){ --tras: 272ms; }
-.barra-voto:nth-child(8){ --tras: 294ms; }
-.barra-voto:nth-child(9){ --tras: 316ms; }
-.barra-voto:nth-child(10){ --tras: 338ms; }
+.barra-voto:nth-child(1){ --tras: 100ms; }
+.barra-voto:nth-child(2){ --tras: 115ms; }
+.barra-voto:nth-child(3){ --tras: 130ms; }
+.barra-voto:nth-child(4){ --tras: 145ms; }
+.barra-voto:nth-child(5){ --tras: 160ms; }
+.barra-voto:nth-child(6){ --tras: 175ms; }
+.barra-voto:nth-child(7){ --tras: 190ms; }
+.barra-voto:nth-child(8){ --tras: 205ms; }
+.barra-voto:nth-child(9){ --tras: 220ms; }
+.barra-voto:nth-child(10){ --tras: 235ms; }
 
 .tema-barra{
-    animation: llenar-barra 560ms var(--curva) 180ms backwards;
+    animation: llenar-barra 380ms var(--curva) 160ms backwards;
 }
 
 @keyframes crecer-barra{
@@ -4274,7 +4292,7 @@ body.ficha-abierta main > .seccion{
 
 /* ----- El copo del logo: da una vuelta al abrir la página y, al pasar por encima, avanza una punta ----- */
 .marca-simbolo svg{
-    animation: girar-copo 1.2s cubic-bezier(.16, 1, .3, 1);
+    animation: girar-copo 800ms cubic-bezier(.16, 1, .3, 1);
     transition: transform 420ms var(--curva);
 }
 
@@ -4378,7 +4396,7 @@ body.ficha-abierta main > .seccion{
 }
 
 @media (max-width: 768px){
-    [data-cambio^="ficha"] .menu{
+    [data-cambio] .menu{
         view-transition-name: menu;
     }
 

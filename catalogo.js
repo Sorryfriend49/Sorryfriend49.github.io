@@ -796,6 +796,7 @@
         const desde = limite;
         limite += POR_TANDA;
         pintarRejilla(resultados());
+        catalogoPintado = claveCatalogo();
         // El foco pasa a la primera portada nueva, para seguir desde ahí con el teclado
         const primera = rejilla.children[desde] && rejilla.children[desde].querySelector('a');
         if (primera) primera.focus({ preventScroll: true });
@@ -899,7 +900,13 @@
         $('sorprendeme').disabled = $('sorprendemeFiltros').disabled = n === 0;
     }
 
+    // Lo que hay pintado: si vuelves con los mismos filtros no se rehace nada (las marcas de lo que guardas
+    // se ponen al día aparte, en todas las portadas)
+    let catalogoPintado = '';
+    const claveCatalogo = () => `${hashCatalogo()}|${limite}`;
+
     function pintar(){
+        if (catalogoPintado === claveCatalogo() && inputBuscar.value === estado.q) return;
         calcularCoincidencias();
         const lista = resultados();
         pintarFiltros();
@@ -907,6 +914,7 @@
         pintarConteo(lista.length);
         // El menú y «Explorar catálogo» vuelven al catálogo con los mismos filtros
         [enlaceMenuCatalogo, ...enlacesExplorar].forEach(a => { a.href = hashCatalogo(); });
+        catalogoPintado = claveCatalogo();
     }
 
     // Quita los géneros elegidos (el botón que se usó desaparece: el foco pasa al título del catálogo)
@@ -1109,15 +1117,15 @@
     function mostrarPeriodo(indice, { animar = false } = {}){
         periodoPop = indice;
         const periodo = populares ? PERIODOS_POP[indice] : null;
+        const botones = [...$('periodosPopulares').querySelectorAll('button')];
+        const elegido = periodo && botones.find(b => b.dataset.periodo === periodo.clave);
+        if (animar) Frozen.deslizarMarca(botones.find(b => b.getAttribute('aria-pressed') === 'true'), elegido, '::before');
+        botones.forEach(b => b.setAttribute('aria-pressed', String(b === elegido)));
         const titulo = $('tituloPopulares');
         titulo.textContent = periodo ? periodo.titulo : 'Lo más popular de cada tipo';
         if (animar && !menosMovimiento.matches && typeof titulo.animate === 'function'){
             titulo.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
         }
-        const botones = [...$('periodosPopulares').querySelectorAll('button')];
-        const antes = botones.find(b => b.getAttribute('aria-pressed') === 'true');
-        botones.forEach(b => b.setAttribute('aria-pressed', String(Boolean(periodo) && b.dataset.periodo === periodo.clave)));
-        if (animar) Frozen.deslizarMarca(antes, botones.find(b => b.getAttribute('aria-pressed') === 'true'), '::before');
         const items = elegidasPop(periodo).map(x => itemPopular(x, periodo));
         cambiandoPop = cambiandoPop.then(() => cambiarLista(items, animar));
         if (populares) adelantarPortadas(PERIODOS_POP[(indice + 1) % PERIODOS_POP.length]);
@@ -1236,8 +1244,8 @@
     const CENTRO_ABANICO = 2;
     const TAMANOS_ABANICO = '(max-width: 768px) 138px, 227px';
     const TAMANOS_ORILLA = '(max-width: 768px) 76px, 200px';     // las de las puntas casi no se ven: más livianas
-    const ESPERA_ABANICO = 1500;
-    const COPO_ANTES = 380;
+    const ESPERA_ABANICO = 700;
+    const COPO_ANTES = 240;
     let vezAbanico = 0;
 
     function obrasDelAbanico(){
@@ -1282,7 +1290,7 @@
         lista.replaceChildren(...cartas);
         const ultima = cartas[cartas.length - 1];
         // Ya abierto se queda así: al volver a Inicio no se abre otra vez
-        if (ultima) ultima.addEventListener('animationend', () => lista.classList.add('abierto'), { once: true });
+        if (ultima) ultima.addEventListener('animationend', e => { if (e.animationName === 'abrir-abanico') lista.classList.add('abierto'); });
     }
 
     // ---------- Inicio: «Para ti», o las aclamadas mientras tu biblioteca no da para recomendar ----------
@@ -2522,7 +2530,7 @@
         if (ultimasSorpresas.length > 10) ultimasSorpresas.shift();
         // Como al tocar una obra: Atrás cierra la ficha y el foco vuelve a este botón
         origenFicha = boton;
-        portadaTocada = boton === botonFiltros ? null : portadaDe(boton);      // el dado
+        portadaTocada = null;          // no sale de ninguna portada
         Frozen.navegar(hashObra(elegida.id), { estado: { ficha: true, hondo: 1 } });
     }
     $('sorprendeme').addEventListener('click', () => sorprender(resultados(), $('sorprendeme')));
@@ -2631,10 +2639,12 @@
     // Quedan guardadas mientras la página está abierta, y empiezan a bajar apenas pasas el mouse
     // sobre una obra, la tocas o llegas a ella con el teclado: así casi siempre abren al instante.
     const fichas = new Map();      // id -> promesa con su ficha
+    const fichasListas = new Map();      // id -> su ficha, si ya llegó
     function cargarFicha(id){
         if (!fichas.has(id)){
             const promesa = fetch(`datos/fichas/${encodeURIComponent(id)}.json`, { cache: 'no-cache' })
-                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .then(f => { fichasListas.set(id, f); return f; });
             promesa.catch(() => fichas.delete(id));      // si falla, la próxima vez se intenta de nuevo
             fichas.set(id, promesa);
         }
@@ -2678,23 +2688,23 @@
     esCelular.addEventListener('change', acomodarFicha);
 
     // ---------- La portada que viaja al abrir y cerrar una ficha (la mueve sitio.js) ----------
-    // Sale de la portada que tocaste (o del dado de «Sorpréndeme») y, al cerrar, vuelve a su lugar si
-    // todavía está a la vista
+    // Sale de la portada que tocaste y, al cerrar, vuelve a su lugar si todavía está a la vista
     const PORTADAS = '.obra-portada, .para-ti-portada, .vista-portada, .guardada-portada, .mini-portada';
     let portadaTocada = null;
     let portadaRegreso = null;
     function portadaDe(el){
         if (!el || el.matches('.carta-enlace, .guardada-portada')) return el;
         const fila = el.closest('li');           // en Mi biblioteca se toca el título y la portada va al lado
-        return el.querySelector(PORTADAS) || (fila && fila.querySelector(PORTADAS)) || el.querySelector('svg');
+        return el.querySelector(PORTADAS) || (fila && fila.querySelector(PORTADAS));
     }
     Frozen.portada = (momento, cambio) => {
-        if (momento === 'antes') return cambio === 'ficha-cierra' ? $('fichaPortada') : portadaTocada;
-        portadaTocada = null;
-        return cambio === 'ficha-cierra' ? portadaRegreso : cambio.startsWith('ficha') ? $('fichaPortada') : null;
+        const llega = momento === 'despues';
+        if (cambio === 'ficha-cierra') return llega ? portadaRegreso : $('fichaPortada');
+        return llega ? $('fichaPortada') : portadaTocada;
     };
 
-    function abrirFicha(id, seccion, { enfocar = true } = {}){
+    // altura: por dónde ibas en el apartado
+    function abrirFicha(id, seccion, { enfocar = true, altura = 0 } = {}){
         const o = porId.get(id);
         if (!o){
             // Enlace a una obra que ya no está: se queda en el apartado
@@ -2703,7 +2713,7 @@
         }
         if (fichaAbierta === id && seccionFicha === seccion) return;
         guardarCapituloEscrito();               // lo que quedó escrito en la ficha anterior
-        if (!fichaAbierta) alturaAntes = window.scrollY;
+        if (!fichaAbierta) alturaAntes = altura;
         else if (seccionFicha !== seccion) alturaAntes = 0;
         fichaAbierta = id;
         seccionFicha = seccion;
@@ -2718,6 +2728,7 @@
         img.alt = `Portada de ${o.titulo}`;
         // Mientras llega la grande se ve la que tocaste, que ya está cargada: así no parpadea en el camino
         const tocada = portadaTocada && portadaTocada.querySelector('img');
+        portadaTocada = null;
         const previa = tocada && tocada.complete && tocada.naturalWidth ? tocada.cloneNode() : null;
         if (previa){
             previa.loading = 'eager';
@@ -2746,20 +2757,22 @@
         pintarBotonesFicha(id);
         $('fichaAniList').href = `https://anilist.co/manga/${o.ids.anilist}`;
         // Lo que trae la lista se ve al instante; lo demás llega con la ficha de la obra (casi siempre ya
-        // bajó: ver «Fichas»). Mientras tanto las cajas de abajo guardan silencio, para que aparezcan una
-        // sola vez y completas en vez de saltar; si tarda más de medio segundo, se ve lo que hay.
-        pintarFicha(o, null);
+        // bajó: ver «Fichas», y entonces se pinta todo de una vez). Mientras tanto las cajas de abajo guardan
+        // silencio, para que aparezcan una sola vez y completas en vez de saltar; si tarda más de medio
+        // segundo, se ve lo que hay.
+        const yaLlego = fichasListas.get(id) || null;
+        pintarFicha(o, yaLlego);
         ficha.classList.remove('sin-obra');
-        ficha.classList.add('llegando');
+        ficha.classList.toggle('llegando', !yaLlego);
         clearTimeout(esperaFicha);
-        esperaFicha = setTimeout(() => ficha.classList.remove('llegando'), 500);
+        if (!yaLlego) esperaFicha = setTimeout(() => ficha.classList.remove('llegando'), 500);
 
         ficha.hidden = false;
         document.body.classList.add('ficha-abierta');
         window.scrollTo(0, 0);
         if (enfocar) $('fichaTitulo').focus({ preventScroll: true });
         Frozen.cambiarTitulo(o.titulo);
-        completarFicha(o);
+        if (!yaLlego) completarFicha(o);
     }
 
     function pintarFicha(o, f){
@@ -2972,6 +2985,7 @@
     function aplicarRuta(ruta, { inicial = false } = {}){
         if (!datosListos) return;
         const obra = ruta.params.get('obra');
+        const altura = obra ? window.scrollY : 0;      // antes de pintar: después, el navegador tendría que acomodar todo para decirla
         const veniaDeFicha = Boolean(fichaAbierta);
         if (ruta.seccion === 'catalogo'){
             const antes = hashCatalogo();
@@ -2990,7 +3004,7 @@
         } else if (ruta.seccion === 'inicio' && !obra) pintarInicio();
         seccionPintada = ruta.seccion;
 
-        if (obra && TEXTO_VOLVER[ruta.seccion]) abrirFicha(obra, ruta.seccion, { enfocar: !inicial });
+        if (obra && TEXTO_VOLVER[ruta.seccion]) abrirFicha(obra, ruta.seccion, { enfocar: !inicial, altura });
         else cerrarFicha(ruta.seccion);
         // Al cerrar una ficha, el foco regresa a la portada que la abrió (o, si llegaste directo a la ficha
         // con un enlace, a esa misma obra en el catálogo o la biblioteca). Si se cerró porque fuiste a otro
@@ -2999,8 +3013,8 @@
         if (!obra && ultimaObra){
             const tarjeta = ruta.seccion === 'biblioteca' ? tarjetasBib.get(ultimaObra) : tarjetas.get(ultimaObra);
             const suya = seVe(origenFicha) ? origenFicha : tarjeta && seVe(tarjeta.a) ? tarjeta.a : null;
-            // La portada vuelve a su lugar solo si es la misma obra (o al dado, si salió de «Sorpréndeme»)
-            portadaRegreso = suya && (!suya.dataset.obra || suya.dataset.obra === ultimaObra) ? portadaDe(suya) : null;
+            // La portada vuelve a su lugar solo si es la misma obra
+            portadaRegreso = suya && suya.dataset.obra === ultimaObra ? portadaDe(suya) : null;
             const destino = suya || document.querySelector(`.seccion[data-seccion="${ruta.seccion}"] h2[tabindex="-1"]`);
             if (destino) destino.focus({ preventScroll: true });
             origenFicha = null;
@@ -3118,7 +3132,7 @@
         };
         [rejilla, rejillaBib, $('listaPopulares')].forEach(lista => lista.replaceChildren(aviso()));
         rejillaBib.hidden = false;
-        ordenPintado = '';
+        ordenPintado = catalogoPintado = '';
         conteo.textContent = '';
         // Si venías directo a una ficha, se ve el apartado de abajo, que dice qué pasó
         ficha.hidden = true;
@@ -3167,7 +3181,7 @@
             etiquetasConocidas = new Map(Object.entries(datos.etiquetas || {}).map(([id, e]) => [id, { nombre: (e && e.nombre) || id, en: Boolean(e && e.en) }]));
             puestoPopularidad = new Map([...obras].sort(ORDENES.populares).map((o, i) => [o.id, i + 1]));
             tarjetas = new Map();
-            ordenPintado = '';
+            ordenPintado = catalogoPintado = '';
             construirIndiceBusqueda();
             construirChips();
             construirColecciones();
@@ -3178,6 +3192,9 @@
             // Los enlaces de Inicio y del menú quedan listos aunque llegues a otro apartado
             pintarInicio();
             aplicarRuta(Frozen.ruta(), { inicial: true });
+            // El catálogo se arma aparte, en un rato libre después de la entrada: así ya está listo cuando
+            // lo abres (sus portadas no se bajan hasta que se ven)
+            setTimeout(() => window.requestIdleCallback ? requestIdleCallback(pintar, { timeout: 5000 }) : pintar(), 2500);
         } catch (error){
             mostrarError();
         }
