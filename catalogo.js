@@ -765,7 +765,22 @@
         const nuevas = visibles.slice(ya).map(o => tarjetaDe(o).li);
         if (ya) rejilla.append(...nuevas);
         else rejilla.replaceChildren(...nuevas);
+        moverRejilla(nuevas, { alFinal: ya > 0, primeraVez: !ordenPintado });
         ordenPintado = ids;
+        qPintada = estado.q;
+    }
+
+    // Las que trae «Ver más» entran una tras otra; al tocar un filtro, la lista nueva se asienta de una vez.
+    // Mientras escribes en el buscador, nada: cambiaría con cada letra
+    let qPintada = '';
+    function moverRejilla(nuevas, { alFinal, primeraVez }){
+        if (primeraVez || menosMovimiento.matches || !rejilla.animate || document.documentElement.dataset.entra) return;
+        const easing = 'cubic-bezier(.2, .8, .2, 1)';
+        if (alFinal) nuevas.slice(0, 12).forEach((li, i) => li.animate(
+            [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 360, delay: i * 30, easing, fill: 'backwards' }
+        ));
+        else if (estado.q === qPintada) rejilla.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 240, easing });
     }
 
     function pintarVerMas(visibles, total){
@@ -1099,7 +1114,10 @@
         if (animar && !menosMovimiento.matches && typeof titulo.animate === 'function'){
             titulo.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
         }
-        $('periodosPopulares').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(Boolean(periodo) && b.dataset.periodo === periodo.clave)));
+        const botones = [...$('periodosPopulares').querySelectorAll('button')];
+        const antes = botones.find(b => b.getAttribute('aria-pressed') === 'true');
+        botones.forEach(b => b.setAttribute('aria-pressed', String(Boolean(periodo) && b.dataset.periodo === periodo.clave)));
+        if (animar) Frozen.deslizarMarca(antes, botones.find(b => b.getAttribute('aria-pressed') === 'true'), '::before');
         const items = elegidasPop(periodo).map(x => itemPopular(x, periodo));
         cambiandoPop = cambiandoPop.then(() => cambiarLista(items, animar));
         if (populares) adelantarPortadas(PERIODOS_POP[(indice + 1) % PERIODOS_POP.length]);
@@ -1219,6 +1237,7 @@
     const TAMANOS_ABANICO = '(max-width: 768px) 138px, 227px';
     const TAMANOS_ORILLA = '(max-width: 768px) 76px, 200px';     // las de las puntas casi no se ven: más livianas
     const ESPERA_ABANICO = 1500;
+    const COPO_ANTES = 380;
     let vezAbanico = 0;
 
     function obrasDelAbanico(){
@@ -1255,6 +1274,10 @@
             new Promise(listo => setTimeout(listo, ESPERA_ABANICO))
         ]);
         if (vez !== vezAbanico) return;          // se volvió a cargar mientras tanto
+        // Primero se ve crecer el copo y de él salen las portadas (si Inicio está escondido, crecerá al llegar)
+        const copo = lista.parentElement.getAnimations({ subtree: true }).find(a => a.animationName === 'cristalizar');
+        const lleva = copo ? Number(copo.currentTime) || 0 : seVe(lista.parentElement) ? COPO_ANTES : 0;
+        lista.style.setProperty('--espera', `${Math.max(0, Math.round(COPO_ANTES - lleva))}ms`);
         lista.classList.remove('abierto');
         lista.replaceChildren(...cartas);
         const ultima = cartas[cartas.length - 1];
@@ -1837,8 +1860,30 @@
 
     document.querySelector('main').addEventListener('click', e => {
         const boton = e.target.closest('.guardar-rapido');
-        if (boton) guardarRapido(boton.dataset.guardar);
+        if (!boton) return;
+        const estaba = boton.classList.contains('guardada');
+        guardarRapido(boton.dataset.guardar);
+        if (boton.classList.contains('guardada') !== estaba) celebrarGuardado(boton);
     });
+
+    // Al guardar, el «✓» se dibuja y «Mi biblioteca», en el menú, da un saltico: ahí quedó. Al quitar,
+    // solo vuelve el «+»
+    function celebrarGuardado(boton){
+        if (menosMovimiento.matches || !boton.animate) return;
+        const curva = 'cubic-bezier(.2, .8, .2, 1)';
+        boton.firstElementChild.animate([{ transform: 'scale(.72)' }, { transform: 'none' }], { duration: 260, easing: curva });
+        if (!boton.classList.contains('guardada')) return;
+        const trazo = boton.querySelector('path');
+        const largo = trazo.getTotalLength();
+        trazo.animate([{ strokeDasharray: largo, strokeDashoffset: largo }, { strokeDasharray: largo, strokeDashoffset: 0 }], { duration: 280, delay: 60, easing: curva, fill: 'backwards' });
+        const enlace = document.querySelector('.nav-link[data-seccion="biblioteca"]');
+        const icono = esCelular.matches ? enlace.querySelector('svg') : enlace.querySelector('span');
+        icono.animate([
+            { transform: 'none', color: 'var(--hielo)' },
+            { transform: 'translateY(-4px)', color: 'var(--hielo)', offset: .35, easing: 'cubic-bezier(.4, 0, .6, 1)' },
+            { transform: 'none' }
+        ], { duration: 420, delay: 120, easing: 'cubic-bezier(.2, .7, .4, 1)' });
+    }
 
     // El foco, al cerrar el aviso o tocar su botón (que desaparece): al «+» de esa obra, a su lugar en la
     // biblioteca o, si no se ven, al título de lo que tienes a la vista
@@ -2467,7 +2512,7 @@
     // valoradas (7,5 o más), sale una de esas. No repite ninguna de las últimas 10.
     const ultimasSorpresas = [];
     function sorprender(lista, boton){
-        if (!lista.length || volviendo) return;
+        if (!lista.length || volviendo || Frozen.preparando()) return;
         const buenas = lista.filter(o => (puntaje(o) || 0) >= 75);
         let opciones = buenas.length >= 3 ? buenas : lista;
         const nuevas = opciones.filter(o => !ultimasSorpresas.includes(o.id));
@@ -2477,6 +2522,7 @@
         if (ultimasSorpresas.length > 10) ultimasSorpresas.shift();
         // Como al tocar una obra: Atrás cierra la ficha y el foco vuelve a este botón
         origenFicha = boton;
+        portadaTocada = boton === botonFiltros ? null : portadaDe(boton);      // el dado
         Frozen.navegar(hashObra(elegida.id), { estado: { ficha: true, hondo: 1 } });
     }
     $('sorprendeme').addEventListener('click', () => sorprender(resultados(), $('sorprendeme')));
@@ -2494,7 +2540,7 @@
         if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
         if (document.querySelector('dialog[open]')) return;
         e.preventDefault();
-        if (fichaAbierta || Frozen.ruta().seccion !== 'catalogo') Frozen.navegar(hashCatalogo());
+        if (fichaAbierta || Frozen.ruta().seccion !== 'catalogo') Frozen.navegar(hashCatalogo(), { directo: true });
         window.scrollTo(0, 0);
         inputBuscar.focus();
         inputBuscar.select();
@@ -2631,11 +2677,28 @@
     acomodarFicha();
     esCelular.addEventListener('change', acomodarFicha);
 
+    // ---------- La portada que viaja al abrir y cerrar una ficha (la mueve sitio.js) ----------
+    // Sale de la portada que tocaste (o del dado de «Sorpréndeme») y, al cerrar, vuelve a su lugar si
+    // todavía está a la vista
+    const PORTADAS = '.obra-portada, .para-ti-portada, .vista-portada, .guardada-portada, .mini-portada';
+    let portadaTocada = null;
+    let portadaRegreso = null;
+    function portadaDe(el){
+        if (!el || el.matches('.carta-enlace, .guardada-portada')) return el;
+        const fila = el.closest('li');           // en Mi biblioteca se toca el título y la portada va al lado
+        return el.querySelector(PORTADAS) || (fila && fila.querySelector(PORTADAS)) || el.querySelector('svg');
+    }
+    Frozen.portada = (momento, cambio) => {
+        if (momento === 'antes') return cambio === 'ficha-cierra' ? $('fichaPortada') : portadaTocada;
+        portadaTocada = null;
+        return cambio === 'ficha-cierra' ? portadaRegreso : cambio.startsWith('ficha') ? $('fichaPortada') : null;
+    };
+
     function abrirFicha(id, seccion, { enfocar = true } = {}){
         const o = porId.get(id);
         if (!o){
             // Enlace a una obra que ya no está: se queda en el apartado
-            Frozen.navegar(hashSinFicha(), { reemplazar: true });
+            Frozen.navegar(hashSinFicha(), { reemplazar: true, directo: true });
             return;
         }
         if (fichaAbierta === id && seccionFicha === seccion) return;
@@ -2653,7 +2716,15 @@
         const img = imagenPortada(o, '(max-width: 559px) 104px, (max-width: 768px) 150px, 264px');
         img.loading = 'eager';
         img.alt = `Portada de ${o.titulo}`;
-        portada.replaceChildren(img);
+        // Mientras llega la grande se ve la que tocaste, que ya está cargada: así no parpadea en el camino
+        const tocada = portadaTocada && portadaTocada.querySelector('img');
+        const previa = tocada && tocada.complete && tocada.naturalWidth ? tocada.cloneNode() : null;
+        if (previa){
+            previa.loading = 'eager';
+            previa.decoding = 'sync';
+            previa.className = 'portada-previa';
+        }
+        portada.replaceChildren(...[previa, img].filter(Boolean));
 
         $('textoVolver').textContent = TEXTO_VOLVER[seccion] || TEXTO_VOLVER.catalogo;
         $('fichaTitulo').textContent = o.titulo;
@@ -2927,8 +2998,10 @@
         // va al título del apartado que quedó a la vista.
         if (!obra && ultimaObra){
             const tarjeta = ruta.seccion === 'biblioteca' ? tarjetasBib.get(ultimaObra) : tarjetas.get(ultimaObra);
-            const destino = seVe(origenFicha) ? origenFicha : tarjeta && seVe(tarjeta.a) ? tarjeta.a
-                : document.querySelector(`.seccion[data-seccion="${ruta.seccion}"] h2[tabindex="-1"]`);
+            const suya = seVe(origenFicha) ? origenFicha : tarjeta && seVe(tarjeta.a) ? tarjeta.a : null;
+            // La portada vuelve a su lugar solo si es la misma obra (o al dado, si salió de «Sorpréndeme»)
+            portadaRegreso = suya && (!suya.dataset.obra || suya.dataset.obra === ultimaObra) ? portadaDe(suya) : null;
+            const destino = suya || document.querySelector(`.seccion[data-seccion="${ruta.seccion}"] h2[tabindex="-1"]`);
             if (destino) destino.focus({ preventScroll: true });
             origenFicha = null;
             ultimaObra = null;
@@ -2943,10 +3016,11 @@
         const a = e.target.closest('a[data-obra]');
         if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        if (volviendo) return;          // la ficha anterior todavía se está cerrando
+        if (volviendo || Frozen.preparando()) return;      // la ficha anterior se está cerrando, o ya se está abriendo una
         // Si la tocaste dentro de otra ficha (recomendadas, del mismo autor, orden de lectura), ese
         // enlace desaparece al cambiar la ficha: el foco, al cerrar, vuelve a lo que abrió la primera
         if (!fichaAbierta) origenFicha = a;
+        portadaTocada = portadaDe(a);
         const debajo = fichaAbierta ? history.state && history.state.hondo : 0;
         Frozen.navegar(a.getAttribute('href'), { estado: { ficha: true, hondo: debajo == null ? null : debajo + 1 } });
     }

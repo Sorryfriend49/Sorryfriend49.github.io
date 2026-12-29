@@ -2,7 +2,7 @@
    FROZEN PROJECT: estilos del sitio
    Orden: colores y medidas · base · barra y menú · botones y campos · Inicio · portadas ·
    catálogo · ficha · Mi biblioteca · diálogos y avisos · Sobre el sitio y páginas sueltas ·
-   pantallas medianas · celular · menos movimiento.
+   pantallas medianas · celular · movimiento · menos movimiento.
    Sin desenfoques, máscaras ni mezclas de capas: pesan en los celulares, y así el mismo diseño
    se puede llevar a la aplicación. (Las letras se cargan desde cada página con <link>.)
    Lo de «pasar el mouse» va dentro de @media (hover: hover): con el dedo se quedaría pegado.
@@ -60,6 +60,7 @@
     --ancho: 1380px;
     --orilla: 20px;              /* espacio a los lados */
     --suave: 180ms cubic-bezier(.2, .7, .2, 1);
+    --curva: cubic-bezier(.2, .8, .2, 1);          /* lo que entra: arranca rápido y frena al llegar */
 
     /* La zona de arriba de Inicio en el PC: el lema y el abanico de portadas. Deja ver la primera fila de
        «Lo más popular» en casi cualquier pantalla */
@@ -670,6 +671,23 @@ option, optgroup{
     height: calc(var(--alto) * 2.48);
     background: url("copo.svg?v=908939be") center / 100% 100% no-repeat;
     opacity: .62;
+    animation: cristalizar 1.2s cubic-bezier(.25, .6, .3, 1) backwards;
+}
+
+/* Al abrir la página, el copo crece desde el centro hacia las puntas, como el hielo; después salen de ahí
+   las portadas. Una sola vez: al volver a Inicio ya está entero */
+@keyframes cristalizar{
+    from{
+        clip-path: circle(0% at 50% 50%);
+        transform: rotate(-30deg) scale(.82);
+    }
+    to{
+        clip-path: circle(72% at 50% 50%);
+    }
+}
+
+.ya-vio-inicio .vitrina-cuadro::before{
+    animation: none;
 }
 
 /* Hacia abajo todo se pierde en el fondo: el copo y las esquinas de las portadas no chocan con lo que sigue */
@@ -694,7 +712,7 @@ option, optgroup{
     height: var(--alto);
     transform: rotate(var(--giro)) scale(var(--talla));
     transform-origin: 50% 205%;
-    animation: abrir-abanico 760ms cubic-bezier(.2, .8, .2, 1) backwards;
+    animation: abrir-abanico 820ms var(--curva) var(--espera, 0ms) backwards;
     transition: transform var(--suave);
 }
 
@@ -720,7 +738,7 @@ option, optgroup{
     --giro: 23deg;
 }
 
-/* Se abre una sola vez, al llegar las portadas (catalogo.js) */
+/* Se abre una sola vez, al llegar las portadas (catalogo.js; --espera deja crecer antes el copo) */
 @keyframes abrir-abanico{
     from{
         opacity: 0;
@@ -831,6 +849,8 @@ option, optgroup{
 }
 
 .periodos-populares{
+    position: relative;
+    z-index: 0;
     display: inline-flex;
     gap: 3px;
     padding: 2px;
@@ -848,8 +868,7 @@ option, optgroup{
     font-weight: 600;
     color: var(--texto-suave);
     white-space: nowrap;
-    overflow: hidden;
-    transition: background var(--suave), color var(--suave);
+    transition: color var(--suave);
 }
 
 @media (hover: hover){
@@ -859,8 +878,17 @@ option, optgroup{
 }
 
 .periodos-populares button[aria-pressed="true"]{
-    background: var(--profundo);
     color: #fff;
+}
+
+/* La marca del elegido va detrás de los textos: al cambiar se desliza (deslizarMarca, en sitio.js) */
+.periodos-populares button[aria-pressed="true"]::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--r-pildora);
+    background: var(--profundo);
 }
 
 /* Cuánto falta para que cambie sola (9,5 s; se detiene con la rotación) */
@@ -1568,11 +1596,22 @@ body.ficha-abierta main > .seccion{
 }
 
 .ficha-portada{
+    position: relative;
     width: 100%;
     aspect-ratio: 2 / 3;
     border: 1px solid var(--borde-fuerte);
     border-radius: var(--r);
     overflow: hidden;
+}
+
+/* La que tocaste, debajo, mientras llega la grande */
+.ficha-portada .portada-previa{
+    position: absolute;
+    inset: 0;
+}
+
+.portada-previa + img{
+    position: relative;
 }
 
 .ficha-cabecera{
@@ -3320,7 +3359,12 @@ body.ficha-abierta main > .seccion{
         display: block;
     }
 
-    .nav-link[aria-current="page"]{
+    .nav-link[aria-current="page"]::before{
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: 10px;
         background: var(--cristal-suave);
     }
 
@@ -3603,16 +3647,8 @@ body.ficha-abierta main > .seccion{
         overflow: hidden;
     }
 
-    .hoja-filtros[open]{
-        animation: subir-hoja 220ms cubic-bezier(.2, .7, .2, 1);
-    }
-
     .contenido-filtros{
         max-height: 84vh;
-    }
-
-    @keyframes subir-hoja{
-        from{ transform: translateY(24px); opacity: 0; }
     }
 
     .par-selectores .texto-corto{
@@ -4024,11 +4060,359 @@ body.ficha-abierta main > .seccion{
 }
 
 /* ===================================
+   MOVIMIENTO: de un apartado a otro y de una portada a su ficha
+   Lo lanza sitio.js. El navegador (View Transitions) deja encima una foto de lo que había («root»), que se
+   apaga, y lleva la portada de un lugar al otro; lo nuevo es la página misma, que entra con las animaciones
+   de aquí y responde desde el primer instante. Solo cambian el lugar, el tamaño y la opacidad.
+=================================== */
+::view-transition{
+    pointer-events: none;
+}
+
+::view-transition-group(root){
+    animation: none;
+}
+
+::view-transition-old(root){
+    mix-blend-mode: normal;
+    animation: apagar 120ms linear both;
+}
+
+@keyframes apagar{
+    to{ opacity: 0; }
+}
+
+@keyframes encender{
+    from{ opacity: 0; }
+}
+
+/* ----- Por el menú: lo nuevo entra desde el lado al que vas ----- */
+[data-entra="apartado-derecha"]{ --lado: 1; }
+[data-entra="apartado-izquierda"]{ --lado: -1; }
+
+/* (clip: como entra corrido, el celular haría por un instante la página más ancha. Solo mientras entra:
+   dejarlo puesto frena la carga de las portadas que siguen en las filas que se deslizan) */
+[data-entra^="apartado"] main{
+    overflow-x: clip;
+}
+
+[data-entra^="apartado"] main > .seccion{
+    animation: entrar-de-lado 300ms var(--curva);
+}
+
+@keyframes entrar-de-lado{
+    from{
+        opacity: 0;
+        transform: translateX(calc(var(--lado) * 36px));
+    }
+}
+
+/* ----- La ficha: su portada viaja desde donde la tocaste, y lo demás sale de detrás de ella ----- */
+[data-entra^="ficha"] main > .seccion, [data-entra^="ficha"] .ficha{
+    animation: encender 190ms linear;
+}
+
+/* Mientras viaja, la barra de arriba y el menú de abajo van por encima de ella (y quietos: se ve el de
+   verdad, no su foto). En el celular la ficha los tapa: el menú se esconde bajando y vuelve subiendo */
+[data-cambio^="ficha"] .barra{
+    view-transition-name: barra;
+}
+
+::view-transition-group(barra), ::view-transition-group(menu){
+    z-index: 100;
+    animation: none;
+}
+
+::view-transition-old(barra), ::view-transition-old(menu){
+    display: none;
+}
+
+::view-transition-new(barra), ::view-transition-new(menu){
+    animation: none;
+}
+
+::view-transition-old(barra):only-child{
+    display: block;
+    animation: apagar 120ms linear both;
+}
+
+::view-transition-new(barra):only-child{
+    animation: encender 190ms linear both;
+}
+
+::view-transition-old(menu):only-child{
+    display: block;
+    animation: esconder-menu 220ms cubic-bezier(.4, 0, 1, 1) both;
+}
+
+::view-transition-new(menu):only-child{
+    animation: esconder-menu 280ms var(--curva) reverse both;
+}
+
+@keyframes esconder-menu{
+    from{ transform: none; }
+    to{ transform: translateY(100%); }
+}
+
+::view-transition-group(portada){
+    z-index: 50;
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(.25, .8, .2, 1);
+}
+
+[data-cambio="ficha-cierra"]::view-transition-group(portada){
+    animation-duration: 320ms;       /* irse es más corto que llegar */
+}
+
+::view-transition-old(portada), ::view-transition-new(portada){
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation-duration: 220ms;
+}
+
+[data-entra="ficha-abre"] :is(.ficha-cabecera, .ficha-principal > .caja),
+[data-entra="ficha-otra"] :is(.ficha-cabecera, .ficha-principal > .caja){
+    animation: salir-de-la-portada 440ms var(--curva) var(--tras, 0ms) backwards;
+}
+
+[data-entra="ficha-abre"] .ficha-lado > .caja, [data-entra="ficha-otra"] .ficha-lado > .caja{
+    animation: bajar-de-la-portada 440ms var(--curva) 120ms backwards;
+}
+
+/* Una caja tras otra */
+.ficha-principal > .caja:nth-child(1){ --tras: 60ms; }
+.ficha-principal > .caja:nth-child(2){ --tras: 110ms; }
+.ficha-principal > .caja:nth-child(3){ --tras: 160ms; }
+.ficha-principal > .caja:nth-child(n+4){ --tras: 210ms; }
+
+@keyframes salir-de-la-portada{
+    from{
+        opacity: 0;
+        transform: translateX(-32px);
+    }
+}
+
+@keyframes bajar-de-la-portada{
+    from{
+        opacity: 0;
+        transform: translateY(-24px);
+    }
+}
+
+/* De «Sorpréndeme»: la portada crece desde el dado y, al cerrar, se encoge hasta él (el dado no se agranda:
+   se vería borroso) */
+[data-dado][data-cambio="ficha-abre"]::view-transition-old(portada),
+[data-dado][data-cambio="ficha-cierra"]::view-transition-new(portada){
+    display: none;
+}
+
+[data-dado][data-cambio="ficha-abre"]::view-transition-new(portada),
+[data-dado][data-cambio="ficha-cierra"]::view-transition-old(portada){
+    animation: none;
+}
+
+/* Del abanico: la portada sale de entre las otras cuatro y vuelve a meterse en su lugar, detrás de las que
+   la tapaban (data-abanico dice cuál es; los números de z-index siguen a los de .carta) */
+[data-abanico] .carta:nth-child(1) .carta-enlace{ view-transition-name: carta-1; }
+[data-abanico] .carta:nth-child(2) .carta-enlace{ view-transition-name: carta-2; }
+[data-abanico] .carta:nth-child(3) .carta-enlace{ view-transition-name: carta-3; }
+[data-abanico] .carta:nth-child(4) .carta-enlace{ view-transition-name: carta-4; }
+[data-abanico] .carta:nth-child(5) .carta-enlace{ view-transition-name: carta-5; }
+
+::view-transition-group(carta-1), ::view-transition-group(carta-5){ z-index: 10; }
+::view-transition-group(carta-2), ::view-transition-group(carta-4){ z-index: 20; }
+::view-transition-group(carta-3){ z-index: 30; }
+[data-abanico="1"]::view-transition-group(portada), [data-abanico="5"]::view-transition-group(portada){ z-index: 11; }
+[data-abanico="2"]::view-transition-group(portada), [data-abanico="4"]::view-transition-group(portada){ z-index: 21; }
+[data-abanico="3"]::view-transition-group(portada){ z-index: 31; }
+
+::view-transition-old(carta-1), ::view-transition-old(carta-2), ::view-transition-old(carta-3),
+::view-transition-old(carta-4), ::view-transition-old(carta-5){
+    animation: apagar 120ms linear both;
+}
+
+::view-transition-new(carta-1), ::view-transition-new(carta-2), ::view-transition-new(carta-3),
+::view-transition-new(carta-4), ::view-transition-new(carta-5){
+    animation: encender 190ms linear both;
+}
+
+/* ----- En la ficha, los votos crecen desde abajo como cristales y los temas se llenan ----- */
+.llegando .reparto-barras{
+    visibility: hidden;
+}
+
+.reparto[role="img"] .barra-voto{
+    transform-origin: bottom;
+    animation: crecer-barra 480ms var(--curva) var(--tras) backwards;
+}
+
+/* Una barra tras otra, de izquierda a derecha */
+.barra-voto:nth-child(1){ --tras: 140ms; }
+.barra-voto:nth-child(2){ --tras: 162ms; }
+.barra-voto:nth-child(3){ --tras: 184ms; }
+.barra-voto:nth-child(4){ --tras: 206ms; }
+.barra-voto:nth-child(5){ --tras: 228ms; }
+.barra-voto:nth-child(6){ --tras: 250ms; }
+.barra-voto:nth-child(7){ --tras: 272ms; }
+.barra-voto:nth-child(8){ --tras: 294ms; }
+.barra-voto:nth-child(9){ --tras: 316ms; }
+.barra-voto:nth-child(10){ --tras: 338ms; }
+
+.tema-barra{
+    animation: llenar-barra 560ms var(--curva) 180ms backwards;
+}
+
+@keyframes crecer-barra{
+    from{ transform: scaleY(0); }
+}
+
+@keyframes llenar-barra{
+    from{ clip-path: inset(0 100% 0 0); }
+    to{ clip-path: inset(0); }
+}
+
+/* ----- El copo del logo: da una vuelta al abrir la página y, al pasar por encima, avanza una punta ----- */
+.marca-simbolo svg{
+    animation: girar-copo 1.2s cubic-bezier(.16, 1, .3, 1);
+    transition: transform 420ms var(--curva);
+}
+
+@keyframes girar-copo{
+    from{ transform: rotate(-180deg) scale(.6); }
+}
+
+.ya-abrio .marca-simbolo svg{
+    animation: none;
+}
+
+@media (hover: hover){
+    .titulo-link:hover .marca-simbolo svg{
+        transform: rotate(60deg);
+    }
+}
+
+/* ----- El dado de «Sorpréndeme» rueda un cuarto de vuelta al pasar por encima ----- */
+#sorprendeme svg, #sorprendemeInicio svg{
+    transition: transform 360ms var(--curva);
+}
+
+@media (hover: hover){
+    #sorprendeme:hover svg, #sorprendemeInicio:hover svg{
+        transform: rotate(90deg);
+    }
+}
+
+/* ----- Lo que tocas se hunde un poco ----- */
+.boton-principal:active, .boton-secundario:active, .boton-icono:active, .boton-cuenta:active, .chip:active,
+.opcion:active > span, .boton-etiqueta:active, .guardar-rapido:active .guardar-circulo{
+    transform: scale(.96);
+    transition-duration: 70ms;
+}
+
+.tarjeta:has(.obra:active), .para-ti:active, .vista-obra:active, a.mini-obra:active{
+    transform: scale(.98);
+    transition-duration: 70ms;
+}
+
+/* ----- Tu avance se llena cuando sumas un capítulo ----- */
+.avance span{
+    transition: width 320ms var(--curva);
+}
+
+/* ----- «Subir» aparece y se va suave ----- */
+.boton-subir{
+    transition: background var(--suave), border-color var(--suave), opacity 180ms ease, transform 180ms ease, display 180ms allow-discrete;
+}
+
+.boton-subir[hidden]{
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+@starting-style{
+    .boton-subir:not([hidden]){
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+/* ----- La hoja de filtros sube desde abajo y se va por donde vino; los diálogos se acercan y se alejan.
+   (allow-discrete: el navegador espera a que terminen antes de quitarlos; si no sabe, se cierran de una) ----- */
+.dialogo{
+    opacity: 0;
+    transform: translateY(10px) scale(.98);
+    transition: opacity 160ms ease, transform 160ms ease, overlay 160ms allow-discrete, display 160ms allow-discrete;
+}
+
+.dialogo[open]{
+    opacity: 1;
+    transform: none;
+    transition-duration: 220ms;
+    transition-timing-function: var(--curva);
+}
+
+.dialogo::backdrop, .hoja-filtros::backdrop{
+    opacity: 0;
+    transition: opacity 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete;
+}
+
+.dialogo[open]::backdrop, .hoja-filtros[open]::backdrop{
+    opacity: 1;
+}
+
+/* Mientras se van ya no estorban: lo de atrás se puede tocar */
+.dialogo:not([open]), .hoja-filtros:not([open]), .dialogo:not([open])::backdrop, .hoja-filtros:not([open])::backdrop{
+    pointer-events: none;
+}
+
+@starting-style{
+    .dialogo[open]{
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+    }
+
+    .dialogo[open]::backdrop, .hoja-filtros[open]::backdrop{
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px){
+    [data-cambio^="ficha"] .menu{
+        view-transition-name: menu;
+    }
+
+    /* En el celular las cajas van una debajo de otra: bajan todas desde la portada */
+    [data-entra="ficha-abre"] .ficha-principal > .caja, [data-entra="ficha-otra"] .ficha-principal > .caja{
+        animation-name: bajar-de-la-portada;
+    }
+
+    .hoja-filtros{
+        z-index: 60;                 /* mientras se va, por encima del menú */
+        transform: translateY(100%);
+        transition: transform 220ms cubic-bezier(.4, 0, 1, 1), overlay 220ms allow-discrete, display 220ms allow-discrete;
+    }
+
+    .hoja-filtros[open]{
+        transform: none;
+        transition-duration: 320ms;
+        transition-timing-function: var(--curva);
+    }
+
+    @starting-style{
+        .hoja-filtros[open]{
+            transform: translateY(100%);
+        }
+    }
+}
+
+/* ===================================
    MENOS MOVIMIENTO, y colores forzados (alto contraste de Windows)
 =================================== */
 @media (prefers-reduced-motion: reduce){
     *, *::before, *::after{
         animation-duration: .01ms !important;
+        animation-delay: 0s !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
         transition-delay: 0s !important;
