@@ -62,7 +62,7 @@ Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.
 
 ## Editar la página
 
-Los estilos, los scripts y el copo de Inicio se piden con la huella de su contenido (`styles.css?v=a41d1639`). Mientras no cambian, el navegador los guarda un año y no vuelve a preguntar por ellos: al volver, una visita pide 3 archivos en vez de 11. Cuando uno cambia, cambia su huella y todos bajan el nuevo.
+Los estilos, los scripts, el copo de Inicio y los iconos se piden con la huella de su contenido (`styles.css?v=a41d1639`). Mientras no cambian, el navegador los guarda un año y no vuelve a preguntar por ellos: al volver, una visita pide 3 archivos en vez de 11. Cuando uno cambia, cambia su huella y todos bajan el nuevo.
 
 Por eso, después de editar un archivo de la página:
 

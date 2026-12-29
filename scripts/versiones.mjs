@@ -1,7 +1,7 @@
 /* ===================================
    FROZEN PROJECT: las versiones de los archivos (?v=) y la caché del navegador
-   Los estilos, los scripts y el copo de Inicio se piden con la huella de su contenido, por ejemplo
-   styles.css?v=3f9a1c2b. Mientras un archivo no cambia, su dirección es la misma y el navegador lo
+   Los estilos, los scripts, el copo de Inicio y los iconos se piden con la huella de su contenido, por
+   ejemplo styles.css?v=3f9a1c2b. Mientras un archivo no cambia, su dirección es la misma y el navegador lo
    guarda un año sin volver a preguntar; cuando cambia, cambia su huella y el navegador baja el nuevo.
    Este programa:
    - escribe la huella de cada archivo en quienes lo piden: las páginas, los estilos y los scripts de

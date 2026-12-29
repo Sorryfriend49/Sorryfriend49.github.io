@@ -466,9 +466,9 @@ export function armarPagina(o, f, contexto){
     ${html`<title>${o.titulo} (${tipo.toLowerCase()}): opiniones y dónde leer | Frozen Project</title>`}
     ${html`<meta name="description" content="${corta}">`}
     ${html`<link rel="canonical" href="${url}">`}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=a08be513">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=754b85c7">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=e961565b">
     <meta name="theme-color" content="#030a13">
 
     <!-- VISTA PREVIA AL COMPARTIR (WhatsApp, Discord, Telegram, Facebook, X): su portada y su título -->
