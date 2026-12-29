@@ -46,7 +46,7 @@ Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.
 | Archivo o carpeta | Para qué sirve |
 |---|---|
 | `index.html`, `styles.css` | La página y su diseño |
-| `sitio.js` | La navegación entre secciones y la animación al pasar de una a otra o al abrir una ficha (cómo se mueve cada cosa está en `styles.css`, en «Movimiento») |
+| `sitio.js` | La navegación entre secciones y las animaciones: al abrir la página, al pasar de una sección a otra y al abrir una ficha (cómo se mueve cada cosa está en `styles.css`, en «Movimiento» y «Entrada») |
 | `catalogo.js` | El Inicio, el catálogo y la ficha de cada obra |
 | `obra/`, `obra.js`, `sitemap.xml` | La página propia de cada obra (para compartirla y para Google) y el mapa del sitio; las genera `scripts/paginas.mjs`, no se editan a mano |
 | `biblioteca.js`, `importar.js`, `cuenta.js` | Mi biblioteca, importar listas y la cuenta |

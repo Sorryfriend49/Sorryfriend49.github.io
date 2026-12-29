@@ -770,17 +770,23 @@
         qPintada = estado.q;
     }
 
-    // Las que trae «Ver más» entran una tras otra; al tocar un filtro, la lista nueva se asienta de una vez.
-    // Mientras escribes en el buscador, nada: cambiaría con cada letra
+    // Las que trae «Ver más» entran una tras otra, igual que las primeras si abriste la página en el catálogo;
+    // al tocar un filtro, la lista nueva se asienta de una vez. Mientras escribes en el buscador, nada: cambiaría
+    // con cada letra
     let qPintada = '';
+    const abriendoAqui = () => document.documentElement.dataset.abre === 'directo';
     function moverRejilla(nuevas, { alFinal, primeraVez }){
-        if (primeraVez || menosMovimiento.matches || !rejilla.animate || document.documentElement.dataset.entra) return;
-        const easing = 'cubic-bezier(.2, .8, .2, 1)';
-        if (alFinal) nuevas.slice(0, 12).forEach((li, i) => li.animate(
+        if (alFinal || (primeraVez && abriendoAqui())) entrarEnFila(nuevas);
+        else if (!primeraVez && estado.q === qPintada && !document.documentElement.dataset.entra && !menosMovimiento.matches && rejilla.animate){
+            rejilla.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+        }
+    }
+    function entrarEnFila(items){
+        if (menosMovimiento.matches || !rejilla.animate) return;
+        items.slice(0, 12).forEach((li, i) => li.animate(
             [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
-            { duration: 360, delay: i * 30, easing, fill: 'backwards' }
+            { duration: 360, delay: i * 30, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' }
         ));
-        else if (estado.q === qPintada) rejilla.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 240, easing });
     }
 
     function pintarVerMas(visibles, total){
@@ -1246,6 +1252,7 @@
     const TAMANOS_ORILLA = '(max-width: 768px) 76px, 200px';     // las de las puntas casi no se ven: más livianas
     const ESPERA_ABANICO = 700;
     const COPO_ANTES = 240;
+    const HIELO_ANTES = 180;
     let vezAbanico = 0;
 
     function obrasDelAbanico(){
@@ -1281,11 +1288,12 @@
             Promise.all(cartas.map(li => li.querySelector('img').decode().catch(() => {}))),
             new Promise(listo => setTimeout(listo, ESPERA_ABANICO))
         ]);
+        const seAbre = await Frozen.abrirEntrada();       // al abrir la página, salen de entre el hielo
         if (vez !== vezAbanico) return;          // se volvió a cargar mientras tanto
-        // Primero se ve crecer el copo y de él salen las portadas (si Inicio está escondido, crecerá al llegar)
+        // Si no, primero se ve crecer el copo y de él salen las portadas (si Inicio está escondido, crecerá al llegar)
         const copo = lista.parentElement.getAnimations({ subtree: true }).find(a => a.animationName === 'cristalizar');
         const lleva = copo ? Number(copo.currentTime) || 0 : seVe(lista.parentElement) ? COPO_ANTES : 0;
-        lista.style.setProperty('--espera', `${Math.max(0, Math.round(COPO_ANTES - lleva))}ms`);
+        lista.style.setProperty('--espera', `${seAbre ? HIELO_ANTES : Math.max(0, Math.round(COPO_ANTES - lleva))}ms`);
         lista.classList.remove('abierto');
         lista.replaceChildren(...cartas);
         const ultima = cartas[cartas.length - 1];
@@ -3192,6 +3200,8 @@
             // Los enlaces de Inicio y del menú quedan listos aunque llegues a otro apartado
             pintarInicio();
             aplicarRuta(Frozen.ruta(), { inicial: true });
+            if (abriendoAqui() && seccionPintada === 'biblioteca') entrarEnFila([...rejillaBib.children]);
+            Frozen.pintado({ ficha: Boolean(fichaAbierta) });
             // El catálogo se arma aparte, en un rato libre después de la entrada: así ya está listo cuando
             // lo abres (sus portadas no se bajan hasta que se ven)
             setTimeout(() => window.requestIdleCallback ? requestIdleCallback(pintar, { timeout: 5000 }) : pintar(), 2500);

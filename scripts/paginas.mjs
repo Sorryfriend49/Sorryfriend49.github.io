@@ -456,6 +456,7 @@ export function armarPagina(o, f, contexto){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
     <!-- Página de una obra: la arma scripts/paginas.mjs (no la edites a mano, se reescribe sola) -->
     <script>
         // En una dirección vieja de la página, pasa a la oficial
@@ -595,7 +596,8 @@ export function armarContexto(lista, obras, estilos = 'styles.css', hoy = new Da
     };
 }
 
-const sinVersiones = texto => texto.replace(/\?v=[\w.-]+/g, '');
+// Ni las huellas ni el color de fondo que se le avisa al navegador cambian lo que dice la página
+const sinVersiones = texto => texto.replace(/\?v=[\w.-]+/g, '').replace(/\n\s*<meta name="color-scheme"[^>]*>/, '');
 
 export async function escribirPaginas({ raiz, hoy = new Date().toISOString().slice(0, 10), registro = console.log } = {}){
     const ruta = nombre => join(raiz, nombre);

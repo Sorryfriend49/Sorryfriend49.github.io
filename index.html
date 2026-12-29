@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Mientras llegan los estilos el navegador ya pone el fondo oscuro, en vez de un destello blanco -->
+    <meta name="color-scheme" content="dark">
 
     <!-- DIRECCIÓN OFICIAL: https://frozen-project.vercel.app
          Si la página se abre en una dirección vieja (GitHub Pages o frozen-project-vert-mu.vercel.app),
@@ -49,6 +51,23 @@
                     if (/^#[a-z]/.test(antes || '')) history.replaceState(null, '', location.pathname + location.search + antes);
                 } catch (e) {}
             }
+        })();
+    </script>
+
+    <!-- LA ENTRADA se decide antes de pintar nada: en Inicio, con el hielo cerrado (y el copo se pide de una vez,
+         porque es lo primero que se ve); en los demás apartados y en las fichas, directo. Con «menos
+         movimiento» en el sistema, no hay entrada -->
+    <script>
+        (function () {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var enInicio = /^(#inicio)?$/.test(location.hash);
+            document.documentElement.dataset.abre = enInicio ? 'cerrado' : 'directo';
+            if (!enInicio) return;
+            var copo = document.createElement('link');
+            copo.rel = 'preload';
+            copo.as = 'image';
+            copo.href = 'copo.svg?v=908939be';
+            document.head.appendChild(copo);
         })();
     </script>
 
@@ -99,10 +118,14 @@
          archivo se corre node scripts/versiones.mjs, y si se olvida, GitHub lo corrige al subirlo.
          Las páginas de cada obra (obra/<id>/) se ponen al día solas con la tarea de lunes a viernes, o al
          momento con node scripts/paginas.mjs. -->
-    <link rel="stylesheet" href="styles.css?v=06c3e616">
+    <link rel="stylesheet" href="styles.css?v=39a2c217">
 </head>
 
 <body>
+
+    <!-- LA ENTRADA: el hielo que tapa la pantalla al abrir Inicio, las seis grietas que salen del copo y lo parten,
+         y el copo (ver «ENTRADA» en styles.css y en sitio.js). Solo se ve si el <head> puso data-abre -->
+    <div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b><span class="telon-copo"></span></div>
 
     <!-- BARRA: el nombre, el menú y la cuenta. En el celular el menú queda abajo, al alcance del pulgar -->
     <header class="barra">
@@ -130,7 +153,7 @@
         <section class="seccion seccion-inicio" data-seccion="inicio" aria-labelledby="tituloInicio">
             <div class="ancho">
                 <div class="inicio-texto">
-                    <h2 id="tituloInicio" tabindex="-1">Qué leer según la comunidad</h2>
+                    <h2 id="tituloInicio" tabindex="-1"><span>Qué</span> <span>leer</span> <span>según</span> <span>la</span> <span>comunidad</span></h2>
                     <p>Puntajes combinados de AniList, MyAnimeList, Kitsu y MangaUpdates, reseñas sin spoilers y tu biblioteca en un solo lugar.</p>
                     <div class="inicio-botones">
                         <a class="boton-principal" id="explorarCatalogo" href="#catalogo">Explorar catálogo</a>
@@ -632,9 +655,9 @@
     <!-- Avisos cortos (por ejemplo, al terminar de entrar a tu cuenta) -->
     <div class="aviso-global" id="avisoGlobal" role="status" aria-live="polite" hidden></div>
 
-    <script src="sitio.js?v=675a7cb1" defer></script>
+    <script src="sitio.js?v=7c12fab1" defer></script>
     <script src="biblioteca.js?v=fba5a791" defer></script>
-    <script src="catalogo.js?v=300fbf08" defer></script>
+    <script src="catalogo.js?v=13c8bb82" defer></script>
     <script src="cuenta.js?v=f1f3386d" defer></script>
     <script src="importar.js?v=68fb7151" defer></script>
 

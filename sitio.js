@@ -4,7 +4,7 @@
    pueden compartir enlaces directos y el botón Atrás del celular funciona. La ficha de una obra
    se abre encima del apartado en el que estás (#catalogo?obra=berserk).
    catalogo.js escucha el evento "frozen:ruta" para pintar el catálogo, la biblioteca y la ficha.
-   También anima el paso de una cosa a otra (ver «EL PASO DE UNA COSA A OTRA»).
+   También anima la entrada (ver «LA ENTRADA») y el paso de una cosa a otra (ver «EL PASO DE UNA COSA A OTRA»).
 =================================== */
 (() => {
     const NOMBRE_SITIO = 'Frozen Project';
@@ -90,12 +90,46 @@
             }
             revisarSubir();
         };
+        if (!inicial) terminarEntrada();                 // si la página todavía se estaba abriendo
         const cambio = tipoDeCambio(ruta);
         const animar = cambio && !inicial && !directo && !yaAnimado;
         yaAnimado = false;
         if (cambio && paso) paso.skipTransition();       // si algo seguía moviéndose, termina aquí
         if (animar) pasar(cambio, cambiar);
         else cambiar();
+    }
+
+    // ===== LA ENTRADA =====
+    /* Al abrir la página en Inicio, el <head> deja <html data-abre="cerrado">: styles.css («ENTRADA») tapa la
+       pantalla con hielo y del copo salen las grietas. Aquí se abre («abriendo») cuando catalogo.js avisa que
+       ya están las portadas del abanico, cuando pasa ESPERA_ENTRADA o cuando tocas la pantalla. Lo de detrás
+       entra solo. En los demás apartados no hay hielo («directo»): la barra y lo que vas a ver entran ya. */
+    const ESPERA_ENTRADA = 700;      // lo más que se espera por las portadas
+    const DURA_ENTRADA = 900;        // lo que tarda en terminar de entrar todo (styles.css)
+    const telon = document.querySelector('.telon');
+
+    // Dice si el hielo se está abriendo. ya: sin esperar a que las grietas terminen de salir
+    async function abrirEntrada({ ya = false } = {}){
+        if (raiz.dataset.abre === 'cerrado' && !ya){
+            const grietas = telon.getAnimations({ subtree: true }).filter(a => a.effect.target !== telon);
+            await Promise.all(grietas.map(a => a.finished.catch(() => {})));
+        }
+        if (raiz.dataset.abre === 'cerrado'){
+            raiz.dataset.abre = 'abriendo';
+            setTimeout(terminarEntrada, DURA_ENTRADA);
+        }
+        return raiz.dataset.abre === 'abriendo';
+    }
+    function terminarEntrada(){
+        if (!raiz.dataset.abre) return;
+        if (raiz.dataset.abre !== 'directo') raiz.classList.add('ya-vio-inicio');      // el copo ya está entero
+        delete raiz.dataset.abre;
+        telon.remove();
+    }
+    setTimeout(terminarEntrada, 6000);       // pase lo que pase, a los 6 s ya no hay nada encima
+    if (raiz.dataset.abre === 'cerrado'){
+        setTimeout(abrirEntrada, ESPERA_ENTRADA);
+        ['pointerdown', 'keydown', 'wheel'].forEach(gesto => window.addEventListener(gesto, () => abrirEntrada({ ya: true }), { once: true, passive: true }));
     }
 
     // ===== EL PASO DE UNA COSA A OTRA =====
@@ -261,6 +295,16 @@
         portada: null,
         preparando: () => preparando,
         deslizarMarca,
+        abrirEntrada,
+        // Ya se pintó lo primero que vas a ver. Si llegaste a una ficha con un enlace, su portada y sus cajas entran
+        pintado({ ficha = false } = {}){
+            if (raiz.dataset.abre !== 'directo') return;
+            if (ficha) raiz.dataset.entra = 'ficha-otra';
+            setTimeout(() => {
+                if (ficha && !paso) delete raiz.dataset.entra;
+                terminarEntrada();
+            }, DURA_ENTRADA);
+        },
         cambiarTitulo(texto){
             document.title = texto ? `${texto} | ${NOMBRE_SITIO}` : tituloDePagina(actual);
         }
