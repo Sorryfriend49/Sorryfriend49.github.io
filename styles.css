@@ -86,6 +86,8 @@ html{
     background: var(--fondo);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* El destello de los enlaces al tocarlos en el celular, con el azul de la página */
+    -webkit-tap-highlight-color: rgba(124, 179, 234, .18);
     /* Con el teclado, lo que recibe el foco no queda debajo de las barras */
     scroll-padding: calc(var(--alto-barra) + 14px) 0 calc(var(--alto-menu) + 14px);
     /* Las barras de desplazamiento con los colores de la página (en Windows y Linux salen grises).
@@ -4168,8 +4170,8 @@ body.ficha-abierta main > .seccion{
 
 ::view-transition-group(portada){
     z-index: 50;
-    animation-duration: 360ms;
-    animation-timing-function: cubic-bezier(.25, .8, .2, 1);
+    animation-duration: 340ms;
+    animation-timing-function: cubic-bezier(.22, .85, .2, 1);
 }
 
 ::view-transition-old(portada), ::view-transition-new(portada){
@@ -4228,23 +4230,24 @@ body.ficha-abierta main > .seccion{
 
 [data-entra="ficha-abre"] :is(.ficha-cabecera, .ficha-principal > .caja),
 [data-entra="ficha-otra"] :is(.ficha-cabecera, .ficha-principal > .caja){
-    animation: salir-de-la-portada 300ms var(--curva) var(--tras, 120ms) backwards;
+    animation: salir-de-la-portada 280ms var(--curva) var(--tras, 150ms) backwards;
 }
 
 [data-entra="ficha-abre"] .ficha-lado > .caja, [data-entra="ficha-otra"] .ficha-lado > .caja{
-    animation: bajar-de-la-portada 300ms var(--curva) 200ms backwards;
+    animation: bajar-de-la-portada 280ms var(--curva) 210ms backwards;
 }
 
-/* Una caja tras otra */
-.ficha-principal > .caja:nth-child(1){ --tras: 150ms; }
-.ficha-principal > .caja:nth-child(2){ --tras: 185ms; }
-.ficha-principal > .caja:nth-child(3){ --tras: 220ms; }
-.ficha-principal > .caja:nth-child(n+4){ --tras: 255ms; }
+/* Una caja tras otra, cuando la portada ya despejó su columna */
+.ficha-principal{ --despejada: 180ms; }
+.ficha-principal > .caja:nth-child(1){ --tras: var(--despejada); }
+.ficha-principal > .caja:nth-child(2){ --tras: calc(var(--despejada) + 30ms); }
+.ficha-principal > .caja:nth-child(3){ --tras: calc(var(--despejada) + 60ms); }
+.ficha-principal > .caja:nth-child(n+4){ --tras: calc(var(--despejada) + 90ms); }
 
 @keyframes salir-de-la-portada{
     from{
         opacity: 0;
-        transform: translateX(-16px);
+        transform: translateX(-12px);
     }
 }
 
@@ -4262,23 +4265,23 @@ body.ficha-abierta main > .seccion{
 
 .reparto[role="img"] .barra-voto{
     transform-origin: bottom;
-    animation: crecer-barra 340ms var(--curva) var(--tras) backwards;
+    animation: crecer-barra 320ms var(--curva) var(--tras) backwards;
 }
 
 /* Una barra tras otra, de izquierda a derecha */
-.barra-voto:nth-child(1){ --tras: 100ms; }
-.barra-voto:nth-child(2){ --tras: 115ms; }
-.barra-voto:nth-child(3){ --tras: 130ms; }
-.barra-voto:nth-child(4){ --tras: 145ms; }
-.barra-voto:nth-child(5){ --tras: 160ms; }
-.barra-voto:nth-child(6){ --tras: 175ms; }
-.barra-voto:nth-child(7){ --tras: 190ms; }
-.barra-voto:nth-child(8){ --tras: 205ms; }
-.barra-voto:nth-child(9){ --tras: 220ms; }
-.barra-voto:nth-child(10){ --tras: 235ms; }
+.barra-voto:nth-child(1){ --tras: 210ms; }
+.barra-voto:nth-child(2){ --tras: 222ms; }
+.barra-voto:nth-child(3){ --tras: 234ms; }
+.barra-voto:nth-child(4){ --tras: 246ms; }
+.barra-voto:nth-child(5){ --tras: 258ms; }
+.barra-voto:nth-child(6){ --tras: 270ms; }
+.barra-voto:nth-child(7){ --tras: 282ms; }
+.barra-voto:nth-child(8){ --tras: 294ms; }
+.barra-voto:nth-child(9){ --tras: 306ms; }
+.barra-voto:nth-child(10){ --tras: 318ms; }
 
 .tema-barra{
-    animation: llenar-barra 380ms var(--curva) 160ms backwards;
+    animation: llenar-barra 360ms var(--curva) 240ms backwards;
 }
 
 @keyframes crecer-barra{
@@ -4321,15 +4324,34 @@ body.ficha-abierta main > .seccion{
     }
 }
 
-/* ----- Lo que tocas se hunde un poco ----- */
+/* ----- Lo que tocas se hunde un poco: ahí sobra el destello (en el menú, además, viajaría con la marca) ----- */
+.nav-link, .boton-principal, .boton-secundario, .boton-icono, .boton-cuenta, .chip, .opcion, .boton-etiqueta,
+.periodos-populares button, .guardar-rapido, .obra, .para-ti, .vista-obra, .mini-obra, .carta-enlace{
+    -webkit-tap-highlight-color: transparent;
+}
+
 .boton-principal:active, .boton-secundario:active, .boton-icono:active, .boton-cuenta:active, .chip:active,
-.opcion:active > span, .boton-etiqueta:active, .guardar-rapido:active .guardar-circulo{
+.opcion:active > span, .boton-etiqueta:active, .periodos-populares button:active, .guardar-rapido:active .guardar-circulo{
     transform: scale(.96);
     transition-duration: 70ms;
 }
 
 .tarjeta:has(.obra:active), .para-ti:active, .vista-obra:active, a.mini-obra:active{
     transform: scale(.98);
+    transition-duration: 70ms;
+}
+
+.carta:has(:active){
+    transform: rotate(var(--giro)) scale(calc(var(--talla) * .97));
+    transition-duration: 70ms;
+}
+
+.nav-link svg{
+    transition: transform 160ms var(--curva);
+}
+
+.nav-link:active svg{
+    transform: scale(.86);
     transition-duration: 70ms;
 }
 
@@ -4400,7 +4422,20 @@ body.ficha-abierta main > .seccion{
         view-transition-name: menu;
     }
 
-    /* En el celular las cajas van una debajo de otra: bajan todas desde la portada */
+    /* «Volver» y el logo ocupan el mismo lugar: uno espera a que se vaya el otro */
+    [data-entra="ficha-abre"] .ficha{
+        animation-delay: 70ms;
+    }
+
+    ::view-transition-new(barra):only-child{
+        animation-delay: 90ms;
+    }
+
+    /* En el celular las cajas van una debajo de otra: bajan todas desde la portada, sin esperarla tanto */
+    .ficha-principal{
+        --despejada: 120ms;
+    }
+
     [data-entra="ficha-abre"] .ficha-principal > .caja, [data-entra="ficha-otra"] .ficha-principal > .caja{
         animation-name: bajar-de-la-portada;
     }
