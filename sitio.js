@@ -100,37 +100,44 @@
     }
 
     // ===== LA ENTRADA =====
-    /* Al abrir la página en Inicio, el <head> deja <html data-abre="cerrado">: styles.css («ENTRADA») tapa la
-       pantalla con hielo y del copo salen las grietas. Aquí se abre («abriendo») cuando catalogo.js avisa que
-       ya están las portadas del abanico, cuando pasa ESPERA_ENTRADA o cuando tocas la pantalla. Lo de detrás
-       entra solo. En los demás apartados no hay hielo («directo»): la barra y lo que vas a ver entran ya. */
-    const ESPERA_ENTRADA = 700;      // lo más que se espera por las portadas
-    const DURA_ENTRADA = 900;        // lo que tarda en terminar de entrar todo (styles.css)
+    /* Al abrir la página en Inicio, el <head> deja <html data-abre="hielo"> y styles.css («ENTRADA») hace lo demás
+       con un solo reloj, que arranca con la primera pintura: crece el copo, salen las grietas, en ABRE se separa el
+       hielo y detrás va entrando todo. Aquí se adelanta si tocas la pantalla, se le dice a catalogo.js por dónde
+       va, para que lo que él pinta entre a tiempo, y al final se quita el hielo. En los demás apartados no hay
+       hielo («directo»): lo que vas a ver entra apenas está. */
+    const ABRE = 400;                // lo mismo que --abre
+    const DESPUES_DEL_HIELO = 80;    // lo último en entrar termina un poco después que el hielo
+    const DURA_DIRECTO = 900;        // sin hielo: lo que tarda en entrar todo
+    const DE_LA_ENTRADA = /^(retirar-telon|apagar|abrir-hielo|grieta|nacer-copo|bajar-barra|mostrar-menu|subir|abrir-abanico|encender)$/;
     const telon = document.querySelector('.telon');
+    // El reloj es el de los pedazos: empieza cuando la tarjeta gráfica ya los tiene en la pantalla
+    const reloj = raiz.dataset.abre === 'hielo' && telon.getAnimations ? telon.firstElementChild.getAnimations()[0] : null;
 
-    // Dice si el hielo se está abriendo. ya: sin esperar a que las grietas terminen de salir
-    async function abrirEntrada({ ya = false } = {}){
-        if (raiz.dataset.abre === 'cerrado' && !ya){
-            const grietas = telon.getAnimations({ subtree: true }).filter(a => a.effect.target !== telon);
-            await Promise.all(grietas.map(a => a.finished.catch(() => {})));
-        }
-        if (raiz.dataset.abre === 'cerrado'){
-            raiz.dataset.abre = 'abriendo';
-            setTimeout(terminarEntrada, DURA_ENTRADA);
-        }
-        return raiz.dataset.abre === 'abriendo';
+    // Cuántos milisegundos lleva la entrada, o null si no hay hielo
+    function llevaEntrada(){
+        if (raiz.dataset.abre !== 'hielo' || !reloj) return null;
+        return reloj.startTime == null ? 0 : performance.now() - reloj.startTime;
+    }
+    function adelantarEntrada(){
+        const falta = raiz.dataset.abre === 'hielo' && reloj ? ABRE - Number(reloj.currentTime) : 0;
+        if (falta > 0) document.getAnimations().forEach(a => {
+            if (DE_LA_ENTRADA.test(a.animationName)) a.currentTime += falta;
+        });
     }
     function terminarEntrada(){
         if (!raiz.dataset.abre) return;
-        if (raiz.dataset.abre !== 'directo') raiz.classList.add('ya-vio-inicio');      // el copo ya está entero
+        if (raiz.dataset.abre === 'hielo') raiz.classList.add('ya-vio-inicio');      // el copo ya está entero
         delete raiz.dataset.abre;
         telon.remove();
     }
-    setTimeout(terminarEntrada, 6000);       // pase lo que pase, a los 6 s ya no hay nada encima
-    if (raiz.dataset.abre === 'cerrado'){
-        setTimeout(abrirEntrada, ESPERA_ENTRADA);
-        ['pointerdown', 'keydown', 'wheel'].forEach(gesto => window.addEventListener(gesto, () => abrirEntrada({ ya: true }), { once: true, passive: true }));
+    if (raiz.dataset.abre === 'hielo'){
+        if (reloj && reloj.playState === 'finished') terminarEntrada();       // este archivo llegó tarde
+        telon.addEventListener('animationend', e => {
+            if (e.animationName === 'abrir-hielo') setTimeout(terminarEntrada, DESPUES_DEL_HIELO);
+        });
+        ['pointerdown', 'keydown', 'wheel'].forEach(gesto => window.addEventListener(gesto, adelantarEntrada, { once: true, passive: true }));
     }
+    setTimeout(terminarEntrada, 6000);       // pase lo que pase, a los 6 s ya no hay nada encima
 
     // ===== EL PASO DE UNA COSA A OTRA =====
     /* El navegador (View Transitions) toma una foto de lo que se ve, la página cambia de una vez y la foto se
@@ -295,7 +302,16 @@
         portada: null,
         preparando: () => preparando,
         deslizarMarca,
-        abrirEntrada,
+        // Lo que falta para que se separe el hielo (negativo si ya se abrió), o null si no hay
+        faltaParaAbrir(){
+            const lleva = llevaEntrada();
+            return lleva == null ? null : ABRE - lleva;
+        },
+        // Lo que se pinta a mitad de la entrada entra a tiempo con el resto (--ya, en styles.css)
+        alCompas(...elementos){
+            const lleva = llevaEntrada();
+            if (lleva) elementos.forEach(el => el.style.setProperty('--ya', `${Math.round(lleva)}ms`));
+        },
         // Ya se pintó lo primero que vas a ver. Si llegaste a una ficha con un enlace, su portada y sus cajas entran
         pintado({ ficha = false } = {}){
             if (raiz.dataset.abre !== 'directo') return;
@@ -303,7 +319,7 @@
             setTimeout(() => {
                 if (ficha && !paso) delete raiz.dataset.entra;
                 terminarEntrada();
-            }, DURA_ENTRADA);
+            }, DURA_DIRECTO);
         },
         cambiarTitulo(texto){
             document.title = texto ? `${texto} | ${NOMBRE_SITIO}` : tituloDePagina(actual);
