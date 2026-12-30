@@ -734,6 +734,11 @@ option, optgroup{
     left: min(calc(50% + 318px), calc(100% - var(--alto) - 16px));
 }
 
+/* El copo: un brazo con ramas a 60°, repetido seis veces. Va aquí mismo para que esté desde el primer cuadro */
+:root{
+    --copo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-384 -384 768 768' width='768' height='768' fill='none' stroke='%23a8c6ec' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cg id='brazo'%3E%3Cpath stroke-width='2.8' d='M0 0L0 -380'/%3E%3Cpath stroke-width='1.6' stroke-opacity='.8' d='M0 -139.5L-72.9 -181.6M0 -139.5L72.9 -181.6M0 -184.6L-72.1 -226.2M0 -184.6L72.1 -226.2M0 -207.1L-108.4 -269.7M0 -207.1L108.4 -269.7M0 -229.6L-66.6 -268.1M0 -229.6L66.6 -268.1M0 -252.2L-78.2 -297.3M0 -252.2L78.2 -297.3M0 -274.7L-85.5 -324.1M0 -274.7L85.5 -324.1'/%3E%3Cpath stroke-width='1' stroke-opacity='.62' d='M0 -49.4L-18.6 -60.2M-9.3 -54.8L-9.3 -60.2M-9.3 -54.8L-14 -52.1M0 -49.4L18.6 -60.2M9.3 -54.8L9.3 -60.2M9.3 -54.8L14 -52.1M0 -71.9L-38.3 -94M-12.8 -79.3L-12.8 -86.7M-12.8 -79.3L-19.2 -75.6M-25.5 -86.7L-25.5 -95.1M-25.5 -86.7L-32.9 -82.5M0 -71.9L38.3 -94M12.8 -79.3L12.8 -86.7M12.8 -79.3L19.2 -75.6M25.5 -86.7L25.5 -95.1M25.5 -86.7L32.9 -82.5M0 -94.5L-26.4 -109.7M-13.2 -102.1L-13.2 -109.7M-13.2 -102.1L-19.8 -98.3M0 -94.5L26.4 -109.7M13.2 -102.1L13.2 -109.7M13.2 -102.1L19.8 -98.3M0 -117L-45.1 -143M-11.3 -123.5L-11.3 -130M-11.3 -123.5L-16.9 -120.2M-22.6 -130L-22.6 -138.1M-22.6 -130L-29.6 -126M-33.8 -136.5L-33.8 -148.9M-33.8 -136.5L-44.6 -130.3M0 -117L45.1 -143M11.3 -123.5L11.3 -130M11.3 -123.5L16.9 -120.2M22.6 -130L22.6 -138.1M22.6 -130L29.6 -126M33.8 -136.5L33.8 -148.9M33.8 -136.5L44.6 -130.3M-14.6 -147.9L-14.6 -156.3M-14.6 -147.9L-21.9 -143.7M-29.2 -156.3L-29.2 -166.8M-29.2 -156.3L-38.2 -151.1M-43.7 -164.8L-43.7 -190M-43.7 -164.8L-65.6 -152.1M-58.3 -173.2L-58.3 -182.6M-58.3 -173.2L-66.4 -168.5M14.6 -147.9L14.6 -156.3M14.6 -147.9L21.9 -143.7M29.2 -156.3L29.2 -166.8M29.2 -156.3L38.2 -151.1M43.7 -164.8L43.7 -190M43.7 -164.8L65.6 -152.1M58.3 -173.2L58.3 -182.6M58.3 -173.2L66.4 -168.5M0 -162L-46.4 -188.9M-11.6 -168.7L-11.6 -175.5M-11.6 -168.7L-17.4 -165.4M-23.2 -175.5L-23.2 -183.8M-23.2 -175.5L-30.4 -171.3M-34.8 -182.2L-34.8 -194.8M-34.8 -182.2L-45.8 -175.8M0 -162L46.4 -188.9M11.6 -168.7L11.6 -175.5M11.6 -168.7L17.4 -165.4M23.2 -175.5L23.2 -183.8M23.2 -175.5L30.4 -171.3M34.8 -182.2L34.8 -194.8M34.8 -182.2L45.8 -175.8M-14.4 -192.9L-14.4 -201.2M-14.4 -192.9L-21.6 -188.7M-28.8 -201.2L-28.8 -211.6M-28.8 -201.2L-37.8 -196.1M-43.3 -209.6L-43.3 -234.5M-43.3 -209.6L-64.9 -197.1M-57.7 -217.9L-57.7 -227.2M-57.7 -217.9L-65.7 -213.2M14.4 -192.9L14.4 -201.2M14.4 -192.9L21.6 -188.7M28.8 -201.2L28.8 -211.6M28.8 -201.2L37.8 -196.1M43.3 -209.6L43.3 -234.5M43.3 -209.6L64.9 -197.1M57.7 -217.9L57.7 -227.2M57.7 -217.9L65.7 -213.2M-13.6 -214.9L-13.6 -222.8M-13.6 -214.9L-20.3 -211M-27.1 -222.8L-27.1 -232.5M-27.1 -222.8L-35.5 -217.9M-40.7 -230.6L-40.7 -254.1M-40.7 -230.6L-61 -218.8M-54.2 -238.4L-54.2 -257.8M-54.2 -238.4L-71 -228.7M-67.8 -246.2L-67.8 -283M-67.8 -246.2L-99.7 -227.8M-81.3 -254.1L-81.3 -269.9M-81.3 -254.1L-95 -246.1M-94.9 -261.9L-94.9 -276.2M-94.9 -261.9L-107.2 -254.7M13.6 -214.9L13.6 -222.8M13.6 -214.9L20.3 -211M27.1 -222.8L27.1 -232.5M27.1 -222.8L35.5 -217.9M40.7 -230.6L40.7 -254.1M40.7 -230.6L61 -218.8M54.2 -238.4L54.2 -257.8M54.2 -238.4L71 -228.7M67.8 -246.2L67.8 -283M67.8 -246.2L99.7 -227.8M81.3 -254.1L81.3 -269.9M81.3 -254.1L95 -246.1M94.9 -261.9L94.9 -276.2M94.9 -261.9L107.2 -254.7M-13.3 -237.3L-13.3 -245M-13.3 -237.3L-20 -233.5M-26.6 -245L-26.6 -254.5M-26.6 -245L-34.9 -240.2M-39.9 -252.7L-39.9 -275.8M-39.9 -252.7L-59.9 -241.2M-53.3 -260.4L-53.3 -269.1M-53.3 -260.4L-60.8 -256M13.3 -237.3L13.3 -245M13.3 -237.3L20 -233.5M26.6 -245L26.6 -254.5M26.6 -245L34.9 -240.2M39.9 -252.7L39.9 -275.8M39.9 -252.7L59.9 -241.2M53.3 -260.4L53.3 -269.1M53.3 -260.4L60.8 -256M-13 -259.7L-13 -267.2M-13 -259.7L-19.6 -255.9M-26.1 -267.2L-26.1 -276.5M-26.1 -267.2L-34.2 -262.5M-39.1 -274.7L-39.1 -297.3M-39.1 -274.7L-58.7 -263.4M-52.1 -282.3L-52.1 -297.6M-52.1 -282.3L-65.4 -274.6M-65.2 -289.8L-65.2 -303.6M-65.2 -289.8L-77.2 -282.9M13 -259.7L13 -267.2M13 -259.7L19.6 -255.9M26.1 -267.2L26.1 -276.5M26.1 -267.2L34.2 -262.5M39.1 -274.7L39.1 -297.3M39.1 -274.7L58.7 -263.4M52.1 -282.3L52.1 -297.6M52.1 -282.3L65.4 -274.6M65.2 -289.8L65.2 -303.6M65.2 -289.8L77.2 -282.9M-14.3 -282.9L-14.3 -291.1M-14.3 -282.9L-21.4 -278.8M-28.5 -291.1L-28.5 -301.3M-28.5 -291.1L-37.3 -286M-42.8 -299.4L-42.8 -324.1M-42.8 -299.4L-64.1 -287M-57 -307.6L-57 -324.2M-57 -307.6L-71.4 -299.3M-71.3 -315.8L-71.3 -330.7M-71.3 -315.8L-84.1 -308.4M14.3 -282.9L14.3 -291.1M14.3 -282.9L21.4 -278.8M28.5 -291.1L28.5 -301.3M28.5 -291.1L37.3 -286M42.8 -299.4L42.8 -324.1M42.8 -299.4L64.1 -287M57 -307.6L57 -324.2M57 -307.6L71.4 -299.3M71.3 -315.8L71.3 -330.7M71.3 -315.8L84.1 -308.4M0 -297.2L-38.6 -319.5M-12.9 -304.6L-12.9 -312.1M-12.9 -304.6L-19.3 -300.9M-25.7 -312.1L-25.7 -320.6M-25.7 -312.1L-33.1 -307.8M0 -297.2L38.6 -319.5M12.9 -304.6L12.9 -312.1M12.9 -304.6L19.3 -300.9M25.7 -312.1L25.7 -320.6M25.7 -312.1L33.1 -307.8M0 -319.7L-41.9 -343.9M-14 -327.8L-14 -335.9M-14 -327.8L-21 -323.8M-27.9 -335.9L-27.9 -344.9M-27.9 -335.9L-35.8 -331.3M0 -319.7L41.9 -343.9M14 -327.8L14 -335.9M14 -327.8L21 -323.8M27.9 -335.9L27.9 -344.9M27.9 -335.9L35.8 -331.3M0 -342.3L-35.1 -362.5M-11.7 -349L-11.7 -355.8M-11.7 -349L-17.5 -345.6M-23.4 -355.8L-23.4 -363.7M-23.4 -355.8L-30.2 -351.8M0 -342.3L35.1 -362.5M11.7 -349L11.7 -355.8M11.7 -349L17.5 -345.6M23.4 -355.8L23.4 -363.7M23.4 -355.8L30.2 -351.8M0 -364.8L-11.1 -371.2M0 -364.8L11.1 -371.2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23brazo' transform='rotate(0)'/%3E%3Cuse href='%23brazo' transform='rotate(60)'/%3E%3Cuse href='%23brazo' transform='rotate(120)'/%3E%3Cuse href='%23brazo' transform='rotate(180)'/%3E%3Cuse href='%23brazo' transform='rotate(240)'/%3E%3Cuse href='%23brazo' transform='rotate(300)'/%3E%3Cpath stroke-width='1.4' d='M29.6 17.1L0.0 34.2L-29.6 17.1L-29.6 -17.1L-0.0 -34.2L29.6 -17.1ZM52.7 30.4L0.0 60.8L-52.7 30.4L-52.7 -30.4L-0.0 -60.8L52.7 -30.4Z'/%3E%3C/svg%3E");
+}
+
 .vitrina-cuadro::before{
     content: "";
     position: absolute;
@@ -741,7 +746,7 @@ option, optgroup{
     left: calc(var(--alto) * -1.24);
     width: calc(var(--alto) * 2.48);
     height: calc(var(--alto) * 2.48);
-    background: url("copo.svg?v=908939be") center / 100% 100% no-repeat;
+    background: var(--copo) center / 100% 100% no-repeat;
     opacity: .62;
     animation: cristalizar 900ms cubic-bezier(.25, .6, .3, 1) backwards;
 }
@@ -4535,9 +4540,9 @@ body.ficha-abierta main > .seccion{
    ENTRADA: al abrir la página
    En Inicio, el hielo tapa la pantalla: crece el copo, de él salen seis grietas y, apenas terminan (--abre), los
    seis pedazos se separan (.telon, en index.html). Detrás va entrando todo, una cosa tras otra (.entra). Es un
-   solo reloj, que arranca con la primera pintura y lleva la tarjeta gráfica: no espera a los scripts ni a los
-   datos, así que en un celular lento dura lo mismo. sitio.js solo lo adelanta si tocas la pantalla y quita el
-   hielo al final. En los demás apartados no hay hielo (data-abre="directo"): lo que vas a ver entra ya
+   solo reloj y lo lleva la tarjeta gráfica: no espera a los scripts ni a los datos, así que en un celular lento
+   dura lo mismo. sitio.js solo lo adelanta si tocas la pantalla y quita el hielo al final. En los demás apartados
+   no hay hielo (data-abre="directo"): lo que vas a ver entra ya
 =================================== */
 :root{
     --abre: 330ms;
@@ -4562,6 +4567,18 @@ body.ficha-abierta main > .seccion{
     height: 100vh;
     overflow: hidden;
     animation: retirar-telon 1ms linear calc(var(--abre) + 1500ms) forwards;
+}
+
+/* Lo primero que se pinta es solo el hielo, quieto (data-quieto, en el <head>). En el cuadro siguiente se dibuja
+   debajo todo lo demás, y el reloj arranca cuando ya está: así no se traba a la mitad mientras el navegador lo
+   prepara, que la primera vez que entras tarda bastante más */
+[data-quieto] body > :not(.telon){
+    visibility: hidden;
+}
+
+[data-quieto], [data-quieto] :is(.telon, .telon *, .entra, .tarjeta, .barra, .marca, .boton-cuenta, .menu),
+[data-quieto] :is(.telon, .telon *)::before{
+    animation-play-state: paused !important;
 }
 
 /* Lo quita sitio.js; esto es por si no llega. (Escondido desde la mitad: si solo lo estuviera al final, un decimal
@@ -4713,7 +4730,7 @@ body.ficha-abierta main > .seccion{
     content: "";
     position: absolute;
     inset: 0;
-    background: url("copo.svg?v=908939be") center / 100% 100% no-repeat;
+    background: var(--copo) center / 100% 100% no-repeat;
     animation: nacer-copo 380ms cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -4837,7 +4854,7 @@ body.ficha-abierta main > .seccion{
 
     @keyframes nacer-copo{
         from{
-            opacity: 0;
+            opacity: .2;
             transform: rotate(-8deg) scale(.5);
         }
     }
@@ -4865,6 +4882,11 @@ body.ficha-abierta main > .seccion{
         20%{ opacity: 1; }
         60%, to{ opacity: 0; }
         to{ transform: translate(calc(var(--x) * 62vw), calc(var(--y) * 62vw)) rotate(var(--giro)); }
+    }
+
+    /* Lo de adentro entra un poco antes: así, entre las puertas ya se ve algo */
+    [data-abre="hielo"] :is(.entra, .inicio-populares .tarjeta:nth-child(-n+6)){
+        animation-delay: calc(var(--abre) - 60ms - var(--ya, 0ms) + var(--turno, 0ms));
     }
 }
 

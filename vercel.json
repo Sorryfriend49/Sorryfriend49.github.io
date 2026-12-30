@@ -4,8 +4,7 @@
     {"source":"/(favicon\\.svg|favicon-32\\.png|apple-touch-icon\\.png)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]},
     {"source":"/apple-touch-icon.png","has":[{"type":"query","key":"v","value":{"eq":"e961565b"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/biblioteca.js","has":[{"type":"query","key":"v","value":{"eq":"fba5a791"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/catalogo.js","has":[{"type":"query","key":"v","value":{"eq":"38be5a98"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/copo.svg","has":[{"type":"query","key":"v","value":{"eq":"908939be"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/catalogo.js","has":[{"type":"query","key":"v","value":{"eq":"f1b6584e"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/cuenta.js","has":[{"type":"query","key":"v","value":{"eq":"f1f3386d"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/favicon-32.png","has":[{"type":"query","key":"v","value":{"eq":"754b85c7"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/favicon.svg","has":[{"type":"query","key":"v","value":{"eq":"a08be513"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
@@ -19,8 +18,8 @@
     {"source":"/letras/space-grotesk-ext.woff2","has":[{"type":"query","key":"v","value":{"eq":"952dddb4"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/letras/space-grotesk.woff2","has":[{"type":"query","key":"v","value":{"eq":"06408904"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/obra.js","has":[{"type":"query","key":"v","value":{"eq":"2bd3cdb9"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/sitio.js","has":[{"type":"query","key":"v","value":{"eq":"9e1eede8"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/styles.css","has":[{"type":"query","key":"v","value":{"eq":"0fc724fd"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/sitio.js","has":[{"type":"query","key":"v","value":{"eq":"60bfcb53"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/styles.css","has":[{"type":"query","key":"v","value":{"eq":"7999acbb"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/vendor/supabase.js","has":[{"type":"query","key":"v","value":{"eq":"8816af04"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}
   ]
 }

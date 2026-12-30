@@ -113,6 +113,13 @@
     const reloj = raiz.dataset.abre === 'hielo' && telon.getAnimations ? telon.firstElementChild.getAnimations()[0] : null;
     const ABRE = reloj ? reloj.effect.getTiming().delay : 0;         // --abre, que en el celular es otro
 
+    // La primera vez que entras, el navegador apenas está preparando cómo dibujar cada cosa y, mientras lo hace, la
+    // pantalla no avanza. Para que en un celular el hielo no se trabe, esa vez las portadas y las listas esperan a
+    // que casi no se vea. Se sabe porque los estilos llegaron de internet y no de lo que guarda el navegador
+    const HIELO_A_LA_VISTA = 500;
+    const primeraVez = matchMedia('(max-width: 768px)').matches
+        && performance.getEntriesByType('resource').some(e => e.name.includes('/styles.css') && e.transferSize > 0);
+
     // Cuántos milisegundos lleva la entrada, o null si no hay hielo
     function llevaEntrada(){
         if (raiz.dataset.abre !== 'hielo' || !reloj) return null;
@@ -128,6 +135,7 @@
         if (!raiz.dataset.abre) return;
         if (raiz.dataset.abre === 'hielo') raiz.classList.add('ya-vio-inicio');      // el copo ya está entero
         delete raiz.dataset.abre;
+        delete raiz.dataset.quieto;
         telon.remove();
     }
     if (raiz.dataset.abre === 'hielo'){
@@ -306,6 +314,12 @@
         faltaParaAbrir(){
             const lleva = llevaEntrada();
             return lleva == null ? null : ABRE - lleva;
+        },
+        // La primera vez en un celular, una promesa que avisa cuando ya se quitó el hielo; si no hay que esperar, null
+        trasElHielo(){
+            const tapa = () => primeraVez && llevaEntrada() != null && llevaEntrada() < ABRE + HIELO_A_LA_VISTA;
+            if (!tapa()) return null;
+            return new Promise(listo => (function mirar(){ if (tapa()) setTimeout(mirar, 50); else listo(); })());
         },
         // Lo que se pinta a mitad de la entrada entra a tiempo con el resto (--ya, en styles.css)
         alCompas(...elementos){

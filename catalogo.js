@@ -290,6 +290,14 @@
         return span;
     }
 
+    // Solo la baja: cuando haga falta mostrarla ya estará en el navegador
+    function bajarPortada(o, tamanos){
+        const img = new Image();
+        img.referrerPolicy = 'no-referrer';
+        img.sizes = tamanos;
+        img.srcset = `${o.portada} 230w, ${portadaGrande(o)} 460w`;
+        img.src = o.portada;
+    }
     function imagenPortada(o, tamanos){
         const img = document.createElement('img');
         img.className = 'descongelar';
@@ -1102,15 +1110,7 @@
     // que no compitan con las que se están viendo
     const ESPERA_SIGUIENTES = 3000;
     let relojSiguientes = 0;
-    function adelantarPortadas(periodo){
-        elegidasPop(periodo).forEach(({ o }) => {
-            const img = new Image();
-            img.referrerPolicy = 'no-referrer';
-            img.sizes = TAMANOS_TIRA;
-            img.srcset = `${o.portada} 230w, ${portadaGrande(o)} 460w`;
-            img.src = o.portada;
-        });
-    }
+    const adelantarPortadas = periodo => elegidasPop(periodo).forEach(({ o }) => bajarPortada(o, TAMANOS_TIRA));
 
     async function cambiarLista(items, animar){
         const lista = $('listaPopulares');
@@ -1264,6 +1264,7 @@
     const CENTRO_ABANICO = 2;
     const TAMANOS_ABANICO = '(max-width: 768px) 138px, 227px';
     const TAMANOS_ORILLA = '(max-width: 768px) 76px, 200px';     // las de las puntas casi no se ven: más livianas
+    const tamanosEnAbanico = i => i === 0 || i === CUANTAS_ABANICO - 1 ? TAMANOS_ORILLA : TAMANOS_ABANICO;
     const ESPERA_ABANICO = 2000;
     const COPO_ANTES = 240;
     const HIELO_ANTES = 180;
@@ -1279,7 +1280,7 @@
     async function pintarAbanico(){
         const vez = ++vezAbanico;
         const lista = $('abanico');
-        const cartas = obrasDelAbanico().map((o, i, todas) => {
+        const cartas = obrasDelAbanico().map((o, i) => {
             const li = crear('li', 'carta');
             const a = crear('a', 'carta-enlace');
             a.href = hashInicio(o.id);
@@ -1288,8 +1289,7 @@
             const p = puntaje(o);
             a.setAttribute('aria-label', p == null ? o.titulo : `${o.titulo}, puntaje ${textoPuntaje(p)}`);
             colorDePlaca(a, o);
-            const orilla = i === 0 || i === todas.length - 1;
-            const img = imagenPortada(o, orilla ? TAMANOS_ORILLA : TAMANOS_ABANICO);
+            const img = imagenPortada(o, tamanosEnAbanico(i));
             img.loading = 'eager';
             img.fetchPriority = 'high';          // son lo primero que se busca con la mirada
             a.append(img);
@@ -3208,6 +3208,15 @@
             tarjetas = new Map();
             ordenPintado = catalogoPintado = '';
             indiceBusqueda = null;
+            // La primera vez en un celular se pinta cuando ya no se ve el hielo (sitio.js); mientras tanto se van
+            // bajando las portadas que se ven primero
+            const espera = Frozen.trasElHielo();
+            if (espera){
+                populares = datosPopulares;
+                obrasDelAbanico().forEach((o, i) => bajarPortada(o, tamanosEnAbanico(i)));
+                if (populares) adelantarPortadas(PERIODOS_BASE[0]);
+                await espera;
+            }
             construirChips();
             construirColecciones();
             pintarPopulares(datosPopulares);

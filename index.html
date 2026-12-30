@@ -54,20 +54,20 @@
         })();
     </script>
 
-    <!-- LA ENTRADA se decide antes de pintar nada: en Inicio, con hielo (y el copo se pide de una vez, porque es
-         lo primero que se ve); en los demás apartados y en las fichas, directo. Con «menos movimiento» en el
-         sistema, no hay entrada -->
+    <!-- LA ENTRADA se decide antes de pintar nada: en Inicio, con hielo (el primer cuadro es solo el hielo, quieto:
+         ver «ENTRADA» en styles.css); en los demás apartados y en las fichas, directo. Con «menos movimiento» en
+         el sistema, no hay entrada -->
     <script>
         (function () {
             if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var raiz = document.documentElement;
             var enInicio = /^(#inicio)?$/.test(location.hash);
-            document.documentElement.dataset.abre = enInicio ? 'hielo' : 'directo';
+            raiz.dataset.abre = enInicio ? 'hielo' : 'directo';
             if (!enInicio) return;
-            var copo = document.createElement('link');
-            copo.rel = 'preload';
-            copo.as = 'image';
-            copo.href = 'copo.svg?v=908939be';
-            document.head.appendChild(copo);
+            raiz.dataset.quieto = '';
+            function soltar() { delete raiz.dataset.quieto; }
+            requestAnimationFrame(function () { requestAnimationFrame(soltar); });
+            setTimeout(soltar, 3000);       // si la pestaña está escondida no hay cuadros
         })();
     </script>
 
@@ -133,7 +133,7 @@
          archivo se corre node scripts/versiones.mjs, y si se olvida, GitHub lo corrige al subirlo.
          Las páginas de cada obra (obra/<id>/) se ponen al día solas con la tarea de lunes a viernes, o al
          momento con node scripts/paginas.mjs. -->
-    <link rel="stylesheet" href="styles.css?v=0fc724fd" onload="adelantarDatos()">
+    <link rel="stylesheet" href="styles.css?v=7999acbb" onload="adelantarDatos()">
 </head>
 
 <body>
@@ -178,7 +178,7 @@
                     </div>
                 </div>
 
-                <!-- El copo (copo.svg, lo pone styles.css) y encima, en abanico, cinco obras aclamadas en las 4 comunidades.
+                <!-- El copo (lo dibuja styles.css) y encima, en abanico, cinco obras aclamadas en las 4 comunidades.
                      Cambian cada lunes: las elige scripts/populares.mjs y las pone catalogo.js -->
                 <section class="vitrina" aria-label="Obras aclamadas de esta semana">
                     <div class="vitrina-cuadro">
@@ -671,9 +671,9 @@
     <!-- Avisos cortos (por ejemplo, al terminar de entrar a tu cuenta) -->
     <div class="aviso-global" id="avisoGlobal" role="status" aria-live="polite" hidden></div>
 
-    <script src="sitio.js?v=9e1eede8" defer></script>
+    <script src="sitio.js?v=60bfcb53" defer></script>
     <script src="biblioteca.js?v=fba5a791" defer></script>
-    <script src="catalogo.js?v=38be5a98" defer></script>
+    <script src="catalogo.js?v=f1b6584e" defer></script>
     <script src="cuenta.js?v=f1f3386d" defer></script>
     <script src="importar.js?v=68fb7151" defer></script>
 

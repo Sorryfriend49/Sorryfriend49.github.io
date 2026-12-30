@@ -57,13 +57,12 @@ Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.
 | `pruebas-k6/` | La prueba de humo con k6 que corre después de cada cambio de código (ver su README); no se publica |
 | `vendor/` | La librería de Supabase (supabase-js) |
 | `vercel.json` | Cuánto guarda el navegador cada archivo; lo escribe `scripts/versiones.mjs` (ver «Editar la página») |
-| `copo.svg` | El copo de nieve que va detrás de las portadas de Inicio; está dibujado con líneas (un brazo repetido seis veces), así que pesa muy poco y se ve nítido en cualquier tamaño |
 | `letras/` | Las tipografías, con su licencia |
 | `googleb0036672334535d5.html` | La verificación de Google Search Console (no borrar) |
 
 ## Editar la página
 
-Los estilos, los scripts, las letras, el copo de Inicio y los iconos se piden con la huella de su contenido (`styles.css?v=a41d1639`). Mientras no cambian, el navegador los guarda un año y no vuelve a preguntar por ellos: al volver, una visita pide 3 archivos en vez de 11. Cuando uno cambia, cambia su huella y todos bajan el nuevo.
+Los estilos, los scripts, las letras y los iconos se piden con la huella de su contenido (`styles.css?v=a41d1639`). Mientras no cambian, el navegador los guarda un año y no vuelve a preguntar por ellos: al volver, una visita pide 3 archivos en vez de 11. Cuando uno cambia, cambia su huella y todos bajan el nuevo.
 
 Por eso, después de editar un archivo de la página:
 
