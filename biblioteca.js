@@ -162,6 +162,15 @@
         avisar(id, 'local');
     }
 
+    // Varias de una vez (deshacer «Guardar todas», en una lista)
+    function quitarVarias(ids){
+        const cambiadas = ids.filter(id => obras.has(id));
+        if (!cambiadas.length) return;
+        cambiadas.forEach(id => marcarBorrada(id, marcaNueva(id)));
+        guardar();
+        avisar(null, 'copia', cambiadas);
+    }
+
     // Copia para descargar (archivo .json). No lleva las borradas: es para guardar o pasar lo que tienes.
     function exportar(){
         return JSON.stringify({
@@ -348,6 +357,7 @@
         todas: () => [...obras].map(([id, e]) => [id, { ...e }]),
         poner,
         quitar,
+        quitarVarias,
         exportar,
         importar,
         importarLista,

@@ -1,5 +1,5 @@
 /* ===================================
-   FROZEN PROJECT: tu cuenta (opcional) y la biblioteca en la nube
+   FROZEN PROJECT: tu cuenta (opcional), la biblioteca en la nube y lo que listas.js le pide a la base
    Sin cuenta, la biblioteca vive solo en este navegador (biblioteca.js). Si entras con
    Google o Discord, también se guarda en Supabase (una base de datos gratuita) y se
    sincroniza entre tus dispositivos: al entrar, al volver a la pestaña y después de cada
@@ -21,6 +21,7 @@
     const CLAVE_SESION = 'frozen-project:sesion';              // ahí la guarda supabase-js
     const CLAVE_VINCULO = 'frozen-project:biblioteca:cuenta';  // cuenta con la que está sincronizada esta biblioteca
     const CLAVE_VOLVER = 'frozen-project:cuenta:volver';       // apartado al que se vuelve tras entrar con Discord
+    const CLAVE_BORRADORES = 'frozen-project:listas';          // las listas que dejaste a medias (listas.js)
     const TABLA = 'biblioteca';
     const COLUMNAS = 'obra,estado,favorito,capitulo,nota,borrada,agregada,cambiada';
     const POR_PAGINA = 1000;          // Supabase devuelve como mucho 1000 filas por consulta
@@ -46,6 +47,9 @@
     let temporizador = 0;
     let googleListo = null;
     const pendientes = new Set(); // obras cambiadas aquí que faltan por subir
+    const oyentes = new Set();    // a quién avisarle cuando entras o sales
+    let avisarSabida = null;
+    const sabida = new Promise(listo => { avisarSabida = listo; });     // ya se sabe si hay sesión
 
     // ---------- Pequeñas ayudas ----------
     function leerLocal(clave){ try { return localStorage.getItem(clave); } catch (e){ return null; } }
@@ -115,6 +119,9 @@
     }
 
     // ---------- Pintar ----------
+    // Para qué entrar: la biblioteca o, si lo pide listas.js, guardar una lista
+    const POR_LA_BIBLIOTECA = { titulo: 'Guarda tu biblioteca en tu cuenta', texto: $('introCuenta').textContent };
+    let motivo = POR_LA_BIBLIOTECA;
     const ICONO_PERSONA = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
     function textoEstado(){
@@ -147,7 +154,8 @@
             texto.textContent = conectando ? 'Entrando…' : 'Entrar';
             boton.setAttribute('aria-label', conectando ? 'Entrando a tu cuenta' : 'Entrar a tu cuenta (opcional)');
             boton.classList.remove('con-sesion');
-            $('tituloCuenta').textContent = 'Guarda tu biblioteca en tu cuenta';
+            $('tituloCuenta').textContent = motivo.titulo;
+            $('introCuenta').textContent = motivo.texto;
         }
         $('cuentaFuera').hidden = Boolean(usuario);
         $('cuentaDentro').hidden = !usuario;
@@ -309,6 +317,8 @@
             pendientes.clear();
         }
         pintar();
+        avisarSabida();
+        if ((usuario ? usuario.id : null) !== antes) oyentes.forEach(fn => { try { fn(usuario); } catch (error){ console.error(error); } });
         if (usuario && usuario.id !== antes) sincronizar();
     }
 
@@ -355,6 +365,7 @@
             conectando = false;
             if (volvioDeEntrar) limpiarDireccion();
             pintar();
+            avisarSabida();
         }
     }
 
@@ -433,6 +444,7 @@
         clearTimeout(temporizador);
         pendientes.clear();
         guardarLocal(CLAVE_VINCULO, null);
+        guardarLocal(CLAVE_BORRADORES, null);
         Biblioteca.vaciar();
         cambiarUsuario(null);
     }
@@ -485,11 +497,13 @@
         botonBorrar.disabled = false;
         $('zonaBorrar').open = false;
         terminarSesionLocal();
-        avisarDialogo('Tu cuenta y la biblioteca guardada en ella se borraron para siempre.');
+        avisarDialogo('Tu cuenta, con tu biblioteca y tus listas, se borró para siempre.');
     }
 
     // ---------- Diálogo ----------
-    function abrirDialogo(){
+    function abrirDialogo(porque = POR_LA_BIBLIOTECA){
+        motivo = porque;
+        pintar();
         avisarDialogo('');
         $('cerrarIgual').hidden = true;
         if (!dialogo.open) dialogo.showModal();
@@ -499,7 +513,7 @@
         }
     }
 
-    boton.addEventListener('click', abrirDialogo);
+    boton.addEventListener('click', () => abrirDialogo());
     $('cerrarCuenta').addEventListener('click', () => dialogo.close());
     dialogo.addEventListener('click', ev => { if (ev.target === dialogo) dialogo.close(); });
     $('entrarDiscord').addEventListener('click', () => entrarConRedireccion('discord'));
@@ -510,7 +524,7 @@
     $('borrarCuenta').addEventListener('click', borrarCuenta);
     $('irBiblioteca').addEventListener('click', () => dialogo.close());
     const entrarBiblioteca = $('entrarDesdeBiblioteca');
-    if (entrarBiblioteca) entrarBiblioteca.addEventListener('click', abrirDialogo);
+    if (entrarBiblioteca) entrarBiblioteca.addEventListener('click', () => abrirDialogo());
 
     // Cambios en la biblioteca: los de aquí (o de una copia cargada) se suben
     Biblioteca.alCambiar((id, origen, ids) => {
@@ -544,9 +558,42 @@
         else if (!hay && usuario) cambiarUsuario(null);
     });
 
+    // ---------- Lo que usa listas.js ----------
+    // Llama a una función de la base: con tu sesión si la hay; si no (o si da igual quién eres), como cualquier
+    // visitante, sin bajar la librería
+    async function pedir(funcion, datos = {}, { anonimo = false } = {}){
+        if (!anonimo) await sabida;
+        if (!anonimo && usuario){
+            const sb = await cargarCliente();
+            const { data, error } = await sb.rpc(funcion, datos);
+            if (error) throw error;
+            return data;
+        }
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${funcion}`, {
+            method: 'POST',
+            headers: { apikey: SUPABASE_CLAVE, 'Content-Type': 'application/json' },
+            body: JSON.stringify(datos)
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+    }
+    window.FrozenCuenta = {
+        usuario: () => usuario,
+        esperando: () => conectando,      // todavía se está averiguando si hay sesión
+        sabida,
+        cliente: cargarCliente,
+        pedir,
+        entrar: abrirDialogo,             // { titulo, texto }: para qué hace falta la cuenta
+        cerrar: () => dialogo.close(),
+        alCambiar: fn => { oyentes.add(fn); }        // fn(usuario o null), cuando entras o sales
+    };
+
     // ---------- Al cargar la página ----------
     const params = new URLSearchParams(location.search);
     const volvioDeEntrar = params.has('code') || params.has('error') || params.has('error_description');
     if (volvioDeEntrar || leerLocal(CLAVE_SESION)) arrancar({ volvioDeEntrar });
-    else pintar();
+    else {
+        pintar();
+        avisarSabida();
+    }
 })();

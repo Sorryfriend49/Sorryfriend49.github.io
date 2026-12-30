@@ -216,6 +216,7 @@
     let etiquetasConocidas = new Map();   // id -> { nombre, en }
     let puestoPopularidad = new Map();
     let datosListos = false;
+    let avisarListo = null;        // ya llegó el catálogo: lo espera listas.js
     let estado = { tipo: '', generos: [], orden: ORDEN_INICIAL, etiqueta: '', q: '', publicacion: '', anime: false, espanol: false, anio: '', largo: '', sin: [], col: '' };
     let indiceBusqueda = null;        // id -> nombres de la obra, ya normalizados para buscar
     let coincidencias = null;         // id -> { nivel, nombre, principal } mientras hay una búsqueda
@@ -421,11 +422,18 @@
         return '#biblioteca' + (partes.length ? '?' + partes.join('&') : '');
     }
 
-    // La ficha se abre encima del apartado en el que estás: Inicio, el catálogo o la biblioteca
+    // La ficha se abre encima del apartado en el que estás: Inicio, el catálogo, una lista o la biblioteca
     const seccionActual = () => Frozen.ruta().seccion;
     const hashInicio = (obra = null) => '#inicio' + (obra ? '?obra=' + encodeURIComponent(obra) : '');
+    // Listas (ver listas.js): lo que diga la dirección, con otra ficha o sin ella
+    function hashListas(obra = null){
+        const { params } = Frozen.ruta();
+        params.delete('obra');
+        if (obra) params.set('obra', obra);
+        return '#listas' + (params.size ? '?' + params : '');
+    }
     const hashDe = (seccion, obra = null) => seccion === 'biblioteca' ? hashBiblioteca(vistaBib, obra)
-        : seccion === 'inicio' ? hashInicio(obra) : hashCatalogo(estado, obra);
+        : seccion === 'inicio' ? hashInicio(obra) : seccion === 'listas' ? hashListas(obra) : hashCatalogo(estado, obra);
     const hashObra = id => hashDe(seccionActual(), id);
     const hashSinFicha = () => hashDe(seccionActual());
 
@@ -2512,6 +2520,12 @@
         bloque.hidden = partes.length === 0;
     }
 
+    // ---------- Ponerla en una lista ----------
+    $('agregarALista').addEventListener('click', () => {
+        const id = fichaAbierta;
+        if (id) Frozen.cargarListas().then(() => window.FrozenListas.agregarObra(id)).catch(() => avisarFlotante('No se pudo abrir. Revisa tu conexión y vuelve a intentarlo.'));
+    });
+
     // ---------- Compartir una obra ----------
     // En el celular abre el menú de compartir del sistema; en el PC copia el enlace y lo avisa.
     // El enlace es el de la página propia de la obra (obra/<id>/, la arma scripts/paginas.mjs):
@@ -2695,7 +2709,7 @@
     // otra; Atrás va una por una. (history.state.hondo: cuántas fichas hay apiladas; sin él, llegaste
     // directo con un enlace y no hay a dónde regresar en el historial.)
     let esperaFicha = 0;
-    const TEXTO_VOLVER = { inicio: 'Volver a Inicio', catalogo: 'Volver al catálogo', biblioteca: 'Volver a Mi biblioteca' };
+    const TEXTO_VOLVER = { inicio: 'Volver a Inicio', catalogo: 'Volver al catálogo', listas: 'Volver a la lista', biblioteca: 'Volver a Mi biblioteca' };
 
     // En el celular cada caja va en el orden en que se decide si leerla (también para los lectores de
     // pantalla, por eso se mueven de verdad y no solo a la vista); en el PC, en dos columnas
@@ -2714,7 +2728,7 @@
 
     // ---------- La portada que viaja al abrir y cerrar una ficha (la mueve sitio.js) ----------
     // Sale de la portada que tocaste y, al cerrar, vuelve a su lugar si todavía está a la vista
-    const PORTADAS = '.obra-portada, .para-ti-portada, .vista-portada, .guardada-portada, .mini-portada';
+    const PORTADAS = '.obra-portada, .para-ti-portada, .vista-portada, .guardada-portada, .mini-portada, .fila-portada';
     let portadaTocada = null;
     let portadaRegreso = null;
     function portadaDe(el){
@@ -2722,7 +2736,7 @@
         const fila = el.closest('li');           // en Mi biblioteca se toca el título y la portada va al lado
         return el.querySelector(PORTADAS) || (fila && fila.querySelector(PORTADAS));
     }
-    Frozen.portada = (momento, cambio) => {
+    Frozen.viajeras.ficha = (momento, cambio) => {
         const llega = momento === 'despues';
         if (cambio === 'ficha-cierra') return llega ? portadaRegreso : $('fichaPortada');
         return llega ? $('fichaPortada') : portadaTocada;
@@ -3155,7 +3169,7 @@
             li.append(boton);
             return li;
         };
-        [rejilla, rejillaBib, $('listaPopulares')].forEach(lista => lista.replaceChildren(aviso()));
+        [rejilla, rejillaBib, $('listaPopulares'), $('cargandoListas')].forEach(lista => { if (lista) lista.replaceChildren(aviso()); });
         rejillaBib.hidden = false;
         ordenPintado = catalogoPintado = '';
         conteo.textContent = '';
@@ -3185,6 +3199,7 @@
         // Lo que tienes guardado se sabe desde ya: la biblioteca vacía no espera al catálogo
         const guardadas = Biblioteca.todas().length;
         rejillaBib.replaceChildren(crear('li', 'estado-lista', 'Cargando tu biblioteca…'));
+        if ($('cargandoListas')) $('cargandoListas').replaceChildren(crear('li', 'estado-lista', 'Cargando las listas…'));
         $('bibliotecaVacia').hidden = guardadas > 0;
         $('mandosBiblioteca').hidden = rejillaBib.hidden = guardadas === 0;
         perfil.hidden = guardadas < MIN_PERFIL;
@@ -3222,6 +3237,7 @@
             pintarPopulares(datosPopulares);
             pintarFechaDatos(datos.actualizado);
             datosListos = true;
+            avisarListo();
             $('sorprendemeInicio').disabled = false;
             // Los enlaces de Inicio y del menú quedan listos aunque llegues a otro apartado
             pintarInicio();
@@ -3240,6 +3256,32 @@
             mostrarError();
         }
     }
+
+    // ---------- Lo que usa listas.js ----------
+    // Las obras que mejor coinciden con un texto: primero por el nombre, después por lo populares que son
+    function buscarObras(texto, maximo){
+        const q = normalizar(texto);
+        if (!q) return [];
+        if (!indiceBusqueda) construirIndiceBusqueda();
+        return obras.map(o => ({ o, c: coincidencia(o, q) })).filter(x => x.c)
+            .sort((a, b) => a.c.nivel - b.c.nivel || popularidad(b.o) - popularidad(a.o)).slice(0, maximo)
+            .map(({ o, c }) => ({ o, nivel: c.nivel, alias: c.principal ? '' : c.nombre }));
+    }
+    function botonGuardar(o){
+        const boton = crear('button', 'guardar-rapido');
+        boton.type = 'button';
+        boton.dataset.guardar = o.id;
+        pintarGuardar(boton, o);
+        return boton;
+    }
+    window.FrozenCatalogo = {
+        listo: new Promise(listo => { avisarListo = listo; }),
+        obras: () => obras,
+        obra: id => porId.get(id),
+        crear, trazo, imagenPortada, colorDePlaca, botonGuardar, buscarObras, normalizar,
+        TIPOS, ETIQUETAS_BIB, ORDENES, cumpleColeccion, dosGeneros, puntaje, textoPuntaje,
+        popularidad, actividad, avisar: avisarFlotante
+    };
 
     construirBotonesFicha();
     reservarFicha();
