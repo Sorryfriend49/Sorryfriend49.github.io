@@ -1267,7 +1267,7 @@
     const tamanosEnAbanico = i => i === 0 || i === CUANTAS_ABANICO - 1 ? TAMANOS_ORILLA : TAMANOS_ABANICO;
     const ESPERA_ABANICO = 2000;
     const COPO_ANTES = 240;
-    const HIELO_ANTES = 180;
+    const HIELO_ANTES = esCelular.matches ? 110 : 180;
     let vezAbanico = 0;
 
     function obrasDelAbanico(){

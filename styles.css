@@ -4828,8 +4828,8 @@ body.ficha-abierta main > .seccion{
 
 /* En el celular todo va más corto y más suave: la pantalla es angosta y casi siempre pinta 60 veces por segundo
    (la de un PC de juegos, 144 o más), así que con los tramos del PC cada cosa avanzaría a saltos. El copo crece sin
-   dar tanta vuelta, cada grieta llega justo hasta su borde y los pedazos se apartan apenas lo que hace falta: los de
-   abajo, como dos puertas, y se deshacen mientras salen */
+   girar, cada grieta sale por encima de su brazo y llega justo hasta su borde, y los pedazos parten de quietos y se
+   apartan apenas lo que hace falta: los de abajo, como dos puertas, y se deshacen mientras salen */
 @media (max-width: 768px){
     :root{
         --abre: 470ms;
@@ -4842,7 +4842,7 @@ body.ficha-abierta main > .seccion{
     }
 
     .telon::before{
-        animation: apagar 110ms linear 360ms forwards;
+        animation: apagar 90ms linear 380ms forwards;
     }
 
     .telon-copo{
@@ -4856,20 +4856,20 @@ body.ficha-abierta main > .seccion{
     @keyframes nacer-copo{
         from{
             opacity: .2;
-            transform: rotate(-8deg) scale(.5);
+            transform: scale(.5);
         }
     }
 
     .telon b{
         width: 64vw;
-        animation: grieta 300ms cubic-bezier(.35, .1, .4, 1) 190ms backwards, apagar 110ms linear var(--abre) forwards;
+        animation: grieta 300ms cubic-bezier(.35, .1, .4, 1) 160ms backwards, apagar 80ms linear var(--abre) forwards;
     }
 
     .telon b:nth-of-type(1){ width: var(--cy); }
     .telon b:nth-of-type(4){ width: calc(100vh - var(--cy)); }
 
     .telon i{
-        animation: abrir-hielo 1000ms cubic-bezier(.25, .25, .3, 1) var(--abre) forwards;
+        animation: abrir-hielo 1000ms cubic-bezier(.3, .05, .25, 1) var(--abre) forwards;
     }
 
     .telon i:nth-of-type(1){ --giro: 4deg; }
@@ -4880,14 +4880,21 @@ body.ficha-abierta main > .seccion{
     .telon i:nth-of-type(6){ --giro: -4deg; }
 
     @keyframes abrir-hielo{
-        20%{ opacity: 1; }
-        60%, to{ opacity: 0; }
+        15%{ opacity: 1; }
+        58%, to{ opacity: 0; }
         to{ transform: translate(calc(var(--x) * 62vw), calc(var(--y) * 62vw)) rotate(var(--giro)); }
     }
 
     /* Lo de adentro entra un poco antes: así, entre las puertas ya se ve algo */
     [data-abre="hielo"] :is(.entra, .inicio-populares .tarjeta:nth-child(-n+6)){
         animation-delay: calc(var(--abre) - 60ms - var(--ya, 0ms) + var(--turno, 0ms));
+    }
+}
+
+/* Las que quedan fuera de la pantalla no hace falta moverlas */
+@media (max-width: 430px){
+    [data-abre="hielo"] .inicio-populares .tarjeta:nth-child(n+4){
+        animation: none;
     }
 }
 
