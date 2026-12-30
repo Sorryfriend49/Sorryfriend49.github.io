@@ -20,7 +20,7 @@
     {"source":"/letras/space-grotesk.woff2","has":[{"type":"query","key":"v","value":{"eq":"06408904"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/obra.js","has":[{"type":"query","key":"v","value":{"eq":"2bd3cdb9"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/sitio.js","has":[{"type":"query","key":"v","value":{"eq":"0353fdb1"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/styles.css","has":[{"type":"query","key":"v","value":{"eq":"b0e8e680"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/styles.css","has":[{"type":"query","key":"v","value":{"eq":"4dc07857"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/vendor/supabase.js","has":[{"type":"query","key":"v","value":{"eq":"8816af04"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}
   ]
 }

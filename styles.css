@@ -4570,13 +4570,19 @@ body.ficha-abierta main > .seccion{
     50%, to{ visibility: hidden; }
 }
 
-/* En el PC, la barra de desplazamiento no se ve mientras hay hielo, y su lugar lleva el color de él hasta que se
-   va el pedazo de ese lado */
+/* La barra de desplazamiento no se ve mientras hay hielo. En el PC su lugar queda, y lleva el color del hielo hasta
+   que se va el pedazo de ese lado (ahí el navegador solo pinta un color, no un degradado) */
 @media (min-width: 769px){
     [data-abre="hielo"]{
         scrollbar-color: transparent transparent;
-        background-color: #0d2033;
+        background-color: #0e2238;
         animation: soltar-orilla 1ms linear calc(var(--abre) + 190ms) forwards;
+    }
+}
+
+@media (hover: none){
+    [data-abre="hielo"]{
+        scrollbar-width: none;
     }
 }
 
@@ -4584,14 +4590,14 @@ body.ficha-abierta main > .seccion{
     50%, to{ background-color: var(--fondo); }
 }
 
-/* Primero el hielo es uno solo; se deshace a la vez que corren las grietas y deja ver los pedazos */
+/* Primero el hielo es uno solo; los pedazos se ven cuando las grietas ya llegaron a los bordes */
 .telon::before{
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
     background: radial-gradient(circle 70vmax at var(--cx) var(--cy), #163350, #071220);
-    animation: apagar 240ms linear 140ms forwards;
+    animation: apagar 120ms linear 250ms forwards;
 }
 
 /* Cada pedazo es un triángulo con la punta en el copo (--px --py, en su propia caja), entre dos brazos: --x1 --y1 y
@@ -4637,7 +4643,7 @@ body.ficha-abierta main > .seccion{
 
 /* En el PC el copo está a la derecha: el pedazo de la izquierda, que tapa el título, tiene más que recorrer */
 @media (min-width: 769px){
-    .telon i:nth-of-type(5){ --x: -1.35; }
+    .telon i:nth-of-type(5){ --x: -1.7; }
 }
 
 /* Los dos bordes que dan al copo llevan luz, como un cristal tallado */
