@@ -598,9 +598,9 @@ export function armarContexto(lista, obras, estilos = 'styles.css', hoy = new Da
     };
 }
 
-// Ni las huellas, ni las letras y los estilos que pide, ni el color de fondo que se le avisa al navegador cambian lo
-// que dice la página
-const sinVersiones = texto => texto.replace(/\?v=[\w.-]+/g, '').replace(/\n\s*<(?:link rel="(?:preload|preconnect|stylesheet)"|meta name="color-scheme")[^>]*>/g, '');
+// Ni las huellas, ni las letras y los estilos que pide, ni el color de fondo que se le avisa al navegador, ni el menú
+// del sitio cambian lo que dice la página
+const sinVersiones = texto => texto.replace(/\?v=[\w.-]+/g, '').replace(/<nav class="menu"[\s\S]*?<\/nav>/, '').replace(/\n\s*<(?:link rel="(?:preload|preconnect|stylesheet)"|meta name="color-scheme")[^>]*>/g, '');
 
 export async function escribirPaginas({ raiz, hoy = new Date().toISOString().slice(0, 10), registro = console.log } = {}){
     const ruta = nombre => join(raiz, nombre);

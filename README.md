@@ -20,11 +20,12 @@ Es un proyecto personal, gratis y sin fines comerciales: no tiene publicidad ni 
 - **Ver qué está de moda:** lo más popular de hoy, de la semana y del mes, y las obras más recientes en salir.
 - **Armar tu biblioteca:** marca obras como Leyendo, Por leer, Leído, En pausa, Abandonado o Favorito, anota por qué capítulo vas (con − y +) y ponles tu nota del 1 al 10; si salen capítulos después del tuyo, su portada te avisa cuántos (+3) al día hábil siguiente. Funciona sin cuenta (se guarda en tu navegador) y, si entras con Google o Discord, se sincroniza en todos tus dispositivos. También puedes traer tu lista de AniList o MyAnimeList, con tu capítulo y tu nota.
 - **Recibir recomendaciones para ti:** con tus favoritas y lo que leíste, el Inicio te muestra obras de la misma historia, del mismo autor, las que recomiendan los lectores de AniList y las parecidas. Se calcula en tu navegador.
+- **Hacer listas y compartirlas:** arma tu top 10 o tus recomendaciones, ordénalas arrastrando y cuenta por qué está cada obra. Pueden ser públicas (salen en «Listas») o privadas (solo las abre quien tenga su enlace). Al mandar el enlace por WhatsApp o Discord sale una imagen con sus portadas, y hay otra, alta, para estados e historias.
 - **Compartir una obra:** cada una tiene su propia página (por ejemplo, [frozen-project.vercel.app/obra/berserk/](https://frozen-project.vercel.app/obra/berserk/)). Al mandarla por WhatsApp o Discord salen su portada y su título, y Google la puede encontrar.
 
 ## Cómo funciona
 
-La página es un sitio estático (HTML, CSS y JavaScript, sin frameworks ni paso de compilación) publicado en [Vercel](https://vercel.com). Los datos se actualizan solos y gratis con GitHub Actions:
+La página es un sitio estático (HTML, CSS y JavaScript, sin frameworks ni paso de compilación) publicado en [Vercel](https://vercel.com). Lo único que corre en un servidor son las dos funciones de `api/`, que arman la vista previa de una lista al mandar su enlace. Los datos se actualizan solos y gratis con GitHub Actions:
 
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
@@ -37,7 +38,7 @@ La página es un sitio estático (HTML, CSS y JavaScript, sin frameworks ni paso
 Las horas son de Colombia. GitHub atrasa sus tareas programadas cuando tiene mucha carga (a veces varias horas) y a veces no las corre, así que las tres primeras las lanza [cron-job.org](https://cron-job.org) a su hora, con la API de GitHub (`workflow_dispatch`) y un token que solo puede lanzar tareas de este repositorio. El horario de cada tarea en GitHub queda de respaldo: si un día llegan las dos, la segunda casi no hace trabajo (salta las obras que ya se renovaron y no pasa de 20 obras nuevas por día).
 
 - **Lo que opina la comunidad:** el puntaje combinado pesa a cada comunidad según sus votos. Un modelo BERT multilingüe (con Transformers.js) lee las reseñas para saber qué se elogia y qué se critica, y Gemma 4 (con Ollama) escribe los resúmenes. Todo corre dentro de la misma tarea de GitHub: las reseñas no se mandan a ningún otro servicio.
-- **Cuentas:** [Supabase](https://supabase.com), para entrar con Google o Discord y guardar la biblioteca en una tabla con reglas de seguridad por fila. El esquema está en `supabase/esquema.sql`.
+- **Cuentas:** [Supabase](https://supabase.com), para entrar con Google o Discord y guardar la biblioteca y las listas en tablas con reglas de seguridad por fila. El esquema está en `supabase/esquema.sql`.
 
 Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.vercel.app/#sobre).
 
@@ -50,13 +51,15 @@ Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.
 | `catalogo.js` | El Inicio, el catálogo y la ficha de cada obra |
 | `obra/`, `obra.js`, `sitemap.xml` | La página propia de cada obra (para compartirla y para Google) y el mapa del sitio; las genera `scripts/paginas.mjs`, no se editan a mano |
 | `biblioteca.js`, `importar.js`, `cuenta.js` | Mi biblioteca, importar listas y la cuenta |
+| `listas.js`, `listas.css` | El apartado Listas; se bajan solo al entrar a él |
+| `api/`, `package.json` | El enlace corto de cada lista (`/l/<código>`), la imagen de su vista previa y la que es para historias, que se hacen con satori y sharp |
 | `catalogo.json` | La lista de obras; se puede editar a mano (ver abajo) |
 | `obras.json`, `datos/` | Lo que generan las tareas; no se editan a mano |
 | `scripts/` | Las tareas que corren en GitHub Actions |
 | `supabase/` | El esquema de la base de datos y una prueba de sus reglas |
 | `pruebas-k6/` | La prueba de humo con k6 que corre después de cada cambio de código (ver su README); no se publica |
 | `vendor/` | La librería de Supabase (supabase-js) |
-| `vercel.json` | Cuánto guarda el navegador cada archivo; lo escribe `scripts/versiones.mjs` (ver «Editar la página») |
+| `vercel.json` | Cuánto guarda el navegador cada archivo (lo escribe `scripts/versiones.mjs`, ver «Editar la página») y a dónde van los enlaces cortos de las listas |
 | `letras/` | Las tipografías, con su licencia |
 | `googleb0036672334535d5.html` | La verificación de Google Search Console (no borrar) |
 
@@ -82,6 +85,15 @@ Las obras nuevas entran solas, pero también se puede hacer a mano en `catalogo.
 - **Corregir su MangaUpdates:** si quedó unida a otra versión de la obra (pasa con las que tienen un remake), pon en su línea `"mangaupdates"` con el código de la serie correcta, el de su dirección (en `https://www.mangaupdates.com/series/lzjwjkf/...` es `"lzjwjkf"`). La tarea, que corre sola al guardar `catalogo.json`, la corrige.
 
 La tarea de GitHub completa el resto (título, autores, géneros, portada, capítulos y dónde leer) y publica la página.
+
+## Revisar las listas
+
+Cualquiera con cuenta puede reportar una lista. Con tres reportes de personas distintas deja de salir sola. Para revisarlas, en Supabase → Table Editor → `listas`, ordena por `reportes`:
+
+- **Quitarla:** pon `oculta` en `true`. Solo la sigue viendo su autor, con el aviso de que está oculta.
+- **Está bien:** pon `revisada` en `true`. Vuelve a salir, y los reportes ya no la esconden.
+
+El motivo de cada reporte está en `listas_reportes`.
 
 ## Probarlo en tu computador
 
@@ -109,3 +121,4 @@ node scripts/lista.mjs
 - **Resúmenes:** [Gemma 4](https://ai.google.dev/gemma) de Google (licencia Apache 2.0).
 - **Tipografías:** Space Grotesk y Poppins, de [Google Fonts](https://fonts.google.com). Van guardadas en `letras/` (con su licencia, la OFL), así la página no espera a otro sitio para empezar a pintar.
 - **Cuentas:** [Supabase](https://supabase.com) y su librería supabase-js (licencia MIT).
+- **Imagen de las listas:** [satori](https://github.com/vercel/satori) (licencia MPL 2.0) y [sharp](https://sharp.pixelplumbing.com) (licencia Apache 2.0).

@@ -79,6 +79,8 @@
                 enListas = dentroDeListas(ruta.params);
                 cargarListas().catch(() => {});      // si no llegan, lo dice en el apartado
             }
+            // Haciendo una lista en el celular, el menú le deja su lugar a la barra para guardarla
+            document.body.classList.toggle('haciendo-lista', ruta.seccion === 'listas' && enListas === 'editar');
             const cambia = mostrar(ruta.seccion);
             if (alMostrar) alMostrar();
             if (cambia && obraActual) window.scrollTo(0, 0);     // antes: la ficha recuerda por dónde ibas
@@ -108,28 +110,30 @@
     // Sus estilos y su código solo se bajan si vas a ese apartado; empiezan apenas pasas el mouse por su enlace o
     // lo tocas, así casi siempre ya están cuando llegas
     let listas = null;
+    const partes = {};
+    function pedirParte(etiqueta, datos){
+        partes[etiqueta] = partes[etiqueta] || new Promise((listo, fallo) => {
+            const el = Object.assign(document.createElement(etiqueta), datos);
+            el.onload = listo;
+            el.onerror = () => { el.remove(); delete partes[etiqueta]; fallo(new Error('No se pudo bajar el apartado')); };
+            document.head.append(el);
+        });
+        return partes[etiqueta];
+    }
     function cargarListas(){
-        if (!listas){
-            const pedir = (etiqueta, datos) => new Promise((listo, fallo) => {
-                const el = Object.assign(document.createElement(etiqueta), datos);
-                el.onload = listo;
-                el.onerror = () => { el.remove(); fallo(new Error('No se pudo bajar el apartado')); };
-                document.head.append(el);
-            });
+        if (!listas) listas = Promise.all([
+            pedirParte('link', { rel: 'stylesheet', href: 'listas.css?v=8e90a543' }),
+            pedirParte('script', { src: 'listas.js?v=81b667bf' })
+        ]).then(() => window.FrozenListas.empezar()).catch(error => {
+            listas = null;
             const aviso = document.querySelector('#cargandoListas li');
-            listas = Promise.all([
-                pedir('link', { rel: 'stylesheet', href: 'listas.css?v=a767bc30' }),
-                pedir('script', { src: 'listas.js?v=0023e0ba' })
-            ]).catch(error => {
-                listas = null;
-                if (aviso && aviso.isConnected){
-                    const boton = Object.assign(document.createElement('button'), { type: 'button', className: 'boton-secundario', textContent: 'Reintentar' });
-                    boton.addEventListener('click', () => { aviso.textContent = 'Cargando las listas…'; cargarListas().catch(() => {}); });
-                    aviso.replaceChildren(Object.assign(document.createElement('strong'), { textContent: 'No se pudieron cargar las listas.' }), 'Revisa tu conexión y vuelve a intentarlo.', document.createElement('br'), boton);
-                }
-                throw error;
-            });
-        }
+            if (aviso){
+                const boton = Object.assign(document.createElement('button'), { type: 'button', className: 'boton-secundario', textContent: 'Reintentar' });
+                boton.addEventListener('click', () => { aviso.textContent = 'Cargando las listas…'; cargarListas().catch(() => {}); });
+                aviso.replaceChildren(Object.assign(document.createElement('strong'), { textContent: 'No se pudieron cargar las listas.' }), 'Revisa tu conexión y vuelve a intentarlo.', document.createElement('br'), boton);
+            }
+            throw error;
+        });
         return listas;
     }
     ['pointerover', 'pointerdown', 'focusin'].forEach(gesto => document.addEventListener(gesto, e => {

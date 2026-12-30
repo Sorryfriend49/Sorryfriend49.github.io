@@ -3326,6 +3326,32 @@ body.ficha-abierta main > .seccion{
 }
 
 @media (min-width: 769px) and (max-width: 1000px){
+    /* Los cinco apartados caben en una tableta */
+    .barra-interior{
+        gap: 10px;
+    }
+
+    .nav-menu{
+        gap: 0;
+    }
+
+    .nav-link{
+        padding: 0 10px;
+    }
+
+    .nav-link[aria-current="page"]::after{
+        left: 8px;
+        right: 8px;
+    }
+
+    .boton-cuenta-texto{
+        max-width: 84px;
+    }
+
+    .nav-link .solo-pc:not(:first-of-type), .nav-link span > .solo-pc{
+        display: none !important;
+    }
+
     .rejilla{
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -3766,6 +3792,15 @@ body.ficha-abierta main > .seccion{
     }
 
     body.ficha-abierta .barra{
+        display: none;
+    }
+
+    /* Haciendo una lista, en el lugar del menú va la barra para guardarla (listas.css) */
+    body.haciendo-lista{
+        --alto-menu: 0px;
+    }
+
+    body.haciendo-lista .menu{
         display: none;
     }
 

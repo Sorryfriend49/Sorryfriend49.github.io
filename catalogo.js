@@ -430,7 +430,8 @@
         const { params } = Frozen.ruta();
         params.delete('obra');
         if (obra) params.set('obra', obra);
-        return '#listas' + (params.size ? '?' + params : '');
+        const consulta = params.toString();
+        return '#listas' + (consulta ? '?' + consulta : '');
     }
     const hashDe = (seccion, obra = null) => seccion === 'biblioteca' ? hashBiblioteca(vistaBib, obra)
         : seccion === 'inicio' ? hashInicio(obra) : seccion === 'listas' ? hashListas(obra) : hashCatalogo(estado, obra);

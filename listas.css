@@ -101,9 +101,15 @@
     right: 6px;
 }
 
+.la-primera .mazo-puesto{
+    border-color: transparent;
+    background: var(--cristal);
+    color: var(--fondo);
+}
+
 /* El lugar de una obra que falta */
 .mazo-hueco{
-    border: 1px dashed var(--borde-fuerte);
+    border: 1px dashed rgba(168, 198, 236, .5);
     background: var(--superficie);
     box-shadow: none;
 }
@@ -116,6 +122,28 @@
     border-color: transparent;
     background: none;
     color: var(--texto-tenue);
+}
+
+/* El bolsillo: le hace sombra a las cartas y su filo toma la luz */
+.lista-texto::before, .lista-presenta::before, .editor-bolsillo::before{
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 34px;
+    background: linear-gradient(to top, rgba(2, 6, 13, .66), transparent);
+    pointer-events: none;
+}
+
+.lista-texto::after, .lista-presenta::after, .editor-bolsillo::after{
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: 14%;
+    left: 14%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168, 198, 236, .75), transparent);
 }
 
 /* ===================================
@@ -289,10 +317,21 @@
 }
 
 .lista-mandos{
-    display: flex;
-    gap: 4px;
-    padding: 0 10px 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 0 12px 12px;
     background: var(--superficie);
+}
+
+.lista-mandos .boton-secundario{
+    min-height: 40px;
+    font-size: 13.5px;
+}
+
+.lista-mandos svg{
+    width: 16px;
+    height: 16px;
 }
 
 .enlace-lista{
@@ -354,7 +393,7 @@
     padding-left: 28px;
 }
 
-.lista-vacia-texto h3{
+.lista-vacia-texto :is(h2, h3){
     font-size: 21px;
     line-height: 1.2;
     text-wrap: balance;
@@ -515,14 +554,18 @@
     overflow: hidden;
 }
 
+/* Te acompaña mientras bajas por las obras. En una ventana muy bajita, lo que no cabe se desliza adentro */
 .lista-cuerpo > .lista-caja{
     position: sticky;
     top: calc(var(--alto-barra) + 16px);
+    max-height: calc(100vh - var(--alto-barra) - 32px);
+    overflow: hidden auto;
+    scrollbar-width: thin;
 }
 
 /* Aquí el mazo va sobre el copo del sitio (el dibujo está en styles.css, con el de Inicio) */
 .lista-caja .lista-vitrina{
-    --alto: 212px;
+    --alto: 200px;
     height: calc(var(--alto) + 26px);
 }
 
@@ -537,6 +580,7 @@
 }
 
 .lista-caja .mazo{
+    --paso: 10deg;                /* las de los lados caben enteras */
     top: 34px;
 }
 
@@ -544,6 +588,7 @@
     position: relative;
     z-index: 6;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     padding: 18px 20px 20px;
     border-top: 1px solid var(--borde);
@@ -604,13 +649,26 @@
     overflow-wrap: anywhere;
 }
 
+.lista-descripcion:not(.entera){
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+}
+
+.lista-ver-mas{
+    margin-left: -4px;
+}
+
 .lista-botones{
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
 }
 
-.lista-botones .boton-principal{
+.lista-botones > :is(.boton-principal, .boton-secundario):not(.boton-gusto){
     flex: 1;
 }
 
@@ -634,46 +692,77 @@
     fill: currentColor;
 }
 
+/* Lo que se hace después de verla. En el PC, en su tarjeta; en el celular, debajo de las obras (listas.js) */
+.lista-mas:not([hidden]){
+    display: grid;
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borde);
+}
+
 .lista-leidas{
     display: grid;
     gap: 8px;
     justify-items: start;
-    padding-top: 14px;
-    border-top: 1px solid var(--borde);
     font-size: 13.5px;
     color: var(--texto-suave);
 }
 
-.lista-leidas:empty, .lista-otras:empty{
+.lista-leidas:empty{
     display: none;
 }
 
 .lista-leidas .avance{
-    display: block;
+    display: flex;
     width: 100%;
 }
 
-.lista-leidas .enlace-lista, .lista-otras .enlace-lista{
-    margin-left: -8px;
+/* Las leídas y, más apagadas, las que tienes sin leer */
+.lista-leidas .avance span + span{
+    background: rgba(168, 198, 236, .38);
+}
+
+.lista-leidas .enlace-lista{
+    margin: -2px 0 -4px -8px;
     text-align: left;
 }
 
 .lista-otras{
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 14px;
-    margin-top: -6px;
+    gap: 8px;
 }
 
-.lista-otras .enlace-lista{
-    color: var(--texto-suave);
+.lista-otras > *{
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 13.5px;
+}
+
+.lista-otras svg{
+    width: 16px;
+    height: 16px;
+}
+
+.lista-fecha{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 12px;
+    min-height: 28px;
+    margin: -4px 0 -6px;
+    font-size: 12.5px;
+    color: var(--texto-tenue);
+}
+
+.lista-fecha .enlace-lista{
+    min-height: 28px;
+    margin-right: -8px;
+    font-size: 12.5px;
     font-weight: 500;
-}
-
-@media (hover: hover){
-    .lista-otras .enlace-lista:hover{
-        color: var(--hielo);
-    }
+    color: var(--texto-suave);
 }
 
 /* Las obras: el podio va más grande y con el color de cada portada */
@@ -687,7 +776,7 @@
     display: grid;
     grid-template-columns: 44px auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 14px;
+    gap: 0 14px;
     min-height: 104px;
     padding: 9px 12px 9px 8px;
     border: 1px solid var(--borde);
@@ -813,16 +902,33 @@
     color: var(--texto-suave);
 }
 
+/* La nota va debajo de los datos: juntos, al centro de la portada */
+.con-nota > .fila-texto{
+    align-self: end;
+}
+
 .fila-nota{
+    grid-row: 2;
+    grid-column: 3 / -2;
+    align-self: start;
     max-width: 68ch;
-    margin-top: 4px;
+    margin-top: 7px;
     font-size: 14px;
     line-height: 1.5;
     color: var(--texto);
     overflow-wrap: anywhere;
 }
 
+.fila.con-nota > :is(.fila-puesto, .fila-portada, .fila-lado){
+    grid-row: 1 / span 2;
+}
+
+.sin-numerar .fila-nota{
+    grid-column: 2 / -2;
+}
+
 .fila-lado{
+    grid-column: -2;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -839,13 +945,14 @@
 }
 
 /* Recién guardada: el enlace para mandar */
-.lista-recien{
+.lista-recien:not([hidden]){
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 24px;
     margin-bottom: 16px;
-    padding: 16px 20px;
+    padding: 16px 68px 16px 20px;
     border: 1px solid var(--acero);
     border-radius: var(--r-grande);
     background: var(--elevado);
@@ -870,6 +977,14 @@
     min-width: 0;
 }
 
+.recien-cerrar{
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    margin-top: -22px;
+    border-color: transparent;
+}
+
 .campo-enlace{
     flex: 1;
     min-width: 0;
@@ -886,6 +1001,11 @@
 /* ===================================
    HACER O CAMBIAR UNA LISTA
 =================================== */
+/* Mientras llega la que vas a cambiar, no hay dónde escribir */
+.llegando-lista .editor-cuerpo{
+    visibility: hidden;
+}
+
 .editor-estado{
     display: flex;
     align-items: center;
@@ -916,24 +1036,65 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 }
 
-.editor-caja .lista-vitrina{
-    --alto: min(196px, 13.6vw);
-    height: auto;
-    min-height: 330px;
+/* Tu lista, como va a salir en Explorar: el mazo en su bolsillo, con el título y la firma */
+.editor-muestra{
+    display: flex;
+    flex-direction: column;
     border-right: 1px solid var(--borde);
+}
+
+.editor-caja .lista-vitrina{
+    --alto: min(206px, 14.3vw);
+    flex: 1;
+    height: auto;
+    min-height: 250px;
     cursor: pointer;
 }
 
 .editor-caja .lista-vitrina::before{
-    top: calc(50% - var(--alto) * 1.12);
+    top: calc(100% - var(--alto) * 1.66);
 }
 
 .editor-caja .mazo{
-    top: calc(50% - var(--alto) * .53);
+    top: calc(100% - var(--alto) + 8px);
+}
+
+.editor-bolsillo{
+    position: relative;
+    z-index: 6;
+    display: grid;
+    gap: 5px;
+    padding: 13px 16px 15px;
+    border-top: 1px solid var(--borde);
+    background: var(--superficie);
+}
+
+.editor-bolsillo strong{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--titulos);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -.01em;
+    color: var(--hielo);
+}
+
+.editor-bolsillo .falta{
+    color: var(--texto-tenue);
+}
+
+.editor-bolsillo > span{
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--texto-suave);
 }
 
 .editor-campos{
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: 14px;
     padding: 18px 20px 20px;
@@ -1154,13 +1315,14 @@
     gap: 8px;
 }
 
+/* A la izquierda, lo que la mueve (el asa y el puesto); quitarla, solo al otro lado */
 .fila-editar{
     position: relative;
     display: grid;
-    grid-template-columns: 46px 48px minmax(0, 1fr) 40px 40px;
+    grid-template-columns: 34px 40px 48px minmax(0, 1fr) 44px;
     align-items: center;
-    gap: 10px;
-    padding: 8px 8px 8px 6px;
+    gap: 0 8px;
+    padding: 8px 8px 8px 4px;
     border: 1px solid var(--borde);
     border-radius: var(--r);
     background: var(--superficie);
@@ -1168,6 +1330,21 @@
 
 .fila-editar .fila-portada{
     width: 48px;
+}
+
+/* La nota va debajo de los datos; en el celular, a todo el ancho */
+.fila-campo-nota{
+    grid-row: 2;
+    grid-column: 4;
+}
+
+.fila-editar.con-nota > .fila-texto{
+    grid-row: 1;
+    align-self: center;
+}
+
+.fila-editar.con-nota > :is(.fila-numero, .fila-portada, .fila-quitar, .fila-asa){
+    grid-row: 1 / span 2;
 }
 
 .fila-editar .fila-texto > strong{
@@ -1231,7 +1408,7 @@
 .fila-quitar, .fila-asa{
     display: grid;
     place-items: center;
-    width: 40px;
+    width: 100%;
     height: 44px;
     border-radius: var(--r-chico);
     color: var(--texto-tenue);
@@ -1305,13 +1482,20 @@
     height: 44px;
 }
 
-/* Guardar siempre está a la mano */
+/* Guardar siempre está a la mano. Lo que queda debajo de la barra se va apagando */
 .editor-barra{
     position: sticky;
-    bottom: calc(var(--alto-menu) + 14px);
+    bottom: 0;
     z-index: 20;
-    display: flex;
     grid-column: 1;
+    padding: 18px 0 14px;
+    margin-bottom: -14px;
+    background: linear-gradient(to top, var(--fondo) 58%, transparent);
+    pointer-events: none;
+}
+
+.editor-barra > div{
+    display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
@@ -1319,7 +1503,7 @@
     border: 1px solid var(--borde-fuerte);
     border-radius: var(--r-pildora);
     background: var(--elevado);
-    box-shadow: 0 14px 34px rgba(2, 6, 13, .6);
+    pointer-events: auto;
 }
 
 .editor-barra .boton-principal{
@@ -1372,20 +1556,8 @@
 
 .agregar-fuentes{
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
-    margin-inline: -14px;
-    padding-inline: 14px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-}
-
-.agregar-fuentes::-webkit-scrollbar{
-    display: none;
-}
-
-.agregar-fuentes .chip{
-    flex: none;
 }
 
 .agregar-obras{
@@ -1453,8 +1625,43 @@
 }
 
 /* ===================================
-   DIÁLOGOS: preguntas, reportar y «Agregar a una lista»
+   DIÁLOGOS: preguntas, reportar, «Agregar a una lista» y la imagen para historias
 =================================== */
+/* El cuadro ya tiene la forma de la imagen mientras se dibuja */
+.historia{
+    display: grid;
+    place-items: center;
+    width: min(100%, calc((100vh - 270px) * 9 / 16));
+    min-width: 190px;
+    max-width: 330px;
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+    padding: 0 20px;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: var(--r);
+    background: var(--campo);
+    font-size: 14px;
+    text-align: center;
+    color: var(--texto-suave);
+    overflow: hidden;
+}
+
+.historia:has(img){
+    padding: 0;
+}
+
+.historia img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: encender 240ms ease;
+}
+
+.historia + .ventana-botones{
+    justify-content: center;
+    min-height: 44px;            /* los botones llegan con la imagen: que la ventana no crezca */
+}
+
 .ventana-botones{
     display: flex;
     flex-wrap: wrap;
@@ -1548,31 +1755,46 @@
     }
 
     .lista-caja .lista-vitrina{
-        --alto: 176px;
+        --alto: 160px;
     }
 
     .editor-cuerpo{
         grid-template-columns: minmax(0, 1fr) 320px;
     }
+}
 
+/* Un portátil: ancho, pero bajito */
+@media (min-width: 769px) and (max-height: 760px){
+    .lista-caja .lista-vitrina{
+        --alto: 158px;
+    }
+
+    .lista-descripcion:not(.entera){
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+}
+
+/* El editor en una columna: el bolsillo del mazo es el formulario mismo */
+@media (max-width: 1180px){
     .editor-caja{
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .editor-caja .lista-vitrina{
-        --alto: 176px;
-        min-height: 0;
-        height: calc(var(--alto) + 26px);
+    .editor-muestra{
         border-right: 0;
         border-bottom: 1px solid var(--borde);
     }
 
-    .editor-caja .lista-vitrina::before{
-        top: calc(40px + var(--alto) * -.62);
+    .editor-caja .lista-vitrina{
+        --alto: 176px;
+        flex: none;
+        min-height: 0;
+        height: calc(var(--alto) + 26px);
     }
 
-    .editor-caja .mazo{
-        top: 34px;
+    .editor-bolsillo{
+        display: none;
     }
 }
 
@@ -1642,7 +1864,7 @@
     }
 
     .lista-vacia .mazo{
-        --alto: 140px;
+        --alto: 112px;
         margin-bottom: 0;
     }
 
@@ -1682,31 +1904,108 @@
 
     .lista-cuerpo > .lista-caja{
         position: static;
+        max-height: none;
+        overflow: hidden;
     }
 
+    /* Al final, lugar para el botón de volver arriba */
+    .lista-pagina{
+        padding-bottom: 40px;
+    }
+
+    /* El mazo, más bajo que en el PC: la primera obra tiene que verse sin bajar */
     .lista-caja .lista-vitrina, .editor-caja .lista-vitrina{
-        --alto: 172px;
+        --alto: 136px;
+    }
+
+    .lista-caja .mazo{
+        --paso: 11deg;
+        top: 28px;
+    }
+
+    .lista-caja .lista-vitrina{
+        height: calc(var(--alto) + 18px);
     }
 
     .lista-presenta{
         gap: 10px;
-        padding: 14px 16px 14px;
+        padding: 13px 14px 14px;
+    }
+
+    .lista-descripcion:not(.entera){
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+
+    .lista-ver-mas{
+        margin-block: -6px -8px;
+    }
+
+    .lista-mas:not([hidden]){
+        padding: 16px 14px;
+        border: 1px solid var(--borde);
+        border-radius: var(--r-grande);
+        background: var(--superficie);
+    }
+
+    .lista-leidas{
+        font-size: 14px;
+    }
+
+    .lista-mandos .boton-secundario, .lista-otras > *{
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .lista-fecha .enlace-lista{
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    .lista-fecha{
+        margin-block: -10px -12px;
     }
 
     .lista-presenta h2{
         font-size: 24px;
     }
 
+    .lista-de{
+        margin-block: -8px;
+    }
+
+    .lista-de a.lista-autor{
+        min-height: 44px;
+    }
+
     .lista-obras{
         gap: 8px;
     }
 
-    /* El número va sobre la portada, como en el mazo: deja más lugar al texto */
+    /* El número va sobre la portada, como en el mazo: deja más lugar al texto. La nota sigue por debajo del puntaje */
     .fila, .sin-numerar .fila, .podio{
         grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: 12px;
+        gap: 0 12px;
         min-height: 88px;
         padding: 8px 6px 8px 8px;
+    }
+
+    .fila-nota, .sin-numerar .fila-nota{
+        grid-column: 2 / -1;
+        margin-top: 4px;
+        padding-right: 6px;
+    }
+
+    .fila.con-nota > .fila-lado{
+        grid-row: 1;
+    }
+
+    .fila.con-nota > .fila-puesto{
+        grid-row: auto;
+    }
+
+    .con-nota > .fila-texto{
+        align-self: center;
     }
 
     .fila-puesto, .podio .fila-puesto{
@@ -1730,12 +2029,20 @@
     .podio-1 .fila-puesto{
         min-width: 32px;
         height: 32px;
+        border-color: transparent;
+        background: var(--cristal);
         font-size: 19px;
+        color: var(--fondo);
     }
 
-    .fila-portada, .podio .fila-portada{
-        width: 62px;
+    .fila-portada{
+        width: 58px;
         border-radius: 7px;
+    }
+
+    .podio .fila-portada{
+        width: 70px;
+        border-radius: 8px;
     }
 
     .fila > .fila-portada{
@@ -1771,8 +2078,21 @@
         font-size: 14px;
     }
 
-    .lista-recien{
-        padding: 14px 16px;
+    .lista-recien:not([hidden]){
+        gap: 10px;
+        margin-bottom: 12px;
+        padding: 12px 14px 14px;
+    }
+
+    .recien-texto{
+        padding-right: 40px;
+        font-size: 14px;
+    }
+
+    .recien-cerrar{
+        top: 4px;
+        right: 4px;
+        margin: 0;
     }
 
     .recien-fila{
@@ -1805,25 +2125,6 @@
         gap: 14px;
     }
 
-    .editor-caja{
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .editor-caja .lista-vitrina{
-        min-height: 0;
-        height: calc(var(--alto) + 26px);
-        border-right: 0;
-        border-bottom: 1px solid var(--borde);
-    }
-
-    .editor-caja .lista-vitrina::before{
-        top: calc(40px + var(--alto) * -.62);
-    }
-
-    .editor-caja .mazo{
-        top: 34px;
-    }
-
     .editor-campos{
         padding: 14px 14px 16px;
     }
@@ -1833,14 +2134,23 @@
         gap: 6px;
     }
 
-    .editor-obras .solo-celular{
-        display: none !important;        /* «Agregar» ya está abajo, siempre a la mano */
+    .fila-editar{
+        grid-template-columns: 32px 32px 46px minmax(0, 1fr) 44px;
+        gap: 0 6px;
+        padding: 8px 2px 8px 2px;
     }
 
-    .fila-editar{
-        grid-template-columns: 38px 46px minmax(0, 1fr) 36px 40px;
-        gap: 8px;
-        padding: 8px 4px 8px 4px;
+    .fila-editar .fila-texto{
+        padding-left: 4px;
+    }
+
+    .fila-editar.con-nota > :is(.fila-numero, .fila-portada, .fila-quitar, .fila-asa){
+        grid-row: 1;
+    }
+
+    .fila-campo-nota{
+        grid-column: 1 / -1;
+        padding: 3px 6px 0;
     }
 
     .fila-editar .fila-portada{
@@ -1852,18 +2162,24 @@
         font-size: 13px;
     }
 
-    .fila-quitar{
-        width: 36px;
-    }
-
     .agregar-lugar{
         display: none;
     }
 
+    /* Ocupa el lugar del menú (styles.css, «haciendo-lista») */
     .editor-barra{
-        bottom: calc(var(--alto-menu) + 10px);
-        grid-column: 1;
+        padding: 0;
+        margin: 0 calc(var(--orilla) * -1) -28px;
+        background: var(--fondo);
+    }
+
+    .editor-barra > div{
         gap: 8px;
+        padding: 10px var(--orilla) calc(10px + env(safe-area-inset-bottom, 0px));
+        border-width: 1px 0 0;
+        border-color: var(--borde);
+        border-radius: 0;
+        background: none;
     }
 
     .editor-barra .boton-principal{

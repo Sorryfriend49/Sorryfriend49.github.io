@@ -28,7 +28,7 @@
     const esCelular = window.matchMedia('(max-width: 768px)');
     const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
     const formatoNumero = new Intl.NumberFormat('es');
-    const formatoFecha = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric' });
+    const formatoFecha = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short', year: 'numeric' });
 
     // ---------- Pequeñas ayudas ----------
     const ICONOS = {
@@ -44,6 +44,8 @@
         corazon: '<path d="M12 20.5s-7.3-4.5-9.3-9c-1.5-3.3.5-7 4-7 2.2 0 3.7 1.2 5.3 3.2 1.6-2 3.1-3.2 5.3-3.2 3.5 0 5.5 3.7 4 7-2 4.5-9.3 9-9.3 9z"/>',
         enlace: '<path d="M10 14a4.2 4.2 0 0 0 6 0l3.2-3.2a4.2 4.2 0 0 0-6-6L12 6"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3.2 3.2a4.2 4.2 0 0 0 6 6L12 18"/>',
         copo: '<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
+        bajar: '<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>',
+        historia: '<rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M6 16.5l3.6-3.6 3 3 2.2-2.2 3.2 3.2"/><path d="M10 7.8h.01" stroke-width="3"/>',
         guardar: '<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/>',
         asa: '<path stroke-width="3" d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>'
     };
@@ -84,7 +86,8 @@
         if (de) params.set('de', de);
         if (con) params.set('con', con);
         if (orden === 'recientes') params.set('orden', orden);
-        return '#listas' + (params.size ? '?' + params : '');
+        const consulta = params.toString();
+        return '#listas' + (consulta ? '?' + consulta : '');
     }
     function leerVista(params){
         const editar = params.get('editar');
@@ -107,9 +110,10 @@
     }
 
     // ---------- El mazo: las primeras obras de una lista, en abanico ----------
-    // La número 1 va en el centro y al frente, la 2 a su izquierda, la 3 a su derecha…, como un podio. Si cambia
-    // el orden, cada carta se desliza a su lugar nuevo (listas.css la acomoda con --lugar)
-    const LUGARES = [[], [0], [-.5, .5], [0, -1, 1], [-.5, .5, -1.5, 1.5], [0, -1, 1, -2, 2]];
+    // La número 1 va en el centro y al frente, la 2 a su izquierda, la 3 a su derecha…, como un podio (con cuatro
+    // obras se ven tres: así también queda al centro). Si cambia el orden, cada carta se desliza a su lugar nuevo
+    // (listas.css la acomoda con --lugar)
+    const LUGARES = [[], [0], [-.5, .5], [0, -1, 1], [0, -1, 1], [0, -1, 1, -2, 2]];
     const TAMANOS_MAZO = '(max-width: 768px) 110px, 126px';
     const TAMANOS_MAZO_GRANDE = '(max-width: 768px) 128px, 150px';
     function ponerMazo(mazo, obras, { numerada = false, huecos = 0, tamanos = TAMANOS_MAZO } = {}){
@@ -133,6 +137,7 @@
             carta.style.setProperty('--lejos', Math.abs(lugar));
             carta.style.zIndex = 5 - i;
             carta.classList.toggle('a-la-derecha', lugar > 0);
+            carta.classList.toggle('la-primera', !i && Boolean(o));
             carta.lastElementChild.textContent = numerada || !o ? i + 1 : '';
         });
         antes.forEach(carta => carta.remove());
@@ -210,8 +215,9 @@
             descripcion: 'Más de 150 capítulos y de lo mejor valorado, para quien no quiere que se acabe.',
             elegir: obras => deMejorAPeor(obras.filter(o => o.cap > 150)) }
     ];
+    let lasDeFrozen = [];
     function armarLasDeFrozen(){
-        return DE_FROZEN.map(({ elegir, ...l }) => anotar({ ...l, autor: 'Frozen Project', frozen: true, publica: true, numerada: true, gustos: 0,
+        lasDeFrozen = DE_FROZEN.map(({ elegir, ...l }) => anotar({ ...l, autor: 'Frozen Project', frozen: true, publica: true, numerada: true, gustos: 0,
             obras: elegir([...Catalogo.obras()]).slice(0, 10).map(o => ({ obra: o.id })) })).filter(l => l.cuantas >= MIN_PUBLICA);
     }
 
@@ -265,7 +271,7 @@
         li.append(a);
         if (mia){
             const mandos = crear('div', 'lista-mandos');
-            mandos.append(boton('enlace-lista', 'Compartir', () => compartir(l), 'compartir'), enlace('enlace-lista', 'Editar', hashEditar(l.id), 'lapiz'));
+            mandos.append(boton('boton-secundario', 'Compartir', () => compartir(l), 'compartir'), enlace('boton-secundario', 'Editar', hashEditar(l.id), 'lapiz'));
             li.append(mandos);
         }
         return li;
@@ -317,6 +323,43 @@
         copiar(url, l.publica === false ? 'Enlace copiado: solo quien lo tenga puede abrir la lista.' : 'Enlace copiado.');
     }
 
+    // Una imagen alta con el mazo y el nombre de las obras, para estados e historias. La dibuja api/imagen-lista.mjs, y
+    // se ve antes de mandarla: en el celular va directo a WhatsApp o Instagram; en el PC se descarga
+    async function verHistoria(l){
+        const cuadro = crear('div', 'historia');
+        const dice = crear('p', null, 'Dibujando la imagen…');
+        dice.setAttribute('role', 'status');
+        cuadro.append(dice);
+        const botones = crear('div', 'ventana-botones');
+        const d = abrirVentana('Imagen para historias', cuadro, botones);
+        try {
+            const r = await fetch(`/l/${l.id}/historia.jpg?v=${l.cambiada ? Date.parse(l.cambiada).toString(36) : ''}`);
+            // Si algo falla, la función manda la imagen general del sitio
+            if (!r.ok || /vista-previa/.test(r.url) || !/^image\//.test(r.headers.get('content-type'))) throw new Error('HTTP ' + r.status);
+            const datos = await r.blob();
+            if (!d.open) return;
+            const url = URL.createObjectURL(datos);
+            d.addEventListener('close', () => setTimeout(() => URL.revokeObjectURL(url), 60000));      // que alcance a descargarse
+            const imagen = crear('img');
+            Object.assign(imagen, { src: url, width: 1080, height: 1920, alt: `La lista «${l.titulo}»: su mazo de portadas y el nombre de las obras` });
+            cuadro.replaceChildren(imagen);
+            const archivo = new File([datos], `${Catalogo.normalizar(l.titulo).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'lista'}.jpg`, { type: 'image/jpeg' });
+            const descargar = () => {
+                const a = crear('a');
+                Object.assign(a, { href: url, download: archivo.name });
+                a.click();
+                avisar('Imagen descargada.');
+            };
+            const manda = navigator.canShare && navigator.canShare({ files: [archivo] }) && window.matchMedia('(pointer: coarse)').matches;
+            if (manda) botones.append(boton('boton-principal', 'Mandarla', () => navigator.share({ files: [archivo] }).catch(error => { if (error.name !== 'AbortError') descargar(); }), 'compartir'));
+            botones.append(boton(manda ? 'boton-secundario' : 'boton-principal', 'Descargar', descargar, 'bajar'));
+            botones.querySelector('button').focus({ preventScroll: true });
+        } catch (error){
+            console.warn('Frozen Project: no se pudo dibujar la lista', error);
+            dice.textContent = 'No se pudo dibujar la imagen. Revisa tu conexión e inténtalo otra vez.';
+        }
+    }
+
     // ---------- Diálogos ----------
     let numeroDialogo = 0;
     function abrirVentana(titulo, ...contenido){
@@ -329,7 +372,10 @@
         cerrar.setAttribute('aria-label', 'Cerrar');
         cabecera.append(h, cerrar);
         d.append(cabecera, ...contenido);
-        d.addEventListener('click', e => { if (e.target === d) d.close(); });
+        d.addEventListener('click', e => {
+            const r = d.getBoundingClientRect();
+            if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
+        });
         d.addEventListener('close', () => setTimeout(() => d.remove(), 400));      // cuando ya se fue
         document.body.append(d);
         d.showModal();
@@ -361,7 +407,7 @@
 
     // ---------- Explorar y Mis listas: comparten el título y las pestañas ----------
     const portal = { altura: 0 };
-    const publicas = { clave: null, cuando: 0, vez: 0, listas: [], hayMas: false, fallo: false };
+    const publicas = { clave: null, cuando: 0, vez: 0, listas: [], hayMas: false };
     function armarPortal(){
         portal.el = plantilla(`
             <div class="listas-portal">
@@ -409,7 +455,7 @@
             explorar: $('.listas-explorar'), rejilla: $('.listas-rejilla'), aviso: $('.listas-aviso'), verMas: $('.ver-mas'),
             frozen: $('.listas-frozen'), mias: $('.listas-mias')
         });
-        portal.frozen.querySelector('ul').append(...armarLasDeFrozen().map((l, i) => tarjetaLista(l, i)));
+        portal.frozen.querySelector('ul').append(...lasDeFrozen.map((l, i) => tarjetaLista(l, i)));
         const cambiar = cambios => Frozen.navegar(hashExplorar({ ...vista, ...cambios }), { reemplazar: true, estado: history.state });
         let espera = 0;
         const buscar = () => {
@@ -554,8 +600,8 @@
 
     // ---------- Mis listas ----------
     const mias = { listas: null, gustadas: [], apodo: null, cuando: 0, pedido: null };
-    function cargarMias({ fresca = false } = {}){
-        if (!fresca && mias.listas && Date.now() - mias.cuando < AL_DIA) return Promise.resolve(mias);
+    function cargarMias(){
+        if (mias.listas && Date.now() - mias.cuando < AL_DIA) return Promise.resolve(mias);
         if (!mias.pedido){
             const de = Cuenta.usuario();
             const pedido = mias.pedido = (async () => {
@@ -618,7 +664,7 @@
             return;
         }
         if (vista.tipo !== 'mias') return;
-        mias.pinta = JSON.stringify([aMedias, mias.listas, mias.gustadas]);
+        mias.pinta = JSON.stringify([aMedias, mias.listas, mias.gustadas], (k, v) => k === 'cuando' ? undefined : v);
         if (mias.pinta === pinta && portal.mias.children.length) return;       // está como la dejaste
         const nodos = [];
         const propias = [...primero, ...mias.listas.map((l, i) => tarjetaLista(l, i + primero.length, { mia: true }))];
@@ -650,17 +696,41 @@
                         <div class="lista-presenta">
                             <h2 tabindex="-1"></h2>
                             <p class="lista-de"></p>
-                            <p class="lista-descripcion"></p>
+                            <div>
+                                <p class="lista-descripcion"></p>
+                                <button class="enlace-seccion lista-ver-mas" type="button" hidden>Ver más</button>
+                            </div>
                             <div class="lista-botones"></div>
-                            <div class="lista-leidas"></div>
-                            <div class="lista-otras"></div>
                         </div>
                     </div>
                     <ol class="lista-obras"></ol>
+                    <div class="lista-mas" hidden>
+                        <div class="lista-leidas"></div>
+                        <div class="lista-otras"></div>
+                        <div class="lista-fecha"></div>
+                    </div>
                 </div>
             </div>`);
         const $ = s => p.el.querySelector(s);
-        Object.assign(p, { titulo: $('h2'), vitrina: $('.lista-vitrina'), obras: $('.lista-obras'), leidas: $('.lista-leidas'), botones: $('.lista-botones') });
+        Object.assign(p, { titulo: $('h2'), vitrina: $('.lista-vitrina'), descripcion: $('.lista-descripcion'), obras: $('.lista-obras'), leidas: $('.lista-leidas'), botones: $('.lista-botones') });
+        const mas = $('.lista-mas');
+        const verMas = $('.lista-ver-mas');
+        // Lo que se hace después de verla: en el PC va en su tarjeta; en el celular, debajo de las obras
+        p.acomodar = () => {
+            if (esCelular.matches) p.obras.after(mas);
+            else p.botones.after(mas);
+            p.medirDescripcion();
+        };
+        // Una descripción larga se recorta (listas.css) para que las obras no queden lejos
+        p.medirDescripcion = () => requestAnimationFrame(() => {
+            const d = p.descripcion;
+            verMas.hidden = d.classList.contains('entera') || !d.isConnected || d.scrollHeight <= d.clientHeight + 2;
+        });
+        verMas.addEventListener('click', () => {
+            p.descripcion.classList.add('entera');
+            verMas.hidden = true;
+            p.botones.querySelector('button').focus({ preventScroll: true });
+        });
         p.vitrina.append(p.mazo = crearMazo([]));
         $('.ficha-volver').addEventListener('click', volver);
 
@@ -676,27 +746,32 @@
             if (!l.frozen) autor.href = hashExplorar({ de: l.autor });
             const sello = crear('span', l.frozen ? 'sello-frozen' : 'avatar-inicial');
             if (l.frozen) sello.innerHTML = icono('copo', 13);
-            else sello.dataset.inicial = (l.autor[0] || '?').toUpperCase();
+            else sello.dataset.inicial = ([...l.autor][0] || '?').toUpperCase();
             autor.append(sello, crear('span', null, l.autor));
             de.replaceChildren(autor, crear('span', null, cuantasObras(l.cuantas)));
-            if (l.publica === false) de.append(selloDePrivacidad(false));
-            $('.lista-descripcion').textContent = l.descripcion;
-            $('.lista-descripcion').hidden = !l.descripcion;
+            if (l.oculta) de.append(selloDePrivacidad(false, 'Oculta por revisión: solo la ves tú'));
+            else if (l.publica === false) de.append(selloDePrivacidad(false));
+            p.descripcion.textContent = l.descripcion;
+            p.descripcion.parentNode.hidden = !l.descripcion;
+            p.medirDescripcion();
             $('.lista-dueno').replaceChildren(...(l.mia ? [enlace('boton-secundario', 'Editar', hashEditar(l.id), 'lapiz')] : []));
             p.ponerBotones();
             const entera = Boolean(l.obras);
             if (entera){
-                p.ids = l.obras.map(x => x.obra).filter(x => Catalogo.obra(x));
+                const visibles = l.obras.filter(x => Catalogo.obra(x.obra));      // alguna pudo salir del catálogo
+                p.ids = visibles.map(x => x.obra);
                 p.obras.classList.toggle('sin-numerar', !l.numerada);
-                p.obras.replaceChildren(...l.obras.map((x, i) => filaObra(x, i, l)).filter(Boolean));
+                p.obras.replaceChildren(...visibles.map((x, i) => filaObra(x, i, l)));
                 ponerOtras(l);
             } else p.obras.replaceChildren(...Array.from({ length: Math.min(l.cuantas || 5, 6) }, () => crear('li', 'fila fila-fantasma')));
+            mas.hidden = !entera;
             p.ponerLeidas();
             ponerTitulo();
         };
         p.ponerBotones = () => {
             const l = p.lista;
-            const nodos = [boton('boton-principal', 'Compartir', () => compartir(l), 'compartir')];
+            // Con el aviso de recién guardada, el botón que resalta es el suyo
+            const nodos = [boton(p.recien ? 'boton-secundario' : 'boton-principal', 'Compartir', () => compartir(l), 'compartir')];
             if (!l.frozen && !l.mia) nodos.push(botonGusto(p));
             else if (l.gustos){
                 const s = crear('span', 'lista-gustos');
@@ -710,35 +785,51 @@
         p.ponerLeidas = () => {
             const l = p.lista;
             if (!l || !l.obras || !p.ids.length){ p.leidas.replaceChildren(); return; }
+            const conFoco = p.leidas.contains(document.activeElement);
             const tengo = p.ids.map(x => Biblioteca.obtener(x));
+            const total = p.ids.length;
             const leidas = tengo.filter(e => e && e.estado === 'leido').length;
             const faltan = p.ids.filter((x, i) => !tengo[i]);
+            const otras = total - leidas - faltan.length;        // en tu biblioteca, pero sin leer
             const nodos = [];
-            if (leidas){
+            if (faltan.length < total){
+                const dice = leidas === total ? '¡Las leíste todas!'
+                    : !leidas ? (faltan.length ? `Tienes ${otras} de ${total} en tu biblioteca` : 'Ya las tienes todas en tu biblioteca')
+                    : `Leíste ${leidas} de ${total}` + (!otras ? '' : !faltan.length ? ' y las demás ya están en tu biblioteca' : ` y tienes ${otras === 1 ? 'otra' : `otras ${otras}`} en tu biblioteca`);
                 const barra = crear('span', 'avance');
-                const lleno = crear('span');
-                lleno.style.width = `${Math.round(leidas / p.ids.length * 100)}%`;
-                barra.append(lleno);
-                nodos.push(crear('p', null, leidas === p.ids.length ? '¡Las leíste todas!' : `Leíste ${leidas} de ${p.ids.length}`), barra);
+                [leidas, otras].forEach(n => {
+                    const parte = crear('span');
+                    parte.style.width = `${n / total * 100}%`;
+                    barra.append(parte);
+                });
+                nodos.push(crear('p', null, dice), barra);
             }
-            if (faltan.length) nodos.push(boton('enlace-lista', faltan.length === p.ids.length ? 'Guardar todas en «Por leer»' : faltan.length === 1 ? 'Guardar en «Por leer» la que te falta' : `Guardar en «Por leer» las ${faltan.length} que te faltan`, () => {
+            if (faltan.length) nodos.push(boton('enlace-lista', faltan.length === total ? 'Guardar todas en «Por leer»' : faltan.length === 1 ? 'Guardar la que falta en «Por leer»' : `Guardar las otras ${faltan.length} en «Por leer»`, () => {
                 Biblioteca.importarLista(faltan.map(x => ({ id: x, estado: 'por-leer' })));
                 avisar(`Guardaste ${cuantasObras(faltan.length)} en «Por leer».`, { alTocar: () => { Biblioteca.quitarVarias(faltan); return 'Listo: ya no están en tu biblioteca.'; } });
             }, 'guardar'));
             p.leidas.replaceChildren(...nodos);
+            if (conFoco) p.botones.querySelector('button').focus({ preventScroll: true });      // el botón que tocaste ya no está
         };
         const ponerOtras = l => {
-            const nodos = [];
-            if (l.ver) nodos.push(enlace('enlace-lista', 'Ver más así en el catálogo', l.ver, 'buscar'));
-            nodos.push(boton('enlace-lista', l.mia ? 'Duplicar' : 'Hacer mi versión', () => empezarCon({ numerada: l.numerada, obras: l.obras.map(x => ({ obra: x.obra })) }), 'mas'));
-            if (l.mia) nodos.push(boton('enlace-lista', 'Cambiar enlace', () => cambiarEnlace(l), 'enlace'));
-            else if (!l.frozen) nodos.push(boton('enlace-lista', 'Reportar', () => reportar(l)));
+            const nodos = [boton('boton-secundario', l.mia ? 'Duplicar' : 'Hacer mi versión', () => empezarCon({ numerada: l.numerada, obras: l.obras.map(x => ({ obra: x.obra })) }), 'mas')];
+            if (l.ver) nodos.push(enlace('boton-secundario', 'Ver más así', l.ver, 'buscar'));
+            else nodos.unshift(boton('boton-secundario', 'Imagen para historias', () => verHistoria(l), 'historia'));
             $('.lista-otras').replaceChildren(...nodos);
+            // Lo que casi nunca hace falta va aparte, junto a la fecha
+            const fecha = $('.lista-fecha');
+            fecha.replaceChildren(crear('span', null, l.cambiada ? `Actualizada el ${formatoFecha.format(new Date(l.cambiada))}` : 'Cambia sola con los datos del catálogo.'));
+            if (l.mia) fecha.append(boton('enlace-lista', 'Cambiar enlace', () => cambiarEnlace(l)));
+            else if (!l.frozen) fecha.append(boton('enlace-lista', 'Reportar', () => reportar(l)));
         };
         p.noEsta = () => {
-            p.titulo.textContent = 'Lista no disponible';
-            p.el.querySelector('.lista-cuerpo').replaceWith(panelVacio({ titulo: 'Esta lista ya no está', texto: 'Puede que su autor la haya borrado o le haya cambiado el enlace. Pídele el nuevo o mira otras.',
-                acciones: [enlace('boton-principal', 'Ver las listas', '#listas')] }));
+            const conFoco = document.activeElement === p.titulo;
+            const panel = panelVacio({ titulo: '', texto: 'Puede que su autor la haya borrado o le haya cambiado el enlace. Pídele el nuevo o mira otras.',
+                acciones: [enlace('boton-principal', 'Ver las listas', '#listas')] });
+            p.titulo.textContent = 'Esta lista ya no está';
+            panel.querySelector('h3').replaceWith(p.titulo);
+            p.el.querySelector('.lista-cuerpo').replaceWith(panel);
+            if (conFoco) p.titulo.focus({ preventScroll: true });
             ponerTitulo();
         };
         p.fallo = () => {
@@ -754,6 +845,8 @@
             else p.noEsta();
         }, () => { if (pagina === p) p.fallo(); });
 
+        p.recien = recien;
+        p.acomodar();
         const sabida = conocidas.get(id);
         // Si no viene viajando desde su tarjeta, el mazo se abre aquí
         if (document.documentElement.dataset.viaja == null) p.el.classList.add('se-abre');
@@ -771,11 +864,10 @@
     // Una obra de la lista: las tres primeras de un top van más grandes
     function filaObra({ obra, nota }, i, l){
         const o = Catalogo.obra(obra);
-        if (!o) return null;                 // ya no está en el catálogo
         const puesto = l.numerada ? i + 1 : 0;
-        const li = crear('li', 'fila' + (puesto && puesto < 4 ? ` podio podio-${puesto}` : ''));
+        const li = crear('li', 'fila' + (puesto && puesto < 4 ? ` podio podio-${puesto}` : '') + (nota ? ' con-nota' : ''));
         li.style.setProperty('--i', Math.min(i, 9));
-        if (o.color) li.style.setProperty('--tinte', o.color + '4d');
+        li.style.setProperty('--tinte', (o.color || '#2d5d8f') + '4d');
         if (puesto) li.append(crear('span', 'fila-puesto', puesto));
         const portada = crear('span', 'fila-portada');
         colorDePlaca(portada, o);
@@ -784,8 +876,7 @@
         const a = crear('a', 'fila-enlace', o.titulo);
         a.href = `${hashLista(l.id)}&obra=${encodeURIComponent(o.id)}`;
         a.dataset.obra = o.id;
-        texto.append(a, crear('span', 'fila-datos', [Catalogo.TIPOS[o.tipo], (o.inicio || '').slice(0, 4), Catalogo.dosGeneros(o)].filter(Boolean).join(' · ')));
-        if (nota) texto.append(crear('p', 'fila-nota', nota));
+        texto.append(a, crear('span', 'fila-datos', [Catalogo.TIPOS[o.tipo], (o.inicio || '').slice(0, 4), Catalogo.dosGeneros(o).replace(/ /g, '\u00a0')].filter(Boolean).join(' · ')));
         const lado = crear('div', 'fila-lado');
         if (puntaje(o) != null){
             const p = crear('span', 'para-ti-puntaje');
@@ -793,7 +884,7 @@
             lado.append(p);
         }
         lado.append(Catalogo.botonGuardar(o));
-        li.append(portada, texto, lado);
+        li.append(portada, texto, ...(nota ? [crear('p', 'fila-nota', nota)] : []), lado);
         return li;
     }
 
@@ -803,8 +894,8 @@
         const pintar = () => {
             const l = p.lista;
             b.setAttribute('aria-pressed', String(Boolean(l.megusta)));
-            b.setAttribute('aria-label', l.gustos ? `Me gusta (${formatoNumero.format(l.gustos)})` : 'Me gusta');
             b.innerHTML = icono('corazon');
+            if (l.gustos) b.append(crear('span', 'solo-lectores', 'Me gusta: '));
             b.append(crear('span', null, l.gustos ? formatoNumero.format(l.gustos) : 'Me gusta'));
         };
         pintar();
@@ -843,11 +934,18 @@
         const copia = boton('boton-principal', 'Copiar', async () => {
             if (await copiar(url, 'Enlace copiado.')) copia.lastElementChild.textContent = 'Copiado';
         }, 'enlace');
-        fila.append(campo, copia);
+        fila.append(campo, copia, boton('boton-secundario', 'Imagen', () => verHistoria(l), 'historia'));
         const texto = crear('div', 'recien-texto');
         texto.append(crear('strong', null, l.publica ? '¡Tu lista ya está publicada!' : 'Tu lista privada está guardada'),
             crear('p', null, l.publica ? 'Ya sale en Listas. También la puedes mandar con este enlace:' : 'No sale en ninguna parte: solo la abre quien tenga este enlace.'));
-        el.replaceChildren(texto, fila);
+        const cerrar = boton('boton-icono recien-cerrar', '', () => {
+            el.hidden = true;
+            p.recien = false;
+            p.ponerBotones();
+            p.botones.querySelector('button').focus({ preventScroll: true });
+        }, 'cerrar');
+        cerrar.setAttribute('aria-label', 'Cerrar este aviso');
+        el.replaceChildren(texto, fila, cerrar);
         el.hidden = false;
     }
 
@@ -905,15 +1003,15 @@
     // Lo mismo que revisa la base (texto_sano): sin caracteres invisibles ni enlaces. Aquí se limpia lo que se
     // puede y se explica lo demás. Devuelve { texto } o { falta: 'por qué no' }
     const INVISIBLES = /[\u0001-\u0008\u000B-\u001F\u007F-\u009F\u200B\u200C\u200E\u200F\u2028-\u202E\u2060-\u2069\uFEFF]/g;
-    const UN_ENLACE = /https?:\S*|www\.\S*|[\p{L}\p{N}_.+-]+@[\p{L}\p{N}-]+\.\p{L}{2,}|(?<![\p{L}\p{N}_])[\p{L}\p{N}-]{2,}\.(?:com|net|org|info|io|gg|me|tv|xyz|link|shop|store|ru|cc|co|ly|app|site|online|top|club)(?![\p{L}\p{N}_])/iu;
+    const UN_ENLACE = /(https?:\S*|www\.\S*|[\p{L}\p{N}_.+-]+@[\p{L}\p{N}-]+\.\p{L}{2,})|(?:^|[^\p{L}\p{N}_])([\p{L}\p{N}-]{2,}\.(?:com|net|org|info|io|gg|me|tv|xyz|link|shop|store|ru|cc|co|ly|app|site|online|top|club))(?![\p{L}\p{N}_])/iu;
     function revisarTexto(valor, { min = 0, max, que, renglones = false }){
         let texto = String(valor || '').normalize('NFC').replace(/\r\n?/g, '\n').replace(/\t/g, ' ').replace(INVISIBLES, '').replace(/(\p{M})\p{M}{2,}/gu, '$1');
         texto = renglones ? texto.replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n') : texto.replace(/\s+/g, ' ');
         texto = texto.trim();
         if ([...texto].length < min) return { texto, falta: texto ? `${que} es muy corto: al menos ${min} letras.` : `Falta ${que.toLowerCase()}.` };
         if ([...texto].length > max) return { texto, falta: `${que} es muy largo: hasta ${max} letras.` };
-        const enlaceSuelto = texto.match(UN_ENLACE);
-        if (enlaceSuelto) return { texto, falta: `«${enlaceSuelto[0].slice(0, 40)}» parece un enlace, y en las listas no se pueden poner. Quítalo o sepáralo con un espacio.` };
+        const [, suelto, sitio] = texto.match(UN_ENLACE) || [];
+        if (suelto || sitio) return { texto, falta: `«${(suelto || sitio).slice(0, 40)}» parece un enlace, y en las listas no se pueden poner. Quítalo o sepáralo con un espacio.` };
         return { texto };
     }
 
@@ -979,7 +1077,10 @@
                 <form class="editor-cuerpo" novalidate>
                     <div class="editor-principal">
                         <div class="lista-caja editor-caja">
-                            <div class="lista-vitrina"></div>
+                            <div class="editor-muestra">
+                                <div class="lista-vitrina"></div>
+                                <p class="editor-bolsillo" aria-hidden="true"><strong></strong><span></span></p>
+                            </div>
                             <div class="editor-campos">
                                 <div class="campo">
                                     <label for="tituloLista">Título</label>
@@ -999,10 +1100,7 @@
                                 <label class="interruptor"><input type="checkbox" role="switch" id="numeradaLista"><span class="interruptor-riel"></span><span><strong>Es un top</strong><small>Con números: la primera es tu favorita.</small></span></label>
                             </div>
                         </div>
-                        <div class="fila-titulo editor-obras">
-                            <h3>Obras <span class="cuenta"></span></h3>
-                            <button class="boton-secundario solo-celular" type="button" data-agregar>${icono('mas')}<span>Agregar obras</span></button>
-                        </div>
+                        <div class="fila-titulo editor-obras"><h3>Obras <span class="cuenta"></span></h3></div>
                         <p class="campo-falta" id="faltaObras" hidden></p>
                         <ol class="editor-filas"></ol>
                         <p class="solo-lectores" id="anuncioLista" aria-live="polite"></p>
@@ -1011,16 +1109,18 @@
                     </div>
                     <div class="agregar-lugar"></div>
                     <div class="editor-barra">
-                        <p class="editor-estado solo-pc" role="status"></p>
-                        <button class="boton-secundario solo-celular" type="button" data-agregar>${icono('mas')}<span>Agregar</span></button>
-                        <button class="boton-principal" type="submit"></button>
+                        <div>
+                            <p class="editor-estado solo-pc" role="status"></p>
+                            <button class="boton-secundario solo-celular" type="button" data-agregar>${icono('mas')}<span>Agregar</span></button>
+                            <button class="boton-principal" type="submit"></button>
+                        </div>
                     </div>
                 </form>
             </div>`);
         const $ = s => e.el.querySelector(s);
         Object.assign(e, {
             formulario: $('form'), titulo: $('#tituloLista'), descripcion: $('#descripcionLista'), numerada: $('#numeradaLista'), vitrina: $('.lista-vitrina'),
-            cuenta: $('.editor-obras .cuenta'), lista: $('.editor-filas'), firma: $('.firma'), estados: e.el.querySelectorAll('.editor-estado'), anuncio: $('#anuncioLista'),
+            bolsillo: $('.editor-bolsillo'), cuenta: $('.editor-obras .cuenta'), lista: $('.editor-filas'), firma: $('.firma'), estados: e.el.querySelectorAll('.editor-estado'), anuncio: $('#anuncioLista'),
             guardar: $('.editor-barra .boton-principal'), borrar: $('.editor-borrar'), lugarAgregar: $('.agregar-lugar')
         });
         e.vitrina.append(e.mazo = crearMazo([], { huecos: 5, tamanos: TAMANOS_MAZO_GRANDE }));
@@ -1082,15 +1182,24 @@
             e.pintar();
             e.titulo.focus({ preventScroll: true });
         };
+        // Debajo del mazo, la lista como se va a ver en Explorar
+        e.pintarBolsillo = () => {
+            const [titulo, abajo] = e.bolsillo.children;
+            titulo.textContent = e.datos.titulo.trim() || 'Sin título todavía';
+            titulo.classList.toggle('falta', !e.datos.titulo.trim());
+            abajo.replaceChildren(...(mias.apodo ? [crear('span', null, `por ${mias.apodo}`)] : []), crear('span', null, cuantasObras(e.datos.obras.length)));
+        };
         // Algo cambió: se ve en el mazo y en los botones, y queda en este navegador
         e.cambio = () => {
             const { datos } = e;
             const obras = obrasDe(datos.obras.map(x => x.obra));
             tenir(e.vitrina, obras);
             ponerMazo(e.mazo, obras, { numerada: datos.numerada, huecos: 5, tamanos: TAMANOS_MAZO_GRANDE });
+            e.pintarBolsillo();
             e.cuenta.textContent = datos.obras.length || '';
             e.el.classList.toggle('sin-numerar', !datos.numerada);
             e.guardar.textContent = nueva ? (datos.publica ? 'Publicar lista' : 'Guardar lista') : 'Guardar cambios';
+            e.guardar.disabled = e.guardando || Boolean(sinCambios());
             if (datos.obras.length >= (datos.publica ? MIN_PUBLICA : 1)) falta('Obras', '');
             clearTimeout(espera);
             espera = setTimeout(guardarAqui, 300);
@@ -1137,10 +1246,11 @@
             });
             const pocas = !obras.length ? 'Agrega al menos una obra.' : datos.publica && obras.length < MIN_PUBLICA ? `Para publicarla necesita al menos ${MIN_PUBLICA} obras. También puedes dejarla privada.` : '';
             falta('Obras', pocas);
-            if (pocas && !primero) primero = esCelular.matches ? $('[data-agregar]') : e.agregar.buscar;
+            const faltanObras = pocas && !primero;
+            if (faltanObras) primero = esCelular.matches ? $('.editor-barra [data-agregar]') : e.agregar.buscar;
             if (primero){
                 primero.focus({ preventScroll: true });
-                primero.scrollIntoView({ block: 'center', behavior: menosMovimiento.matches ? 'auto' : 'smooth' });
+                (faltanObras ? $('#faltaObras') : primero).scrollIntoView({ block: 'center', behavior: menosMovimiento.matches ? 'auto' : 'smooth' });
                 return null;
             }
             return { titulo: titulo.texto, descripcion: descripcion.texto, publica: datos.publica, numerada: datos.numerada, obras };
@@ -1164,17 +1274,19 @@
         const nombre = o ? o.titulo : id;
         const li = plantilla(`
             <li class="fila-editar">
+                <button class="fila-asa" type="button">${icono('asa', 20)}</button>
                 <div class="fila-numero"><span aria-hidden="true"></span><select></select></div>
                 <span class="fila-portada"></span>
                 <div class="fila-texto">
                     <strong></strong>
                     <span class="fila-datos"></span>
                     <button class="enlace-lista fila-poner-nota" type="button">Agregar una nota</button>
-                    <textarea rows="1" maxlength="240" placeholder="Por qué está aquí" hidden></textarea>
+                </div>
+                <div class="fila-campo-nota" hidden>
+                    <textarea rows="1" maxlength="240" placeholder="Por qué está aquí"></textarea>
                     <p class="campo-falta" hidden></p>
                 </div>
                 <button class="fila-quitar" type="button">${icono('cerrar')}</button>
-                <button class="fila-asa" type="button">${icono('asa', 20)}</button>
             </li>`);
         const $ = s => li.querySelector(s);
         const fila = { id, li, numero: $('.fila-numero span'), puesto: $('select'), nota: $('textarea'), ponerNota: $('.fila-poner-nota'), asa: $('.fila-asa') };
@@ -1191,23 +1303,25 @@
         fila.puesto.setAttribute('aria-label', `Puesto de ${nombre}`);
         fila.nota.setAttribute('aria-label', `Nota de ${nombre}`);
         fila.faltaNota = texto => { const p = $('.campo-falta'); p.textContent = texto || ''; p.hidden = !texto; fila.nota.setAttribute('aria-invalid', String(Boolean(texto))); };
+        const mostrarNota = si => {
+            $('.fila-campo-nota').hidden = !si;
+            fila.ponerNota.hidden = si;
+            li.classList.toggle('con-nota', si);
+        };
         fila.poner = (x, i, cuantas) => {
             fila.numero.textContent = i + 1;
             fila.i = i;
             fila.cuantas = cuantas;
             fila.puesto.replaceChildren(new Option(i + 1, i, true, true));       // las demás, al abrirla
             if (document.activeElement !== fila.nota) fila.nota.value = x.nota || '';
-            const conNota = Boolean(x.nota) || fila.abierta;
-            fila.nota.hidden = !conNota;
-            fila.ponerNota.hidden = conNota;
+            mostrarNota(Boolean(x.nota || fila.abierta));
         };
         const llenar = () => { if (fila.puesto.options.length < fila.cuantas) fila.puesto.replaceChildren(...Array.from({ length: fila.cuantas }, (_, i) => new Option(i + 1, i, i === fila.i, i === fila.i))); };
         ['pointerdown', 'focus'].forEach(gesto => fila.puesto.addEventListener(gesto, llenar));
         fila.puesto.addEventListener('change', () => { moverObra(e, fila.i, Number(fila.puesto.value)); fila.puesto.focus({ preventScroll: true }); });
         fila.ponerNota.addEventListener('click', () => {
             fila.abierta = true;
-            fila.nota.hidden = false;
-            fila.ponerNota.hidden = true;
+            mostrarNota(true);
             fila.nota.focus();
         });
         const suya = () => e.datos.obras.find(x => x.obra === id);
@@ -1226,8 +1340,7 @@
             fila.abierta = false;
             delete x.nota;
             fila.nota.value = '';
-            fila.nota.hidden = true;
-            fila.ponerNota.hidden = false;
+            mostrarNota(false);
         });
         $('.fila-quitar').addEventListener('click', () => quitarObra(e, id));
         fila.asa.addEventListener('keydown', ev => {
@@ -1258,22 +1371,22 @@
         } else if (obras.length) e.lista.querySelectorAll('.editor-vacia').forEach(li => li.remove());
     }
     // Las filas que cambian de lugar se deslizan desde donde estaban
-    function conDeslice(e, hacer, menos){
+    function conDeslice(e, hacer){
         const antes = new Map([...e.lista.children].map(li => [li, li.getBoundingClientRect().top]));
         hacer();
         if (menosMovimiento.matches) return;
         antes.forEach((top, li) => {
-            if (!li.isConnected || li === menos) return;
+            if (!li.isConnected) return;
             const corrida = top - li.getBoundingClientRect().top;
             if (corrida) li.animate([{ transform: `translateY(${corrida}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2, .8, .2, 1)' });
         });
     }
-    function moverObra(e, desde, hasta, { deslizar = true, menos = null } = {}){
+    function moverObra(e, desde, hasta, { deslizar = true } = {}){
         const { obras } = e.datos;
         const a = Math.max(0, Math.min(obras.length - 1, hasta));
         if (a === desde) return;
         const hacer = () => { obras.splice(a, 0, ...obras.splice(desde, 1)); pintarFilas(e); };
-        if (deslizar) conDeslice(e, hacer, menos);
+        if (deslizar) conDeslice(e, hacer);
         else hacer();
         e.cambio();
         const o = Catalogo.obra(obras[a].obra);
@@ -1306,7 +1419,9 @@
         }
         e.datos.obras.push({ obra: id });
         pintarFilas(e);
-        e.filas.get(id).li.classList.add('recien-puesta');
+        const { classList } = e.filas.get(id).li;
+        classList.add('recien-puesta');
+        setTimeout(() => classList.remove('recien-puesta'), 500);       // si después cambia de puesto, no vuelve a entrar
         e.cambio();
         e.anuncio.textContent = `Agregaste ${Catalogo.obra(id).titulo}: van ${cuantasObras(e.datos.obras.length)}.`;
     }
@@ -1391,13 +1506,15 @@
     const deBiblioteca = (cumple, orden) => Biblioteca.todas().filter(([id, b]) => Catalogo.obra(id) && cumple(b)).sort((a, b) => orden(b[1]) - orden(a[1])).map(([id]) => Catalogo.obra(id));
     const cuandoCambio = b => Date.parse(b.cambiada) || 0;
     const FUENTES = [
-        { clave: 'favoritas', nombre: 'Tus favoritas', elegir: () => deBiblioteca(b => b.favorito, b => (b.nota || 0) * 1e14 + cuandoCambio(b)) },
-        { clave: 'notas', nombre: 'Tus mejores notas', elegir: () => deBiblioteca(b => b.nota >= 7, b => b.nota * 1e14 + cuandoCambio(b)) },
+        { clave: 'favoritas', nombre: 'Favoritas', elegir: () => deBiblioteca(b => b.favorito, b => (b.nota || 0) * 1e14 + cuandoCambio(b)) },
+        { clave: 'notas', nombre: 'Mejores notas', elegir: () => deBiblioteca(b => b.nota >= 7, b => b.nota * 1e14 + cuandoCambio(b)) },
         { clave: 'leidas', nombre: 'Leídas', elegir: () => deBiblioteca(b => b.estado === 'leido', cuandoCambio) },
         { clave: 'leyendo', nombre: 'Leyendo', elegir: () => deBiblioteca(b => b.estado === 'leyendo', cuandoCambio) },
-        { clave: 'populares', nombre: 'Populares', elegir: () => [...Catalogo.obras()].sort(Catalogo.ORDENES.populares) },
-        { clave: 'valoradas', nombre: 'Mejor valoradas', elegir: () => [...Catalogo.obras()].sort(Catalogo.ORDENES.valorados) }
+        { clave: 'populares', nombre: 'Populares', elegir: () => ordenadas('populares') },
+        { clave: 'valoradas', nombre: 'Mejor valoradas', elegir: () => ordenadas('valorados') }
     ];
+    const yaOrdenadas = {};
+    const ordenadas = orden => yaOrdenadas[orden] = yaOrdenadas[orden] || [...Catalogo.obras()].sort(Catalogo.ORDENES[orden]);
     function prepararAgregar(e){
         const el = plantilla(`
             <div class="agregar">
@@ -1503,6 +1620,7 @@
         };
     }
     esCelular.addEventListener('change', () => {
+        if (pagina) pagina.acomodar();
         if (!editor || !editor.datos) return;
         editor.agregar.acomodar();
         editor.agregar.pintar();
@@ -1515,6 +1633,7 @@
         if (!Cuenta.usuario()){ pintar(); return; }
         try { await cargarMias(); }
         catch (error){ pintar(); return; }
+        if (e.datos) e.pintarBolsillo();
         if (mias.apodo && !abierta){
             const p = crear('p', 'firma-dice', 'Firmas como ');
             p.append(crear('strong', null, mias.apodo));
@@ -1524,7 +1643,7 @@
         const campo = plantilla(`
             <div class="campo">
                 <label for="apodoLista">Tu nombre público</label>
-                <div class="fila-campo"><input type="text" id="apodoLista" maxlength="24" placeholder="Como quieres firmar" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="ayudaApodo faltaApodo"></div>
+                <div class="fila-campo"><input type="text" id="apodoLista" maxlength="24" placeholder="Puede ser un apodo" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="ayudaApodo faltaApodo"></div>
                 <p class="campo-falta" id="faltaApodo"></p>
                 <p class="campo-ayuda" id="ayudaApodo">Con él firmas tus listas. Es lo único tuyo que ven los demás: ni tu correo ni tu nombre de Google o Discord.</p>
             </div>`);
@@ -1590,7 +1709,7 @@
             guardarBorrador(e.id, null);
             const l = anotar({ ...data, mia: true });
             mias.cuando = publicas.cuando = 0;
-            if (editor !== e) return;
+            if (editor !== e){ avisar(`«${l.titulo}» quedó guardada.`); return; }       // te fuiste a otra parte mientras tanto
             recienGuardada = e.id === 'nueva' ? l.id : null;
             if (e.id !== 'nueva') avisar('Cambios guardados.');
             // La lista queda en el lugar del editor: «Volver» regresa a donde estabas antes
@@ -1601,8 +1720,7 @@
             avisar(explicar(error));
         } finally {
             e.guardando = false;
-            e.guardar.disabled = false;
-            if (editor === e && e.datos) e.cambio();
+            if (editor === e) e.cambio();
         }
     }
     let recienGuardada = null;
@@ -1730,6 +1848,7 @@
     const aquietar = () => [...(portal.el ? portal.el.querySelectorAll('.listas-rejilla') : []), ...(pagina ? [pagina.el] : [])].forEach(el => el.classList.add('quietas'));
     function alCambiarRuta({ seccion, params }){
         const venia = dentro;
+        const conFoco = zona.contains(document.activeElement);
         dentro = seccion === 'listas';
         aquietar();
         if (!dentro) return;
@@ -1763,6 +1882,8 @@
                 }
             }
         } else if (!venia && (vista.tipo === 'explorar' || vista.tipo === 'mias')) mostrarPortal();
+        // El foco estaba en el título de mientras cargaba
+        if (!venia && conFoco && !zona.contains(document.activeElement)) zona.querySelector('h2').focus({ preventScroll: true });
         ponerTitulo();
     }
     const tarjetaDe = id => portal.el && [...portal.el.querySelectorAll('a[data-lista]')].find(a => a.dataset.lista === id && a.offsetParent);
@@ -1812,11 +1933,17 @@
         }
     });
 
-    window.FrozenListas = { agregarObra };
-    const empezo = Promise.all([Frozen.cargarListas(), Catalogo.listo]);
-    empezo.then(() => {
-        window.addEventListener('frozen:ruta', e => alCambiarRuta(e.detail));
-        armarLasDeFrozen();
-        if (Frozen.ruta().seccion === 'listas') alCambiarRuta(Frozen.ruta());
-    });
+    // La llama sitio.js cuando ya están este archivo y listas.css. Todo espera al catálogo: sin él no hay portadas
+    let avisarEmpezo = null;
+    const empezo = new Promise(listo => { avisarEmpezo = listo; });
+    window.FrozenListas = {
+        agregarObra,
+        async empezar(){
+            await Catalogo.listo;
+            armarLasDeFrozen();
+            window.addEventListener('frozen:ruta', e => alCambiarRuta(e.detail));
+            if (Frozen.ruta().seccion === 'listas') alCambiarRuta(Frozen.ruta());
+            avisarEmpezo();
+        }
+    };
 })();

@@ -5,7 +5,7 @@
    (imagen-lista.mjs), y a las personas las pasa enseguida a #listas?lista=<código>.
    Una lista privada también muestra su vista previa: quien la manda ya compartió el enlace.
 =================================== */
-import { SITIO, codigoDe, pedirLista, obrasDe } from './_listas.mjs';
+import { SITIO, codigoDe, versionDe, pedirLista, obrasDe } from './_listas.mjs';
 
 // Lo que escribe la gente sale siempre como texto
 const seguro = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -62,8 +62,7 @@ export async function GET(pedido){
     return responder({
         titulo: lista.titulo,
         descripcion: `Por ${lista.autor}, con ${cuantas}${resto}${lista.descripcion ? ` ${lista.descripcion.replace(/\s+/g, ' ').slice(0, 160)}` : ''}`,
-        // La fecha del último cambio va en la dirección: si la lista cambia, su imagen también
-        imagen: `${SITIO}/l/${codigo}/imagen.jpg?v=${Date.parse(lista.cambiada).toString(36)}`,
+        imagen: `${SITIO}/l/${codigo}/imagen.jpg?v=${versionDe(lista)}`,
         destino: `/#listas?lista=${codigo}`,
         url: `${SITIO}/l/${codigo}`
     }, 200, 'public, max-age=0, s-maxage=60');

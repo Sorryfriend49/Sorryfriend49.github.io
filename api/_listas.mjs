@@ -9,6 +9,9 @@ export const SITIO = 'https://frozen-project.vercel.app';
 // El código va en la dirección: /l/<código>, y así llega también si Vercel lo pasa como ?codigo=
 export const codigoDe = url => (/(?:\/l\/|[?&]codigo=)([A-Za-z0-9]{12})(?![A-Za-z0-9])/.exec(url) || [])[1] || null;
 
+// Cambia cada vez que se guarda la lista. Va en la dirección de sus imágenes (?v=): así nunca se ve una vieja
+export const versionDe = lista => Date.parse(lista.cambiada).toString(36);
+
 // La lista, como la vería cualquiera con el enlace; null si no existe
 export async function pedirLista(codigo){
     const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/ver_lista`, {
