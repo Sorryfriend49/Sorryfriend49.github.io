@@ -1,6 +1,6 @@
 {
   "esquema": 1,
-  "actualizado": "2026-12-29",
+  "actualizado": "2026-12-30",
   "fuente": "AniList (https://anilist.co): títulos, géneros, fechas, portadas, puntaje, popularidad, dónde leer, orden de lectura y anime. Este archivo se genera solo a partir de catalogo.json (scripts/catalogo.mjs): para agregar o quitar obras, edita catalogo.json.",
   "obras": [
     {
@@ -51183,8 +51183,8 @@
         "romance",
         "recuentos-de-la-vida"
       ],
-      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx208851-4Vyo69ZhHbzZ.jpg",
-      "color": "#aeaee4",
+      "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx208851-SVYJ1NQ1gnGd.jpg",
+      "color": "#f1c9bb",
       "ids": {
         "anilist": 208851,
         "mal": 191645
