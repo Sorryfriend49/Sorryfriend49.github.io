@@ -1,0 +1,2327 @@
+/* ===================================
+   FROZEN PROJECT: estilos del apartado Listas
+   Se baja con listas.js, al entrar al apartado (cargarListas, en sitio.js), y usa los colores, los botones y
+   las píldoras de styles.css. Orden: mazo · tarjetas · portada del apartado · una lista · hacer una lista ·
+   agregar obras · diálogos · pantallas medianas · celular · movimiento.
+   La idea: cada lista es un mazo que sale de su bolsillo. En la tarjeta asoman las cinco primeras portadas; en su
+   página es el mismo mazo, más grande.
+=================================== */
+
+/* ===================================
+   EL MAZO
+   --alto: lo que mide una portada. --lugar (…-1 0 1…) y --lejos los pone listas.js: la número 1 va al centro
+=================================== */
+.lista-vitrina{
+    --alto: 170px;
+    --tinte: rgba(45, 93, 143, .35);
+    --tinte-b: rgba(45, 93, 143, .25);
+    position: relative;
+    display: block;
+    height: calc(var(--alto) + 14px);
+    overflow: hidden;
+    /* Dos facetas de hielo sobre el color de las portadas */
+    background:
+        linear-gradient(114deg, transparent 29.8%, rgba(230, 242, 248, .05) 30%, rgba(230, 242, 248, .02) 47.8%, transparent 48%),
+        linear-gradient(68deg, transparent 53.8%, rgba(230, 242, 248, .045) 54%, rgba(230, 242, 248, .015) 75.8%, transparent 76%),
+        linear-gradient(155deg, var(--tinte), transparent 72%),
+        linear-gradient(215deg, var(--tinte-b), transparent 60%),
+        var(--fondo-hondo);
+}
+
+.mazo{
+    --paso: 11deg;
+    --sube: 0px;
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    display: block;
+    width: 0;
+    height: var(--alto);
+}
+
+.mazo-carta{
+    position: absolute;
+    top: 0;
+    left: calc(var(--alto) / -3);
+    width: calc(var(--alto) * 2 / 3);
+    height: var(--alto);
+    border: 1px solid rgba(230, 242, 248, .3);
+    border-radius: 10px;
+    background-color: var(--fondo-hondo);
+    background-image: linear-gradient(var(--color-placa, transparent), var(--color-placa, transparent));
+    box-shadow: 0 10px 24px rgba(2, 6, 13, .6);
+    overflow: hidden;
+    transform: rotate(calc(var(--lugar) * var(--paso))) translateY(var(--sube)) scale(calc(1 - var(--lejos) * .06));
+    transform-origin: 50% 190%;
+    transition: transform 320ms var(--curva);
+}
+
+.mazo-carta img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Las de atrás, un poco más oscuras: la del centro es la que se mira primero */
+.mazo-carta::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--fondo);
+    opacity: calc(var(--lejos) * .16);
+    transition: opacity 320ms ease;
+}
+
+.mazo-puesto{
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border: 1px solid rgba(168, 198, 236, .28);
+    border-radius: var(--r-mini);
+    background: var(--fondo);
+    color: var(--hielo);
+    font-family: var(--titulos);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.mazo-puesto:empty{
+    display: none;
+}
+
+.a-la-derecha .mazo-puesto{
+    left: auto;
+    right: 6px;
+}
+
+.la-primera .mazo-puesto{
+    border-color: transparent;
+    background: var(--cristal);
+    color: var(--fondo);
+}
+
+/* El lugar de una obra que falta */
+.mazo-hueco{
+    border: 1px dashed rgba(168, 198, 236, .5);
+    background: var(--superficie);
+    box-shadow: none;
+}
+
+.mazo-hueco::after{
+    display: none;
+}
+
+.mazo-hueco .mazo-puesto{
+    border-color: transparent;
+    background: none;
+    color: var(--texto-tenue);
+}
+
+/* El bolsillo: le hace sombra a las cartas y su filo toma la luz */
+.lista-texto::before, .lista-presenta::before, .editor-bolsillo::before{
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 34px;
+    background: linear-gradient(to top, rgba(2, 6, 13, .66), transparent);
+    pointer-events: none;
+}
+
+.lista-texto::after, .lista-presenta::after, .editor-bolsillo::after{
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: 14%;
+    left: 14%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168, 198, 236, .75), transparent);
+}
+
+/* ===================================
+   TARJETAS
+=================================== */
+.listas-rejilla{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.listas-rejilla.esperando{
+    opacity: .5;
+}
+
+.lista-tarjeta{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--borde);
+    border-radius: var(--r-grande);
+    background: var(--superficie);
+    overflow: hidden;
+    transition: border-color var(--suave);
+}
+
+.lista-enlace{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lista-enlace:focus-visible{
+    outline-offset: -3px;
+    border-radius: var(--r-grande);
+}
+
+@media (hover: hover){
+    .lista-tarjeta:hover{
+        border-color: var(--borde-fuerte);
+    }
+
+    .lista-enlace:hover .mazo{
+        --paso: 13.5deg;
+        --sube: -9px;
+    }
+
+    .lista-enlace:hover .mazo-carta::after{
+        opacity: calc(var(--lejos) * .06);
+    }
+
+    .lista-enlace:hover .lista-titulo{
+        color: #fff;
+    }
+}
+
+.lista-enlace:active .mazo{
+    --sube: 5px;
+}
+
+.lista-texto{
+    position: relative;
+    z-index: 6;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 13px 16px 15px;
+    border-top: 1px solid var(--borde);
+    background: var(--superficie);
+}
+
+.lista-titulo{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font-family: var(--titulos);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -.01em;
+    color: var(--hielo);
+    overflow-wrap: anywhere;
+}
+
+.lista-firma{
+    display: flex;
+    align-items: center;
+    gap: 4px 12px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.lista-autor{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.lista-autor > span:last-child{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lista-cuantas{
+    flex: none;
+}
+
+.lista-gustos{
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    font-weight: 600;
+    color: var(--cristal);
+    font-variant-numeric: tabular-nums;
+}
+
+.lista-gustos svg{
+    fill: currentColor;
+}
+
+/* La marca del sitio en lugar de la inicial de alguien */
+.sello-frozen{
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, var(--hielo), var(--acero));
+    color: var(--fondo);
+}
+
+/* Pública, privada o sin terminar */
+.lista-sello{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px 3px 7px;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: var(--r-mini);
+    background: var(--fondo);
+    color: var(--hielo);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.lista-vitrina .lista-sello{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 6;
+}
+
+.lista-sello.es-privada, .lista-sello.es-borrador{
+    color: var(--cristal);
+}
+
+.lista-sello.es-borrador{
+    padding-left: 9px;
+    border-style: dashed;
+}
+
+.lista-mandos{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 0 12px 12px;
+    background: var(--superficie);
+}
+
+.lista-mandos .boton-secundario{
+    min-height: 40px;
+    font-size: 13.5px;
+}
+
+.lista-mandos svg{
+    width: 16px;
+    height: 16px;
+}
+
+.enlace-lista{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 8px;
+    border-radius: var(--r-chico);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cristal);
+    transition: background var(--suave), color var(--suave);
+}
+
+.enlace-lista svg{
+    width: 16px;
+    height: 16px;
+}
+
+@media (hover: hover){
+    .enlace-lista:hover{
+        background: var(--cristal-suave);
+        color: var(--hielo);
+    }
+}
+
+.lista-fantasma .lista-texto{
+    min-height: 74px;
+}
+
+/* Sin nada que mostrar: el mazo vacío y qué hacer */
+.lista-vacia{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    border: 1px solid var(--borde);
+    border-radius: var(--r-grande);
+    background: var(--superficie);
+    overflow: hidden;
+}
+
+.lista-vacia .mazo{
+    --alto: 172px;
+    position: relative;
+    top: 22px;
+    margin: 0 0 -4px;
+}
+
+.lista-vacia-texto{
+    display: grid;
+    gap: 10px;
+    padding: 28px 28px 28px 8px;
+    color: var(--texto-suave);
+}
+
+.lista-vacia > .lista-vacia-texto:only-child{
+    grid-column: 1 / -1;
+    padding-left: 28px;
+}
+
+.lista-vacia-texto :is(h2, h3){
+    font-size: 21px;
+    line-height: 1.2;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.lista-vacia-texto p{
+    max-width: 56ch;
+}
+
+.lista-vacia-botones{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+/* ===================================
+   LA PORTADA DEL APARTADO: explorar y mis listas
+=================================== */
+.listas-cabecera{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 16px;
+}
+
+.listas-cabecera p{
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.listas-barra{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    margin-bottom: 16px;
+}
+
+.pestanas{
+    position: relative;
+    z-index: 0;
+    display: inline-flex;
+    gap: 3px;
+    padding: 2px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r-pildora);
+    background: var(--superficie-suave);
+}
+
+.pestanas a{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 18px;
+    border-radius: var(--r-pildora);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto-suave);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--suave);
+}
+
+@media (hover: hover){
+    .pestanas a:hover{
+        color: var(--hielo);
+    }
+}
+
+.pestanas a[aria-current]{
+    color: #fff;
+}
+
+.pestanas a[aria-current]::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--r-pildora);
+    background: var(--profundo);
+}
+
+.listas-filtros{
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.listas-filtros .buscador{
+    flex: 0 1 340px;
+}
+
+.listas-explorar .filtros-activos:not([hidden]){
+    margin: -4px 0 14px;
+}
+
+.listas-explorar .chip svg{
+    width: 14px;
+    height: 14px;
+}
+
+.listas-frozen{
+    margin-top: 34px;
+}
+
+.listas-frozen .fila-titulo{
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 2px 12px;
+    min-height: 0;
+    margin-bottom: 12px;
+}
+
+.listas-frozen .fila-titulo p{
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.listas-mias{
+    display: grid;
+    gap: 16px;
+}
+
+.listas-mias > .fila-titulo{
+    margin: 14px 0 -8px;
+}
+
+/* ===================================
+   UNA LISTA
+=================================== */
+.lista-dueno{
+    display: flex;
+    gap: 8px;
+}
+
+.lista-cuerpo{
+    display: grid;
+    grid-template-columns: 372px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.lista-caja{
+    border: 1px solid var(--borde);
+    border-radius: var(--r-grande);
+    background: var(--superficie);
+    overflow: hidden;
+}
+
+/* Te acompaña mientras bajas por las obras. En una ventana muy bajita, lo que no cabe se desliza adentro */
+.lista-cuerpo > .lista-caja{
+    position: sticky;
+    top: calc(var(--alto-barra) + 16px);
+    max-height: calc(100vh - var(--alto-barra) - 32px);
+    overflow: hidden auto;
+    scrollbar-width: thin;
+}
+
+/* Aquí el mazo va sobre el copo del sitio (el dibujo está en styles.css, con el de Inicio) */
+.lista-caja .lista-vitrina{
+    --alto: 200px;
+    height: calc(var(--alto) + 26px);
+}
+
+.lista-caja .lista-vitrina::before{
+    content: "";
+    position: absolute;
+    top: calc(40px + var(--alto) * -.62);
+    left: calc(50% - var(--alto) * 1.12);
+    width: calc(var(--alto) * 2.24);
+    height: calc(var(--alto) * 2.24);
+    opacity: .34;
+}
+
+.lista-caja .mazo{
+    --paso: 10deg;                /* las de los lados caben enteras */
+    top: 34px;
+}
+
+.lista-presenta{
+    position: relative;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px 20px 20px;
+    border-top: 1px solid var(--borde);
+    background: var(--superficie);
+}
+
+.lista-presenta h2{
+    font-size: 27px;
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.lista-de{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-top: -4px;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.lista-de .avatar-inicial{
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.lista-de .sello-frozen{
+    width: 24px;
+    height: 24px;
+}
+
+.lista-de .lista-autor > span:last-child{
+    font-weight: 600;
+    color: var(--hielo);
+}
+
+.lista-de a.lista-autor{
+    min-height: 32px;
+}
+
+@media (hover: hover){
+    .lista-de a.lista-autor:hover > span:last-child{
+        text-decoration: underline;
+        text-decoration-color: var(--borde-fuerte);
+        text-underline-offset: 3px;
+    }
+}
+
+.lista-descripcion{
+    line-height: 1.5;
+    color: var(--texto);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.lista-descripcion:not(.entera){
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+}
+
+.lista-ver-mas{
+    margin-left: -4px;
+}
+
+.lista-botones{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.lista-botones > :is(.boton-principal, .boton-secundario):not(.boton-gusto){
+    flex: 1;
+}
+
+.lista-botones .lista-gustos{
+    margin: 0 6px;
+}
+
+.boton-gusto{
+    min-width: 76px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.boton-gusto[aria-pressed="true"]{
+    border-color: var(--cristal);
+    background: var(--profundo);
+    color: #fff;
+}
+
+.boton-gusto[aria-pressed="true"] svg{
+    fill: currentColor;
+}
+
+/* Lo que se hace después de verla. En el PC, en su tarjeta; en el celular, debajo de las obras (listas.js) */
+.lista-mas:not([hidden]){
+    display: grid;
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borde);
+}
+
+.lista-leidas{
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    font-size: 13.5px;
+    color: var(--texto-suave);
+}
+
+.lista-leidas:empty{
+    display: none;
+}
+
+.lista-leidas .avance{
+    display: flex;
+    width: 100%;
+}
+
+/* Las leídas y, más apagadas, las que tienes sin leer */
+.lista-leidas .avance span + span{
+    background: rgba(168, 198, 236, .38);
+}
+
+.lista-leidas .enlace-lista{
+    margin: -2px 0 -4px -8px;
+    text-align: left;
+}
+
+.lista-otras{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lista-otras > *{
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 13.5px;
+}
+
+.lista-otras svg{
+    width: 16px;
+    height: 16px;
+}
+
+.lista-fecha{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 12px;
+    min-height: 28px;
+    margin: -4px 0 -6px;
+    font-size: 12.5px;
+    color: var(--texto-tenue);
+}
+
+.lista-fecha .enlace-lista{
+    min-height: 28px;
+    margin-right: -8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--texto-suave);
+}
+
+/* Las obras: el podio va más grande y con el color de cada portada */
+.lista-obras{
+    display: grid;
+    gap: 10px;
+}
+
+.fila{
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 14px;
+    min-height: 104px;
+    padding: 9px 12px 9px 8px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r);
+    background: var(--superficie);
+    transition: border-color var(--suave), background-color var(--suave);
+}
+
+.sin-numerar .fila{
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-left: 10px;
+}
+
+.fila.podio{
+    background-image: linear-gradient(100deg, var(--tinte, transparent), transparent 72%);
+}
+
+@media (hover: hover){
+    .fila:not(.fila-fantasma):hover{
+        border-color: var(--borde-fuerte);
+        background-color: var(--elevado);
+    }
+}
+
+.fila-puesto{
+    font-family: var(--titulos);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.03em;
+    text-align: center;
+    color: var(--texto-suave);
+    font-variant-numeric: tabular-nums;
+}
+
+.podio .fila-puesto{
+    font-size: 44px;
+    color: var(--cristal);
+}
+
+.podio-1 .fila-puesto{
+    font-size: 68px;
+    color: var(--hielo);
+}
+
+.fila-portada{
+    position: relative;
+    display: block;
+    width: 56px;
+    aspect-ratio: 2 / 3;
+    border-radius: 7px;
+    background-color: var(--color-placa, var(--fondo-hondo));
+    overflow: hidden;
+}
+
+.fila-portada img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.podio{
+    grid-template-columns: 64px auto minmax(0, 1fr) auto;
+}
+
+.podio .fila-portada{
+    width: 78px;
+    border-radius: 9px;
+}
+
+.podio-1 .fila-portada{
+    width: 112px;
+    border-radius: 11px;
+}
+
+.fila-texto{
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.fila-enlace{
+    font-family: var(--titulos);
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--hielo);
+    overflow-wrap: anywhere;
+}
+
+/* Toda la fila abre la ficha */
+.fila-enlace::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r);
+}
+
+.fila-enlace:focus-visible{
+    outline: none;
+}
+
+.fila-enlace:focus-visible::after{
+    outline: 2px solid var(--acero);
+    outline-offset: -3px;
+}
+
+.podio .fila-enlace{
+    font-size: 19px;
+}
+
+.podio-1 .fila-enlace{
+    font-size: 25px;
+    line-height: 1.14;
+    letter-spacing: -.015em;
+}
+
+.fila-datos{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+/* La nota va debajo de los datos: juntos, al centro de la portada */
+.con-nota > .fila-texto{
+    align-self: end;
+}
+
+.fila-nota{
+    grid-row: 2;
+    grid-column: 3 / -2;
+    align-self: start;
+    max-width: 68ch;
+    margin-top: 7px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto);
+    overflow-wrap: anywhere;
+}
+
+.fila.con-nota > :is(.fila-puesto, .fila-portada, .fila-lado){
+    grid-row: 1 / span 2;
+}
+
+.sin-numerar .fila-nota{
+    grid-column: 2 / -2;
+}
+
+.fila-lado{
+    grid-column: -2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fila-lado .guardar-rapido{
+    position: relative;
+    z-index: 1;
+    inset: auto;
+}
+
+.fila-fantasma{
+    min-height: 104px;
+}
+
+/* Recién guardada: el enlace para mandar */
+.lista-recien:not([hidden]){
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-bottom: 16px;
+    padding: 16px 68px 16px 20px;
+    border: 1px solid var(--acero);
+    border-radius: var(--r-grande);
+    background: var(--elevado);
+}
+
+.recien-texto{
+    flex: 1 1 300px;
+    color: var(--texto-suave);
+}
+
+.recien-texto strong{
+    font-family: var(--titulos);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--hielo);
+}
+
+.recien-fila{
+    display: flex;
+    flex: 1 1 380px;
+    gap: 8px;
+    min-width: 0;
+}
+
+.recien-cerrar{
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    margin-top: -22px;
+    border-color: transparent;
+}
+
+.campo-enlace{
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: var(--r-pildora);
+    background: var(--campo);
+    color: var(--texto);
+    font-size: var(--control);
+    text-overflow: ellipsis;
+}
+
+/* ===================================
+   HACER O CAMBIAR UNA LISTA
+=================================== */
+/* Mientras llega la que vas a cambiar, no hay dónde escribir */
+.llegando-lista .editor-cuerpo{
+    visibility: hidden;
+}
+
+.editor-estado{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.editor-barra .editor-estado{
+    margin: 0 auto 0 14px;
+}
+
+.editor-cuerpo{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 384px;
+    gap: 20px;
+    align-items: start;
+}
+
+.editor-principal{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+.editor-caja{
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+/* Tu lista, como va a salir en Explorar: el mazo en su bolsillo, con el título y la firma */
+.editor-muestra{
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--borde);
+}
+
+.editor-caja .lista-vitrina{
+    --alto: min(206px, 14.3vw);
+    flex: 1;
+    height: auto;
+    min-height: 250px;
+    cursor: pointer;
+}
+
+.editor-caja .lista-vitrina::before{
+    top: calc(100% - var(--alto) * 1.66);
+}
+
+.editor-caja .mazo{
+    top: calc(100% - var(--alto) + 8px);
+}
+
+.editor-bolsillo{
+    position: relative;
+    z-index: 6;
+    display: grid;
+    gap: 5px;
+    padding: 13px 16px 15px;
+    border-top: 1px solid var(--borde);
+    background: var(--superficie);
+}
+
+.editor-bolsillo strong{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--titulos);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -.01em;
+    color: var(--hielo);
+}
+
+.editor-bolsillo .falta{
+    color: var(--texto-tenue);
+}
+
+.editor-bolsillo > span{
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.editor-campos{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 14px;
+    padding: 18px 20px 20px;
+}
+
+.campo{
+    display: grid;
+    gap: 6px;
+}
+
+.campo label, .quienes legend{
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+.campo label span{
+    font-weight: 400;
+    color: var(--texto-tenue);
+}
+
+.campo input, .campo textarea, .fila-editar textarea{
+    width: 100%;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r);
+    background: var(--campo);
+    color: var(--texto);
+    font: inherit;
+    font-size: var(--control);
+    transition: border-color var(--suave);
+}
+
+.campo textarea, .fila-editar textarea{
+    display: block;
+    resize: none;
+    line-height: 1.45;
+    field-sizing: content;
+    max-height: 220px;
+}
+
+.campo input::placeholder, .campo textarea::placeholder, .fila-editar textarea::placeholder{
+    color: var(--texto-tenue);
+    opacity: 1;
+}
+
+@media (hover: hover){
+    .campo input:hover, .campo textarea:hover, .fila-editar textarea:hover{
+        border-color: var(--borde-fuerte);
+    }
+}
+
+#tituloLista{
+    font-family: var(--titulos);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--hielo);
+}
+
+[aria-invalid="true"]{
+    border-color: #fca5a5 !important;
+}
+
+.campo-falta{
+    font-size: 13px;
+    font-weight: 500;
+    color: #fca5a5;
+}
+
+.campo-falta:empty{
+    display: none;
+}
+
+.campo-ayuda{
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+/* Pública o privada */
+.quienes{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.quienes legend{
+    margin-bottom: 6px;
+}
+
+.quien{
+    position: relative;
+    display: flex;
+    cursor: pointer;
+}
+
+.quien input, .interruptor input{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.quien-caja{
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 12px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r);
+    background: var(--campo);
+    color: var(--texto-suave);
+    transition: background var(--suave), border-color var(--suave), color var(--suave);
+}
+
+.quien-caja svg{
+    flex: none;
+    margin-top: 1px;
+}
+
+.quien-caja > span, .interruptor > span:last-child{
+    display: grid;
+    gap: 1px;
+}
+
+.quien strong, .interruptor strong{
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--hielo);
+}
+
+.quien small, .interruptor small{
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--texto-suave);
+}
+
+@media (hover: hover){
+    .quien:hover .quien-caja{
+        border-color: var(--borde-fuerte);
+    }
+}
+
+.quien input:checked + .quien-caja{
+    border-color: var(--cristal);
+    background: var(--profundo);
+    color: #fff;
+}
+
+.quien input:checked + .quien-caja small{
+    color: #d3e2f3;
+}
+
+.quien input:focus-visible + .quien-caja, .interruptor input:focus-visible + .interruptor-riel{
+    outline: 2px solid var(--acero);
+    outline-offset: 2px;
+}
+
+.interruptor{
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.interruptor-riel{
+    flex: none;
+    width: 46px;
+    height: 26px;
+    padding: 3px;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: var(--r-pildora);
+    background: var(--campo);
+    transition: background var(--suave), border-color var(--suave);
+}
+
+.interruptor-riel::before{
+    content: "";
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--texto-suave);
+    transition: transform var(--suave), background var(--suave);
+}
+
+.interruptor input:checked + .interruptor-riel{
+    border-color: var(--cristal);
+    background: var(--profundo);
+}
+
+.interruptor input:checked + .interruptor-riel::before{
+    background: var(--hielo);
+    transform: translateX(20px);
+}
+
+.editor-obras{
+    margin: 8px 0 -4px;
+}
+
+.editor-obras .cuenta{
+    font-family: var(--letra);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cristal);
+    opacity: 1;
+}
+
+.editor-filas{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+}
+
+/* A la izquierda, lo que la mueve (el asa y el puesto); quitarla, solo al otro lado */
+.fila-editar{
+    position: relative;
+    display: grid;
+    grid-template-columns: 34px 40px 48px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 0 8px;
+    padding: 8px 8px 8px 4px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r);
+    background: var(--superficie);
+}
+
+.fila-editar .fila-portada{
+    width: 48px;
+}
+
+/* La nota va debajo de los datos; en el celular, a todo el ancho */
+.fila-campo-nota{
+    grid-row: 2;
+    grid-column: 4;
+}
+
+.fila-editar.con-nota > .fila-texto{
+    grid-row: 1;
+    align-self: center;
+}
+
+.fila-editar.con-nota > :is(.fila-numero, .fila-portada, .fila-quitar, .fila-asa){
+    grid-row: 1 / span 2;
+}
+
+.fila-editar .fila-texto > strong{
+    font-family: var(--titulos);
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--hielo);
+    overflow-wrap: anywhere;
+}
+
+.fila-editar textarea{
+    margin-top: 5px;
+    padding: 8px 12px;
+    border-radius: var(--r-chico);
+}
+
+.fila-poner-nota{
+    justify-self: start;
+    gap: 4px;
+    min-height: 28px;
+    margin: 1px 0 -3px -6px;
+    padding: 0 8px 0 4px;
+    font-weight: 500;
+}
+
+.fila-poner-nota svg{
+    width: 14px;
+    height: 14px;
+}
+
+/* El número también es una lista desplegable: para mandar una obra directo a otro puesto */
+.fila-numero{
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 44px;
+    border-radius: var(--r-chico);
+    font-family: var(--titulos);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--hielo);
+    font-variant-numeric: tabular-nums;
+}
+
+.sin-numerar .fila-numero{
+    font-size: 15px;
+    color: var(--texto-tenue);
+}
+
+.fila-numero select{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    appearance: none;
+    border: 0;
+    border-radius: var(--r-chico);
+    opacity: 0;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.fila-numero:has(select:focus-visible){
+    outline: 2px solid var(--acero);
+}
+
+.fila-quitar, .fila-asa{
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 44px;
+    border-radius: var(--r-chico);
+    color: var(--texto-tenue);
+    transition: background var(--suave), color var(--suave);
+}
+
+.fila-asa{
+    cursor: grab;
+    touch-action: none;
+}
+
+@media (hover: hover){
+    .fila-numero:hover, .fila-quitar:hover, .fila-asa:hover{
+        background: var(--cristal-suave);
+        color: var(--hielo);
+    }
+}
+
+.acomodando{
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.acomodando .fila-editar:not(.arrastrando){
+    transition: transform 180ms var(--curva);
+}
+
+.arrastrando{
+    z-index: 5;
+    border-color: var(--cristal);
+    background: var(--elevado);
+    box-shadow: 0 18px 40px rgba(2, 6, 13, .7);
+}
+
+.arrastrando .fila-asa{
+    cursor: grabbing;
+    color: var(--hielo);
+}
+
+.editor-vacia{
+    padding: 26px 20px;
+    border: 1px dashed var(--borde-fuerte);
+    border-radius: var(--r);
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+.firma{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 14px;
+}
+
+.firma .campo{
+    flex: 1;
+}
+
+.firma-dice strong{
+    color: var(--hielo);
+}
+
+.fila-campo{
+    display: flex;
+    gap: 8px;
+    max-width: 440px;
+}
+
+.fila-campo input{
+    height: 44px;
+}
+
+/* Guardar siempre está a la mano. Lo que queda debajo de la barra se va apagando */
+.editor-barra{
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    grid-column: 1;
+    padding: 18px 0 14px;
+    margin-bottom: -14px;
+    background: linear-gradient(to top, var(--fondo) 58%, transparent);
+    pointer-events: none;
+}
+
+.editor-barra > div{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 8px;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: var(--r-pildora);
+    background: var(--elevado);
+    pointer-events: auto;
+}
+
+.editor-barra .boton-principal{
+    min-width: 170px;
+}
+
+.editor-borrar{
+    justify-self: start;
+    color: #fca5a5;
+}
+
+@media (hover: hover){
+    .editor-borrar:hover{
+        background: #2b1215;
+        color: #fecaca;
+    }
+}
+
+/* ===================================
+   AGREGAR OBRAS
+=================================== */
+.agregar-lugar{
+    position: sticky;
+    top: calc(var(--alto-barra) + 16px);
+    grid-row: 1 / span 2;
+    grid-column: 2;
+}
+
+.agregar{
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--alto-barra) - 32px);
+    max-height: 860px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r-grande);
+    background: var(--superficie);
+    overflow: hidden;
+}
+
+.agregar-mandos{
+    display: grid;
+    gap: 10px;
+    padding: 0 14px 12px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.agregar .buscador input{
+    background: var(--campo);
+}
+
+.agregar-fuentes{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.agregar-obras{
+    flex: 1;
+    padding: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.agregar-obras .estado-lista{
+    padding: 20px 12px;
+}
+
+.agregar-obra{
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 10px;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+    transition: background var(--suave);
+}
+
+.agregar-obra .fila-portada{
+    width: 40px;
+    border-radius: 5px;
+}
+
+.agregar-obra strong{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--hielo);
+}
+
+.agregar-obra .fila-datos{
+    font-size: 12.5px;
+}
+
+.agregar-obra:focus-visible{
+    outline-offset: -2px;
+}
+
+@media (hover: hover){
+    .agregar-obra:hover{
+        background: var(--cristal-suave);
+    }
+
+    .agregar-obra:hover .guardar-circulo{
+        border-color: var(--cristal);
+        background: var(--profundo);
+    }
+}
+
+.agregar-obra[aria-pressed="true"] .guardar-circulo{
+    border-color: var(--cristal);
+    background: var(--cristal);
+    color: var(--fondo);
+}
+
+/* ===================================
+   DIÁLOGOS: preguntas, reportar, «Agregar a una lista» y la imagen para historias
+=================================== */
+/* El cuadro ya tiene la forma de la imagen mientras se dibuja */
+.historia{
+    display: grid;
+    place-items: center;
+    width: min(100%, calc((100vh - 270px) * 9 / 16));
+    min-width: 190px;
+    max-width: 330px;
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+    padding: 0 20px;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: var(--r);
+    background: var(--campo);
+    font-size: 14px;
+    text-align: center;
+    color: var(--texto-suave);
+    overflow: hidden;
+}
+
+.historia:has(img){
+    padding: 0;
+}
+
+.historia img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: encender 240ms ease;
+}
+
+.historia + .ventana-botones{
+    justify-content: center;
+    min-height: 44px;            /* los botones llegan con la imagen: que la ventana no crezca */
+}
+
+.ventana-botones{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.reportar fieldset{
+    display: grid;
+    margin-top: 10px;
+}
+
+.elegir{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 4px 8px;
+    margin-inline: -8px;
+    border-radius: var(--r-chico);
+    font-size: 14px;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.elegir input{
+    flex: none;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--acero);
+}
+
+@media (hover: hover){
+    .elegir:hover{
+        background: var(--cristal-suave);
+    }
+}
+
+.escoger-obra{
+    margin: -10px 0 12px;
+    font-size: 14px;
+    color: var(--cristal);
+}
+
+.escoger-listas{
+    max-height: min(44vh, 380px);
+    overflow-y: auto;
+    padding: 0 8px;
+    margin-inline: -8px;
+    scrollbar-width: thin;
+}
+
+.elegir-lista{
+    min-height: 54px;
+    margin-inline: 0;
+}
+
+.elegir-lista > span{
+    display: grid;
+    min-width: 0;
+}
+
+.elegir-lista strong{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--hielo);
+}
+
+.elegir-lista small{
+    font-size: 12.5px;
+    color: var(--texto-suave);
+}
+
+.campo-ayuda .enlace{
+    font-weight: 600;
+}
+
+/* ===================================
+   PANTALLAS MEDIANAS (de 769 a 1180 px)
+=================================== */
+@media (min-width: 769px) and (max-width: 1180px){
+    .listas-rejilla{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lista-cuerpo{
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .lista-caja .lista-vitrina{
+        --alto: 160px;
+    }
+
+    .editor-cuerpo{
+        grid-template-columns: minmax(0, 1fr) 320px;
+    }
+}
+
+/* Un portátil: ancho, pero bajito */
+@media (min-width: 769px) and (max-height: 760px){
+    .lista-caja .lista-vitrina{
+        --alto: 158px;
+    }
+
+    .lista-descripcion:not(.entera){
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+}
+
+/* El editor en una columna: el bolsillo del mazo es el formulario mismo */
+@media (max-width: 1180px){
+    .editor-caja{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .editor-muestra{
+        border-right: 0;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .editor-caja .lista-vitrina{
+        --alto: 176px;
+        flex: none;
+        min-height: 0;
+        height: calc(var(--alto) + 26px);
+    }
+
+    .editor-bolsillo{
+        display: none;
+    }
+}
+
+/* ===================================
+   CELULAR (hasta 768 px)
+=================================== */
+@media (max-width: 768px){
+    .listas-cabecera{
+        flex-wrap: nowrap;
+        margin-bottom: 12px;
+    }
+
+    .listas-cabecera p{
+        display: none;
+    }
+
+    .listas-barra{
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        margin-bottom: 14px;
+    }
+
+    .pestanas a{
+        flex: 1;
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 15px;
+    }
+
+    .listas-filtros{
+        gap: 8px;
+    }
+
+    .listas-filtros .buscador{
+        flex: 1;
+    }
+
+    .listas-filtros .orden select{
+        padding: 0 32px 0 14px;
+        font-size: 15px;
+    }
+
+    .listas-rejilla{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .lista-vitrina{
+        --alto: 152px;
+    }
+
+    .lista-texto{
+        padding: 12px 14px 13px;
+    }
+
+    .enlace-lista{
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .listas-frozen{
+        margin-top: 26px;
+    }
+
+    .lista-vacia{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lista-vacia .mazo{
+        --alto: 112px;
+        margin-bottom: 0;
+    }
+
+    .lista-vacia-texto, .lista-vacia > .lista-vacia-texto:only-child{
+        position: relative;
+        z-index: 6;
+        padding: 18px 18px 20px;
+        border-top: 1px solid var(--borde);
+        background: var(--superficie);
+        text-align: center;
+    }
+
+    .lista-vacia > .lista-vacia-texto:only-child{
+        border-top: 0;
+    }
+
+    .lista-vacia-botones{
+        justify-content: center;
+    }
+
+    /* ----- Una lista ----- */
+    .lista-pagina .ficha-barra, .editor .ficha-barra{
+        height: 44px;
+        margin: -4px 0 6px -8px;
+        padding: 0;
+        border: 0;
+    }
+
+    .lista-dueno .boton-secundario{
+        padding: 0 14px;
+    }
+
+    .lista-cuerpo{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .lista-cuerpo > .lista-caja{
+        position: static;
+        max-height: none;
+        overflow: hidden;
+    }
+
+    /* Al final, lugar para el botón de volver arriba */
+    .lista-pagina{
+        padding-bottom: 40px;
+    }
+
+    /* El mazo, más bajo que en el PC: la primera obra tiene que verse sin bajar */
+    .lista-caja .lista-vitrina, .editor-caja .lista-vitrina{
+        --alto: 136px;
+    }
+
+    .lista-caja .mazo{
+        --paso: 11deg;
+        top: 28px;
+    }
+
+    .lista-caja .lista-vitrina{
+        height: calc(var(--alto) + 18px);
+    }
+
+    .lista-presenta{
+        gap: 10px;
+        padding: 13px 14px 14px;
+    }
+
+    .lista-descripcion:not(.entera){
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+
+    .lista-ver-mas{
+        margin-block: -6px -8px;
+    }
+
+    .lista-mas:not([hidden]){
+        padding: 16px 14px;
+        border: 1px solid var(--borde);
+        border-radius: var(--r-grande);
+        background: var(--superficie);
+    }
+
+    .lista-leidas{
+        font-size: 14px;
+    }
+
+    .lista-mandos .boton-secundario, .lista-otras > *{
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .lista-fecha .enlace-lista{
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    .lista-fecha{
+        margin-block: -10px -12px;
+    }
+
+    .lista-presenta h2{
+        font-size: 24px;
+    }
+
+    .lista-de{
+        margin-block: -8px;
+    }
+
+    .lista-de a.lista-autor{
+        min-height: 44px;
+    }
+
+    .lista-obras{
+        gap: 8px;
+    }
+
+    /* El número va sobre la portada, como en el mazo: deja más lugar al texto. La nota sigue por debajo del puntaje */
+    .fila, .sin-numerar .fila, .podio{
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 0 12px;
+        min-height: 88px;
+        padding: 8px 6px 8px 8px;
+    }
+
+    .fila-nota, .sin-numerar .fila-nota{
+        grid-column: 2 / -1;
+        margin-top: 4px;
+        padding-right: 6px;
+    }
+
+    .fila.con-nota > .fila-lado{
+        grid-row: 1;
+    }
+
+    .fila.con-nota > .fila-puesto{
+        grid-row: auto;
+    }
+
+    .con-nota > .fila-texto{
+        align-self: center;
+    }
+
+    .fila-puesto, .podio .fila-puesto{
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        min-width: 24px;
+        height: 24px;
+        padding: 0 5px;
+        border: 1px solid rgba(168, 198, 236, .28);
+        border-radius: var(--r-mini);
+        background: var(--fondo);
+        font-size: 13px;
+        letter-spacing: 0;
+        color: var(--hielo);
+    }
+
+    .podio-1 .fila-puesto{
+        min-width: 32px;
+        height: 32px;
+        border-color: transparent;
+        background: var(--cristal);
+        font-size: 19px;
+        color: var(--fondo);
+    }
+
+    .fila-portada{
+        width: 58px;
+        border-radius: 7px;
+    }
+
+    .podio .fila-portada{
+        width: 70px;
+        border-radius: 8px;
+    }
+
+    .fila > .fila-portada{
+        align-self: start;
+    }
+
+    .podio-1 .fila-portada{
+        width: 96px;
+        border-radius: 9px;
+    }
+
+    .fila-enlace, .podio .fila-enlace{
+        font-size: 16px;
+    }
+
+    .podio-1 .fila-enlace{
+        font-size: 20px;
+    }
+
+    .fila-datos{
+        white-space: normal;
+    }
+
+    .fila-lado{
+        flex-direction: column;
+        gap: 2px;
+        align-self: stretch;
+        justify-content: center;
+    }
+
+    .fila-lado .para-ti-puntaje{
+        padding: 2px 7px;
+        font-size: 14px;
+    }
+
+    .lista-recien:not([hidden]){
+        gap: 10px;
+        margin-bottom: 12px;
+        padding: 12px 14px 14px;
+    }
+
+    .recien-texto{
+        padding-right: 40px;
+        font-size: 14px;
+    }
+
+    .recien-cerrar{
+        top: 4px;
+        right: 4px;
+        margin: 0;
+    }
+
+    .recien-fila{
+        flex-basis: 100%;
+    }
+
+    .recien-fila > *{
+        flex: 1;
+        padding: 0 10px;
+    }
+
+    .campo-enlace{
+        display: none;
+    }
+
+    /* ----- Hacer una lista ----- */
+    .editor-estado{
+        display: flex !important;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0 8px;
+        max-width: 240px;
+        font-size: 12px;
+        line-height: 1.25;
+        text-align: right;
+    }
+
+    .editor-estado.solo-pc{
+        display: none !important;
+    }
+
+    .editor-estado .enlace-seccion{
+        min-height: 32px;
+        font-size: 13px;
+    }
+
+    .editor-cuerpo{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .editor-campos{
+        padding: 14px 14px 16px;
+    }
+
+    .quien-caja{
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .fila-editar{
+        grid-template-columns: 32px 32px 46px minmax(0, 1fr) 44px;
+        gap: 0 6px;
+        padding: 8px 2px 8px 2px;
+    }
+
+    .fila-editar .fila-texto{
+        padding-left: 4px;
+    }
+
+    .fila-editar.con-nota > :is(.fila-numero, .fila-portada, .fila-quitar, .fila-asa){
+        grid-row: 1;
+    }
+
+    .fila-campo-nota{
+        grid-column: 1 / -1;
+        padding: 3px 6px 0;
+    }
+
+    .fila-editar .fila-portada{
+        width: 46px;
+    }
+
+    .fila-poner-nota{
+        min-height: 36px;
+        font-size: 13px;
+    }
+
+    .agregar-lugar{
+        display: none;
+    }
+
+    /* Ocupa el lugar del menú (styles.css, «haciendo-lista») */
+    .editor-barra{
+        padding: 0;
+        margin: 0 calc(var(--orilla) * -1) -28px;
+        background: var(--fondo);
+    }
+
+    .editor-barra > div{
+        gap: 8px;
+        padding: 10px var(--orilla) calc(10px + env(safe-area-inset-bottom, 0px));
+        border-width: 1px 0 0;
+        border-color: var(--borde);
+        border-radius: 0;
+        background: none;
+    }
+
+    .editor-barra .boton-principal{
+        flex: 1;
+        min-width: 0;
+        padding: 0 14px;
+    }
+
+    .hoja-agregar .agregar{
+        height: 88vh;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .agregar-obra{
+        padding: 7px 8px;
+    }
+
+    .ventana-botones > *{
+        flex: 1 1 auto;
+    }
+}
+
+@supports (height: 1dvh){
+    @media (max-width: 768px){
+        .hoja-agregar .agregar{
+            height: 88dvh;
+        }
+    }
+}
+
+/* ===================================
+   MOVIMIENTO
+   Al llegar, cada mazo se abre desde su primera carta; al entrar a una lista, su mazo viaja de la tarjeta a la
+   página (sitio.js) y las obras salen de él, una tras otra.
+=================================== */
+@keyframes abrir-mazo{
+    from{ transform: rotate(calc(var(--lugar) * 2.5deg)) translateY(16px) scale(.94); }
+}
+
+.lista-tarjeta .mazo-carta{
+    animation: abrir-mazo 520ms var(--curva) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes asomar{
+    from{
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+.lista-tarjeta:not(.lista-fantasma){
+    animation: asomar 300ms var(--curva) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.se-abre .lista-caja .mazo-carta{
+    animation: abrir-mazo 620ms var(--curva) 60ms backwards;
+}
+
+/* Al volver de una ficha o de una lista, todo está como quedó */
+.quietas .lista-tarjeta, .quietas .mazo-carta{
+    animation: none;
+}
+
+.fila:not(.fila-fantasma){
+    animation: asomar 300ms var(--curva) backwards;
+    animation-delay: calc(var(--i, 0) * 35ms + 60ms);
+}
+
+.quietas .fila{
+    animation: none;
+}
+
+.recien-puesta{
+    animation: asomar 240ms var(--curva);
+}
+
+.recien-puesta .fila-portada{
+    animation: poner-carta 360ms var(--curva);
+}
+
+@keyframes poner-carta{
+    from{ transform: rotate(-9deg) scale(1.16); }
+}
+
+/* Una carta nueva en el mazo del editor cae en su lugar */
+.editor .mazo-carta:not(.mazo-hueco){
+    animation: caer-en-el-mazo 380ms var(--curva);
+}
+
+@keyframes caer-en-el-mazo{
+    from{
+        opacity: 0;
+        transform: rotate(calc(var(--lugar) * var(--paso) + 7deg)) translateY(-46px) scale(1.05);
+    }
+}
+
+/* El mazo que viaja va recortado a su cuadro, con las esquinas de la tarjeta */
+[data-cambio^="lista"]::view-transition-group(portada){
+    overflow: clip;
+    border-radius: var(--r-grande) var(--r-grande) 0 0;
+}
+
+[data-entra^="lista"] .lista-presenta > *, [data-entra^="lista"] .editor-campos > *{
+    animation: asomar 260ms var(--curva) 120ms backwards;
+}
+
+[data-entra="lista-cierra"] main > .seccion{
+    animation: encender 150ms linear 40ms backwards;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .lista-enlace:hover .mazo{
+        --paso: 11deg;
+        --sube: 0px;
+    }
+}
+
+@media (forced-colors: active){
+    .pestanas a[aria-current]::before, .quien input:checked + .quien-caja, .interruptor input:checked + .interruptor-riel,
+    .boton-gusto[aria-pressed="true"], .agregar-obra[aria-pressed="true"] .guardar-circulo{
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+    }
+}

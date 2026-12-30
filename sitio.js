@@ -1,6 +1,6 @@
 /* ===================================
    FROZEN PROJECT: los apartados
-   Cada apartado tiene su dirección (#inicio, #catalogo, #biblioteca, #sobre), así se
+   Cada apartado tiene su dirección (#inicio, #catalogo, #listas, #biblioteca, #sobre), así se
    pueden compartir enlaces directos y el botón Atrás del celular funciona. La ficha de una obra
    se abre encima del apartado en el que estás (#catalogo?obra=berserk).
    catalogo.js escucha el evento "frozen:ruta" para pintar el catálogo, la biblioteca y la ficha.
@@ -8,7 +8,7 @@
 =================================== */
 (() => {
     const NOMBRE_SITIO = 'Frozen Project';
-    const SECCIONES = { inicio: 'Inicio', catalogo: 'Catálogo', biblioteca: 'Mi biblioteca', sobre: 'Sobre el sitio' };
+    const SECCIONES = { inicio: 'Inicio', catalogo: 'Catálogo', listas: 'Listas', biblioteca: 'Mi biblioteca', sobre: 'Sobre el sitio' };
 
     const secciones = document.querySelectorAll('main > .seccion');
     const enlacesMenu = document.querySelectorAll('.nav-link');
@@ -17,6 +17,7 @@
 
     let actual = null;      // apartado en el que estás
     let obraActual = null;  // la obra de la ficha que está encima, si hay una
+    let enListas = '';      // en Listas: lo que se está viendo ('' es explorar)
 
     // La posición de la página la llevan sitio.js y catalogo.js (al cerrar una ficha vuelves a donde
     // ibas); si además la moviera el navegador, daría un salto
@@ -74,6 +75,12 @@
             if (!inicial) raiz.classList.add('ya-abrio');
             if (actual === 'inicio' && !obraActual) raiz.classList.add('ya-vio-inicio');
             obraActual = ruta.params.get('obra');
+            if (ruta.seccion === 'listas'){
+                enListas = dentroDeListas(ruta.params);
+                cargarListas().catch(() => {});      // si no llegan, lo dice en el apartado
+            }
+            // Haciendo una lista en el celular, el menú le deja su lugar a la barra para guardarla
+            document.body.classList.toggle('haciendo-lista', ruta.seccion === 'listas' && enListas === 'editar');
             const cambia = mostrar(ruta.seccion);
             if (alMostrar) alMostrar();
             if (cambia && obraActual) window.scrollTo(0, 0);     // antes: la ficha recuerda por dónde ibas
@@ -98,6 +105,43 @@
         if (animar) pasar(cambio, cambiar);
         else cambiar();
     }
+
+    // ===== LISTAS =====
+    // Sus estilos y su código solo se bajan si vas a ese apartado; empiezan apenas pasas el mouse por su enlace o
+    // lo tocas, así casi siempre ya están cuando llegas
+    let listas = null;
+    const partes = {};
+    function pedirParte(etiqueta, datos){
+        partes[etiqueta] = partes[etiqueta] || new Promise((listo, fallo) => {
+            const el = Object.assign(document.createElement(etiqueta), datos);
+            el.onload = listo;
+            el.onerror = () => { el.remove(); delete partes[etiqueta]; fallo(new Error('No se pudo bajar el apartado')); };
+            document.head.append(el);
+        });
+        return partes[etiqueta];
+    }
+    function cargarListas(){
+        if (!listas) listas = Promise.all([
+            pedirParte('link', { rel: 'stylesheet', href: 'listas.css?v=e29fa625' }),
+            pedirParte('script', { src: 'listas.js?v=6c54c2db' })
+        ]).then(() => window.FrozenListas.empezar()).catch(error => {
+            listas = null;
+            const aviso = document.querySelector('#cargandoListas li');
+            if (aviso){
+                const boton = Object.assign(document.createElement('button'), { type: 'button', className: 'boton-secundario', textContent: 'Reintentar' });
+                boton.addEventListener('click', () => { aviso.textContent = 'Cargando las listas…'; cargarListas().catch(() => {}); });
+                aviso.replaceChildren(Object.assign(document.createElement('strong'), { textContent: 'No se pudieron cargar las listas.' }), 'Revisa tu conexión y vuelve a intentarlo.', document.createElement('br'), boton);
+            }
+            throw error;
+        });
+        return listas;
+    }
+    ['pointerover', 'pointerdown', 'focusin'].forEach(gesto => document.addEventListener(gesto, e => {
+        if (!listas && e.target.closest && e.target.closest('a[href^="#listas"], [data-listas]')) cargarListas().catch(() => {});
+    }, { passive: true }));
+
+    // Qué se está viendo en Listas: '' (explorar o las tuyas), una lista o la que estás haciendo
+    const dentroDeListas = params => params.get('editar') ? 'editar' : params.get('lista') ? 'lista ' + params.get('lista') : '';
 
     // ===== LA ENTRADA =====
     /* Al abrir la página en Inicio, el <head> deja <html data-abre="hielo"> y styles.css («ENTRADA») hace lo demás
@@ -154,14 +198,15 @@
        La portada de la obra lleva nombre propio, y por eso viaja desde donde la tocaste hasta su ficha
        (data-viaja) y, al cerrarla, de vuelta. De lo nuevo no se toma foto: es la página misma, y por eso
        responde desde el primer instante. Si vuelves con Atrás o vas a otra parte a mitad de camino, la
-       animación se salta. Con «menos movimiento», o si el navegador no sabe hacerlo, el cambio es directo. */
+       animación se salta. Con «menos movimiento», o si el navegador no sabe hacerlo, el cambio es directo.
+       En Listas pasa igual entre la tarjeta de una lista y su página: viaja su mazo de portadas. */
     const ORDEN = Object.keys(SECCIONES);       // de izquierda a derecha, como en el menú
     const LO_QUE_SIGUE = 620;                   // lo que tarda en terminar de entrar la ficha (styles.css)
     const YA_CASI = 190;                        // al volver, cuando la portada ya casi llegó a su lugar
     // Lo más que se espera por la foto. Si a este equipo le cuesta (dos seguidas por encima), se deja de
     // tomarla: primero responder. El menú aguanta menos, porque ahí la foto solo suaviza el cambio
-    const TOPE_FOTO = { apartado: 80, ficha: 160 };
-    const fotosLentas = { apartado: 0, ficha: 0 };
+    const TOPE_FOTO = { apartado: 80, ficha: 160, lista: 160 };
+    const fotosLentas = { apartado: 0, ficha: 0, lista: 0 };
 
     // Al volver deslizando desde el borde de la pantalla, algunos celulares ya hacen su propia animación
     let yaAnimado = false;
@@ -172,7 +217,9 @@
         const obra = params.get('obra');
         if (obra) return obra === obraActual ? '' : obraActual ? 'ficha-otra' : 'ficha-abre';
         if (seccion !== actual) return ORDEN.indexOf(seccion) > ORDEN.indexOf(actual) ? 'apartado-derecha' : 'apartado-izquierda';
-        return obraActual ? 'ficha-cierra' : '';
+        if (obraActual) return 'ficha-cierra';
+        const ahora = seccion === 'listas' ? dentroDeListas(params) : enListas;
+        return ahora === enListas ? '' : ahora ? 'lista-abre' : 'lista-cierra';
     }
 
     // La portada que viaja: al abrir, desde la que tocaste hasta la de la ficha
@@ -218,8 +265,8 @@
         }
         const vez = ++vezPaso;
         const empezo = performance.now();
-        const clase = cambio.split('-')[0];      // 'apartado' o 'ficha'
-        const portada = momento => clase === 'ficha' && window.Frozen.portada ? window.Frozen.portada(momento, cambio) : null;
+        const clase = cambio.split('-')[0];      // 'apartado', 'ficha' o 'lista'
+        const portada = momento => window.Frozen.viajeras[clase] ? window.Frozen.viajeras[clase](momento, cambio) : null;
         const entrar = () => cambiar(() => { if (vez === vezPaso) raiz.dataset.entra = cambio; });
         const terminar = () => setTimeout(() => {
             if (vez !== vezPaso) return;         // ya empezó otro
@@ -252,7 +299,7 @@
             }
             entrar();
             if (vez !== vezPaso || !sale) return;
-            if (cambio === 'ficha-cierra') aterrizar(portada('despues'));
+            if (cambio.endsWith('-cierra')) aterrizar(portada('despues'));
             else if (!nombrar(portada('despues'))) delete raiz.dataset.viaja;
         });
         setTimeout(() => { if (preparando && paso === este) este.skipTransition(); }, TOPE_FOTO[clase]);
@@ -306,8 +353,10 @@
             else history.pushState(estado, '', hash);
             alCambiarRuta({ directo });
         },
-        // La portada que viaja en cada paso la dice catalogo.js: (momento: 'antes' o 'despues', cambio) => elemento
-        portada: null,
+        // La portada que viaja en cada paso la dicen catalogo.js ('ficha') y listas.js ('lista'):
+        // (momento: 'antes' o 'despues', cambio) => elemento
+        viajeras: {},
+        cargarListas,
         preparando: () => preparando,
         deslizarMarca,
         // Lo que falta para que se separe el hielo (negativo si ya se abrió), o null si no hay

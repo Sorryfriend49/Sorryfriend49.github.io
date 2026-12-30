@@ -501,6 +501,7 @@ export function armarPagina(o, f, contexto){
                 <ul class="nav-menu">
                     <li><a class="nav-link" href="/#inicio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Inicio</span></a></li>
                     <li><a class="nav-link" href="/#catalogo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Catálogo</span></a></li>
+                    <li><a class="nav-link" href="/#listas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 20V6.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V20M9.5 11H5a1 1 0 0 0-1 1v8M14.5 14.5H19a1 1 0 0 1 1 1V20M2.5 20h19"/></svg><span>Listas</span></a></li>
                     <li><a class="nav-link" href="/#biblioteca"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="solo-pc">Mi biblioteca</span><span class="solo-celular">Biblioteca</span></a></li>
                     <li><a class="nav-link" href="/#sobre"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>Sobre<span class="solo-pc"> el sitio</span></span></a></li>
                 </ul>
@@ -597,9 +598,9 @@ export function armarContexto(lista, obras, estilos = 'styles.css', hoy = new Da
     };
 }
 
-// Ni las huellas, ni las letras y los estilos que pide, ni el color de fondo que se le avisa al navegador cambian lo
-// que dice la página
-const sinVersiones = texto => texto.replace(/\?v=[\w.-]+/g, '').replace(/\n\s*<(?:link rel="(?:preload|preconnect|stylesheet)"|meta name="color-scheme")[^>]*>/g, '');
+// Ni las huellas, ni las letras y los estilos que pide, ni el color de fondo que se le avisa al navegador, ni el menú
+// del sitio cambian lo que dice la página
+const sinVersiones = texto => texto.replace(/\?v=[\w.-]+/g, '').replace(/<nav class="menu"[\s\S]*?<\/nav>/, '').replace(/\n\s*<(?:link rel="(?:preload|preconnect|stylesheet)"|meta name="color-scheme")[^>]*>/g, '');
 
 export async function escribirPaginas({ raiz, hoy = new Date().toISOString().slice(0, 10), registro = console.log } = {}){
     const ruta = nombre => join(raiz, nombre);

@@ -1,0 +1,9 @@
+{
+  "name": "frozen-project",
+  "private": true,
+  "description": "Lo que necesitan las funciones de api/ (el enlace corto de las listas y su imagen). La página no usa nada de aquí.",
+  "dependencies": {
+    "satori": "0.67.2",
+    "sharp": "0.35.6"
+  }
+}

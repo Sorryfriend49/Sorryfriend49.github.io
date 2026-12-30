@@ -133,7 +133,7 @@
          archivo se corre node scripts/versiones.mjs, y si se olvida, GitHub lo corrige al subirlo.
          Las páginas de cada obra (obra/<id>/) se ponen al día solas con la tarea de lunes a viernes, o al
          momento con node scripts/paginas.mjs. -->
-    <link rel="stylesheet" href="styles.css?v=4efb1b01" onload="adelantarDatos()">
+    <link rel="stylesheet" href="styles.css?v=07ce1ac2" onload="adelantarDatos()">
 </head>
 
 <body>
@@ -151,6 +151,7 @@
                 <ul class="nav-menu">
                     <li><a class="nav-link" href="#inicio" data-seccion="inicio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Inicio</span></a></li>
                     <li><a class="nav-link" href="#catalogo" data-seccion="catalogo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Catálogo</span></a></li>
+                    <li><a class="nav-link" href="#listas" data-seccion="listas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 20V6.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V20M9.5 11H5a1 1 0 0 0-1 1v8M14.5 14.5H19a1 1 0 0 1 1 1V20M2.5 20h19"/></svg><span>Listas</span></a></li>
                     <li><a class="nav-link" href="#biblioteca" data-seccion="biblioteca"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="solo-pc">Mi biblioteca</span><span class="solo-celular">Biblioteca</span></a></li>
                     <li><a class="nav-link" href="#sobre" data-seccion="sobre"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>Sobre<span class="solo-pc"> el sitio</span></span></a></li>
                 </ul>
@@ -379,6 +380,15 @@
             </div>
         </section>
 
+        <!-- LISTAS: tops y recomendaciones que arma la gente. Todo lo pinta listas.js, que se baja (con listas.css) al
+             entrar a este apartado -->
+        <section class="seccion" data-seccion="listas" aria-label="Listas" hidden>
+            <div class="ancho" id="zonaListas">
+                <h2 class="titulo-apartado" tabindex="-1">Listas</h2>
+                <ul id="cargandoListas"><li class="estado-lista">Cargando las listas…</li></ul>
+            </div>
+        </section>
+
         <!-- MI BIBLIOTECA: las obras que guardas (biblioteca.js guarda, catalogo.js pinta) -->
         <section class="seccion" data-seccion="biblioteca" aria-labelledby="tituloBiblioteca" hidden>
             <div class="ancho">
@@ -472,10 +482,14 @@
                 <p class="nota-datos" id="fechaDatos"></p>
 
                 <h3>Tu biblioteca y tu cuenta</h3>
-                <p>«Mi biblioteca» funciona sin cuenta: se guarda en tu navegador y nadie más la ve. Si quieres tenerla en todos tus dispositivos, entra con Google o Discord (botón «Entrar», arriba): se guarda también en tu cuenta y se sincroniza sola. Entrar es opcional y gratis; solo se guarda tu nombre, tu correo, tu foto de perfil y tu biblioteca, y puedes borrar tu cuenta cuando quieras. Más detalles en la <a href="privacidad.html">política de privacidad</a> y los <a href="terminos.html">términos</a>.</p>
+                <p>«Mi biblioteca» funciona sin cuenta: se guarda en tu navegador y nadie más la ve. Si quieres tenerla en todos tus dispositivos, entra con Google o Discord (botón «Entrar», arriba): se guarda también en tu cuenta y se sincroniza sola. Entrar es opcional y gratis; solo se guarda tu nombre, tu correo, tu foto de perfil, tu biblioteca y tus listas, y puedes borrar tu cuenta cuando quieras. Más detalles en la <a href="privacidad.html">política de privacidad</a> y los <a href="terminos.html">términos</a>.</p>
                 <p>En «Mi biblioteca», o en la ficha de cada obra, puedes anotar por qué capítulo vas (con − y +; en la ficha también puedes escribir el número) y tu nota del 1 al 10. Si la estás leyendo o la pausaste y ya salieron capítulos después del tuyo, su portada en «Mi biblioteca» muestra cuántos (+3), y puedes ordenarla por «Capítulos sin leer». Los capítulos publicados de las obras que siguen saliendo se revisan en MangaUpdates (o en MangaDex, si MangaUpdates solo las cuenta por tomos) cada mañana de lunes a viernes, así que el aviso llega al día hábil siguiente. Al traer tu lista de AniList o MyAnimeList también llegan tu capítulo y tu nota.</p>
                 <p>Con el «+» de cada portada, la obra queda en «Por leer» sin abrir su ficha; al tocarlo otra vez se quita (abajo aparece «Deshacer», por si fue sin querer). Desde 5 obras, «Mi biblioteca» tiene «Tu perfil lector», que se abre al tocarlo: cuántas leíste y vas leyendo, unos cuantos capítulos, tus géneros, qué tipo lees más y tu nota media contra la de la comunidad. «Vistas hace poco», en Inicio, muestra las últimas fichas que abriste para volver a una; se guarda solo en este navegador y «Borrar» la vacía. En los géneros del catálogo, un toque los incluye, otro los excluye y el tercero los quita. El menú te devuelve al catálogo con los filtros que tenías; si ya estás en él, tocar «Catálogo» otra vez quita la búsqueda y los filtros (el orden se queda), y «Deshacer» o Atrás los devuelven.</p>
                 <p>Si tienes favoritas u obras leídas o que estás leyendo, en Inicio aparece «Para ti»: obras de la misma historia, del mismo autor, las que recomiendan los lectores de AniList y las parecidas por etiquetas y géneros, primero las mejor valoradas. Se calcula en tu navegador con lo que ya tienes guardado, y nunca te recomienda una obra que ya está en tu biblioteca.</p>
+
+                <h3>Listas</h3>
+                <p>En «Listas» están los tops y las recomendaciones que arma la gente. Para hacer la tuya escoge las obras (búscalas o tómalas de tu biblioteca), ordénalas arrastrando y, si quieres, cuenta por qué está cada una. Puede ser pública, y entonces sale en «Explorar», o privada: no sale en ninguna parte y solo la abre quien tenga su enlace. La puedes armar sin cuenta; para guardarla y compartirla hay que entrar y escoger un nombre público, que es lo único tuyo que ven los demás. Desde la ficha de una obra, «Agregar a una lista» la suma a las que ya tienes. Para mandarla, «Compartir» da un enlace corto, e «Imagen para historias» la dibuja con sus portadas para un estado de WhatsApp o una historia de Instagram.</p>
+                <p>Las hechas por Frozen Project se arman solas con los datos del catálogo y cambian con ellos. Las demás las escriben sus autores: si ves una ofensiva, con spam o con contenido sexual, tócale «Reportar». Con tres reportes deja de salir hasta que se revise.</p>
 
                 <h3>Compartir una obra</h3>
                 <p>Cada obra tiene su propia página, y el botón «Compartir» de su ficha da ese enlace: al mandarlo por WhatsApp o Discord se ven su portada y su título, y Google la puede encontrar. Muestra lo mismo que la ficha, salvo los números que cambian cada día, y «Guardar en mi biblioteca» abre su ficha aquí.</p>
@@ -527,6 +541,7 @@
                                 <span class="solo-lectores" id="anuncioCapitulo" aria-live="polite"></span>
                             </div>
                             <button class="enlace-seccion" id="quitarDeBiblioteca" type="button" hidden>Quitar de mi biblioteca</button>
+                            <button class="boton-secundario a-una-lista" id="agregarALista" type="button" aria-haspopup="dialog" data-listas><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 11.5h11M4 17h6M17.5 13.5v7M14 17h7"/></svg>Agregar a una lista</button>
                         </div>
 
                         <div class="caja caja-leer" id="cajaLeer">
@@ -632,13 +647,13 @@
         </div>
         <!-- Sin sesión -->
         <div id="cuentaFuera">
-            <p class="cuenta-intro">Entra y tu biblioteca te sigue a cualquier celular o computador. Es gratis y opcional: sin cuenta, todo sigue funcionando en este navegador.</p>
+            <p class="cuenta-intro" id="introCuenta">Entra y tu biblioteca te sigue a cualquier celular o computador. Es gratis y opcional: sin cuenta, todo sigue funcionando en este navegador.</p>
             <div class="cuenta-proveedores">
                 <div class="boton-google" id="botonGoogle"></div>
                 <button class="boton-proveedor boton-discord" id="entrarDiscord" type="button">Continuar con Discord</button>
             </div>
             <p class="cuenta-alterno" id="googleAlterno" hidden>¿No aparece el botón de Google? <button class="enlace" id="entrarGoogleRedireccion" type="button">Entra con Google por aquí</button>.</p>
-            <p class="cuenta-letra-chica">Solo guardamos tu nombre, tu correo, tu foto de perfil y tu biblioteca. Al entrar aceptas los <a href="terminos.html">términos</a> y la <a href="privacidad.html">política de privacidad</a>.</p>
+            <p class="cuenta-letra-chica">Solo guardamos tu nombre, tu correo, tu foto de perfil, tu biblioteca y tus listas. Al entrar aceptas los <a href="terminos.html">términos</a> y la <a href="privacidad.html">política de privacidad</a>.</p>
         </div>
 
         <!-- Con sesión -->
@@ -660,7 +675,7 @@
             <p class="cuenta-letra-chica">Al cerrar sesión, tu biblioteca se borra de este navegador, pero sigue guardada en tu cuenta.</p>
             <details class="cuenta-borrar" id="zonaBorrar">
                 <summary>Borrar mi cuenta</summary>
-                <p>Se borran tu cuenta y la biblioteca guardada en ella, para siempre. Si quieres conservar la biblioteca, antes guarda una copia desde «Mi biblioteca».</p>
+                <p>Se borran para siempre tu cuenta, tu biblioteca y tus listas. Si quieres conservar la biblioteca, antes guarda una copia desde «Mi biblioteca».</p>
                 <button class="boton-peligro" id="borrarCuenta" type="button">Sí, borrar mi cuenta</button>
             </details>
         </div>
@@ -671,10 +686,10 @@
     <!-- Avisos cortos (por ejemplo, al terminar de entrar a tu cuenta) -->
     <div class="aviso-global" id="avisoGlobal" role="status" aria-live="polite" hidden></div>
 
-    <script src="sitio.js?v=60bfcb53" defer></script>
-    <script src="biblioteca.js?v=fba5a791" defer></script>
-    <script src="catalogo.js?v=be2369e2" defer></script>
-    <script src="cuenta.js?v=f1f3386d" defer></script>
+    <script src="sitio.js?v=2e1e9973" defer></script>
+    <script src="biblioteca.js?v=78054008" defer></script>
+    <script src="catalogo.js?v=899f9ab1" defer></script>
+    <script src="cuenta.js?v=1bccb90d" defer></script>
     <script src="importar.js?v=68fb7151" defer></script>
 
 </body>
