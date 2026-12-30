@@ -217,7 +217,7 @@
     let puestoPopularidad = new Map();
     let datosListos = false;
     let estado = { tipo: '', generos: [], orden: ORDEN_INICIAL, etiqueta: '', q: '', publicacion: '', anime: false, espanol: false, anio: '', largo: '', sin: [], col: '' };
-    let indiceBusqueda = new Map();   // id -> nombres de la obra, ya normalizados para buscar
+    let indiceBusqueda = null;        // id -> nombres de la obra, ya normalizados para buscar
     let coincidencias = null;         // id -> { nivel, nombre, principal } mientras hay una búsqueda
     let tarjetas = new Map();      // id -> { li, a, datos, alias, guardar } (se arman la primera vez que se ven)
     const POR_TANDA = 30;          // las portadas del catálogo salen de 30 en 30 («Ver más»)
@@ -321,6 +321,7 @@
     const normalizar = t => String(t || '').normalize('NFKC').normalize('NFD').replace(/\p{M}/gu, '')
         .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
+    // Se arma en un rato libre después de abrir la página, o al buscar si es antes
     function construirIndiceBusqueda(){
         indiceBusqueda = new Map(obras.map(o => {
             const t = o.titulos || {};
@@ -357,6 +358,7 @@
 
     function calcularCoincidencias(){
         const q = normalizar(estado.q);
+        if (q && !indiceBusqueda) construirIndiceBusqueda();
         coincidencias = q ? new Map(obras.map(o => [o.id, coincidencia(o, q)]).filter(([, c]) => c)) : null;
     }
 
@@ -966,9 +968,17 @@
     const pausasPop = new Set();
     const panelPop = $('inicioPopulares');
 
+    // Los datos ya vienen en camino desde el <head> (index.html); si no, o al reintentar, se piden aquí
+    function pedirDatos(archivo){
+        const adelantados = window.adelantados || (window.adelantados = {});
+        const enCamino = adelantados[archivo];
+        delete adelantados[archivo];
+        return enCamino || fetch(archivo, { cache: 'no-cache' });
+    }
+
     async function cargarPopulares(){
         try {
-            const r = await fetch('datos/populares.json', { cache: 'no-cache' });
+            const r = await pedirDatos('datos/populares.json');
             if (!r.ok) return null;
             const datos = await r.json();
             return datos && datos.periodos ? datos : null;
@@ -1088,7 +1098,10 @@
         return li;
     }
 
-    // Deja bajando las portadas del periodo que sigue, para que el cambio no muestre huecos
+    // Deja bajando las portadas del periodo que sigue, para que el cambio no muestre huecos. Un poco después, para
+    // que no compitan con las que se están viendo
+    const ESPERA_SIGUIENTES = 3000;
+    let relojSiguientes = 0;
     function adelantarPortadas(periodo){
         elegidasPop(periodo).forEach(({ o }) => {
             const img = new Image();
@@ -1134,7 +1147,8 @@
         }
         const items = elegidasPop(periodo).map(x => itemPopular(x, periodo));
         cambiandoPop = cambiandoPop.then(() => cambiarLista(items, animar));
-        if (populares) adelantarPortadas(PERIODOS_POP[(indice + 1) % PERIODOS_POP.length]);
+        clearTimeout(relojSiguientes);
+        if (populares) relojSiguientes = setTimeout(adelantarPortadas, ESPERA_SIGUIENTES, PERIODOS_POP[(indice + 1) % PERIODOS_POP.length]);
         reiniciarCiclo();
     }
 
@@ -1250,7 +1264,7 @@
     const CENTRO_ABANICO = 2;
     const TAMANOS_ABANICO = '(max-width: 768px) 138px, 227px';
     const TAMANOS_ORILLA = '(max-width: 768px) 76px, 200px';     // las de las puntas casi no se ven: más livianas
-    const ESPERA_ABANICO = 700;
+    const ESPERA_ABANICO = 2000;
     const COPO_ANTES = 240;
     const HIELO_ANTES = 180;
     let vezAbanico = 0;
@@ -1277,23 +1291,26 @@
             const orilla = i === 0 || i === todas.length - 1;
             const img = imagenPortada(o, orilla ? TAMANOS_ORILLA : TAMANOS_ABANICO);
             img.loading = 'eager';
+            img.fetchPriority = 'high';          // son lo primero que se busca con la mirada
             a.append(img);
             const placa = i === CENTRO_ABANICO ? placaPuntaje(o) : null;
             if (placa) a.append(placa);
             li.append(a);
             return li;
         });
-        // Se abre cuando ya llegaron sus portadas; si tardan, sale con el color de cada una
+        // Se abre cuando ya llegaron sus portadas (mientras tanto se ve el copo); si tardan mucho, sale con el
+        // color de cada una
         await Promise.race([
             Promise.all(cartas.map(li => li.querySelector('img').decode().catch(() => {}))),
             new Promise(listo => setTimeout(listo, ESPERA_ABANICO))
         ]);
-        const seAbre = await Frozen.abrirEntrada();       // al abrir la página, salen de entre el hielo
         if (vez !== vezAbanico) return;          // se volvió a cargar mientras tanto
-        // Si no, primero se ve crecer el copo y de él salen las portadas (si Inicio está escondido, crecerá al llegar)
+        // Al abrir la página salen de entre el hielo. Si no, primero se ve crecer el copo y de él salen las
+        // portadas (si Inicio está escondido, crecerá al llegar)
+        const falta = Frozen.faltaParaAbrir();
         const copo = lista.parentElement.getAnimations({ subtree: true }).find(a => a.animationName === 'cristalizar');
         const lleva = copo ? Number(copo.currentTime) || 0 : seVe(lista.parentElement) ? COPO_ANTES : 0;
-        lista.style.setProperty('--espera', `${seAbre ? HIELO_ANTES : Math.max(0, Math.round(COPO_ANTES - lleva))}ms`);
+        lista.style.setProperty('--espera', `${Math.max(0, Math.round(falta == null ? COPO_ANTES - lleva : falta + HIELO_ANTES))}ms`);
         lista.classList.remove('abierto');
         lista.replaceChildren(...cartas);
         const ultima = cartas[cartas.length - 1];
@@ -3174,7 +3191,7 @@
         construirChipsBiblioteca();
         if (!datosListos) zonaGeneros.replaceChildren(crear('p', 'ayuda-filtro', 'Cargando los géneros…'));
         try {
-            const [respuesta, datosPopulares] = await Promise.all([fetch('datos/lista.json', { cache: 'no-cache' }), cargarPopulares()]);
+            const [respuesta, datosPopulares] = await Promise.all([pedirDatos('datos/lista.json'), cargarPopulares()]);
             if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
             const datos = await respuesta.json();
             comunidad = datos.comunidad || null;
@@ -3190,7 +3207,7 @@
             puestoPopularidad = new Map([...obras].sort(ORDENES.populares).map((o, i) => [o.id, i + 1]));
             tarjetas = new Map();
             ordenPintado = catalogoPintado = '';
-            construirIndiceBusqueda();
+            indiceBusqueda = null;
             construirChips();
             construirColecciones();
             pintarPopulares(datosPopulares);
@@ -3199,12 +3216,17 @@
             $('sorprendemeInicio').disabled = false;
             // Los enlaces de Inicio y del menú quedan listos aunque llegues a otro apartado
             pintarInicio();
+            Frozen.alCompas($('listaPopulares'), $('inicioParaTi'), $('vistasRecientes'));
             aplicarRuta(Frozen.ruta(), { inicial: true });
             if (abriendoAqui() && seccionPintada === 'biblioteca') entrarEnFila([...rejillaBib.children]);
             Frozen.pintado({ ficha: Boolean(fichaAbierta) });
-            // El catálogo se arma aparte, en un rato libre después de la entrada: así ya está listo cuando
-            // lo abres (sus portadas no se bajan hasta que se ven)
-            setTimeout(() => window.requestIdleCallback ? requestIdleCallback(pintar, { timeout: 5000 }) : pintar(), 2500);
+            // El catálogo y el índice del buscador se arman aparte, en un rato libre después de la entrada: así ya
+            // están listos cuando los usas (sus portadas no se bajan hasta que se ven)
+            const enUnRato = tarea => window.requestIdleCallback ? requestIdleCallback(tarea, { timeout: 5000 }) : tarea();
+            setTimeout(() => {
+                enUnRato(pintar);
+                enUnRato(() => { if (!indiceBusqueda) construirIndiceBusqueda(); });
+            }, 2500);
         } catch (error){
             mostrarError();
         }

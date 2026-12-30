@@ -58,11 +58,12 @@ Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.
 | `vendor/` | La librería de Supabase (supabase-js) |
 | `vercel.json` | Cuánto guarda el navegador cada archivo; lo escribe `scripts/versiones.mjs` (ver «Editar la página») |
 | `copo.svg` | El copo de nieve que va detrás de las portadas de Inicio; está dibujado con líneas (un brazo repetido seis veces), así que pesa muy poco y se ve nítido en cualquier tamaño |
+| `letras/` | Las tipografías, con su licencia |
 | `googleb0036672334535d5.html` | La verificación de Google Search Console (no borrar) |
 
 ## Editar la página
 
-Los estilos, los scripts, el copo de Inicio y los iconos se piden con la huella de su contenido (`styles.css?v=a41d1639`). Mientras no cambian, el navegador los guarda un año y no vuelve a preguntar por ellos: al volver, una visita pide 3 archivos en vez de 11. Cuando uno cambia, cambia su huella y todos bajan el nuevo.
+Los estilos, los scripts, las letras, el copo de Inicio y los iconos se piden con la huella de su contenido (`styles.css?v=a41d1639`). Mientras no cambian, el navegador los guarda un año y no vuelve a preguntar por ellos: al volver, una visita pide 3 archivos en vez de 11. Cuando uno cambia, cambia su huella y todos bajan el nuevo.
 
 Por eso, después de editar un archivo de la página:
 
@@ -107,5 +108,5 @@ node scripts/lista.mjs
 - **Datos:** [AniList](https://anilist.co), [MyAnimeList](https://myanimelist.net), [Kitsu](https://kitsu.app), [MangaUpdates](https://www.mangaupdates.com) y [MangaDex](https://mangadex.org) (solo los capítulos de las obras que MangaUpdates cuenta por tomos). Las obras y sus portadas pertenecen a sus autores y editoriales.
 - **Modelo de sentimiento:** [BERT multilingüe de NLP Town](https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment) (licencia MIT).
 - **Resúmenes:** [Gemma 4](https://ai.google.dev/gemma) de Google (licencia Apache 2.0).
-- **Tipografías:** Space Grotesk y Poppins, de [Google Fonts](https://fonts.google.com).
+- **Tipografías:** Space Grotesk y Poppins, de [Google Fonts](https://fonts.google.com). Van guardadas en `letras/` (con su licencia, la OFL), así la página no espera a otro sitio para empezar a pintar.
 - **Cuentas:** [Supabase](https://supabase.com) y su librería supabase-js (licencia MIT).

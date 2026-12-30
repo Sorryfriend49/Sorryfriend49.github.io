@@ -485,9 +485,10 @@ export function armarPagina(o, f, contexto){
     <script type="application/ld+json">${datosEstructurados(o, f, texto)}</script>
 
     <link rel="preconnect" href="https://s4.anilist.co">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="preload" href="/letras/space-grotesk.woff2?v=06408904" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/letras/poppins-400.woff2?v=7d93459d" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/letras/poppins-500.woff2?v=cd36de20" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/letras/poppins-600.woff2?v=f4e80d9d" as="font" type="font/woff2" crossorigin>
     ${html`<link rel="stylesheet" href="/${contexto.estilos}">`}
     <script src="/obra.js?v=2bd3cdb9" defer></script>
 </head>
@@ -596,8 +597,9 @@ export function armarContexto(lista, obras, estilos = 'styles.css', hoy = new Da
     };
 }
 
-// Ni las huellas ni el color de fondo que se le avisa al navegador cambian lo que dice la página
-const sinVersiones = texto => texto.replace(/\?v=[\w.-]+/g, '').replace(/\n\s*<meta name="color-scheme"[^>]*>/, '');
+// Ni las huellas, ni las letras y los estilos que pide, ni el color de fondo que se le avisa al navegador cambian lo
+// que dice la página
+const sinVersiones = texto => texto.replace(/\?v=[\w.-]+/g, '').replace(/\n\s*<(?:link rel="(?:preload|preconnect|stylesheet)"|meta name="color-scheme")[^>]*>/g, '');
 
 export async function escribirPaginas({ raiz, hoy = new Date().toISOString().slice(0, 10), registro = console.log } = {}){
     const ruta = nombre => join(raiz, nombre);

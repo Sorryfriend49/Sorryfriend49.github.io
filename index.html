@@ -54,14 +54,14 @@
         })();
     </script>
 
-    <!-- LA ENTRADA se decide antes de pintar nada: en Inicio, con el hielo cerrado (y el copo se pide de una vez,
-         porque es lo primero que se ve); en los demás apartados y en las fichas, directo. Con «menos
-         movimiento» en el sistema, no hay entrada -->
+    <!-- LA ENTRADA se decide antes de pintar nada: en Inicio, con hielo (y el copo se pide de una vez, porque es
+         lo primero que se ve); en los demás apartados y en las fichas, directo. Con «menos movimiento» en el
+         sistema, no hay entrada -->
     <script>
         (function () {
             if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             var enInicio = /^(#inicio)?$/.test(location.hash);
-            document.documentElement.dataset.abre = enInicio ? 'cerrado' : 'directo';
+            document.documentElement.dataset.abre = enInicio ? 'hielo' : 'directo';
             if (!enInicio) return;
             var copo = document.createElement('link');
             copo.rel = 'preload';
@@ -80,10 +80,25 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=e961565b">
     <meta name="theme-color" content="#030a13">
 
-    <!-- FUENTES (Space Grotesk para títulos, Poppins para el texto) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <!-- LETRAS (letras/, ver styles.css): se piden desde ya, para que lleguen junto con los estilos -->
+    <link rel="preload" href="letras/space-grotesk.woff2?v=06408904" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="letras/poppins-400.woff2?v=7d93459d" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="letras/poppins-500.woff2?v=cd36de20" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="letras/poppins-600.woff2?v=f4e80d9d" as="font" type="font/woff2" crossorigin>
+
+    <!-- LO QUE SIGUE: las portadas vienen de AniList (la conexión queda lista) y los datos se piden apenas llegan
+         los estilos, sin esperar a los scripts: catalogo.js los recoge -->
+    <link rel="preconnect" href="https://s4.anilist.co">
+    <script>
+        function adelantarDatos() {
+            if (window.adelantados) return;
+            window.adelantados = {};
+            ['datos/lista.json', 'datos/populares.json'].forEach(function (archivo) {
+                adelantados[archivo] = fetch(archivo, { cache: 'no-cache' });
+                adelantados[archivo].catch(function () {});     // si falla, avisa catalogo.js
+            });
+        }
+    </script>
 
     <!-- VISTA PREVIA AL COMPARTIR (WhatsApp, Discord, Telegram, Facebook, X) -->
     <link rel="canonical" href="https://frozen-project.vercel.app/">
@@ -118,13 +133,14 @@
          archivo se corre node scripts/versiones.mjs, y si se olvida, GitHub lo corrige al subirlo.
          Las páginas de cada obra (obra/<id>/) se ponen al día solas con la tarea de lunes a viernes, o al
          momento con node scripts/paginas.mjs. -->
-    <link rel="stylesheet" href="styles.css?v=39a2c217">
+    <link rel="stylesheet" href="styles.css?v=3bbc11e7" onload="adelantarDatos()">
 </head>
 
 <body>
 
-    <!-- LA ENTRADA: el hielo que tapa la pantalla al abrir Inicio, las seis grietas que salen del copo y lo parten,
-         y el copo (ver «ENTRADA» en styles.css y en sitio.js). Solo se ve si el <head> puso data-abre -->
+    <!-- LA ENTRADA: el hielo que tapa la pantalla al abrir Inicio (seis pedazos), las seis grietas que salen del
+         copo y lo parten, y el copo (ver «ENTRADA» en styles.css y en sitio.js). Solo se ve si el <head> puso
+         data-abre; lo de detrás que va entrando lleva la clase «entra» -->
     <div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b><span class="telon-copo"></span></div>
 
     <!-- BARRA: el nombre, el menú y la cuenta. En el celular el menú queda abajo, al alcance del pulgar -->
@@ -153,12 +169,12 @@
         <section class="seccion seccion-inicio" data-seccion="inicio" aria-labelledby="tituloInicio">
             <div class="ancho">
                 <div class="inicio-texto">
-                    <h2 id="tituloInicio" tabindex="-1"><span>Qué</span> <span>leer</span> <span>según</span> <span>la</span> <span>comunidad</span></h2>
-                    <p>Puntajes combinados de AniList, MyAnimeList, Kitsu y MangaUpdates, reseñas sin spoilers y tu biblioteca en un solo lugar.</p>
+                    <h2 id="tituloInicio" tabindex="-1"><span class="entra">Qué</span> <span class="entra">leer</span> <span class="entra">según</span> <span class="entra">la</span> <span class="entra">comunidad</span></h2>
+                    <p class="entra">Puntajes combinados de AniList, MyAnimeList, Kitsu y MangaUpdates, reseñas sin spoilers y tu biblioteca en un solo lugar.</p>
                     <div class="inicio-botones">
-                        <a class="boton-principal" id="explorarCatalogo" href="#catalogo">Explorar catálogo</a>
+                        <a class="boton-principal entra" id="explorarCatalogo" href="#catalogo">Explorar catálogo</a>
                         <!-- Sorpréndeme: abre una obra al azar entre las bien valoradas (ver catalogo.js) -->
-                        <button class="boton-secundario" id="sorprendemeInicio" type="button" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>Sorpréndeme</button>
+                        <button class="boton-secundario entra" id="sorprendemeInicio" type="button" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>Sorpréndeme</button>
                     </div>
                 </div>
 
@@ -172,7 +188,7 @@
 
                 <!-- Lo más popular: rota entre hoy, la semana, el mes y las más recientes en salir (ver catalogo.js y datos/populares.json) -->
                 <section class="inicio-populares" id="inicioPopulares" aria-labelledby="tituloPopulares">
-                    <div class="fila-titulo">
+                    <div class="fila-titulo entra">
                         <h3 id="tituloPopulares">Lo más popular hoy</h3>
                         <div class="populares-mandos">
                             <div class="periodos-populares" id="periodosPopulares" role="group" aria-label="Qué mostrar">
@@ -198,7 +214,7 @@
                 </section>
 
                 <!-- «Para ti», según tu biblioteca; si todavía no tiene con qué, las aclamadas en todas partes -->
-                <section class="inicio-para-ti" id="inicioParaTi" aria-labelledby="tituloParaTi" hidden>
+                <section class="inicio-para-ti entra" id="inicioParaTi" aria-labelledby="tituloParaTi" hidden>
                     <div class="fila-titulo">
                         <h3 id="tituloParaTi"></h3>
                         <a class="boton-secundario boton-fila" id="enlaceParaTi" href="#biblioteca"></a>
@@ -207,7 +223,7 @@
                 </section>
 
                 <!-- Vistas hace poco: las últimas fichas que abriste, guardadas solo en este navegador (ver catalogo.js) -->
-                <section class="vistas-recientes" id="vistasRecientes" aria-labelledby="tituloVistas" hidden>
+                <section class="vistas-recientes entra" id="vistasRecientes" aria-labelledby="tituloVistas" hidden>
                     <div class="fila-titulo">
                         <h3 id="tituloVistas">Vistas hace poco</h3>
                         <button class="enlace-seccion" id="borrarVistas" type="button">Borrar</button>
@@ -655,9 +671,9 @@
     <!-- Avisos cortos (por ejemplo, al terminar de entrar a tu cuenta) -->
     <div class="aviso-global" id="avisoGlobal" role="status" aria-live="polite" hidden></div>
 
-    <script src="sitio.js?v=7c12fab1" defer></script>
+    <script src="sitio.js?v=367fc773" defer></script>
     <script src="biblioteca.js?v=fba5a791" defer></script>
-    <script src="catalogo.js?v=13c8bb82" defer></script>
+    <script src="catalogo.js?v=38be5a98" defer></script>
     <script src="cuenta.js?v=f1f3386d" defer></script>
     <script src="importar.js?v=68fb7151" defer></script>
 

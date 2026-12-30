@@ -1,12 +1,81 @@
 /* ===================================
    FROZEN PROJECT: estilos del sitio
-   Orden: colores y medidas · base · barra y menú · botones y campos · Inicio · portadas ·
+   Orden: letras · colores y medidas · base · barra y menú · botones y campos · Inicio · portadas ·
    catálogo · ficha · Mi biblioteca · diálogos y avisos · Sobre el sitio y páginas sueltas ·
    pantallas medianas · celular · movimiento · entrada · menos movimiento.
    Sin desenfoques, máscaras ni mezclas de capas: pesan en los celulares, y así el mismo diseño
-   se puede llevar a la aplicación. (Las letras se cargan desde cada página con <link>.)
+   se puede llevar a la aplicación.
    Lo de «pasar el mouse» va dentro de @media (hover: hover): con el dedo se quedaría pegado.
 =================================== */
+
+/* ===================================
+   LETRAS: Space Grotesk para los títulos y Poppins para el texto (letras/, con su licencia)
+   Las sirve la página misma, así no hay que esperar a otro sitio para empezar a pintar. Las «-ext» solo se
+   bajan si aparece una letra poco común, como la ō de un título. (Cada página adelanta las otras con <link>.)
+=================================== */
+@font-face{
+    font-family: 'Space Grotesk';
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("letras/space-grotesk.woff2?v=06408904") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face{
+    font-family: 'Space Grotesk';
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("letras/space-grotesk-ext.woff2?v=952dddb4") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face{
+    font-family: 'Poppins';
+    font-weight: 400;
+    font-display: swap;
+    src: url("letras/poppins-400.woff2?v=7d93459d") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face{
+    font-family: 'Poppins';
+    font-weight: 400;
+    font-display: swap;
+    src: url("letras/poppins-400-ext.woff2?v=0b1fcab4") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face{
+    font-family: 'Poppins';
+    font-weight: 500;
+    font-display: swap;
+    src: url("letras/poppins-500.woff2?v=cd36de20") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face{
+    font-family: 'Poppins';
+    font-weight: 500;
+    font-display: swap;
+    src: url("letras/poppins-500-ext.woff2?v=af5fda16") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face{
+    font-family: 'Poppins';
+    font-weight: 600;
+    font-display: swap;
+    src: url("letras/poppins-600.woff2?v=f4e80d9d") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face{
+    font-family: 'Poppins';
+    font-weight: 600;
+    font-display: swap;
+    src: url("letras/poppins-600-ext.woff2?v=bb1f2d58") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 /* ===================================
    COLORES Y MEDIDAS (hielo)
@@ -4125,12 +4194,16 @@ body.ficha-abierta main > .seccion{
 }
 
 ::view-transition-new(menu):only-child{
-    animation: esconder-menu 260ms var(--curva) reverse both;
+    animation: mostrar-menu 260ms var(--curva) both;
 }
 
 @keyframes esconder-menu{
     from{ transform: none; }
     to{ transform: translateY(100%); }
+}
+
+@keyframes mostrar-menu{
+    from{ transform: translateY(100%); }
 }
 
 /* ----- Por el menú: lo nuevo entra desde el lado al que vas ----- */
@@ -4460,21 +4533,26 @@ body.ficha-abierta main > .seccion{
 
 /* ===================================
    ENTRADA: al abrir la página
-   En Inicio, el hielo tapa la pantalla: del copo salen seis grietas que lo parten y los pedazos se abren
-   (.telon, en index.html). Detrás entra todo, una cosa tras otra. La maneja sitio.js con <html data-abre>:
-   «cerrado» y después «abriendo». En los demás apartados no hay hielo: «directo»
+   En Inicio, el hielo tapa la pantalla: crece el copo, de él salen seis grietas y, apenas terminan (--abre), los
+   seis pedazos se separan (.telon, en index.html). Detrás va entrando todo, una cosa tras otra (.entra). Es un
+   solo reloj, que arranca con la primera pintura y lleva la tarjeta gráfica: no espera a los scripts ni a los
+   datos, así que en un celular lento dura lo mismo. sitio.js solo lo adelanta si tocas la pantalla y quita el
+   hielo al final. En los demás apartados no hay hielo (data-abre="directo"): lo que vas a ver entra ya
 =================================== */
+:root{
+    --abre: 400ms;
+}
+
 .telon{
     display: none;
 }
 
-[data-abre="cerrado"] .telon, [data-abre="abriendo"] .telon{
-    /* Su centro es el del copo de Inicio (.vitrina-cuadro). --dx y --dy: cuánto se aparta del de la pantalla */
+[data-abre="hielo"] .telon{
+    /* Su centro (--cx, --cy) es el del copo de Inicio (.vitrina-cuadro). --dx: cuánto se aparta del de la pantalla */
     --alto: min(calc(var(--zona-inicio) * .74), 24vw);
     --dx: min(318px, calc(50vw - var(--alto) - 16px));
     --cx: calc(50% + var(--dx));
     --cy: calc(var(--alto-barra) + var(--zona-inicio) * .47);
-    --dy: calc(var(--cy) - 50vh);
     position: fixed;
     top: 0;
     right: 0;
@@ -4483,37 +4561,46 @@ body.ficha-abierta main > .seccion{
     display: block;
     height: 100vh;
     overflow: hidden;
-    animation: retirar-telon 1ms linear 7s forwards;      /* por si sitio.js no llega: la página nunca se queda tapada */
+    animation: retirar-telon 1ms linear calc(var(--abre) + 1500ms) forwards;
 }
 
+/* Lo quita sitio.js; esto es por si no llega. (Escondido desde la mitad: si solo lo estuviera al final, un decimal
+   de menos en el reloj lo dejaría a la vista) */
 @keyframes retirar-telon{
-    to{ visibility: hidden; }
+    50%, to{ visibility: hidden; }
 }
 
-[data-abre="cerrado"] .telon{
-    background: var(--fondo);
+/* Mientras hay hielo, en el PC la barra de desplazamiento no se ve (su lugar queda) */
+@media (min-width: 769px){
+    [data-abre="hielo"]{
+        scrollbar-color: transparent transparent;
+    }
 }
 
-[data-abre="abriendo"] .telon{
-    pointer-events: none;
+/* Primero el hielo es uno solo; se deshace a la vez que corren las grietas y deja ver los pedazos */
+.telon::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(circle 70vmax at var(--cx) var(--cy), #163350, #071220);
+    animation: apagar 240ms linear 140ms forwards;
 }
 
-/* Cada pedazo es un triángulo con la punta en el copo, entre dos brazos: --x1 --y1 y --x2 --y2 dicen hacia dónde
-   va cada uno, y --x --y, hacia dónde se va el pedazo (--g: el ángulo del primero). Los bordes llevan luz, como
-   un cristal tallado */
+/* Cada pedazo es un triángulo con la punta en el copo (--px --py, en su propia caja), entre dos brazos: --x1 --y1 y
+   --x2 --y2 dicen hacia dónde va cada uno, --g es el ángulo del primero, y --x --y, hacia dónde se va el pedazo.
+   Las cajas son lo más pequeñas que se puede: así la primera pintura no espera */
 .telon i{
     --claro: #1a3a5a;
     --oscuro: #081626;
-    --borde1: calc(50% + var(--dy) * var(--x1) - var(--dx) * var(--y1));
-    --borde2: calc(50% + var(--dx) * var(--y2) - var(--dy) * var(--x2));
     position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(calc(var(--g) + 180deg), rgba(168, 198, 236, .5) var(--borde1), rgba(168, 198, 236, .1) calc(var(--borde1) + 3px), transparent calc(var(--borde1) + 70px)),
-        linear-gradient(calc(var(--g) + 60deg), rgba(168, 198, 236, .5) var(--borde2), rgba(168, 198, 236, .1) calc(var(--borde2) + 3px), transparent calc(var(--borde2) + 70px)),
-        radial-gradient(circle 70vmax at var(--cx) var(--cy), var(--claro), var(--oscuro));
-    clip-path: polygon(var(--cx) var(--cy), calc(var(--cx) + var(--x1) * 200vmax) calc(var(--cy) + var(--y1) * 200vmax), calc(var(--cx) + var(--x2) * 200vmax) calc(var(--cy) + var(--y2) * 200vmax));
-    transform-origin: var(--cx) var(--cy);
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle 70vmax at var(--px) var(--py), var(--claro), var(--oscuro));
+    clip-path: polygon(var(--px) var(--py), calc(var(--px) + var(--x1) * 200vmax) calc(var(--py) + var(--y1) * 200vmax), calc(var(--px) + var(--x2) * 200vmax) calc(var(--py) + var(--y2) * 200vmax));
+    transform-origin: var(--px) var(--py);
+    overflow: hidden;
+    animation: abrir-hielo 840ms cubic-bezier(.5, 0, .2, 1) var(--abre) forwards;
 }
 
 .telon i:nth-of-type(2n){
@@ -4521,20 +4608,46 @@ body.ficha-abierta main > .seccion{
     --oscuro: #050f1c;
 }
 
-.telon i:nth-of-type(1){ --g: -90deg; --x1: 0; --y1: -1; --x2: .866; --y2: -.5; --x: .5; --y: -.866; }
-.telon i:nth-of-type(2){ --g: -30deg; --x1: .866; --y1: -.5; --x2: .866; --y2: .5; --x: 1; --y: 0; }
-.telon i:nth-of-type(3){ --g: 30deg; --x1: .866; --y1: .5; --x2: 0; --y2: 1; --x: .5; --y: .866; }
-.telon i:nth-of-type(4){ --g: 90deg; --x1: 0; --y1: 1; --x2: -.866; --y2: .5; --x: -.5; --y: .866; }
-.telon i:nth-of-type(5){ --g: 150deg; --x1: -.866; --y1: .5; --x2: -.866; --y2: -.5; --x: -1; --y: 0; }
-.telon i:nth-of-type(6){ --g: 210deg; --x1: -.866; --y1: -.5; --x2: 0; --y2: -1; --x: -.5; --y: -.866; }
+/* A la derecha del copo */
+.telon i:nth-of-type(-n+3){
+    --px: 0px;
+    right: 0;
+    left: var(--cx);
+}
+
+/* Y a la izquierda */
+.telon i:nth-of-type(n+4){
+    --px: 100%;
+    width: var(--cx);
+}
+
+.telon i:nth-of-type(1){ --g: -90deg; --x1: 0; --y1: -1; --x2: .866; --y2: -.5; --x: .5; --y: -.866; --py: 100%; height: var(--cy); }
+.telon i:nth-of-type(2){ --g: -30deg; --x1: .866; --y1: -.5; --x2: .866; --y2: .5; --x: 1; --y: 0; --py: var(--cy); height: calc(var(--cy) + (50vw - var(--dx)) * .58); }
+.telon i:nth-of-type(3){ --g: 30deg; --x1: .866; --y1: .5; --x2: 0; --y2: 1; --x: .5; --y: .866; --py: 0px; top: var(--cy); bottom: 0; }
+.telon i:nth-of-type(4){ --g: 90deg; --x1: 0; --y1: 1; --x2: -.866; --y2: .5; --x: -.5; --y: .866; --py: 0px; top: var(--cy); bottom: 0; }
+.telon i:nth-of-type(5){ --g: 150deg; --x1: -.866; --y1: .5; --x2: -.866; --y2: -.5; --x: -1; --y: 0; --py: var(--cy); height: min(100%, calc(var(--cy) + (50vw + var(--dx)) * .58)); }
+.telon i:nth-of-type(6){ --g: 210deg; --x1: -.866; --y1: -.5; --x2: 0; --y2: -1; --x: -.5; --y: -.866; --py: 100%; height: var(--cy); }
 
 /* En el PC el copo está a la derecha: el pedazo de la izquierda, que tapa el título, tiene más que recorrer */
 @media (min-width: 769px){
     .telon i:nth-of-type(5){ --x: -1.35; }
 }
 
-[data-abre="abriendo"] .telon i{
-    animation: abrir-hielo 840ms cubic-bezier(.5, 0, .2, 1) forwards;
+/* Los dos bordes que dan al copo llevan luz, como un cristal tallado */
+.telon i::before, .telon i::after{
+    content: "";
+    position: absolute;
+    top: var(--py);
+    left: var(--px);
+    width: 200vmax;
+    height: 70px;
+    background: linear-gradient(rgba(168, 198, 236, .5), rgba(168, 198, 236, .1) 3px, transparent);
+    transform-origin: 0 0;
+    transform: rotate(var(--g));
+}
+
+.telon i::after{
+    transform: rotate(calc(var(--g) + 60deg)) scaleY(-1);
 }
 
 @keyframes abrir-hielo{
@@ -4545,17 +4658,19 @@ body.ficha-abierta main > .seccion{
     }
 }
 
+/* Las grietas y el copo se apagan apenas el hielo se mueve: el copo de la página espera debajo, ya entero */
 .telon b{
     position: absolute;
     top: var(--cy);
     left: var(--cx);
+    z-index: 2;
     width: 130vmax;
     height: 3px;
     margin-top: -1.5px;
     background: linear-gradient(90deg, #fff, var(--hielo) 18vmax, var(--acero) 80vmax);
     transform-origin: 0 50%;
     transform: rotate(var(--rumbo));
-    animation: grieta 260ms cubic-bezier(.5, 0, .1, 1) 140ms backwards;
+    animation: grieta 260ms cubic-bezier(.5, 0, .1, 1) 140ms backwards, apagar 110ms linear var(--abre) forwards;
 }
 
 .telon b:nth-of-type(1){ --rumbo: -90deg; }
@@ -4565,20 +4680,26 @@ body.ficha-abierta main > .seccion{
 .telon b:nth-of-type(5){ --rumbo: 150deg; }
 .telon b:nth-of-type(6){ --rumbo: 210deg; }
 
+/* (desde casi nada y no desde cero: con cero, en Safari se tuercen mientras salen) */
 @keyframes grieta{
-    from{ transform: rotate(var(--rumbo)) scaleX(0); }
-}
-
-[data-abre="abriendo"] .telon b{
-    animation: apagar 200ms linear forwards;
+    from{ transform: rotate(var(--rumbo)) scaleX(.001); }
 }
 
 .telon-copo{
     position: absolute;
     top: calc(var(--cy) - var(--alto) * 1.24);
     left: calc(var(--cx) - var(--alto) * 1.24);
+    z-index: 2;
     width: calc(var(--alto) * 2.48);
     height: calc(var(--alto) * 2.48);
+    animation: apagar 160ms linear var(--abre) forwards;
+}
+
+/* (crece aparte: dos animaciones de lo mismo en un solo elemento ya no las lleva la tarjeta gráfica) */
+.telon-copo::before{
+    content: "";
+    position: absolute;
+    inset: 0;
     background: url("copo.svg?v=908939be") center / 100% 100% no-repeat;
     animation: nacer-copo 380ms cubic-bezier(.2, .8, .2, 1);
 }
@@ -4590,55 +4711,52 @@ body.ficha-abierta main > .seccion{
     }
 }
 
-[data-abre="abriendo"] .telon-copo{
-    animation: apagar 260ms linear forwards;
-}
-
-/* El de la página espera debajo, ya entero */
 [data-abre] .vitrina-cuadro::before{
     animation: none;
 }
 
-/* Lo que hay detrás entra desde arriba hacia abajo, mientras el hielo se abre */
-#tituloInicio span{
-    display: inline-block;
-}
-
-/* (en el celular el menú va dentro de la barra y pegado abajo: si se moviera la barra, se iría con ella) */
+/* La barra baja. En el celular no: bajan el nombre y la cuenta, y sube el menú, que va dentro de la barra pero
+   pegado abajo (si se moviera la barra, se iría con ella) */
 @media (min-width: 769px){
-    :is([data-abre="abriendo"], [data-abre="directo"]) .barra{
+    [data-abre] .barra{
         animation: bajar-barra 460ms var(--curva) backwards;
     }
 
-    [data-abre="abriendo"] .barra{
-        animation-delay: 120ms;
+    [data-abre="hielo"] .barra{
+        animation-delay: calc(var(--abre) + 100ms);
     }
 }
 
 @media (max-width: 768px){
-    :is([data-abre="abriendo"], [data-abre="directo"]) :is(.marca, .boton-cuenta){
+    [data-abre] :is(.marca, .boton-cuenta){
         animation: bajar-barra 460ms var(--curva) backwards;
     }
 
-    :is([data-abre="abriendo"], [data-abre="directo"]) .menu{
-        animation: esconder-menu 460ms var(--curva) reverse backwards;
+    [data-abre] .menu{
+        animation: mostrar-menu 460ms var(--curva) backwards;
     }
 
-    [data-abre="abriendo"] :is(.marca, .boton-cuenta, .menu){
-        animation-delay: 160ms;
+    [data-abre="hielo"] :is(.marca, .boton-cuenta, .menu){
+        animation-delay: calc(var(--abre) + 100ms);
     }
-}
-
-[data-abre="directo"] main > .seccion{
-    animation: subir 460ms var(--curva) 60ms backwards;
-}
-
-[data-abre="abriendo"] :is(#tituloInicio span, .inicio-texto p, .inicio-botones > *, .inicio-populares .fila-titulo, .inicio-populares .tira > li, .inicio-para-ti, .vistas-recientes){
-    animation: subir 460ms var(--curva) var(--turno, 0ms) backwards;
 }
 
 @keyframes bajar-barra{
     from{ transform: translateY(-100%); }
+}
+
+/* Lo demás sube a su puesto. --turno: cuándo le toca. --ya: lo que llevaba la entrada cuando se pintó, para que lo
+   que trae catalogo.js entre a tiempo con el resto (sitio.js) */
+#tituloInicio .entra{
+    display: inline-block;
+}
+
+[data-abre="hielo"] :is(.entra, .inicio-populares .tarjeta:nth-child(-n+6)){
+    animation: subir 460ms var(--curva) calc(var(--abre) - var(--ya, 0ms) + var(--turno, 0ms)) backwards;
+}
+
+[data-abre="directo"] main > .seccion{
+    animation: subir 460ms var(--curva) 60ms backwards;
 }
 
 @keyframes subir{
@@ -4648,25 +4766,37 @@ body.ficha-abierta main > .seccion{
     }
 }
 
-#tituloInicio span:nth-child(1){ --turno: 80ms; }
-#tituloInicio span:nth-child(2){ --turno: 115ms; }
-#tituloInicio span:nth-child(3){ --turno: 150ms; }
-#tituloInicio span:nth-child(4){ --turno: 185ms; }
-#tituloInicio span:nth-child(5){ --turno: 220ms; }
+#tituloInicio :nth-child(1){ --turno: 80ms; }
+#tituloInicio :nth-child(2){ --turno: 115ms; }
+#tituloInicio :nth-child(3){ --turno: 150ms; }
+#tituloInicio :nth-child(4){ --turno: 185ms; }
+#tituloInicio :nth-child(5){ --turno: 220ms; }
 .inicio-texto p{ --turno: 240ms; }
 .inicio-botones > :first-child{ --turno: 270ms; }
 .inicio-botones > :last-child{ --turno: 310ms; }
 .inicio-populares .fila-titulo{ --turno: 160ms; }
-.inicio-populares .tira > li:nth-child(1){ --turno: 180ms; }
-.inicio-populares .tira > li:nth-child(2){ --turno: 225ms; }
-.inicio-populares .tira > li:nth-child(3){ --turno: 270ms; }
-.inicio-populares .tira > li:nth-child(4){ --turno: 315ms; }
-.inicio-populares .tira > li:nth-child(5){ --turno: 360ms; }
-.inicio-populares .tira > li:nth-child(6){ --turno: 405ms; }
+.inicio-populares .tarjeta:nth-child(1){ --turno: 180ms; }
+.inicio-populares .tarjeta:nth-child(2){ --turno: 225ms; }
+.inicio-populares .tarjeta:nth-child(3){ --turno: 270ms; }
+.inicio-populares .tarjeta:nth-child(4){ --turno: 315ms; }
+.inicio-populares .tarjeta:nth-child(5){ --turno: 360ms; }
+.inicio-populares .tarjeta:nth-child(6){ --turno: 405ms; }
 .inicio-para-ti, .vistas-recientes{ --turno: 380ms; }
 
+/* En el PC, el lema espera a que se quite de encima el pedazo de la izquierda */
+@media (min-width: 769px){
+    #tituloInicio :nth-child(1){ --turno: 190ms; }
+    #tituloInicio :nth-child(2){ --turno: 220ms; }
+    #tituloInicio :nth-child(3){ --turno: 250ms; }
+    #tituloInicio :nth-child(4){ --turno: 280ms; }
+    #tituloInicio :nth-child(5){ --turno: 310ms; }
+    .inicio-texto p{ --turno: 330ms; }
+    .inicio-botones > :first-child{ --turno: 355ms; }
+    .inicio-botones > :last-child{ --turno: 385ms; }
+}
+
 @media (max-width: 768px){
-    [data-abre="cerrado"] .telon, [data-abre="abriendo"] .telon{
+    [data-abre="hielo"] .telon{
         --alto: 206px;
         --dx: 0px;
         --cy: calc(var(--alto-barra) + 128px);
