@@ -4808,11 +4808,63 @@ body.ficha-abierta main > .seccion{
     .inicio-botones > :last-child{ --turno: 385ms; }
 }
 
+/* En el celular todo va más corto y más suave: la pantalla es angosta y casi siempre pinta 60 veces por segundo
+   (la de un PC de juegos, 144 o más), así que con los tramos del PC cada cosa avanzaría a saltos. El copo crece sin
+   dar tanta vuelta, cada grieta llega justo hasta su borde y los pedazos se apartan apenas lo que hace falta: los de
+   abajo, como dos puertas, y se deshacen mientras salen */
 @media (max-width: 768px){
+    :root{
+        --abre: 470ms;
+    }
+
     [data-abre="hielo"] .telon{
         --alto: 206px;
         --dx: 0px;
         --cy: calc(var(--alto-barra) + 128px);
+    }
+
+    .telon::before{
+        animation: apagar 110ms linear 360ms forwards;
+    }
+
+    .telon-copo{
+        animation-duration: 180ms;
+    }
+
+    .telon-copo::before{
+        animation: nacer-copo 560ms cubic-bezier(.25, .45, .4, 1);
+    }
+
+    @keyframes nacer-copo{
+        from{
+            opacity: 0;
+            transform: rotate(-8deg) scale(.5);
+        }
+    }
+
+    .telon b{
+        width: 64vw;
+        animation: grieta 300ms cubic-bezier(.35, .1, .4, 1) 190ms backwards, apagar 110ms linear var(--abre) forwards;
+    }
+
+    .telon b:nth-of-type(1){ width: var(--cy); }
+    .telon b:nth-of-type(4){ width: calc(100vh - var(--cy)); }
+
+    .telon i{
+        animation: abrir-hielo 1000ms cubic-bezier(.25, .25, .3, 1) var(--abre) forwards;
+    }
+
+    .telon i:nth-of-type(1){ --giro: 4deg; }
+    .telon i:nth-of-type(2){ --giro: 0deg; }
+    .telon i:nth-of-type(3){ --giro: -4deg; --x: .94; --y: .34; }
+    .telon i:nth-of-type(4){ --giro: 4deg; --x: -.94; --y: .34; }
+    .telon i:nth-of-type(5){ --giro: 0deg; }
+    .telon i:nth-of-type(6){ --giro: -4deg; }
+
+    @keyframes abrir-hielo{
+        20%{ opacity: 1; }
+        60%, to{ opacity: 0; }
+        to{ transform: translate(calc(var(--x) * 62vw), calc(var(--y) * 62vw)) rotate(var(--giro)); }
     }
 }
 
