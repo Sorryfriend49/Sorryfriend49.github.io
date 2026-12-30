@@ -4540,7 +4540,7 @@ body.ficha-abierta main > .seccion{
    hielo al final. En los demás apartados no hay hielo (data-abre="directo"): lo que vas a ver entra ya
 =================================== */
 :root{
-    --abre: 400ms;
+    --abre: 330ms;
 }
 
 .telon{
@@ -4570,11 +4570,18 @@ body.ficha-abierta main > .seccion{
     50%, to{ visibility: hidden; }
 }
 
-/* Mientras hay hielo, en el PC la barra de desplazamiento no se ve (su lugar queda) */
+/* En el PC, la barra de desplazamiento no se ve mientras hay hielo, y su lugar lleva el color de él hasta que se
+   va el pedazo de ese lado */
 @media (min-width: 769px){
     [data-abre="hielo"]{
         scrollbar-color: transparent transparent;
+        background-color: #0d2033;
+        animation: soltar-orilla 1ms linear calc(var(--abre) + 190ms) forwards;
     }
+}
+
+@keyframes soltar-orilla{
+    50%, to{ background-color: var(--fondo); }
 }
 
 /* Primero el hielo es uno solo; se deshace a la vez que corren las grietas y deja ver los pedazos */

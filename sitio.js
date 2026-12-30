@@ -105,10 +105,10 @@
        hielo y detrás va entrando todo. Aquí se adelanta si tocas la pantalla, se le dice a catalogo.js por dónde
        va, para que lo que él pinta entre a tiempo, y al final se quita el hielo. En los demás apartados no hay
        hielo («directo»): lo que vas a ver entra apenas está. */
-    const ABRE = 400;                // lo mismo que --abre
+    const ABRE = 330;                // lo mismo que --abre
     const DESPUES_DEL_HIELO = 80;    // lo último en entrar termina un poco después que el hielo
     const DURA_DIRECTO = 900;        // sin hielo: lo que tarda en entrar todo
-    const DE_LA_ENTRADA = /^(retirar-telon|apagar|abrir-hielo|grieta|nacer-copo|bajar-barra|mostrar-menu|subir|abrir-abanico|encender)$/;
+    const DE_LA_ENTRADA = /^(retirar-telon|soltar-orilla|apagar|abrir-hielo|grieta|nacer-copo|bajar-barra|mostrar-menu|subir|abrir-abanico|encender)$/;
     const telon = document.querySelector('.telon');
     // El reloj es el de los pedazos: empieza cuando la tarjeta gráfica ya los tiene en la pantalla
     const reloj = raiz.dataset.abre === 'hielo' && telon.getAnimations ? telon.firstElementChild.getAnimations()[0] : null;
