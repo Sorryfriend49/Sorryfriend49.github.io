@@ -390,6 +390,10 @@ export function prepararEtiquetas(tags){
     return { etiquetas, sinTraducir };
 }
 
+// Las que se guardaron en inglés y ya se tradujeron (o ya no se muestran), sin esperar a que se renueve la obra
+export const etiquetasAlDia = lista => (lista || []).filter(e => e && !(e.en && ETIQUETAS_OCULTAS.has(e.nombre)))
+    .map(e => e.en && ETIQUETAS[e.nombre] ? { id: slug(ETIQUETAS[e.nombre]), nombre: ETIQUETAS[e.nombre], voto: e.voto } : e);
+
 /* ---------- Recomendaciones de los lectores de AniList ("si te gustó…") ----------
    nodos: [{ rating (votos a favor menos en contra), mediaRecommendation }].
    Manga, manhwa, manhua y novelas (nunca obras para adultos), con 3 votos o más. */
@@ -485,7 +489,8 @@ export function capitulosDeMangaUpdates(serie){
     const estado = String(serie.status || '');
     const numeros = patron => [...estado.matchAll(patron)].map(m => Number(m[1])).filter(n => Number.isFinite(n) && n > 0 && n < 100000);
     const ultimo = Math.max(0, Number(serie.latest_chapter) || 0, ...numeros(/(\d+)\s+chapters?\b/gi));
-    const tomos = Math.max(0, ...numeros(/(\d+)\s+volumes?\b/gi));
+    // «10 LN Volumes (Ongoing) 8 Web Volumes (Complete)»: cuentan los tomos de la novela, no los de su versión en internet
+    const tomos = Math.max(0, ...numeros(/(\d+)\s+(?:LN\s+|light\s+novel\s+)?volumes?\b/gi));
     return capitulosPlausibles({ ultimo, tomos });
 }
 

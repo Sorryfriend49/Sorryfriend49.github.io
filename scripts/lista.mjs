@@ -20,7 +20,7 @@
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { capitulosPlausibles, fuentesConPuntaje } from './analisis.mjs';
+import { capitulosPlausibles, etiquetasAlDia, fuentesConPuntaje } from './analisis.mjs';
 
 export const CARPETA_FICHAS = 'datos/fichas';
 const PORTADAS = 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/';
@@ -130,13 +130,15 @@ export function armarLista(catalogo, comunidad, historial = null){
         const c = porAniList[String(o.ids && o.ids.anilist)] || null;
         const grupos = masDelAutor(o);
         const anilist = (o.comunidad && o.comunidad.anilist) || {};
-        const deLaObra = (c && Array.isArray(c.etiquetas)) ? c.etiquetas : [];
+        const deLaObra = etiquetasAlDia(c && c.etiquetas);
         deLaObra.forEach(e => { if (e && e.id && !etiquetas[e.id]) etiquetas[e.id] = sinVacios({ nombre: e.nombre, en: e.en ? true : null }); });
         const actividad = (c && c.actividad) || {};
         // Capítulos publicados hasta ahora (MangaUpdates, Kitsu o MangaDex), sin los imposibles
         const publicados = capitulosPlausibles(c && c.capitulos);
         const fuentes = fuentesConPuntaje(c && c.fuentes);
         const novela = o.tipo === 'novela';
+        // Tomos de una novela que sigue saliendo: los publicados. AniList a veces ya cuenta los anunciados
+        const tomosNovela = novela ? (o.estado !== 'terminado' && publicados && publicados.tomos) || o.tomos || (publicados && publicados.tomos) || null : null;
         if (Array.isArray(o.sinonimos) && o.sinonimos.length && o.ids && Number.isInteger(o.ids.anilist)) nombres.set(o.ids.anilist, o.sinonimos);
         // Lo que la página necesita sin abrir la ficha (los géneros van siempre, aunque estén vacíos)
         obras.push({ ...sinVacios({
@@ -153,7 +155,7 @@ export function armarLista(catalogo, comunidad, historial = null){
             // Capítulos (filtro «Extensión»): los de AniList si ya terminó; si sigue saliendo, los
             // publicados hasta ahora según MangaUpdates, Kitsu o MangaDex (lo mismo que dice la ficha).
             // Las novelas se cuentan por tomos: ahí van sus tomos
-            cap: (novela ? o.tomos || (publicados && publicados.tomos) : o.capitulos || (publicados && publicados.ultimo)) || null,
+            cap: tomosNovela || (!novela && (o.capitulos || (publicados && publicados.ultimo))) || null,
             generos: o.generos,
             portada: typeof o.portada === 'string' && o.portada.startsWith(PORTADAS) ? o.portada.slice(PORTADAS.length) : o.portada,
             portadaGrande: o.portadaGrande,
@@ -185,7 +187,7 @@ export function armarLista(catalogo, comunidad, historial = null){
             masDelAutor: grupos,
             fin: o.fin,
             capitulos: novela ? null : o.capitulos,
-            tomos: o.tomos,
+            tomos: novela && o.estado !== 'terminado' && publicados && publicados.tomos ? null : o.tomos,
             enlaces: o.enlaces || [],
             // Orden de lectura (precuelas, secuelas, versiones y relacionadas) y anime, de relaciones.mjs
             lectura: o.lectura,
