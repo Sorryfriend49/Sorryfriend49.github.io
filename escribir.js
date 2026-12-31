@@ -1,8 +1,8 @@
 /* ===================================
    FROZEN PROJECT: lo que comparten los apartados donde escribe la gente
-   Lo usan las listas (listas.js) y las reseñas de los lectores (resenas.js): los botones, las ventanas, la
-   revisión de lo que se escribe, tu nombre público, los reportes y lo que dice la página cuando la base no deja
-   hacer algo. Se baja con el primero de los dos que haga falta (cargarListas y cargarResenas, en sitio.js).
+   Lo usan las listas (listas.js), las reseñas de los lectores (resenas.js) y tu perfil (perfil.js): los botones, las
+   ventanas, la revisión de lo que se escribe, tu firma, los reportes y lo que dice la página cuando la base no deja
+   hacer algo. Se baja con el primero de los tres que haga falta (pedirApartado, en sitio.js).
    Lo que escribe la gente se pone siempre como texto, nunca como HTML.
 =================================== */
 (() => {
@@ -166,99 +166,27 @@
         return { texto };
     }
 
-    // ---------- Tu nombre público ----------
-    // Con él se firman las listas y las reseñas. Se escoge al publicar por primera vez, y nunca se propone el de
-    // Google o Discord: puede ser el de verdad
-    const mio = { apodo: null, de: null, pedido: null };          // de: la cuenta de la que se sabe
-    const oyentes = new Set();
-    function saberApodo({ fresco = false } = {}){
-        const yo = Cuenta.usuario();
-        if (!yo) return Promise.resolve(null);
-        if (mio.de === yo.id && !fresco) return Promise.resolve(mio.apodo);
-        if (!mio.pedido){
-            const pedido = mio.pedido = (async () => {
-                const sb = await Cuenta.cliente();
-                const { data, error } = await sb.from('perfiles').select('apodo').maybeSingle();
-                if (error) throw error;
-                if ((Cuenta.usuario() || {}).id !== yo.id) throw new Error('Cambió la cuenta');
-                Object.assign(mio, { apodo: data ? data.apodo : null, de: yo.id });
-                return mio.apodo;
-            })().finally(() => { if (mio.pedido === pedido) mio.pedido = null; });
+    // ---------- Tu firma ----------
+    // El renglón «Firmas como … Cambiar», en cualquier <div class="firma" hidden>. Sin nombre público no dice nada: se
+    // escoge en tu perfil, al crear la cuenta o al publicar por primera vez (Cuenta.asegurarNombre)
+    async function pintarFirma(lugar){
+        let apodo = null;
+        try { apodo = await Cuenta.saberApodo(); } catch (error){ /* se vuelve a preguntar al publicar */ }
+        lugar.hidden = !apodo;
+        if (!apodo){ lugar.replaceChildren(); return; }
+        if (!lugar.firstElementChild){
+            const p = crear('p', 'firma-dice', 'Firmas como ');
+            p.append(crear('strong'));
+            lugar.append(p, boton('enlace-seccion', 'Cambiar', () => Cuenta.editarPerfil()));
         }
-        return mio.pedido;
+        lugar.querySelector('strong').textContent = apodo;
     }
-    Cuenta.alCambiar(usuario => { if (!usuario || usuario.id !== mio.de) Object.assign(mio, { apodo: null, de: null, pedido: null }); });
-
-    /* El renglón «Firmas como …» o el campo para escoger el nombre, dentro de lugar.
-       vive(): si todavía hace falta (mientras se pregunta el nombre, te pudiste ir a otra parte).
-       Devuelve { pintar({ abierta, falta }), guardar() }: guardar deja el nombre en la base y dice si quedó */
-    function ponerFirma(lugar, { vive = () => true, alSaber = () => {} } = {}){
-        const poner = (...nodos) => { if (vive()){ lugar.replaceChildren(...nodos); lugar.hidden = !nodos.length; } };
-        async function pintar({ abierta = false, falta = '', escrito = null } = {}){
-            if (!Cuenta.usuario()){ poner(); return; }
-            try { await saberApodo(); }
-            catch (error){ poner(); return; }
-            if (!vive()) return;
-            alSaber();
-            if (mio.apodo && !abierta){
-                const p = crear('p', 'firma-dice', 'Firmas como ');
-                p.append(crear('strong', null, mio.apodo));
-                poner(p, boton('enlace-seccion', 'Cambiar', () => pintar({ abierta: true })));
-                return;
-            }
-            const id = `apodo${++numero}`;
-            const campo = plantilla(`
-                <div class="campo">
-                    <label for="${id}">Tu nombre público</label>
-                    <div class="fila-campo"><input type="text" id="${id}" data-apodo maxlength="24" placeholder="Puede ser un apodo" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="ayuda-${id} falta-${id}"></div>
-                    <p class="campo-falta" id="falta-${id}"></p>
-                    <p class="campo-ayuda" id="ayuda-${id}">Con él firmas tus listas y tus reseñas. Es lo único tuyo que ven los demás: ni tu correo ni tu nombre de Google o Discord.</p>
-                </div>`);
-            const entrada = campo.querySelector('input');
-            entrada.value = escrito != null ? escrito : mio.apodo || '';
-            entrada.setAttribute('aria-invalid', String(Boolean(falta)));
-            campo.querySelector('.campo-falta').textContent = falta;
-            entrada.addEventListener('input', () => { campo.querySelector('.campo-falta').textContent = ''; entrada.setAttribute('aria-invalid', 'false'); });
-            if (mio.apodo){
-                const cambiar = async () => { if (await guardar()) pintar(); };
-                campo.querySelector('.fila-campo').append(boton('boton-secundario', 'Cambiar', cambiar));
-                entrada.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); cambiar(); } });
-            }
-            poner(campo);
-            if (abierta || falta) entrada.focus();
-        }
-        async function guardar(){
-            await saberApodo();
-            const entrada = lugar.querySelector('[data-apodo]');
-            const { texto, falta } = revisarTexto(entrada ? entrada.value : '', { min: 2, max: 24, que: 'Tu nombre público' });
-            const negar = async porque => {
-                await pintar({ abierta: true, falta: porque, escrito: entrada ? entrada.value : '' });
-                const otra = lugar.querySelector('[data-apodo]');
-                if (otra){ otra.focus({ preventScroll: true }); llevarA(otra); }
-                return false;
-            };
-            if (!entrada && mio.apodo) return true;                 // no se tocó
-            if (falta) return negar(texto ? falta : 'Escoge el nombre con el que vas a firmar.');
-            if (/[@#/\\<>"]/.test(texto)) return negar('Usa solo letras, números y espacios.');
-            if (texto === mio.apodo) return true;
-            const sb = await Cuenta.cliente();
-            const { error } = mio.apodo
-                ? await sb.from('perfiles').update({ apodo: texto }).eq('usuario', Cuenta.usuario().id)
-                : await sb.from('perfiles').insert({ apodo: texto });
-            if (error) return negar(explicar(error));
-            Object.assign(mio, { apodo: texto, de: Cuenta.usuario().id });
-            oyentes.forEach(avisarle => avisarle(texto));
-            return true;
-        }
-        return { pintar, guardar };
-    }
+    const pintarFirmas = () => document.querySelectorAll('.firma').forEach(pintarFirma);
+    Cuenta.alCambiar(pintarFirmas);
+    Cuenta.alCambiarApodo(pintarFirmas);
 
     window.FrozenEscribir = {
         icono, plantilla, boton, enlace, leerNav, guardarNav, estirar, llevarA,
-        abrirVentana, preguntar, reportar, explicar, revisarTexto,
-        apodo: () => mio.apodo,
-        saberApodo,
-        ponerFirma,
-        alCambiarApodo: fn => { oyentes.add(fn); }       // fn(nombre), cuando lo cambias
+        abrirVentana, preguntar, reportar, explicar, revisarTexto, pintarFirma
     };
 })();

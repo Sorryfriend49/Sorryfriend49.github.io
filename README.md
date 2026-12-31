@@ -54,7 +54,8 @@ Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.
 | `biblioteca.js`, `importar.js`, `cuenta.js` | Mi biblioteca, importar listas y la cuenta |
 | `listas.js`, `listas.css` | El apartado Listas; se bajan solo al entrar a él |
 | `resenas.js`, `resenas.css` | Las reseñas de los lectores; se bajan al acercarse a ellas en la ficha |
-| `escribir.js`, `escribir.css` | Lo que comparten las listas y las reseñas: ventanas, campos y el nombre público |
+| `perfil.js`, `perfil.css` | Tu perfil: el nombre público y la foto, que se recorta y se guarda en el navegador; se bajan al crear la cuenta o al abrirla |
+| `escribir.js`, `escribir.css` | Lo que comparten las listas, las reseñas y el perfil: ventanas, campos y la revisión de lo que se escribe |
 | `api/`, `package.json` | El enlace corto de cada lista (`/l/<código>`), la imagen de su vista previa y la que es para historias, que se hacen con satori y sharp |
 | `catalogo.json` | La lista de obras y la de novelas coreanas y chinas; se pueden editar a mano (ver abajo) |
 | `obras.json`, `datos/` | Lo que generan las tareas; no se editan a mano |

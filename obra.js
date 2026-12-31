@@ -58,7 +58,7 @@
         if (!r.ok) return;
         const { total, promedio, notas, resenas } = await r.json();
         if (!total || !Array.isArray(resenas) || !resenas.length) return;
-        await new Promise((listo, fallo) => document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/resenas.css?v=f6453ee5', onload: listo, onerror: fallo })));
+        await new Promise((listo, fallo) => document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/resenas.css?v=bf5a42a8', onload: listo, onerror: fallo })));
         const enCatalogo = `/#catalogo?obra=${encodeURIComponent(caja.dataset.obra)}&resena=todas`;
         document.getElementById('notaLectores').textContent = `${total} ${total === 1 ? 'reseña' : 'reseñas'}${notas >= 3 ? ` · ${formatoNota.format(promedio)} de promedio` : ''}`;
         const lista = crear('ul', 'resenas-lista');

@@ -2,14 +2,14 @@
    FROZEN PROJECT: reseñas de los lectores
    Lo que opina la gente de Frozen Project de cada obra: una reseña por persona, con su nota si quiere, y las
    respuestas de los demás. Van en la ficha de la obra: este archivo y resenas.css se bajan al acercarse a su caja
-   (Frozen.cargarResenas, en sitio.js), junto con escribir.js, que trae las ventanas y tu nombre público.
+   (Frozen.cargarResenas, en sitio.js), junto con escribir.js, que trae las ventanas y tu firma.
    Se guardan en Supabase, y es la base la que decide qué ve cada quien (supabase/esquema.sql). Mientras escribes
    una, lo que llevas queda en este navegador. Lo que escribe la gente se pone siempre como texto, nunca como HTML.
 =================================== */
 (() => {
     const { FrozenCatalogo: Catalogo, FrozenCuenta: Cuenta, FrozenBiblioteca: Biblioteca, FrozenEscribir: Escribir } = window;
     const { crear, avisar, NOTAS } = Catalogo;
-    const { icono, plantilla, boton, leerNav, guardarNav, estirar, llevarA, preguntar, explicar, revisarTexto } = Escribir;
+    const { icono, plantilla, boton, leerNav, guardarNav, estirar, llevarA, preguntar, explicar, revisarTexto, pintarFirma } = Escribir;
 
     const POR_TANDA = 5;
     const AL_DIA = 60 * 1000;          // lo que se pidió hace menos de un minuto no se vuelve a pedir
@@ -41,10 +41,9 @@
         const dias = Math.floor(minutos / (24 * 60));
         return dias < 7 ? formatoHace.format(-dias, 'day') : formatoFecha.format(new Date(iso));
     }
-    // Cada nombre tiene siempre el mismo color, entre seis de la paleta
-    const tonoDe = nombre => [...String(nombre).toLowerCase()].reduce((h, letra) => (h * 31 + letra.codePointAt(0)) >>> 0, 7) % 6;
+    // La foto de cada quien se queda en su navegador (perfil.js): aquí todos salen con su inicial
     function cara(nombre){
-        const c = crear('span', `cara tono-${tonoDe(nombre)}`, ([...String(nombre).trim()][0] || '·').toUpperCase());
+        const c = crear('span', `cara ${Cuenta.tonoDe(nombre)}`, Cuenta.letraDe(nombre));
         c.setAttribute('aria-hidden', 'true');
         return c;
     }
@@ -63,10 +62,17 @@
         p.append(crear('span', 'solo-lectores', 'Nota: '), crear('strong', null, String(nota)), crear('span', null, '/10'));
         return p;
     }
-    // hacer(c): lo que ibas a hacer con la reseña r. Si entras con Google sigue solo, cuando llegan las reseñas ya
-    // con tu cuenta (con Discord la página se vuelve a cargar)
+    // hacer(c): lo que ibas a hacer con la reseña r. Si entras con Google sigue solo, cuando ya cerraste la ventana y
+    // llegaron las reseñas con tu cuenta (con Discord la página se vuelve a cargar)
     let alLlegar = null;
-    const pedirCuenta = (titulo, texto, r, hacer) => Cuenta.entrar({ titulo, texto, alEntrar: r && (() => { alLlegar = { id: r.id, hacer }; }) });
+    const pedirCuenta = (titulo, texto, r, hacer) => Cuenta.entrar({ titulo, texto, alEntrar: () => { alLlegar = { id: r.id, hacer }; hacerLoQueIbas(); } });
+    function hacerLoQueIbas(){
+        if (!alLlegar || !v || v.llegando) return;
+        const { id, hacer } = alLlegar;
+        const c = v.hilos.get(id);
+        alLlegar = null;
+        if (c && Cuenta.usuario()) hacer(c);
+    }
 
     // ---------- Las que dejaste a medias ----------
     function leerBorradores(){
@@ -169,8 +175,10 @@
         const { mia, total } = e.datos;
         if (mia){
             const propia = articulo(e, mia, { mia: true, etiqueta: 'div' });
+            const enfocada = e.arriba.contains(document.activeElement);
             e.arriba.replaceChildren(propia);
             medir(propia);
+            if (enfocada) propia.focus({ preventScroll: true });        // se vuelve a pintar al llegar los totales
             return;
         }
         const aMedias = borradorDe(e.o.id);
@@ -397,7 +405,6 @@
         const falta = f.querySelector('.campo-falta');
         const enviar = f.querySelector('[type="submit"]');
         f.querySelector('.ventana-botones').append(boton('boton-secundario', 'Cancelar', () => { f.remove(); c.el.focus({ preventScroll: true }); }));
-        const firmar = Escribir.ponerFirma(f.querySelector('.firma'), { vive: () => f.isConnected });
         texto.addEventListener('input', () => { falta.textContent = ''; texto.setAttribute('aria-invalid', 'false'); estirar(texto); });
         f.addEventListener('submit', async ev => {
             ev.preventDefault();
@@ -407,7 +414,7 @@
             if (limpio.falta){ texto.focus(); return; }
             enviar.disabled = true;
             try {
-                if (!(await firmar.guardar())) return;
+                if (!(await Cuenta.asegurarNombre({ texto: 'Falta un paso: escoge el nombre con el que firmas y tu respuesta queda publicada.', guardar: 'Guardar y responder' }))) return;
                 const sb = await Cuenta.cliente();
                 const { error } = await sb.from('resenas').insert({ obra: c.e.o.id, responde_a: r.id, texto: limpio.texto, spoiler: f.elements.spoiler.checked });
                 if (error) throw error;
@@ -420,7 +427,7 @@
             } finally { enviar.disabled = false; }
         });
         hilo.append(f);
-        firmar.pintar();
+        pintarFirma(f.querySelector('.firma'));
         texto.focus();
     }
 
@@ -495,7 +502,6 @@
         f.addEventListener('submit', ev => { ev.preventDefault(); publicar(e); });
         e.redactor = {
             f, datos, enviar, cerrar,
-            firmar: Escribir.ponerFirma(f.querySelector('.firma'), { vive: () => v === e && e.redactor && e.redactor.f === f }),
             revisar(){
                 const limpio = revisarTexto(datos.texto, { min: 2, max: MAX_RESENA, que: 'Tu reseña', renglones: true, resena: true });
                 falta.textContent = limpio.falta || '';
@@ -511,10 +517,11 @@
         };
         e.arriba.replaceChildren(f);
         estirar(texto);
-        e.redactor.firmar.pintar();
+        pintarFirma(f.querySelector('.firma'));
         e.redactor.enfocar();
     }
 
+    const PARA_FIRMAR = { texto: 'Falta un paso: escoge el nombre con el que firmas y tu reseña queda publicada.', guardar: 'Guardar y publicar' };
     function ibaAPublicar(id){
         const [cual, desde] = (leerNav(CLAVE_SEGUIR) || '').split(' ');
         return cual === id && Date.now() - desde < DURA_SEGUIR;
@@ -527,15 +534,16 @@
         guardarBorrador(e.o.id, redactor.datos);
         if (!Cuenta.usuario()){
             guardarNav(CLAVE_SEGUIR, `${e.o.id} ${Date.now()}`);          // al entrar, sigue solo (con Discord, la página se vuelve a cargar)
-            pedirCuenta('Entra para publicar tu reseña', 'Lo que escribiste no se pierde. Sale con el nombre público que escojas, nunca con tu correo ni tu nombre de Google o Discord. Es gratis.');
+            Cuenta.entrar({ titulo: 'Entra para publicar tu reseña', alFirmar: PARA_FIRMAR,
+                texto: 'Lo que escribiste no se pierde. Sale con el nombre público que escojas, nunca con tu correo ni tu nombre de Google o Discord. Es gratis.' });
             return;
         }
         guardarNav(CLAVE_SEGUIR, null);
         const antes = redactor.enviar.textContent;
         redactor.enviar.disabled = true;
-        redactor.enviar.textContent = 'Publicando…';
         try {
-            if (!(await redactor.firmar.guardar())) return;
+            if (!(await Cuenta.asegurarNombre(PARA_FIRMAR))) return;
+            redactor.enviar.textContent = 'Publicando…';
             const sb = await Cuenta.cliente();
             const { mia } = e.datos;
             const consulta = mia ? sb.from('resenas').update(limpia).eq('id', mia.id) : sb.from('resenas').insert({ obra: e.o.id, ...limpia });
@@ -562,22 +570,15 @@
             redactor.enviar.textContent = antes;
         }
     }
-    // Entró a su cuenta a mitad de publicar: sigue donde iba, o pide lo que falta
+    // Entró a su cuenta a mitad de publicar: sigue donde iba
     async function seguirPublicando(e){
         await Cuenta.sabida;
         if (!Cuenta.usuario() || v !== e || !ibaAPublicar(e.o.id)) return;
         guardarNav(CLAVE_SEGUIR, null);
-        Cuenta.cerrar();
         if (!borradorDe(e.o.id) && !e.redactor) return;
         abrirRedactor(e);
-        if (e.datos.mia){ avisar('Ya habías reseñado esta obra: revisa los cambios y guárdalos.'); return; }
-        try { await Escribir.saberApodo(); }
-        catch (error){ avisar(explicar(error)); return; }
-        if (v !== e || !e.redactor) return;
-        if (Escribir.apodo()){ publicar(e); return; }
-        await e.redactor.firmar.pintar({ abierta: true });
-        llevarA(e.redactor.f.querySelector('.firma'));
-        avisar('Falta un paso: escoge tu nombre público y publica.');
+        if (e.datos.mia) avisar('Ya habías reseñado esta obra: revisa los cambios y guárdalos.');
+        else publicar(e);
     }
 
     async function borrar(e){
@@ -607,18 +608,17 @@
         sabidas.clear();
         const e = v;
         if (!e) return;
-        if (e.redactor) e.redactor.firmar.pintar();
+        e.llegando = true;
         await traer(e);
+        e.llegando = false;
         if (v !== e || !e.datos) return;
-        const iba = alLlegar && e.hilos.get(alLlegar.id);
-        if (iba && Cuenta.usuario()) alLlegar.hacer(iba);
-        alLlegar = null;
+        hacerLoQueIbas();
         if (ibaAPublicar(e.o.id)) seguirPublicando(e);
     });
     // Cambiaste tu nombre: cambia la firma de lo tuyo
-    Escribir.alCambiarApodo(nombre => {
+    Cuenta.alCambiarApodo(nombre => {
         sabidas.clear();
-        if (v && v.datos && v.datos.mia){ v.datos.mia.autor = nombre; if (!v.redactor) pintarArriba(v); }
+        if (nombre && v && v.datos && v.datos.mia){ v.datos.mia.autor = nombre; if (!v.redactor) pintarArriba(v); }
     });
 
     window.FrozenResenas = { montar, desmontar };

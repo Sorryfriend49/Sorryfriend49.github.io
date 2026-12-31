@@ -106,12 +106,14 @@
         else cambiar();
     }
 
-    // ===== LISTAS Y RESEÑAS DE LOS LECTORES =====
+    // ===== LISTAS, RESEÑAS DE LOS LECTORES Y TU PERFIL =====
     // Sus estilos y su código solo se bajan cuando hacen falta. Las listas, si vas a ese apartado: empiezan apenas
     // pasas el mouse por su enlace o lo tocas, así casi siempre ya están cuando llegas. Las reseñas, al acercarte a
-    // ellas en la ficha de una obra (catalogo.js). Las dos usan escribir.js, que va primero
+    // ellas en la ficha de una obra (catalogo.js). Tu perfil, al crear la cuenta o al abrirla (cuenta.js). Los tres
+    // usan escribir.js, que va primero
     let listas = null;
     let resenas = null;
+    let perfil = null;
     const partes = {};           // archivo -> promesa
     function pedirParte(archivo){
         partes[archivo] = partes[archivo] || new Promise((listo, fallo) => {
@@ -127,19 +129,26 @@
         // El suyo se va bajando mientras llega el que comparten
         if (!partes[codigo]) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'script', href: codigo }));
         return Promise.all([
-            pedirParte('escribir.css?v=84c8e6a2'), pedirParte(estilos),
-            pedirParte('escribir.js?v=967509d3').then(() => pedirParte(codigo))
+            pedirParte('escribir.css?v=f9c0baa9'), pedirParte(estilos),
+            pedirParte('escribir.js?v=4e1db395').then(() => pedirParte(codigo))
         ]);
     }
     function cargarResenas(){
-        if (!resenas) resenas = pedirApartado('resenas.css?v=f6453ee5', 'resenas.js?v=364e209a').then(() => window.FrozenResenas).catch(error => {
+        if (!resenas) resenas = pedirApartado('resenas.css?v=bf5a42a8', 'resenas.js?v=5c30b18c').then(() => window.FrozenResenas).catch(error => {
             resenas = null;
             throw error;
         });
         return resenas;
     }
+    function cargarPerfil(){
+        if (!perfil) perfil = pedirApartado('perfil.css?v=b7d1e2e6', 'perfil.js?v=8c07a906').then(() => window.FrozenPerfil).catch(error => {
+            perfil = null;
+            throw error;
+        });
+        return perfil;
+    }
     function cargarListas(){
-        if (!listas) listas = pedirApartado('listas.css?v=344200a5', 'listas.js?v=268fe445').then(() => window.FrozenListas.empezar()).catch(error => {
+        if (!listas) listas = pedirApartado('listas.css?v=344200a5', 'listas.js?v=afcdecb8').then(() => window.FrozenListas.empezar()).catch(error => {
             listas = null;
             const aviso = document.querySelector('#cargandoListas li');
             if (aviso){
@@ -373,6 +382,7 @@
         viajeras: {},
         cargarListas,
         cargarResenas,
+        cargarPerfil,
         preparando: () => preparando,
         deslizarMarca,
         // Lo que falta para que se separe el hielo (negativo si ya se abrió), o null si no hay

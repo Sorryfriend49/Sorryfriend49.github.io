@@ -3,7 +3,7 @@
    Tops y recomendaciones que arma la gente («Mi top 10 de manhwa»). Una lista es pública (sale en Explorar)
    o privada: no sale en ninguna parte y solo la abre quien tenga su enlace.
    Este archivo y listas.css se bajan al entrar al apartado (cargarListas, en sitio.js), junto con escribir.js, que
-   trae las ventanas, tu nombre público y la revisión de lo que se escribe. Sus direcciones:
+   trae las ventanas, tu firma y la revisión de lo que se escribe. Sus direcciones:
      #listas                 explorar (?q= buscar · ?orden=recientes · ?de= las de un autor · ?con= las que traen una obra)
      #listas?ver=mias        las tuyas, la que dejaste a medias y las que te gustaron
      #listas?lista=<código>  una lista
@@ -547,7 +547,7 @@
                 const [listas, gustadas] = await Promise.all([
                     sb.from('listas').select(COLUMNAS).order('cambiada', { ascending: false }).then(revisar),
                     sb.rpc('listas_que_me_gustan').then(revisar),
-                    Escribir.saberApodo({ fresco: true })
+                    Cuenta.saberApodo({ fresco: true })
                 ]);
                 if (Cuenta.usuario() !== de && (Cuenta.usuario() || {}).id !== de.id) throw new Error('Cambió la cuenta');
                 Object.assign(mias, { listas: listas.map(l => anotar({ ...l, mia: true })), gustadas: (gustadas || []).map(anotar), cuando: Date.now() });
@@ -1021,7 +1021,6 @@
             guardar: $('.editor-barra .boton-principal'), borrar: $('.editor-borrar'), lugarAgregar: $('.agregar-lugar')
         });
         e.vitrina.append(e.mazo = crearMazo([], { huecos: 5, tamanos: TAMANOS_MAZO_GRANDE }));
-        e.firmar = Escribir.ponerFirma(e.firma, { vive: () => editor === e, alSaber: () => { if (e.datos) e.pintarBolsillo(); } });
         $('.ficha-volver').addEventListener('click', volver);
         e.el.classList.add('llegando-lista');
         prepararEditor(e, $);
@@ -1041,7 +1040,7 @@
             e.datos = leerBorradores()[id] || ordenarDatos(guardada || VACIA);
             e.el.classList.remove('llegando-lista');
             e.pintar();
-            e.firmar.pintar();
+            Escribir.pintarFirma(e.firma);
             if (ibaAGuardar(id)) seguirGuardando(e);
         })();
         return e.el;
@@ -1085,7 +1084,7 @@
             const [titulo, abajo] = e.bolsillo.children;
             titulo.textContent = e.datos.titulo.trim() || 'Sin título todavía';
             titulo.classList.toggle('falta', !e.datos.titulo.trim());
-            abajo.replaceChildren(...(Escribir.apodo() ? [crear('span', null, `por ${Escribir.apodo()}`)] : []), crear('span', null, cuantasObras(e.datos.obras.length)));
+            abajo.replaceChildren(...(Cuenta.apodo() ? [crear('span', null, `por ${Cuenta.apodo()}`)] : []), crear('span', null, cuantasObras(e.datos.obras.length)));
         };
         // Algo cambió: se ve en el mazo y en los botones, y queda en este navegador
         e.cambio = () => {
@@ -1521,6 +1520,10 @@
     });
 
     // ---------- Guardar y borrar ----------
+    const paraFirmar = ({ publica }) => ({
+        texto: `Falta un paso: escoge el nombre con el que firmas y tu lista queda ${publica ? 'publicada' : 'guardada'}.`,
+        guardar: publica ? 'Guardar y publicar' : 'Guardar'
+    });
     async function guardarLista(e){
         if (e.guardando || !e.datos) return;
         const limpia = e.revisar();
@@ -1528,15 +1531,15 @@
         guardarBorrador(e.id, e.datos);
         if (!Cuenta.usuario()){
             guardarNav(CLAVE_SEGUIR, `${e.id} ${Date.now()}`);       // al entrar, sigue solo (con Discord, la página se vuelve a cargar)
-            Cuenta.entrar(PARA_GUARDAR);
+            Cuenta.entrar({ ...PARA_GUARDAR, alFirmar: paraFirmar(limpia) });
             return;
         }
         guardarNav(CLAVE_SEGUIR, null);
         e.guardando = true;
         e.guardar.disabled = true;
-        e.guardar.textContent = 'Guardando…';
         try {
-            if (!(await e.firmar.guardar())) return;
+            if (!(await Cuenta.asegurarNombre(paraFirmar(limpia)))) return;
+            e.guardar.textContent = 'Guardando…';
             const sb = await Cuenta.cliente();
             const consulta = e.id === 'nueva' ? sb.from('listas').insert(limpia) : sb.from('listas').update(limpia).eq('id', e.id);
             const { data, error } = await consulta.select(COLUMNAS).single();
@@ -1564,19 +1567,12 @@
         const [cual, cuando] = (leerNav(CLAVE_SEGUIR) || '').split(' ');
         return cual === id && Date.now() - cuando < DURA_SEGUIR;
     }
-    // Entró a su cuenta a mitad de guardar: sigue donde iba, o pide lo que falta
+    // Entró a su cuenta a mitad de guardar: sigue donde iba
     async function seguirGuardando(e){
         await Cuenta.sabida;
         if (!Cuenta.usuario() || editor !== e || !ibaAGuardar(e.id)) return;
         guardarNav(CLAVE_SEGUIR, null);
-        Cuenta.cerrar();
-        try { await cargarMias(); }
-        catch (error){ avisar(explicar(error)); return; }
-        if (editor !== e) return;
-        if (Escribir.apodo()){ guardarLista(e); return; }
-        await e.firmar.pintar({ abierta: true });
-        Escribir.llevarA(e.firma);
-        avisar('Falta un paso: escoge tu nombre público y guarda.');
+        guardarLista(e);
     }
     async function borrarLista(e){
         const si = await preguntar('¿Borrar esta lista?', `«${(e.guardada || e.datos).titulo}» se borra para siempre y su enlace deja de servir.`, [
@@ -1761,7 +1757,11 @@
         if (editor && editor.datos && editor.agregar.buscar.value.trim()) editor.agregar.pintar();
         else if (vista && vista.tipo === 'explorar' && portal.el && vista.q) pintarActivos();
     });
-    Escribir.alCambiarApodo(() => { mias.cuando = publicas.cuando = 0; });       // cambió la firma de tus listas
+    // Cambió la firma de tus listas
+    Cuenta.alCambiarApodo(() => {
+        mias.cuando = publicas.cuando = 0;
+        if (editor && editor.datos) editor.pintarBolsillo();
+    });
     // Entraste o saliste: lo tuyo es otro
     Cuenta.alCambiar(usuario => {
         olvidarMias();
@@ -1769,10 +1769,7 @@
         if (!dentro || !vista) return;
         if (vista.tipo === 'mias') pintarMias();
         else if (pagina && !(pagina.lista && pagina.lista.frozen)) pagina.cargar();
-        else if (editor){
-            editor.firmar.pintar();
-            if (usuario) seguirGuardando(editor);
-        }
+        else if (editor && usuario) seguirGuardando(editor);
     });
 
     // La llama sitio.js cuando ya están este archivo y listas.css. Todo espera al catálogo: sin él no hay portadas

@@ -1,6 +1,7 @@
 /* ===================================
-   FROZEN PROJECT: estilos de los campos, tu nombre público y las ventanas donde escribe la gente
-   Los comparten las listas (listas.css) y las reseñas de los lectores (resenas.css). Se bajan con escribir.js.
+   FROZEN PROJECT: estilos de los campos, tu firma y las ventanas donde escribe la gente
+   Los comparten las listas (listas.css), las reseñas de los lectores (resenas.css) y tu perfil (perfil.css). Se
+   bajan con escribir.js.
 =================================== */
 
 /* ---------- Campos ---------- */
@@ -71,31 +72,17 @@
     color: var(--texto-suave);
 }
 
-/* ---------- Tu nombre público ---------- */
+/* ---------- Tu firma: «Firmas como … Cambiar» ---------- */
 .firma{
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 4px 14px;
-}
-
-.firma .campo{
-    flex: 1;
+    gap: 0 12px;
 }
 
 .firma-dice strong{
     color: var(--hielo);
-}
-
-.fila-campo{
-    display: flex;
-    gap: 8px;
-    max-width: 440px;
-}
-
-.fila-campo input{
-    height: 44px;
+    overflow-wrap: anywhere;
 }
 
 /* ---------- Ventanas ---------- */

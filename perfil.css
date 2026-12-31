@@ -1,0 +1,186 @@
+/* ===================================
+   FROZEN PROJECT: estilos de tu perfil
+   Van dentro de la ventana de la cuenta (styles.css) y usan los campos de escribir.css. Se bajan con perfil.js.
+=================================== */
+.perfil, .foto-paso{
+    display: grid;
+    gap: 18px;
+}
+
+.perfil .ventana-botones, .foto-paso .ventana-botones{
+    margin-top: 0;
+}
+
+/* ---------- Tu foto ---------- */
+.perfil-foto{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.perfil-foto .cuenta-foto{
+    width: 88px;
+    height: 88px;
+}
+
+.perfil-foto .avatar-inicial{
+    font-size: 36px;
+}
+
+.perfil-foto-botones{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin-bottom: 6px;
+}
+
+/* Si no se pudo abrir la foto, eso va en lugar de la explicación */
+.perfil-foto .campo-falta:not(:empty) + .campo-ayuda{
+    display: none;
+}
+
+/* ---------- Así te ven los demás ---------- */
+.perfil-muestra{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r);
+    background: var(--elevado);
+}
+
+.perfil-muestra p{
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.perfil-muestra small{
+    display: block;
+    font-size: 12.5px;
+}
+
+.perfil-muestra strong{
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--hielo);
+    overflow-wrap: anywhere;
+}
+
+.perfil-muestra.vacia strong{
+    font-weight: 500;
+    color: var(--texto-suave);
+}
+
+.perfil-muestra.vacia .cara{
+    background: var(--profundo);
+    color: var(--hielo);
+}
+
+/* ---------- Acomodar la foto ---------- */
+/* Con el celular acostado se achica, para que quepa entera */
+.foto-marco{
+    position: relative;
+    width: min(100%, 320px, max(180px, 100vh - 270px));
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border-radius: var(--r);
+    background: var(--fondo-hondo);
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.foto-marco:active{
+    cursor: grabbing;
+}
+
+.foto-marco canvas{
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* El círculo: lo de afuera se oscurece con su propia sombra */
+.foto-marco span{
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--hielo), 0 0 0 200px rgba(2, 6, 13, .66);
+    pointer-events: none;
+}
+
+.foto-paso .campo-ayuda{
+    text-align: center;
+}
+
+.foto-cerca{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 320px);
+    margin: -10px auto 0;
+    color: var(--texto-suave);
+}
+
+.foto-cerca svg{
+    flex: none;
+}
+
+.foto-cerca input{
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    background: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.foto-cerca input::-webkit-slider-runnable-track{
+    height: 4px;
+    border-radius: 2px;
+    background: var(--borde-fuerte);
+}
+
+.foto-cerca input::-moz-range-track{
+    height: 4px;
+    border-radius: 2px;
+    background: var(--borde-fuerte);
+}
+
+.foto-cerca input::-webkit-slider-thumb{
+    width: 22px;
+    height: 22px;
+    margin-top: -9px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--hielo);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.foto-cerca input::-moz-range-thumb{
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--hielo);
+}
+
+@media (prefers-reduced-motion: no-preference){
+    .perfil, .foto-paso{
+        animation: perfil-entra 240ms var(--curva);
+    }
+
+    @keyframes perfil-entra{
+        from{
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
+}

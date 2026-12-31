@@ -1,5 +1,5 @@
 /* ===================================
-   FROZEN PROJECT: tu cuenta (opcional), la biblioteca en la nube y lo que listas.js y resenas.js le piden a la base
+   FROZEN PROJECT: tu cuenta (opcional), tu perfil, la biblioteca en la nube y lo que listas.js y resenas.js le piden a la base
    Sin cuenta, la biblioteca vive solo en este navegador (biblioteca.js). Si entras con
    Google o Discord, también se guarda en Supabase (una base de datos gratuita) y se
    sincroniza entre tus dispositivos: al entrar, al volver a la pestaña y después de cada
@@ -7,6 +7,8 @@
    Para no hacer más pesada la página, la librería de Supabase (vendor/supabase.js) y el
    botón de Google solo se descargan cuando hacen falta: al abrir "Entrar" o si ya hay una
    sesión iniciada en este navegador.
+   Tu perfil es tu nombre público, con el que firmas las reseñas y las listas (se escoge al crear la cuenta y se
+   guarda en la base), y tu foto, que se queda en este navegador. Su ventana la trae perfil.js cuando hace falta.
    Las claves de aquí son públicas a propósito (están hechas para ir en la página): los datos
    los protegen las reglas de la base, donde cada usuario solo ve y cambia lo suyo
    (ver supabase/esquema.sql).
@@ -22,6 +24,10 @@
     const CLAVE_VINCULO = 'frozen-project:biblioteca:cuenta';  // cuenta con la que está sincronizada esta biblioteca
     const CLAVE_VOLVER = 'frozen-project:cuenta:volver';       // apartado al que se vuelve tras entrar con Discord
     const CLAVES_BORRADORES = ['frozen-project:listas', 'frozen-project:resenas'];      // lo que dejaste a medias (listas.js y resenas.js)
+    const CLAVES_SEGUIR = ['frozen-project:listas:seguir', 'frozen-project:resenas:seguir'];   // ibas a publicar y faltaba entrar: «qué cuándo»
+    const DURA_SEGUIR = 10 * 60 * 1000;
+    const CLAVE_PERFIL = 'frozen-project:perfil';              // { de, apodo }: tu nombre público, para pintarlo apenas abre la página
+    const CLAVE_FOTO = 'frozen-project:foto:';                 // + tu id: la foto que pusiste
     const TABLA = 'biblioteca';
     const COLUMNAS = 'obra,estado,favorito,capitulo,nota,borrada,agregada,cambiada';
     const POR_PAGINA = 1000;          // Supabase devuelve como mucho 1000 filas por consulta
@@ -48,6 +54,7 @@
     let googleListo = null;
     const pendientes = new Set(); // obras cambiadas aquí que faltan por subir
     const oyentes = new Set();    // a quién avisarle cuando entras o sales
+    let vista = 'cuenta';         // qué enseña la ventana: 'cuenta' | 'entrando' (se mira si ya tienes perfil) | 'perfil'
     let avisarSabida = null;
     const sabida = new Promise(listo => { avisarSabida = listo; });     // ya se sabe si hay sesión
 
@@ -56,8 +63,12 @@
     function guardarLocal(clave, valor){
         try { if (valor === null) localStorage.removeItem(clave); else localStorage.setItem(clave, valor); } catch (e){}
     }
+    function leerSesionNav(clave){ try { return sessionStorage.getItem(clave); } catch (e){ return null; } }
     function guardarSesionNav(clave, valor){
         try { if (valor === null) sessionStorage.removeItem(clave); else sessionStorage.setItem(clave, valor); } catch (e){}
+    }
+    function leerObjeto(clave){
+        try { const o = JSON.parse(leerLocal(clave)); return o && typeof o === 'object' ? o : {}; } catch (e){ return {}; }
     }
     const enCola = tarea => (cola = cola.catch(() => {}).then(tarea));
     const sinConexion = () => navigator.onLine === false;
@@ -91,30 +102,152 @@
     }
 
     // ---------- Quién eres ----------
+    // Tu nombre público y la foto que pusiste; si falta alguno, los de Google o Discord (esos solo los ves tú)
     function datosUsuario(u){
         const m = (u && u.user_metadata) || {};
         const correo = (u && u.email) || m.email || '';
         const nombre = m.full_name || m.name || (m.custom_claims && m.custom_claims.global_name) || m.user_name || correo.split('@')[0] || 'Tu cuenta';
         const proveedor = (u && u.app_metadata && u.app_metadata.provider) || '';
         const foto = typeof m.avatar_url === 'string' ? m.avatar_url : (typeof m.picture === 'string' ? m.picture : '');
-        return { nombre: String(nombre).slice(0, 60), correo, proveedor: PROVEEDORES[proveedor] || proveedor, foto: /^https:\/\//.test(foto) ? foto : '' };
+        const apodo = (u && apodoDe(u.id)) || '';
+        return { nombre: apodo || String(nombre).slice(0, 60), apodo, correo, proveedor: PROVEEDORES[proveedor] || proveedor, foto: (u && fotoDe(u.id)) || (/^https:\/\//.test(foto) ? foto : '') };
+    }
+    // Mientras se confirma tu sesión, quien la tenía abierta: así la página ya sale con tu foto y tu nombre
+    function quienVuelve(){
+        const { user } = conectando ? leerObjeto(CLAVE_SESION) : {};
+        return user && typeof user.id === 'string' ? user : null;
     }
 
-    function pintarAvatar(contenedor, datos){
-        contenedor.replaceChildren();
+    // Cada nombre público tiene siempre el mismo color, entre seis de la paleta (.tono-0 a .tono-5, en styles.css)
+    const tonoDe = nombre => `tono-${[...String(nombre).toLowerCase()].reduce((h, letra) => (h * 31 + letra.codePointAt(0)) >>> 0, 7) % 6}`;
+    const letraDe = nombre => ([...String(nombre).trim()][0] || '?').toUpperCase();
+    const pintados = new WeakMap();        // lo que ya tiene cada uno: si no cambió nada, no parpadea
+    function pintarAvatar(contenedor, { nombre, apodo, foto }){
+        const antes = pintados.get(contenedor);
+        if (antes && antes.nombre === nombre && antes.apodo === apodo && antes.foto === foto) return;
+        pintados.set(contenedor, { nombre, apodo, foto });
         const inicial = document.createElement('span');
-        inicial.className = 'avatar-inicial';
-        inicial.dataset.inicial = (datos.nombre.trim()[0] || '?').toUpperCase();
-        contenedor.append(inicial);
-        if (datos.foto){
+        inicial.className = `avatar-inicial ${apodo ? tonoDe(apodo) : ''}`.trim();
+        inicial.dataset.inicial = letraDe(nombre);
+        contenedor.replaceChildren(inicial);
+        if (foto){
             const img = document.createElement('img');
             img.alt = '';
             img.referrerPolicy = 'no-referrer';
-            img.decoding = 'async';
-            img.src = datos.foto;
+            img.decoding = foto.startsWith('data:') ? 'sync' : 'async';
+            img.src = foto;
             img.addEventListener('error', () => img.remove());
             contenedor.append(img);
         }
+    }
+
+    // ---------- Tu perfil ----------
+    // El nombre público vive en la base: con él se firman las reseñas y las listas. La foto no sale de este navegador,
+    // así que solo la ves tú
+    const perfil = { de: null, apodo: null, pedido: null };        // de: la cuenta de la que ya se sabe
+    const oyentesApodo = new Set();
+    let fotoSuelta = null;        // { de, foto }: si el navegador no deja guardarla, mientras la página está abierta
+
+    function apodoDe(id){
+        if (perfil.de === id) return perfil.apodo;
+        const guardado = leerObjeto(CLAVE_PERFIL);
+        return guardado.de === id && typeof guardado.apodo === 'string' ? guardado.apodo : null;
+    }
+    function fotoDe(id){
+        const foto = fotoSuelta && fotoSuelta.de === id ? fotoSuelta.foto : leerLocal(CLAVE_FOTO + id);
+        return /^data:image\/(webp|jpeg|png);base64,/.test(foto || '') ? foto : '';
+    }
+    function anotarApodo(apodo){
+        const antes = apodoDe(usuario.id);
+        Object.assign(perfil, { de: usuario.id, apodo });
+        guardarLocal(CLAVE_PERFIL, apodo ? JSON.stringify({ de: usuario.id, apodo }) : null);
+        if (apodo === antes) return;
+        pintar();
+        oyentesApodo.forEach(fn => { try { fn(apodo); } catch (error){ console.error(error); } });
+    }
+    // Tu nombre público, o null si todavía no tienes. fresco: vuelve a preguntarlo (pudo cambiar en otro dispositivo)
+    function saberApodo({ fresco = false } = {}){
+        const yo = usuario;
+        if (!yo) return Promise.resolve(null);
+        if (perfil.de === yo.id && !fresco) return Promise.resolve(perfil.apodo);
+        if (!perfil.pedido){
+            const pedido = perfil.pedido = (async () => {
+                const sb = await cargarCliente();
+                const { data, error } = await sb.from('perfiles').select('apodo').maybeSingle();
+                if (error) throw error;
+                if (!usuario || usuario.id !== yo.id) throw new Error('Cambió la cuenta');
+                anotarApodo(data ? data.apodo : null);
+                return perfil.apodo;
+            })().finally(() => { if (perfil.pedido === pedido) perfil.pedido = null; });
+        }
+        return perfil.pedido;
+    }
+    // Lo deja en la base. Si no se puede, falla con el error que dio (que ya existe, que está reservado…)
+    async function guardarApodo(apodo){
+        const antes = await saberApodo();
+        if (apodo === antes) return;
+        const yo = usuario.id;
+        const sb = await cargarCliente();
+        let { error } = antes ? { error: null } : await sb.from('perfiles').insert({ apodo });
+        // Ya tenías (también si lo acabas de poner en otro dispositivo): se cambia
+        if (antes || (error && error.code === '23505' && /perfiles_pkey/.test(error.message))) ({ error } = await sb.from('perfiles').update({ apodo }).eq('usuario', yo));
+        if (error) throw error;
+        if (usuario && usuario.id === yo) anotarApodo(apodo);
+    }
+    // Guarda la foto (o la quita, con null). Devuelve si quedó guardada para la próxima vez
+    function guardarFoto(foto){
+        const clave = CLAVE_FOTO + usuario.id;
+        guardarLocal(clave, foto);
+        const quedo = (leerLocal(clave) || null) === foto;
+        fotoSuelta = quedo ? null : { de: usuario.id, foto };
+        pintar();
+        return quedo;
+    }
+
+    // La ventana del perfil (perfil.js). Devuelve true si quedó guardado tu nombre, y false si lo dejaste para después.
+    // Si ya estaba abierta, es la misma. Quien la pide decide qué sigue: cerrar o volver a «Tu cuenta»
+    const PERFIL_NUEVO = { texto: 'Tu cuenta ya está lista. Escoge tu nombre público y, si quieres, una foto.', guardar: 'Guardar perfil' };
+    let armando = null;
+    function abrirPerfil(textos){
+        armando = armando || (async () => {
+            let Perfil;
+            try { Perfil = await window.Frozen.cargarPerfil(); }
+            catch (error){
+                console.warn('Frozen Project: no se pudo abrir el perfil', error);
+                (dialogo.open && vista === 'cuenta' ? avisarDialogo : avisarPagina)('No se pudo abrir tu perfil. Revisa tu conexión e inténtalo otra vez.', true);
+                return false;
+            }
+            if (!usuario) return false;
+            return Perfil.abrir({
+                dialogo, lugar: $('cuentaPerfil'), titulo: $('tituloCuenta'), textos,
+                mostrar(){
+                    vista = 'perfil';
+                    avisarDialogo('');
+                    pintar();
+                    if (!dialogo.open) dialogo.showModal();
+                }
+            });
+        })().finally(() => { armando = null; });
+        return armando;
+    }
+    // Desde «Tu cuenta», al terminar se vuelve a ella; desde «Cambiar», junto a tu firma, se cierra
+    async function editarPerfil(){
+        if (!usuario || armando) return;
+        const desdeCuenta = dialogo.open;
+        const quedo = await abrirPerfil({ salir: desdeCuenta ? 'Volver' : 'Cancelar' });
+        if (!dialogo.open || vista !== 'perfil') return;
+        if (!desdeCuenta){ dialogo.close(); return; }
+        window.FrozenPerfil.mudar(dialogo, () => { vista = 'cuenta'; pintar(); });
+        if (quedo) avisarDialogo('Tu perfil quedó guardado.');
+        $('editarPerfil').focus({ preventScroll: true });
+    }
+    // Para publicar hace falta el nombre: si todavía no tienes, se abre tu perfil y se espera. textos: qué pasa al
+    // guardarlo. Devuelve si ya se puede publicar
+    async function asegurarNombre(textos){
+        if (await saberApodo()) return true;
+        const quedo = await abrirPerfil(textos);
+        dialogo.close();
+        return quedo;
     }
 
     // ---------- Pintar ----------
@@ -124,7 +257,7 @@
     const ICONO_PERSONA = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
     function textoEstado(){
-        if (!usuario) return '';
+        if (!usuario && !conectando) return '';
         switch (estado){
             case 'sincronizando': return 'Sincronizando tu biblioteca…';
             case 'sin-conexion': return 'Sin conexión: tus cambios se guardan aquí y se subirán cuando vuelva el internet.';
@@ -135,29 +268,32 @@
     }
 
     function pintar(){
+        const quien = usuario || quienVuelve();
+        const datos = quien && datosUsuario(quien);
         const avatar = $('avatarCuenta');
-        const texto = $('textoCuenta');
-        if (usuario){
-            const datos = datosUsuario(usuario);
-            pintarAvatar(avatar, datos);
-            texto.textContent = datos.nombre.split(/\s+/)[0];
-            boton.setAttribute('aria-label', `Tu cuenta: ${datos.nombre}`);
-            boton.classList.add('con-sesion');
+        if (datos) pintarAvatar(avatar, datos);
+        else {
+            avatar.innerHTML = ICONO_PERSONA;
+            pintados.delete(avatar);
+        }
+        $('textoCuenta').textContent = datos ? datos.apodo || datos.nombre.split(/\s+/)[0] : conectando ? 'Entrando…' : 'Entrar';
+        boton.setAttribute('aria-label', datos ? `Tu cuenta: ${datos.nombre}` : conectando ? 'Entrando a tu cuenta' : 'Entrar a tu cuenta (opcional)');
+        boton.classList.toggle('con-sesion', Boolean(datos));
 
-            $('tituloCuenta').textContent = 'Tu cuenta';
+        if (datos){
             pintarAvatar($('fotoPerfil'), datos);
             $('nombrePerfil').textContent = datos.nombre;
             $('detallePerfil').textContent = [datos.proveedor && `Entraste con ${datos.proveedor}`, datos.correo].filter(Boolean).join(' · ');
-        } else {
-            avatar.innerHTML = ICONO_PERSONA;
-            texto.textContent = conectando ? 'Entrando…' : 'Entrar';
-            boton.setAttribute('aria-label', conectando ? 'Entrando a tu cuenta' : 'Entrar a tu cuenta (opcional)');
-            boton.classList.remove('con-sesion');
-            $('tituloCuenta').textContent = motivo.titulo;
-            $('introCuenta').textContent = motivo.texto;
-        }
-        $('cuentaFuera').hidden = Boolean(usuario);
-        $('cuentaDentro').hidden = !usuario;
+            $('editarPerfil').textContent = datos.apodo ? 'Editar perfil' : 'Crear mi perfil';
+            $('quedaFoto').hidden = !fotoDe(quien.id);
+        } else $('introCuenta').textContent = motivo.texto;
+        // El título del perfil lo pone perfil.js; mientras se mira si ya tienes, todo sigue como estaba
+        if (vista === 'cuenta') $('tituloCuenta').textContent = datos ? 'Tu cuenta' : motivo.titulo;
+        $('cuentaFuera').hidden = vista === 'perfil' || (vista === 'cuenta' && Boolean(datos));
+        $('cuentaFuera').inert = vista === 'entrando';
+        $('cuentaDentro').hidden = vista !== 'cuenta' || !datos;
+        $('cuentaDentro').inert = !usuario;
+        $('cuentaPerfil').hidden = vista !== 'perfil';
         pintarEstado();
     }
 
@@ -171,9 +307,10 @@
         const nube = $('textoNube');
         const entrar = $('entrarDesdeBiblioteca');
         if (!nube || !entrar) return;
-        nube.classList.toggle('con-cuenta', Boolean(usuario));
-        if (usuario){
-            const { proveedor } = datosUsuario(usuario);
+        const quien = usuario || quienVuelve();
+        nube.classList.toggle('con-cuenta', Boolean(quien));
+        if (quien){
+            const { proveedor } = datosUsuario(quien);
             nube.textContent = `Se sincroniza sola con tu cuenta${proveedor ? ` de ${proveedor}` : ''}. ${t}`;
             entrar.hidden = true;
         } else {
@@ -308,24 +445,57 @@
     // ---------- Sesión ----------
     function cambiarUsuario(u){
         const antes = usuario ? usuario.id : null;
+        const volvias = Boolean(quienVuelve());         // ya tenías la sesión abierta: solo se confirmó
         usuario = u || null;
         conectando = false;
+        const entraste = Boolean(usuario) && usuario.id !== antes;
         if (!usuario){
             estado = 'nada';
             resumen = '';
             pendientes.clear();
-        }
+            Object.assign(perfil, { de: null, apodo: null, pedido: null });
+            guardarLocal(CLAVE_PERFIL, null);
+            if (vista !== 'cuenta') dialogo.close();        // la cerraste en otra pestaña a mitad del perfil
+        } else if (entraste && dialogo.open && !volvias) vista = 'entrando';
         pintar();
+        if (!usuario && dialogo.open) prepararGoogle();         // acabas de salir: ahí mismo puedes volver a entrar
         avisarSabida();
         if ((usuario ? usuario.id : null) !== antes) oyentes.forEach(fn => { try { fn(usuario); } catch (error){ console.error(error); } });
-        if (!usuario || usuario.id === antes) return;
+        if (!entraste) return;
         sincronizar();
-        // Entró para algo más (responder, reportar…): se cierra la ventana y sigue con eso
-        const { alEntrar } = motivo;
+        if (vista === 'entrando') trasEntrar();
+        else saberApodo({ fresco: true }).catch(() => {});      // la barra ya salió con el último que se supo
+    }
+
+    // Entraste desde la ventana. Si tu cuenta es nueva, ahí mismo armas tu perfil; y después sigue lo que ibas a hacer
+    async function trasEntrar(){
+        const { alEntrar, alFirmar } = motivo;
+        const porLaBiblioteca = motivo === POR_LA_BIBLIOTECA;
         motivo = POR_LA_BIBLIOTECA;
-        if (!alEntrar || !dialogo.open) return;
+        let nueva = false;
+        try { nueva = !(await saberApodo({ fresco: true })); } catch (error){ /* se vuelve a preguntar cuando haga falta */ }
+        if (!usuario || !dialogo.open) return;
+        const quedo = nueva && await abrirPerfil(alFirmar || PERFIL_NUEVO);
+        if (!nueva && porLaBiblioteca){
+            vista = 'cuenta';
+            avisarDialogo('');
+            pintar();
+            return;
+        }
         dialogo.close();
-        alEntrar();
+        if (alEntrar) alEntrar();
+        else if (quedo && porLaBiblioteca) avisarPagina('Tu perfil quedó guardado.');
+    }
+    // Lo mismo al volver de Discord, salvo si ibas a publicar algo: ahí lo piden resenas.js o listas.js
+    async function perfilAlVolver(){
+        const ibasAPublicar = CLAVES_SEGUIR.some(clave => Date.now() - Number((leerSesionNav(clave) || '').split(' ')[1]) < DURA_SEGUIR);
+        if (ibasAPublicar || await saberApodo()) return;
+        const falta = window.Frozen.faltaParaAbrir();           // primero termina de abrirse la página
+        if (falta != null) await new Promise(listo => setTimeout(listo, Math.max(0, falta) + 500));
+        if (!usuario || document.querySelector('dialog[open]')) return;
+        const quedo = await abrirPerfil(PERFIL_NUEVO);
+        dialogo.close();
+        if (quedo) avisarPagina('Tu perfil quedó guardado.');
     }
 
     let saliendo = false;
@@ -366,6 +536,7 @@
                 }
             }
             cambiarUsuario(data && data.session ? data.session.user : null);
+            if (volvioDeEntrar && usuario) perfilAlVolver().catch(() => {});
         } catch (error){
             console.warn('Frozen Project: no se pudo conectar con la cuenta', error);
             conectando = false;
@@ -438,7 +609,6 @@
             const sb = await cargarCliente();
             const { data, error } = await sb.auth.signInWithIdToken({ provider: 'google', token, nonce });
             if (error) throw error;
-            avisarDialogo('');
             if (data && data.user) cambiarUsuario(data.user);
         } catch (error){
             console.warn('Frozen Project: Google', error);
@@ -485,6 +655,7 @@
 
     async function borrarCuenta(){
         if (!usuario || !cliente) return;
+        const fotoTuya = CLAVE_FOTO + usuario.id;
         const botonBorrar = $('borrarCuenta');
         botonBorrar.disabled = true;
         avisarDialogo('Borrando tu cuenta…');
@@ -502,18 +673,24 @@
         saliendo = false;
         botonBorrar.disabled = false;
         $('zonaBorrar').open = false;
+        guardarLocal(fotoTuya, null);
         terminarSesionLocal();
         avisarDialogo('Tu cuenta, con tu biblioteca, tus listas y tus reseñas, se borró para siempre.');
     }
 
     // ---------- Diálogo ----------
+    // porque: { titulo, texto, alEntrar, alFirmar }: para qué hace falta la cuenta, con qué seguir al entrar y, si es
+    // nueva y vas a publicar, los textos del perfil (ver asegurarNombre)
     function abrirDialogo(porque = POR_LA_BIBLIOTECA){
         motivo = porque;
+        vista = 'cuenta';
         pintar();
         avisarDialogo('');
         $('cerrarIgual').hidden = true;
         if (!dialogo.open) dialogo.showModal();
-        if (!usuario){
+        dialogo.scrollTop = 0;
+        if (usuario || quienVuelve()) window.Frozen.cargarPerfil().catch(() => {});      // así «Editar perfil» abre de una
+        else {
             prepararGoogle();
             cargarCliente().catch(() => {});      // así entrar con Discord es más rápido
         }
@@ -521,9 +698,18 @@
 
     boton.addEventListener('click', () => abrirDialogo());
     $('cerrarCuenta').addEventListener('click', () => dialogo.close());
-    dialogo.addEventListener('click', ev => { if (ev.target === dialogo) dialogo.close(); });
+    // Se cierra al tocar afuera; si empezaste adentro (escogiendo el texto de un campo, moviendo la foto), no
+    const esAfuera = ev => {
+        const r = dialogo.getBoundingClientRect();
+        return ev.target === dialogo && (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom);
+    };
+    let desdeAfuera = false;
+    dialogo.addEventListener('pointerdown', ev => { desdeAfuera = esAfuera(ev); });
+    dialogo.addEventListener('click', ev => { if (desdeAfuera && esAfuera(ev)) dialogo.close(); });
     $('entrarDiscord').addEventListener('click', () => entrarConRedireccion('discord'));
     $('entrarGoogleRedireccion').addEventListener('click', () => entrarConRedireccion('google'));
+    $('editarPerfil').addEventListener('click', editarPerfil);
+    $('fotoPerfil').addEventListener('click', editarPerfil);
     $('sincronizarAhora').addEventListener('click', () => sincronizar());
     $('cerrarSesion').addEventListener('click', () => cerrarSesion());
     $('cerrarIgual').addEventListener('click', () => cerrarSesion({ aunqueFalte: true }));
@@ -556,8 +742,13 @@
         else if (!cliente && leerLocal(CLAVE_SESION)) arrancar();   // la página cargó sin internet
     });
 
-    // Si entras o sales en otra pestaña, esta se entera
+    // Si entras, sales o cambias tu perfil en otra pestaña, esta se entera
     window.addEventListener('storage', e => {
+        if (usuario && e.key === CLAVE_FOTO + usuario.id) pintar();
+        if (usuario && e.key === CLAVE_PERFIL){
+            const { de, apodo } = leerObjeto(CLAVE_PERFIL);
+            if (de === usuario.id && typeof apodo === 'string') anotarApodo(apodo);
+        }
         if (e.key !== CLAVE_SESION && e.key !== null) return;
         const hay = Boolean(leerLocal(CLAVE_SESION));
         if (hay && !usuario && !cargando) arrancar();
@@ -589,9 +780,20 @@
         sabida,
         cliente: cargarCliente,
         pedir,
-        entrar: abrirDialogo,             // { titulo, texto, alEntrar }: para qué hace falta la cuenta, y con qué seguir (con Google)
-        cerrar: () => dialogo.close(),
-        alCambiar: fn => { oyentes.add(fn); }        // fn(usuario o null), cuando entras o sales
+        entrar: abrirDialogo,
+        alCambiar: fn => { oyentes.add(fn); },       // fn(usuario o null), cuando entras o sales
+        // Tu perfil
+        apodo: () => usuario && apodoDe(usuario.id),
+        saberApodo,
+        asegurarNombre,
+        editarPerfil,
+        alCambiarApodo: fn => { oyentesApodo.add(fn); },     // fn(nombre), cuando se sabe o lo cambias
+        guardarApodo,
+        guardarFoto,
+        tieneFoto: () => Boolean(usuario && fotoDe(usuario.id)),
+        pintarFoto: contenedor => pintarAvatar(contenedor, datosUsuario(usuario)),
+        tonoDe,
+        letraDe
     };
 
     // ---------- Al cargar la página ----------
