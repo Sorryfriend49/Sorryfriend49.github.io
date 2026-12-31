@@ -6,6 +6,11 @@
       "origen": "popular",
       "titulo": "Yokohama Kaidashi Kikou"
     },
+    "30009": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Tsubasa RESERVoir CHRoNiCLE"
+    },
     "30010": {
       "fecha": "2026-12-11",
       "origen": "popular",
@@ -40,6 +45,11 @@
       "fecha": "2026-12-24",
       "origen": "popular",
       "titulo": "Air Gear"
+    },
+    "30081": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Aria"
     },
     "30085": {
       "fecha": "2026-12-28",
@@ -80,6 +90,12 @@
       "fecha": "2026-11-24",
       "origen": "popular",
       "titulo": "GTO: Great Teacher Onizuka"
+    },
+    "30399": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Kino's Journey: The Beautiful World",
+      "tipo": "novela"
     },
     "30463": {
       "fecha": "2026-12-28",
@@ -171,6 +187,11 @@
       "origen": "popular",
       "titulo": "Elfen Lied"
     },
+    "31061": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Detective Conan"
+    },
     "31101": {
       "fecha": "2026-12-17",
       "origen": "popular",
@@ -241,6 +262,12 @@
       "origen": "popular",
       "titulo": "Pandora Hearts"
     },
+    "33083": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "The Melancholy of Haruhi Suzumiya",
+      "tipo": "novela"
+    },
     "33285": {
       "fecha": "2026-12-03",
       "origen": "popular",
@@ -255,6 +282,12 @@
       "fecha": "2026-12-15",
       "origen": "popular",
       "titulo": "PSYЯEN"
+    },
+    "33649": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Fate/Zero",
+      "tipo": "novela"
     },
     "33731": {
       "fecha": "2026-11-24",
@@ -276,6 +309,12 @@
       "origen": "popular",
       "titulo": "Snow White with the Red Hair"
     },
+    "35249": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Welcome to the N.H.K.",
+      "tipo": "novela"
+    },
     "35255": {
       "fecha": "2026-12-30",
       "origen": "popular",
@@ -285,6 +324,12 @@
       "fecha": "2026-12-28",
       "origen": "popular",
       "titulo": "Doubt"
+    },
+    "37149": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Toradora!",
+      "tipo": "novela"
     },
     "37519": {
       "fecha": "2026-12-10",
@@ -306,10 +351,22 @@
       "origen": "popular",
       "titulo": "Onani Master Kurosawa"
     },
+    "39115": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Spice & Wolf",
+      "tipo": "novela"
+    },
     "39711": {
       "fecha": "2026-11-26",
       "origen": "popular",
       "titulo": "Bakuman。"
+    },
+    "39726": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Decapitation: Kubikiri Cycle",
+      "tipo": "novela"
     },
     "39982": {
       "fecha": "2026-12-02",
@@ -341,6 +398,12 @@
       "origen": "popular",
       "titulo": "Watashitachi no Shiawase na Jikan"
     },
+    "42854": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "A Certain Magical Index",
+      "tipo": "novela"
+    },
     "43492": {
       "fecha": "2026-11-27",
       "origen": "popular",
@@ -366,6 +429,18 @@
       "origen": "popular",
       "titulo": "Magi: The Labyrinth of Magic"
     },
+    "44893": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Bakemonogatari: Monster Tale",
+      "tipo": "novela"
+    },
+    "46816": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Durarara!!",
+      "tipo": "novela"
+    },
     "47465": {
       "fecha": "2026-12-02",
       "origen": "popular",
@@ -381,10 +456,22 @@
       "origen": "popular",
       "titulo": "Btooom!"
     },
+    "51479": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Sword Art Online",
+      "tipo": "novela"
+    },
     "52651": {
       "fecha": "2026-12-17",
       "origen": "popular",
       "titulo": "THE BREAKER - NEW WAVES"
+    },
+    "53751": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Nekomonogatari: Cat Tale (White)",
+      "tipo": "novela"
     },
     "54294": {
       "fecha": "2026-11-24",
@@ -410,6 +497,12 @@
       "fecha": "2026-11-30",
       "origen": "popular",
       "titulo": "Prison School"
+    },
+    "55409": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "High School DxD",
+      "tipo": "novela"
     },
     "55515": {
       "fecha": "2026-11-24",
@@ -451,6 +544,12 @@
       "origen": "popular",
       "titulo": "Nisekoi: False Love"
     },
+    "64127": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "The Irregular at Magic High School",
+      "tipo": "novela"
+    },
     "65003": {
       "fecha": "2026-12-02",
       "origen": "popular",
@@ -481,6 +580,18 @@
       "origen": "popular",
       "titulo": "Hinamatsuri"
     },
+    "66719": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "The Devil is a Part-Timer!",
+      "tipo": "novela"
+    },
+    "67523": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Date A Live",
+      "tipo": "novela"
+    },
     "67707": {
       "fecha": "2026-12-17",
       "origen": "popular",
@@ -495,6 +606,18 @@
       "fecha": "2026-12-29",
       "origen": "popular",
       "titulo": "Kase-san and..."
+    },
+    "70171": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "My Youth Romantic Comedy Is Wrong, As I Expected",
+      "tipo": "novela"
+    },
+    "71865": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "JoJo's Bizarre Adventure: Purple Smoke Distortion",
+      "tipo": "novela"
     },
     "73661": {
       "fecha": "2026-11-26",
@@ -531,6 +654,12 @@
       "origen": "popular",
       "titulo": "World Trigger"
     },
+    "78399": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "No Game No Life",
+      "tipo": "novela"
+    },
     "78881": {
       "fecha": "2026-12-21",
       "origen": "popular",
@@ -551,6 +680,12 @@
       "origen": "popular",
       "titulo": "the gods lie."
     },
+    "85134": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "The Empty Box and Zeroth Maria",
+      "tipo": "novela"
+    },
     "85139": {
       "fecha": "2026-12-29",
       "origen": "popular",
@@ -561,10 +696,21 @@
       "origen": "popular",
       "titulo": "The Gamer"
     },
+    "85162": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Is It Wrong to Try to Pick Up Girls in a Dungeon?",
+      "tipo": "novela"
+    },
     "85165": {
       "fecha": "2026-12-02",
       "origen": "popular",
       "titulo": "Innocent"
+    },
+    "85198": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Kasane"
     },
     "85215": {
       "fecha": "2026-11-26",
@@ -616,6 +762,18 @@
       "origen": "popular",
       "titulo": "The Rising of the Shield Hero"
     },
+    "85465": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Chivalry of a Failed Knight",
+      "tipo": "novela"
+    },
+    "85470": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Mushoku Tensei: Jobless Reincarnation",
+      "tipo": "novela"
+    },
     "85495": {
       "fecha": "2026-12-22",
       "origen": "popular",
@@ -631,10 +789,27 @@
       "origen": "popular",
       "titulo": "Mushoku Tensei: Jobless Reincarnation"
     },
+    "85566": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Love & Lies"
+    },
     "85616": {
       "fecha": "2026-12-23",
       "origen": "popular",
       "titulo": "Seaside Stranger: Umibe no Étranger"
+    },
+    "85737": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Re:ZERO -Starting Life in Another World-",
+      "tipo": "novela"
+    },
+    "85743": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "The Rising of the Shield Hero",
+      "tipo": "novela"
     },
     "85793": {
       "fecha": "2026-12-10",
@@ -656,10 +831,21 @@
       "origen": "popular",
       "titulo": "The Legendary Moonlight Sculptor"
     },
+    "85887": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Ookami Shounen wa Kyou mo Uso wo Kasaneru"
+    },
     "85911": {
       "fecha": "2026-11-27",
       "origen": "popular",
       "titulo": "Tomodachi Game"
+    },
+    "85976": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Overlord",
+      "tipo": "novela"
     },
     "85978": {
       "fecha": "2026-12-15",
@@ -671,10 +857,22 @@
       "origen": "popular",
       "titulo": "Happiness"
     },
+    "86238": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Konosuba: God's Blessing on This Wonderful World!",
+      "tipo": "novela"
+    },
     "86265": {
       "fecha": "2026-12-08",
       "origen": "popular",
       "titulo": "Kengan Ashura"
+    },
+    "86274": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Arifureta: From Commonplace to World's Strongest",
+      "tipo": "novela"
     },
     "86279": {
       "fecha": "2026-12-08",
@@ -690,6 +888,24 @@
       "fecha": "2026-12-28",
       "origen": "popular",
       "titulo": "Miss Kobayashi's Dragon Maid"
+    },
+    "86355": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "That Time I Got Reincarnated as a Slime",
+      "tipo": "novela"
+    },
+    "86365": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Grimgar of Fantasy and Ash",
+      "tipo": "novela"
+    },
+    "86406": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "So I'm a Spider, So What?",
+      "tipo": "novela"
     },
     "86481": {
       "fecha": "2026-12-21",
@@ -756,6 +972,11 @@
       "origen": "popular",
       "titulo": "Yuuna and the Haunted Hot Springs"
     },
+    "87217": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Innocent Rouge"
+    },
     "87225": {
       "fecha": "2026-12-16",
       "origen": "popular",
@@ -765,6 +986,23 @@
       "fecha": "2026-12-28",
       "origen": "popular",
       "titulo": "The Elder Sister-Like One"
+    },
+    "87284": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "WorldEnd: What Do You Do at the End of the World? Are You Busy? Will You Save Us?",
+      "tipo": "novela"
+    },
+    "87315": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Hajimete no Gal"
+    },
+    "87320": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Goblin Slayer!",
+      "tipo": "novela"
     },
     "87321": {
       "fecha": "2026-12-04",
@@ -776,15 +1014,45 @@
       "origen": "popular",
       "titulo": "Given"
     },
+    "87383": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Ascendance of a Bookworm: Part 1",
+      "tipo": "novela"
+    },
     "87459": {
       "fecha": "2026-12-01",
       "origen": "popular",
       "titulo": "My Lesbian Experience With Loneliness"
     },
+    "91170": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Rascal Does Not Dream of Bunny Girl Senpai",
+      "tipo": "novela"
+    },
+    "92550": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Adachi and Shimamura",
+      "tipo": "novela"
+    },
     "94490": {
       "fecha": "2026-12-04",
       "origen": "popular",
       "titulo": "The Fable"
+    },
+    "94846": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "The Saga of Tanya the Evil",
+      "tipo": "novela"
+    },
+    "94970": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Classroom of the Elite",
+      "tipo": "novela"
     },
     "96518": {
       "fecha": "2026-12-25",
@@ -795,6 +1063,12 @@
       "fecha": "2026-12-16",
       "origen": "popular",
       "titulo": "Arifureta: From Commonplace to World’s Strongest"
+    },
+    "97298": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Violet Evergarden",
+      "tipo": "novela"
     },
     "97337": {
       "fecha": "2026-12-24",
@@ -841,6 +1115,12 @@
       "origen": "popular",
       "titulo": "Blue Flag"
     },
+    "98361": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Three Days of Happiness",
+      "tipo": "novela"
+    },
     "98370": {
       "fecha": "2026-12-22",
       "origen": "popular",
@@ -861,10 +1141,33 @@
       "origen": "popular",
       "titulo": "BEASTARS"
     },
+    "98610": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "86―EIGHTY-SIX",
+      "tipo": "novela"
+    },
+    "98686": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Aharen-san is Indecipherable"
+    },
+    "98741": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Wandering Witch: The Journey of Elaina",
+      "tipo": "novela"
+    },
     "98842": {
       "fecha": "2026-11-23",
       "origen": "popular",
       "titulo": "Toilet-Bound Hanako-kun"
+    },
+    "99026": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "The Apothecary Diaries",
+      "tipo": "novela"
     },
     "99324": {
       "fecha": "2026-11-26",
@@ -900,6 +1203,11 @@
       "fecha": "2026-12-25",
       "origen": "tendencia",
       "titulo": "The Great Jahy Will Not Be Defeated!"
+    },
+    "100456": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Farming Life in Another World"
     },
     "100557": {
       "fecha": "2026-12-07",
@@ -940,6 +1248,11 @@
       "fecha": "2026-12-18",
       "origen": "popular",
       "titulo": "How to Treat a Lady Knight Right"
+    },
+    "101503": {
+      "fecha": "2026-12-31",
+      "origen": "tendencia",
+      "titulo": "The Saint's Magic Power is Omnipotent"
     },
     "101584": {
       "fecha": "2026-12-23",
@@ -1091,6 +1404,11 @@
       "origen": "popular",
       "titulo": "Chillin’ in Another World with Level 2 Super Cheat Powers"
     },
+    "107267": {
+      "fecha": "2026-12-31",
+      "origen": "tendencia",
+      "titulo": "Kengan Omega"
+    },
     "107282": {
       "fecha": "2026-11-30",
       "origen": "popular",
@@ -1136,6 +1454,23 @@
       "origen": "tendencia",
       "titulo": "Beast Tamer"
     },
+    "108428": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "The Eminence in Shadow",
+      "tipo": "novela"
+    },
+    "109017": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Gushing over Magical Girls"
+    },
+    "109206": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "I’m in Love with the Villainess",
+      "tipo": "novela"
+    },
     "109501": {
       "fecha": "2026-11-30",
       "origen": "popular",
@@ -1180,6 +1515,12 @@
       "fecha": "2026-12-30",
       "origen": "popular",
       "titulo": "Failure Frame: I Became the Strongest and Annihilated Everything With Low-Level Spells"
+    },
+    "110992": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Fata Morgana no Yakata: Anata no Genten ni Itaru Monogatari",
+      "tipo": "novela"
     },
     "111075": {
       "fecha": "2026-12-21",
@@ -1231,6 +1572,12 @@
       "origen": "popular",
       "titulo": "Please Go Home, Miss Akutsu!"
     },
+    "113533": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "The Angel Next Door Spoils Me Rotten",
+      "tipo": "novela"
+    },
     "113591": {
       "fecha": "2026-12-10",
       "origen": "tendencia",
@@ -1266,6 +1613,12 @@
       "origen": "popular",
       "titulo": "Death Note: a-Kira"
     },
+    "115166": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Classroom of the Elite: Year 2",
+      "tipo": "novela"
+    },
     "116170": {
       "fecha": "2026-12-10",
       "origen": "popular",
@@ -1290,6 +1643,11 @@
       "fecha": "2026-12-14",
       "origen": "popular",
       "titulo": "Dungeon Reset"
+    },
+    "116545": {
+      "fecha": "2026-12-31",
+      "origen": "tendencia",
+      "titulo": "Creature Girls: A Hands-On Field Journal in Another World"
     },
     "116551": {
       "fecha": "2026-12-22",
@@ -1366,6 +1724,11 @@
       "origen": "tendencia",
       "titulo": "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World"
     },
+    "122060": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "See You in My 19th Life"
+    },
     "122063": {
       "fecha": "2026-12-02",
       "origen": "tendencia",
@@ -1431,6 +1794,11 @@
       "origen": "popular",
       "titulo": "Choujin X"
     },
+    "127564": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Go! Go! Loser Ranger!"
+    },
     "127993": {
       "fecha": "2026-12-24",
       "origen": "tendencia",
@@ -1466,6 +1834,12 @@
       "origen": "popular",
       "titulo": "Father, I Don't Want this Marriage"
     },
+    "130687": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Alya Sometimes Hides Her Feelings in Russian",
+      "tipo": "novela"
+    },
     "130870": {
       "fecha": "2026-12-08",
       "origen": "popular",
@@ -1475,6 +1849,11 @@
       "fecha": "2026-12-24",
       "origen": "tendencia",
       "titulo": "Hero Killer"
+    },
+    "132165": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Kill the Villainess"
     },
     "134066": {
       "fecha": "2026-12-09",
@@ -1550,6 +1929,12 @@
       "fecha": "2026-12-22",
       "origen": "tendencia",
       "titulo": "Suyo Webtoon-ui Na Kang-Rim"
+    },
+    "138829": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Chainsaw Man: Buddy Stories",
+      "tipo": "novela"
     },
     "141007": {
       "fecha": "2026-12-10",
@@ -1671,6 +2056,11 @@
       "origen": "tendencia",
       "titulo": "I Made Friends with the Second Prettiest Girl in My Class"
     },
+    "149483": {
+      "fecha": "2026-12-31",
+      "origen": "popular",
+      "titulo": "Operation: True Love"
+    },
     "149544": {
       "fecha": "2026-11-25",
       "origen": "popular",
@@ -1790,6 +2180,11 @@
       "fecha": "2026-12-01",
       "origen": "tendencia",
       "titulo": "Dungeon Odyssey"
+    },
+    "155618": {
+      "fecha": "2026-12-31",
+      "origen": "tendencia",
+      "titulo": "The Great Wizard Transcendent"
     },
     "156867": {
       "fecha": "2026-12-10",
@@ -1926,6 +2321,11 @@
       "origen": "tendencia",
       "titulo": "The Top Dungeon Farmer"
     },
+    "166851": {
+      "fecha": "2026-12-31",
+      "origen": "tendencia",
+      "titulo": "Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru"
+    },
     "167649": {
       "fecha": "2026-11-23",
       "origen": "tendencia",
@@ -1980,6 +2380,11 @@
       "fecha": "2026-12-17",
       "origen": "tendencia",
       "titulo": "Fortune-Telling Lady"
+    },
+    "170466": {
+      "fecha": "2026-12-31",
+      "origen": "tendencia",
+      "titulo": "Cry, or Better Yet, Beg"
     },
     "170688": {
       "fecha": "2026-12-21",
@@ -2416,6 +2821,11 @@
       "origen": "tendencia",
       "titulo": "Yane no Shita no Artemis"
     },
+    "192188": {
+      "fecha": "2026-12-31",
+      "origen": "tendencia",
+      "titulo": "Isekai kara Kikan Shitara Chikyuu mo Kanari Fantasy Deshita. Ato, Make Heroine-domo Kocchi Minna."
+    },
     "192372": {
       "fecha": "2026-12-21",
       "origen": "tendencia",
@@ -2510,6 +2920,11 @@
       "fecha": "2026-12-30",
       "origen": "tendencia",
       "titulo": "Mia is Back"
+    },
+    "197889": {
+      "fecha": "2026-12-31",
+      "origen": "tendencia",
+      "titulo": "The Classmate"
     },
     "198359": {
       "fecha": "2026-12-24",
@@ -2656,6 +3071,11 @@
       "origen": "estreno",
       "titulo": "Murim Psychopath"
     },
+    "206432": {
+      "fecha": "2026-12-31",
+      "origen": "estreno",
+      "titulo": "I Dare You"
+    },
     "206766": {
       "fecha": "2026-12-01",
       "origen": "estreno",
@@ -2696,6 +3116,11 @@
       "origen": "estreno",
       "titulo": "Osananajimi wo Miru Me ga Kawatte Shimatta"
     },
+    "210397": {
+      "fecha": "2026-12-31",
+      "origen": "estreno",
+      "titulo": "Neoman Boindan Mariya"
+    },
     "210414": {
       "fecha": "2026-11-27",
       "origen": "estreno",
@@ -2716,6 +3141,11 @@
       "origen": "estreno",
       "titulo": "The Otherworldly Family Man"
     },
+    "211558": {
+      "fecha": "2026-12-31",
+      "origen": "estreno",
+      "titulo": "Ichyeojin Deulpan"
+    },
     "211928": {
       "fecha": "2026-12-04",
       "origen": "estreno",
@@ -2730,6 +3160,11 @@
       "fecha": "2026-12-22",
       "origen": "estreno",
       "titulo": "The Sword God's Livestream"
+    },
+    "212790": {
+      "fecha": "2026-12-31",
+      "origen": "estreno",
+      "titulo": "Hwangjewa Bimil Yeonae Junginde Naneun Geugeol Molla"
     },
     "214029": {
       "fecha": "2026-12-14",
@@ -2766,6 +3201,16 @@
       "origen": "estreno",
       "titulo": "Waiting in the Wheat Field"
     },
+    "215080": {
+      "fecha": "2026-12-31",
+      "origen": "estreno",
+      "titulo": "Teto X Egen"
+    },
+    "215524": {
+      "fecha": "2026-12-31",
+      "origen": "estreno",
+      "titulo": "Survivalism"
+    },
     "216758": {
       "fecha": "2026-12-23",
       "origen": "estreno",
@@ -2800,6 +3245,11 @@
       "fecha": "2026-12-09",
       "origen": "estreno",
       "titulo": "Michin Billeoni Jeongsineul Doechajeum"
+    },
+    "220112": {
+      "fecha": "2026-12-31",
+      "origen": "estreno",
+      "titulo": "Bireomeogeul Hwansaeng 2"
     }
   }
 }
