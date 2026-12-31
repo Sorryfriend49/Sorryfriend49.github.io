@@ -1,16 +1,23 @@
-# Temporal: mira qué novelas coreanas y chinas trae la API oficial de MyAnimeList. No toca la página.
+# Temporal: busca portada y puntaje de las novelas coreanas y chinas. Solo escribe en esta rama; no toca la página.
 name: Fuente de novelas (temporal)
 on:
   push:
     branches: [fuente-novelas]
 permissions:
-  contents: read
+  contents: write
 jobs:
   mirar:
+    if: ${{ !contains(github.event.head_commit.message, 'Resultados') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
-      - run: node mirar.mjs
+      - run: node explorar.mjs
         env:
           MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add busquedas.json detalles-extra.json salida.json
+          git commit -m "Resultados"
+          git push
