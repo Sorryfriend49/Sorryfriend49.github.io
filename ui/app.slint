@@ -1,0 +1,548 @@
+// La prueba de la app de Frozen Project: el catálogo, el buscador y la ficha, con los colores de la página
+import { ListView, ScrollView } from "std-widgets.slint";
+import "letras/Poppins-Regular.ttf";
+import "letras/Poppins-Medium.ttf";
+import "letras/Poppins-SemiBold.ttf";
+import "letras/SpaceGrotesk-SemiBold.ttf";
+import "letras/SpaceGrotesk-Bold.ttf";
+
+export struct Obra {
+    indice: int,
+    titulo: string,
+    tipo: string,
+    datos: string,
+    puntaje: string,
+    portada: image,
+    lista: bool,          // ya llegó su portada
+    tinte: color,
+}
+
+export struct Fila { obras: [Obra] }
+export struct Dato { nombre: string, valor: string }
+
+export struct Ficha {
+    titulo: string,
+    otros: string,
+    tipo: string,
+    estado: string,
+    puntaje: string,
+    votos: string,
+    resumen: string,
+    aviso: string,
+    fuentes: [Dato],
+    datos: [Dato],
+    etiquetas: [string],
+    portada: image,
+    lista: bool,
+    tinte: color,
+}
+
+export global Datos {
+    in property <[Fila]> filas;
+    in property <string> cuenta: "Cargando…";
+    in property <string> aviso;
+    in property <Ficha> ficha;
+    in property <bool> abierta;
+    in-out property <string> tipo;
+    callback buscar(string);
+    callback filtrar(string);
+    callback rejilla(int, length);      // cuántas columnas hay y qué ancho tiene cada portada
+    callback abrir(int);
+    callback cerrar();
+}
+
+global Tema {
+    out property <color> fondo: #030a13;
+    out property <color> superficie: #081322;
+    out property <color> elevado: #0e1f36;
+    out property <color> campo: #06101d;
+    out property <color> hielo: #e6f2f8;
+    out property <color> cristal: #a8c6ec;
+    out property <color> acero: #7cb3ea;
+    out property <color> profundo: #24507d;
+    out property <color> texto: #eef4f8;
+    out property <color> suave: #a9bfd8;
+    out property <color> tenue: #8aa3bf;
+    out property <color> borde: #a8c6ec.with-alpha(0.18);
+    out property <color> borde-fuerte: #a8c6ec.with-alpha(0.40);
+    out property <string> titulos: "Space Grotesk";
+}
+
+component Etiqueta inherits Rectangle {
+    in property <string> texto;
+    in property <bool> llena;
+    in property <color> tinta: Tema.hielo;
+    height: 22px;
+    width: dentro.preferred-width;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: Tema.cristal.with-alpha(root.llena ? 0.5 : 0.28);
+    background: root.llena ? Tema.profundo : Tema.fondo;
+    dentro := HorizontalLayout {
+        padding-left: 8px;
+        padding-right: 8px;
+        Text {
+            text: root.texto;
+            color: root.tinta;
+            font-size: 11px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+}
+
+component Pildora inherits Rectangle {
+    in property <string> texto;
+    in property <bool> elegida;
+    callback tocada();
+    height: 36px;
+    min-width: dentro.preferred-width;
+    border-radius: 18px;
+    border-width: 1px;
+    border-color: root.elegida ? Tema.cristal : toque.has-hover ? Tema.borde-fuerte : Tema.borde;
+    background: root.elegida ? Tema.profundo : Tema.campo;
+    animate background, border-color { duration: 180ms; easing: ease-out; }
+    accessible-role: button;
+    accessible-label: root.texto;
+    accessible-checked: root.elegida;
+    accessible-action-default => { root.tocada(); }
+    dentro := HorizontalLayout {
+        padding-left: 13px;
+        padding-right: 13px;
+        Text {
+            text: root.texto;
+            color: root.elegida ? white : Tema.suave;
+            font-size: 13px;
+            font-weight: 500;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+        }
+    }
+    toque := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.tocada(); }
+    }
+}
+
+component Tarjeta inherits Rectangle {
+    in property <Obra> obra;
+    callback tocada();
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: toque.has-hover ? Tema.borde-fuerte : Tema.borde;
+    background: toque.has-hover ? Tema.elevado : Tema.superficie;
+    clip: true;
+    animate background, border-color { duration: 180ms; easing: ease-out; }
+    accessible-role: button;
+    accessible-label: root.obra.titulo + ", " + root.obra.tipo + (root.obra.puntaje == "" ? "" : ", puntaje " + root.obra.puntaje);
+    accessible-action-default => { root.tocada(); }
+
+    VerticalLayout {
+        marco := Rectangle {
+            height: root.width * 1.5;
+            background: root.obra.tinte;
+            clip: true;
+            Image {
+                source: root.obra.portada;
+                width: toque.has-hover ? parent.width * 1.04 : parent.width;
+                height: self.width * 1.5;
+                image-fit: cover;
+                opacity: root.obra.lista ? 1 : 0;
+                animate opacity { duration: 260ms; easing: ease-out; }
+                animate width { duration: 260ms; easing: ease-out; }
+            }
+            Etiqueta {
+                x: 8px;
+                y: 8px;
+                texto: root.obra.tipo.to-uppercase();
+                llena: root.obra.tipo == "Novela";
+                tinta: root.obra.tipo == "Manhwa" ? Tema.cristal : Tema.hielo;
+            }
+            if root.obra.puntaje != "": Rectangle {
+                x: 8px;
+                y: parent.height - self.height - 8px;
+                height: 24px;
+                width: nota.preferred-width;
+                border-radius: 6px;
+                border-width: 1px;
+                border-color: Tema.cristal.with-alpha(0.28);
+                background: Tema.fondo;
+                nota := HorizontalLayout {
+                    padding-left: 8px;
+                    padding-right: 8px;
+                    spacing: 4px;
+                    alignment: center;
+                    VerticalLayout {
+                        alignment: center;
+                        Image { source: @image-url("iconos/estrella.svg"); width: 12px; height: 12px; }
+                    }
+                    Text { text: root.obra.puntaje; color: Tema.hielo; font-size: 13px; font-weight: 600; vertical-alignment: center; }
+                }
+            }
+        }
+        VerticalLayout {
+            padding: 10px;
+            padding-top: 8px;
+            spacing: 2px;
+            alignment: start;
+            Text {
+                text: root.obra.titulo;
+                color: Tema.texto;
+                font-family: Tema.titulos;
+                font-size: 14px;
+                font-weight: 600;
+                wrap: word-wrap;
+                overflow: elide;
+                max-height: 37px;
+            }
+            Text { text: root.obra.datos; color: Tema.tenue; font-size: 12px; overflow: elide; }
+        }
+    }
+    toque := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.tocada(); }
+    }
+}
+
+component Caja inherits Rectangle {
+    in property <string> titulo;
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: Tema.borde;
+    background: Tema.superficie;
+    VerticalLayout {
+        padding: 18px;
+        spacing: 10px;
+        if root.titulo != "": Text { text: root.titulo; color: Tema.texto; font-family: Tema.titulos; font-size: 17px; font-weight: 600; }
+        @children
+    }
+}
+
+component UnDato inherits VerticalLayout {
+    in property <Dato> dato;
+    spacing: 1px;
+    alignment: start;
+    Text { text: root.dato.nombre; color: Tema.tenue; font-size: 13px; }
+    Text { text: root.dato.valor; color: Tema.texto; font-size: 14.5px; font-weight: 500; wrap: word-wrap; }
+}
+
+component Opinion inherits Caja {
+    HorizontalLayout {
+        spacing: 26px;
+        VerticalLayout {
+            horizontal-stretch: 0;
+            alignment: start;
+            HorizontalLayout {
+                alignment: start;
+                spacing: 3px;
+                Text { text: Datos.ficha.puntaje == "" ? "—" : Datos.ficha.puntaje; color: Tema.hielo; font-family: Tema.titulos; font-size: 44px; font-weight: 700; }
+                VerticalLayout { alignment: end; padding-bottom: 9px; Text { text: "/10"; color: Tema.tenue; font-family: Tema.titulos; font-size: 15px; font-weight: 600; } }
+            }
+            Text { text: Datos.ficha.votos; color: Tema.suave; font-size: 13px; }
+        }
+        FlexboxLayout {
+            horizontal-stretch: 1;
+            spacing-horizontal: 24px;
+            spacing-vertical: 8px;
+            for f in Datos.ficha.fuentes: VerticalLayout {
+                alignment: start;
+                Text { text: f.nombre; color: Tema.suave; font-size: 13px; }
+                Text { text: f.valor; color: Tema.hielo; font-family: Tema.titulos; font-size: 20px; font-weight: 600; }
+            }
+        }
+    }
+}
+
+component PaginaObra inherits Rectangle {
+    in property <bool> angosta;
+    in property <length> orilla;
+    in property <length> arriba;        // lo que tapan la barra de estado y la de abajo del celular
+    in property <length> abajo;
+    background: Tema.fondo;
+    // Lo de abajo no recibe los toques
+    TouchArea { }
+
+    VerticalLayout {
+        padding-top: root.arriba;
+        HorizontalLayout {
+            padding-left: root.orilla;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            alignment: start;
+            volver := Rectangle {
+                height: 40px;
+                width: textos.preferred-width;
+                border-radius: 20px;
+                border-width: 1px;
+                border-color: tv.has-hover ? Tema.borde-fuerte : Tema.borde;
+                background: Tema.superficie;
+                accessible-role: button;
+                accessible-label: "Volver al catálogo";
+                accessible-action-default => { Datos.cerrar(); }
+                textos := HorizontalLayout {
+                    padding-left: 10px;
+                    padding-right: 16px;
+                    spacing: 6px;
+                    VerticalLayout { alignment: center; Image { source: @image-url("iconos/atras.svg"); width: 18px; height: 18px; } }
+                    Text { text: "Volver al catálogo"; color: Tema.texto; font-size: 14px; font-weight: 500; vertical-alignment: center; }
+                }
+                tv := TouchArea { mouse-cursor: pointer; clicked => { Datos.cerrar(); } }
+            }
+        }
+        ScrollView {
+            vertical-stretch: 1;
+            content-width: self.visible-width;
+            VerticalLayout {
+                padding-left: root.orilla;
+                padding-right: root.orilla;
+                padding-bottom: 28px + root.abajo;
+                spacing: 14px;
+                alignment: start;
+
+                HorizontalLayout {
+                    spacing: root.angosta ? 14px : 26px;
+                    VerticalLayout {
+                        alignment: start;
+                        Rectangle {
+                            width: root.angosta ? 116px : 250px;
+                            height: self.width * 1.5;
+                            border-radius: 12px;
+                            border-width: 1px;
+                            border-color: Tema.borde;
+                            background: Datos.ficha.tinte;
+                            clip: true;
+                            Image { source: Datos.ficha.portada; width: 100%; height: 100%; image-fit: cover; opacity: Datos.ficha.lista ? 1 : 0; animate opacity { duration: 260ms; } }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: start;
+                        spacing: 8px;
+                        horizontal-stretch: 1;
+                        Text { text: Datos.ficha.titulo; color: Tema.hielo; font-family: Tema.titulos; font-size: root.angosta ? 24px : 38px; font-weight: 700; wrap: word-wrap; }
+                        if Datos.ficha.otros != "": Text { text: Datos.ficha.otros; color: Tema.suave; font-size: 14px; wrap: word-wrap; }
+                        HorizontalLayout {
+                            spacing: 6px;
+                            alignment: start;
+                            Etiqueta { texto: Datos.ficha.tipo.to-uppercase(); llena: Datos.ficha.tipo == "Novela"; }
+                            if Datos.ficha.estado != "": Etiqueta { texto: Datos.ficha.estado; }
+                        }
+                        if !root.angosta: Opinion { }
+                    }
+                }
+                if root.angosta: Opinion { }
+                if Datos.ficha.resumen != "": Caja {
+                    titulo: "Resumen de reseñas";
+                    Text { text: Datos.ficha.resumen; color: Tema.texto; font-size: 15.5px; wrap: word-wrap; }
+                    Text { text: "Lo escribió una IA (Gemma 4) con las reseñas de AniList, y puede equivocarse."; color: Tema.tenue; font-size: 12.5px; wrap: word-wrap; }
+                }
+                if Datos.ficha.aviso != "": Text { text: Datos.ficha.aviso; color: Tema.suave; wrap: word-wrap; }
+                if Datos.ficha.datos.length > 0: Caja {
+                    titulo: "Datos y etiquetas";
+                    if !root.angosta: FlexboxLayout {
+                        spacing-horizontal: 28px;
+                        spacing-vertical: 12px;
+                        for d in Datos.ficha.datos: UnDato { dato: d; }
+                    }
+                    // En el celular, un renglón por dato
+                    if root.angosta: VerticalLayout {
+                        spacing: 9px;
+                        padding-bottom: 4px;
+                        for d in Datos.ficha.datos: HorizontalLayout {
+                            spacing: 10px;
+                            Text { width: 88px; text: d.nombre; color: Tema.tenue; font-size: 13px; }
+                            Text { horizontal-stretch: 1; text: d.valor; color: Tema.texto; font-size: 14px; font-weight: 500; wrap: word-wrap; }
+                        }
+                    }
+                    FlexboxLayout {
+                        spacing-horizontal: 8px;
+                        spacing-vertical: 8px;
+                        for e in Datos.ficha.etiquetas: Pildora { texto: e; }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component Ventana inherits Window {
+    title: "Frozen Project (prueba)";
+    icon: @image-url("iconos/icono.png");
+    preferred-width: 1180px;
+    preferred-height: 780px;
+    min-width: 330px;
+    min-height: 460px;
+    background: Tema.fondo;
+    default-font-family: "Poppins";
+    default-font-size: 14px;
+
+    private property <bool> angosta: self.width < 720px;
+    private property <length> orilla: self.angosta ? 12px : 26px;
+    private property <length> hueco: self.angosta ? 10px : 14px;
+    private property <length> util: self.width - 2 * self.orilla;
+    out property <int> columnas: self.angosta ? 2 : max(3, floor((self.util + self.hueco) / 205px));
+    out property <length> ancho-tarjeta: (self.util - (self.columnas - 1) * self.hueco) / self.columnas;
+    // Para medir qué tan fluido baja: al cambiarla, la rejilla baja sola hasta ahí en 8 segundos
+    in-out property <length> bajada;
+    animate bajada { duration: 8s; easing: linear; }
+    changed bajada => { lista.content-y = self.bajada; }
+    changed columnas => { Datos.rejilla(self.columnas, self.ancho-tarjeta); }
+    changed ancho-tarjeta => { Datos.rejilla(self.columnas, self.ancho-tarjeta); }
+
+    forward-focus: teclas;
+    teclas := FocusScope {
+        key-pressed(e) => {
+            if ((e.text == Key.Escape || e.text == Key.Back) && Datos.abierta) {
+                Datos.cerrar();
+                return accept;
+            }
+            return reject;
+        }
+
+        // Con su sitio dicho a mano, no le cambia el tamaño a la ventana
+        VerticalLayout {
+            x: 0;
+            y: 0;
+            width: 100%;
+            height: 100%;
+            padding-top: root.safe-area-insets.top;
+            // La barra de arriba
+            Rectangle {
+                height: 56px;
+                HorizontalLayout {
+                    padding-left: root.orilla;
+                    padding-right: root.orilla;
+                    spacing: 10px;
+                    VerticalLayout {
+                        alignment: center;
+                        Rectangle {
+                            width: 28px;
+                            height: 28px;
+                            border-radius: 8px;
+                            background: @linear-gradient(135deg, #e6f2f8 0%, #8fb6ea 100%);
+                            Image { source: @image-url("iconos/copo.svg"); width: 20px; height: 20px; }
+                        }
+                    }
+                    Text { text: "Frozen Project"; color: Tema.texto; font-family: Tema.titulos; font-size: 18px; font-weight: 600; vertical-alignment: center; }
+                    Rectangle { horizontal-stretch: 1; }
+                    Text { text: Datos.aviso; color: Tema.tenue; font-size: 12.5px; vertical-alignment: center; overflow: elide; }
+                }
+                Rectangle { y: parent.height - 1px; height: 1px; background: Tema.borde; }
+            }
+
+            // El buscador y los tipos
+            VerticalLayout {
+                vertical-stretch: 0;
+                padding-top: 14px;
+                padding-bottom: 12px;
+                spacing: 10px;
+                HorizontalLayout {
+                    padding-left: root.orilla;
+                    padding-right: root.orilla;
+                    spacing: 14px;
+                    Rectangle {
+                        height: 44px;
+                        horizontal-stretch: 1;
+                        border-radius: 22px;
+                        border-width: 1px;
+                        border-color: entrada.has-focus ? Tema.acero : Tema.borde;
+                        background: Tema.superficie;
+                        animate border-color { duration: 180ms; }
+                        HorizontalLayout {
+                            padding-left: 15px;
+                            padding-right: 8px;
+                            spacing: 10px;
+                            VerticalLayout { alignment: center; Image { source: @image-url("iconos/buscar.svg"); width: 18px; height: 18px; } }
+                            Rectangle {
+                                horizontal-stretch: 1;
+                                clip: true;
+                                if entrada.text == "" && entrada.preedit-text == "": Text { x: 0; text: "Buscar por nombre…"; color: Tema.tenue; font-size: 15px; vertical-alignment: center; height: 100%; }
+                                entrada := TextInput {
+                                    width: 100%;
+                                    height: 100%;
+                                    color: Tema.texto;
+                                    font-size: 15px;
+                                    single-line: true;
+                                    vertical-alignment: center;
+                                    selection-background-color: Tema.profundo;
+                                    accessible-label: "Buscar por nombre";
+                                    edited => { Datos.buscar(self.text); lista.content-y = 0; }
+                                    accepted => { teclas.focus(); }
+                                }
+                            }
+                            if entrada.text != "": VerticalLayout {
+                                alignment: center;
+                                Rectangle {
+                                    width: 32px;
+                                    height: 32px;
+                                    border-radius: 16px;
+                                    background: tc.has-hover ? Tema.elevado : transparent;
+                                    accessible-role: button;
+                                    accessible-label: "Borrar la búsqueda";
+                                    accessible-action-default => { tc.clicked(); }
+                                    Image { source: @image-url("iconos/cerrar.svg"); width: 16px; height: 16px; }
+                                    tc := TouchArea { mouse-cursor: pointer; clicked => { entrada.text = ""; Datos.buscar(""); entrada.focus(); } }
+                                }
+                            }
+                        }
+                    }
+                    if !root.angosta: Text { text: Datos.cuenta; color: Tema.suave; font-size: 13.5px; font-weight: 600; vertical-alignment: center; }
+                }
+                // En el celular no caben todos: la fila se desliza hasta el borde
+                Flickable {
+                    height: 36px;
+                    vertical-stretch: 0;
+                    content-width: max(self.width, tipos.preferred-width);
+                    content-height: self.height;
+                    tipos := HorizontalLayout {
+                        padding-left: root.orilla;
+                        padding-right: root.orilla;
+                        spacing: 6px;
+                        alignment: start;
+                        for t in ["", "manga", "manhwa", "manhua", "novela"]: Pildora {
+                            texto: t == "" ? "Todos" : t == "manga" ? "Manga" : t == "manhwa" ? "Manhwa" : t == "manhua" ? "Manhua" : "Novela";
+                            elegida: Datos.tipo == t;
+                            tocada => { Datos.tipo = t; Datos.filtrar(t); lista.content-y = 0; }
+                        }
+                    }
+                }
+                if root.angosta: HorizontalLayout {
+                    padding-left: root.orilla;
+                    padding-right: root.orilla;
+                    Text { text: Datos.cuenta; color: Tema.suave; font-size: 13px; font-weight: 600; }
+                }
+            }
+
+            // Las portadas: solo se arman las filas que se ven
+            lista := ListView {
+                vertical-stretch: 1;
+                for fila in Datos.filas: Rectangle {
+                    height: root.ancho-tarjeta * 1.5 + 78px + root.hueco;
+                    for obra[i] in fila.obras: Tarjeta {
+                        x: root.orilla + i * (root.ancho-tarjeta + root.hueco);
+                        y: 0;
+                        width: root.ancho-tarjeta;
+                        height: parent.height - root.hueco;
+                        obra: obra;
+                        tocada => { Datos.abrir(obra.indice); teclas.focus(); }
+                    }
+                }
+            }
+        }
+
+        // La ficha entra desde abajo, encima del catálogo
+        PaginaObra {
+            x: 0;
+            y: Datos.abierta ? 0 : 36px;
+            width: 100%;
+            height: 100%;
+            opacity: Datos.abierta ? 1 : 0;
+            visible: self.opacity > 0;
+            angosta: root.angosta;
+            orilla: root.orilla;
+            arriba: root.safe-area-insets.top;
+            abajo: root.safe-area-insets.bottom;
+            animate y { duration: 260ms; easing: cubic-bezier(0.2, 0.8, 0.2, 1); }
+            animate opacity { duration: 200ms; easing: ease-out; }
+        }
+    }
+}

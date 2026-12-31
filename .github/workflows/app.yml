@@ -1,0 +1,159 @@
+# Arma la prueba de la app en Rust para Windows y Android, y abre la de Android en un celular simulado.
+# Solo vive en esta rama; no toca la página.
+name: App de prueba (Rust)
+
+on:
+  push:
+    branches: [app-prueba]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-prueba
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nombre: normal            # dibuja con femtovg (OpenGL): el programa más liviano
+            opciones: ''
+          - nombre: skia              # dibuja con Skia (Direct3D), el motor de Chrome y de Android
+            opciones: '--features skia'
+    env:
+      RUSTFLAGS: '-C target-feature=+crt-static'   # que abra sin instalar nada más
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rust al día
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc --version
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: win-${{ matrix.nombre }}-${{ hashFiles('Cargo.lock') }}
+      - name: Armar
+        run: cargo build --release --locked --bin frozen-prueba ${{ matrix.opciones }}
+      - name: Cuánto pesa
+        shell: bash
+        run: ls -l target/release/frozen-prueba.exe
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-${{ matrix.nombre }}
+          path: target/release/frozen-prueba.exe
+          retention-days: 7
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rust y las herramientas de Android
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-linux-android x86_64-linux-android
+          rustc --version
+          ls "$ANDROID_HOME/ndk" "$ANDROID_HOME/platforms"
+          # Las piezas ya armadas de Skia piden el NDK 30 o más nuevo
+          ndk=$(ls "$ANDROID_HOME/ndk" | sort -V | tail -1)
+          if [ "${ndk%%.*}" -lt 30 ]; then
+            sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+            falta=$("$sdk" --list 2>/dev/null | grep -o 'ndk;30[0-9.]*' | sort -V | tail -1)
+            echo "Se instala $falta"
+            (yes || true) | "$sdk" --install "$falta" > /dev/null
+            ndk=${falta#ndk;}
+          fi
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
+          echo "NDK $ndk"
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/bin/cargo-apk2
+            ~/.cargo/bin/cargo-apk2.exe
+            target
+          key: android-${{ hashFiles('Cargo.lock') }}
+      - name: cargo-apk2
+        run: command -v cargo-apk2 || cargo install cargo-apk2 --locked
+      # Con un solo tipo de salida, la biblioteca se puede optimizar entera (lto)
+      - name: Preparar
+        run: |
+          sed -i 's/crate-type = \["cdylib", "rlib"\]/crate-type = ["cdylib"]/' Cargo.toml
+          python3 - <<'PY'
+          t = open('Cargo.toml').read()
+          t = t.replace('[[bin]]\nname = "frozen-prueba"\npath = "src/main.rs"\n', '')
+          open('Cargo.toml', 'w').write(t)
+          PY
+          rm -f src/main.rs
+          # Una firma cualquiera: es una prueba. La app de verdad llevará la suya, que no cambia nunca
+          keytool -genkeypair -keystore "$RUNNER_TEMP/prueba.keystore" -storepass android -keypass android -alias prueba \
+            -dname 'CN=Prueba de Frozen Project' -keyalg RSA -keysize 2048 -validity 3650 2> /dev/null
+          echo "CARGO_APK_RELEASE_KEYSTORE=$RUNNER_TEMP/prueba.keystore" >> "$GITHUB_ENV"
+          echo "CARGO_APK_RELEASE_KEYSTORE_PASSWORD=android" >> "$GITHUB_ENV"
+      - name: Armar la del celular simulado (x86_64)
+        run: |
+          cargo apk2 build --release --lib --target x86_64-linux-android
+          find target -name '*.apk' | xargs ls -l
+          mkdir -p salida && cp "$(find target -name '*.apk' | head -1)" salida/simulado.apk
+          find target -name '*.apk' -delete
+      - name: Armar la de los celulares (arm64)
+        run: |
+          cargo apk2 build --release --lib --target aarch64-linux-android
+          cp "$(find target -name '*.apk' | head -1)" salida/frozen-prueba.apk
+          ls -l salida
+          herramientas=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$herramientas/aapt2" dump badging salida/frozen-prueba.apk | head -20
+          "$herramientas/apksigner" verify --verbose salida/frozen-prueba.apk | head -5
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: salida/
+          retention-days: 7
+
+  # La abre de verdad en un celular simulado y le toma fotos
+  celular-simulado:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v8
+        with:
+          name: android
+          path: salida
+      - name: Encender el celular
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          imagen='system-images;android-35;google_apis;x86_64'
+          (yes || true) | "$sdk/sdkmanager" --install "$imagen" emulator platform-tools > /dev/null
+          echo no | "$sdk/avdmanager" create avd -n prueba -k "$imagen" -d pixel_7 --force
+          printf 'hw.keyboard=no\nhw.ramSize=3072\n' >> ~/.android/avd/prueba.avd/config.ini
+          nohup "$ANDROID_HOME/emulator/emulator" -avd prueba -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulador.txt 2>&1 &
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb wait-for-device
+          for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 4; done
+          adb shell getprop ro.build.version.release
+      - name: Abrir la app y tomarle fotos
+        run: bash android/probar.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: fotos
+          path: fotos/
+          retention-days: 7
