@@ -39,11 +39,11 @@
     {"source":"/letras/space-grotesk-ext.woff2","has":[{"type":"query","key":"v","value":{"eq":"952dddb4"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/letras/space-grotesk.woff2","has":[{"type":"query","key":"v","value":{"eq":"06408904"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/listas.css","has":[{"type":"query","key":"v","value":{"eq":"344200a5"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/listas.js","has":[{"type":"query","key":"v","value":{"eq":"3c57bbcc"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/listas.js","has":[{"type":"query","key":"v","value":{"eq":"c1282c14"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/obra.js","has":[{"type":"query","key":"v","value":{"eq":"ba13221a"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/resenas.css","has":[{"type":"query","key":"v","value":{"eq":"f6453ee5"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/resenas.js","has":[{"type":"query","key":"v","value":{"eq":"364e209a"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/sitio.js","has":[{"type":"query","key":"v","value":{"eq":"8e91aea1"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/sitio.js","has":[{"type":"query","key":"v","value":{"eq":"eef17a7b"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/styles.css","has":[{"type":"query","key":"v","value":{"eq":"bc45815d"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source":"/vendor/supabase.js","has":[{"type":"query","key":"v","value":{"eq":"8816af04"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}
   ]

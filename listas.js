@@ -155,6 +155,7 @@
 
     // Las de Frozen Project se arman solas con los datos del catálogo, y cambian con ellos
     const deMejorAPeor = lista => lista.sort(Catalogo.ORDENES.valorados);
+    const temas = o => (o.op && o.op.etiquetas) || [];      // de la más votada a la menos
     const paraEmpezar = tipo => obras => obras.filter(o => o.tipo === tipo && puntaje(o) >= 80).sort(Catalogo.ORDENES.populares);
     const DE_FROZEN = [
         { id: 'frozen-mejores', titulo: 'Las 10 mejor valoradas', ver: '#catalogo?orden=valorados',
@@ -179,6 +180,12 @@
         { id: 'frozen-novelas-web', titulo: 'Novelas coreanas y chinas para empezar', ver: '#catalogo?tipo=novela',
             descripcion: 'De estas salen muchos de los manhwas y manhuas que conoces. Las más leídas entre las que tienen 8 o más de puntaje.',
             elegir: obras => paraEmpezar('novela')(obras.filter(o => o.idioma)) },
+        { id: 'frozen-danmei', titulo: 'Danmei para empezar', ver: '#catalogo?col=novelas-chinas&etiqueta=boys-love',
+            descripcion: 'Novelas chinas de romance entre chicos, de la más leída para abajo. Varias ya tienen edición en español.',
+            elegir: obras => obras.filter(o => o.tipo === 'novela' && o.idioma === 'zh' && temas(o).includes('boys-love')).sort(Catalogo.ORDENES.populares) },
+        { id: 'frozen-villanas', titulo: 'Manhwas de villanas', ver: '#catalogo?tipo=manhwa&etiqueta=villana',
+            descripcion: 'Despiertan siendo la mala de la historia y hacen de todo para no terminar como ella. Los más leídos.',
+            elegir: obras => obras.filter(o => o.tipo === 'manhwa' && temas(o).slice(0, 5).includes('villana')).sort(Catalogo.ORDENES.populares) },
         { id: 'frozen-cortas', titulo: 'Para leer en un fin de semana', ver: '#catalogo?col=cortas&orden=valorados',
             descripcion: 'Ya terminaron y son cortas: empiezas el viernes y sabes el final el domingo.',
             elegir: obras => deMejorAPeor(obras.filter(o => Catalogo.cumpleColeccion(o, 'cortas'))) },
