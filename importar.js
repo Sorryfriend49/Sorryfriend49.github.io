@@ -7,7 +7,7 @@
    Solo entran las obras que ya están en el catálogo (se reconocen por su número en AniList
    o en MAL); las demás se cuentan para avisarte. Las etiquetas se traducen así:
    leyendo, por leer, leído, en pausa y abandonado. También llegan el capítulo por el que vas
-   y tu nota (pasada a la escala del 1 al 10). Si una obra ya estaba en tu biblioteca, se
+   (en las novelas, el tomo) y tu nota (pasada a la escala del 1 al 10). Si una obra ya estaba en tu biblioteca, se
    respeta lo que tenías (solo se le pone el capítulo o la nota si no los tenía), salvo que
    marques "cambiar también las que ya tengo".
 =================================== */
@@ -30,10 +30,10 @@
         'plan to read': 'por-leer', '6': 'por-leer'
     };
 
-    // progress: capítulos leídos; score en la escala de 10 con decimales, sea cual sea la que uses en AniList
+    // progress: capítulos leídos; progressVolumes: tomos (para las novelas); score en la escala de 10 con decimales, sea cual sea la que uses en AniList
     const CONSULTA_LISTA = `query ($usuario: String) {
         MediaListCollection(userName: $usuario, type: MANGA) {
-            lists { entries { status createdAt progress score(format: POINT_10_DECIMAL) media { id } } }
+            lists { entries { status createdAt progress progressVolumes score(format: POINT_10_DECIMAL) media { id } } }
         }
     }`;
     const CONSULTA_FAVORITOS = `query ($usuario: String, $pagina: Int) {
@@ -58,7 +58,7 @@
         ['traerAniList', 'cargarMal', 'usuarioAniList'].forEach(id => { $(id).disabled = si; });
     }
 
-    // El catálogo como { anilist: Map(número → id), mal: Map(número → id) }
+    // El catálogo como { anilist: Map(número → id), mal: Map(número → id), novelas: Set(id) }
     let indice = null;
     async function cargarIndice(){
         if (indice) return indice;
@@ -66,13 +66,14 @@
         if (!r.ok) throw new Error('catálogo');
         const datos = await r.json();
         const lista = Array.isArray(datos) ? datos : (datos.obras || []);
-        const anilist = new Map(), mal = new Map();
+        const anilist = new Map(), mal = new Map(), novelas = new Set();
         lista.forEach(o => {
             if (!o || !o.id || !o.ids) return;
             if (o.ids.anilist) anilist.set(Number(o.ids.anilist), o.id);
             if (o.ids.mal) mal.set(Number(o.ids.mal), o.id);
+            if (o.tipo === 'novela') novelas.add(o.id);
         });
-        indice = { anilist, mal };
+        indice = { anilist, mal, novelas };
         return indice;
     }
 
@@ -120,7 +121,7 @@
     }
 
     async function traerAniList(usuario){
-        const { anilist } = await cargarIndice();
+        const { anilist, novelas } = await cargarIndice();
         const datos = await preguntarAniList(CONSULTA_LISTA, { usuario });
         const porObra = new Map();      // número de AniList → { estado, agregada, capitulo, nota }
         const listas = (datos.MediaListCollection && datos.MediaListCollection.lists) || [];
@@ -131,7 +132,7 @@
             porObra.set(numero, {
                 estado,
                 agregada: e.createdAt ? new Date(e.createdAt * 1000).toISOString() : null,
-                capitulo: capituloDe(e.progress),
+                capitulo: capituloDe(novelas.has(anilist.get(numero)) ? e.progressVolumes : e.progress),
                 nota: notaDe(e.score)
             });
         }));
@@ -204,7 +205,7 @@
         if (!obras.length && [...raiz.children].some(n => n.nodeName === 'anime')){
             throw new Error('Ese archivo es tu lista de anime. Exporta la de manga y cárgala.');
         }
-        const { mal } = await cargarIndice();
+        const { mal, novelas } = await cargarIndice();
         const dato = (nodo, nombre) => { const n = nodo.getElementsByTagName(nombre)[0]; return n ? n.textContent.trim() : ''; };
         const encontradas = [];
         const vistos = new Set();
@@ -217,7 +218,7 @@
             if (!id || !estado) return;
             const inicioLectura = dato(nodo, 'my_start_date');
             const agregada = /^\d{4}-\d{2}-\d{2}$/.test(inicioLectura) && inicioLectura !== '0000-00-00' ? `${inicioLectura}T12:00:00.000Z` : null;
-            encontradas.push({ id, estado, favorito: false, agregada, capitulo: capituloDe(dato(nodo, 'my_read_chapters')), nota: notaDe(dato(nodo, 'my_score')) });
+            encontradas.push({ id, estado, favorito: false, agregada, capitulo: capituloDe(dato(nodo, novelas.has(id) ? 'my_read_volumes' : 'my_read_chapters')), nota: notaDe(dato(nodo, 'my_score')) });
         });
         terminar('MyAnimeList', vistos.size, encontradas);
     }

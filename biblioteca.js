@@ -2,7 +2,7 @@
    FROZEN PROJECT: mi biblioteca (datos)
    Guarda en este navegador (localStorage) las obras del catálogo que agregas, cada una
    con una etiqueta (Leyendo, Por leer, Leído, En pausa, Abandonado) y, si quieres,
-   marcada como favorita, con el capítulo por el que vas y tu nota del 1 al 10.
+   marcada como favorita, con el capítulo por el que vas (en las novelas, el tomo) y tu nota del 1 al 10.
    Sin cuenta funciona igual: es gratis y privado, y para pasarla a otro navegador se guarda
    una copia (un archivo .json) y se carga allá.
    Con cuenta, cuenta.js la sincroniza con la nube (Supabase). Para eso también se recuerda

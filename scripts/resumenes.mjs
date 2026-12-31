@@ -41,7 +41,7 @@ const NOMBRES_TEMAS = {
     arte: 'el arte', historia: 'la historia', personajes: 'los personajes', ritmo: 'el ritmo', final: 'el final',
     accion: 'la acción', mundo: 'el mundo y su sistema', romance: 'el romance', humor: 'el humor', emocion: 'lo emotivo'
 };
-const TIPOS = { manga: 'manga', manhwa: 'manhwa', manhua: 'manhua' };
+const TIPOS = { manga: 'manga', manhwa: 'manhwa', manhua: 'manhua', novela: 'novela ligera' };
 
 const hoy = fecha => fecha.toISOString().slice(0, 10);
 const diasEntre = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);
@@ -56,7 +56,7 @@ export function necesitaResumen(resenas, resumen, fecha){
     return !resumen.fecha || diasEntre(resumen.fecha, fecha) >= DIAS_PARA_REHACER;
 }
 
-const SISTEMA = `Eres el editor de Frozen Project, una página en español que recomienda manga, manhwa y manhua.
+const SISTEMA = `Eres el editor de Frozen Project, una página en español que recomienda manga, manhwa, manhua y novelas ligeras.
 Vas a leer reseñas de lectores de AniList (casi siempre en inglés) sobre una obra y a escribir un resumen breve de lo que opinan.
 Reglas:
 - Escribe en español latinoamericano neutro: 2 o 3 oraciones, 60 palabras como máximo.

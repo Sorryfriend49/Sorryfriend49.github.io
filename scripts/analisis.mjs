@@ -390,25 +390,32 @@ export function prepararEtiquetas(tags){
     return { etiquetas, sinTraducir };
 }
 
+// Las que se guardaron en inglés y ya se tradujeron (o ya no se muestran), sin esperar a que se renueve la obra
+export const etiquetasAlDia = lista => (lista || []).filter(e => e && !(e.en && ETIQUETAS_OCULTAS.has(e.nombre)))
+    .map(e => e.en && ETIQUETAS[e.nombre] ? { id: slug(ETIQUETAS[e.nombre]), nombre: ETIQUETAS[e.nombre], voto: e.voto } : e);
+
 /* ---------- Recomendaciones de los lectores de AniList ("si te gustó…") ----------
    nodos: [{ rating (votos a favor menos en contra), mediaRecommendation }].
-   Solo manga, manhwa y manhua (no novelas ni obras para adultos), con 3 votos o más. */
+   Manga, manhwa, manhua y novelas (nunca obras para adultos), con 3 votos o más. */
 export const MAX_RECOMENDACIONES = 6;
 export const MIN_VOTOS_RECOMENDACION = 3;
+// El tipo de una obra según AniList: las novelas van aparte (allí todas son japonesas) y lo demás, por su país
 export const TIPO_POR_PAIS = { JP: 'manga', KR: 'manhwa', CN: 'manhua', TW: 'manhua', HK: 'manhua' };
+export const FORMATOS_LEGIBLES = ['MANGA', 'ONE_SHOT', 'NOVEL'];
+export const tipoDe = m => (m && m.format === 'NOVEL') ? 'novela' : TIPO_POR_PAIS[m && m.countryOfOrigin] || 'manga';
 
 export function prepararRecomendaciones(nodos){
     const vistas = new Set();
     return (nodos || [])
         .filter(n => n && n.mediaRecommendation && Number.isFinite(n.rating) && n.rating >= MIN_VOTOS_RECOMENDACION)
-        .filter(({ mediaRecommendation: m }) => m.type === 'MANGA' && ['MANGA', 'ONE_SHOT'].includes(m.format)
+        .filter(({ mediaRecommendation: m }) => m.type === 'MANGA' && FORMATOS_LEGIBLES.includes(m.format)
             && !m.isAdult && !vistas.has(m.id) && vistas.add(m.id))
         .sort((a, b) => b.rating - a.rating)
         .slice(0, MAX_RECOMENDACIONES)
         .map(({ rating, mediaRecommendation: m }) => ({
             anilist: m.id,
             titulo: (m.title && (m.title.english || m.title.romaji)) || '',
-            tipo: TIPO_POR_PAIS[m.countryOfOrigin] || 'manga',
+            tipo: tipoDe(m),
             votos: rating,
             portada: (m.coverImage && m.coverImage.medium) || null
         }))
@@ -416,9 +423,13 @@ export function prepararRecomendaciones(nodos){
 }
 
 /* ---------- Encontrar la obra en MangaUpdates (que no tiene el ID de AniList) ---------- */
+// Sin tildes, mayúsculas ni signos. En un título en japonés, coreano o chino se quedan sus letras: sin ellas, dos
+// que no tienen nada que ver serían iguales por compartir un número («クラスで2番目に…» y «無職2…» quedaban en «2»)
 export function normalizarTitulo(titulo){
-    return String(titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-        .replace(/[’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const t = String(titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase().replace(/[’'`]/g, '');
+    const latinas = (t.match(/[a-z]/g) || []).length;
+    const deOtroAlfabeto = (t.match(/\p{L}/gu) || []).length - latinas > latinas;
+    return t.replace(deOtroAlfabeto ? /[^\p{L}\p{N}]+/gu : /[^a-z0-9]+/g, ' ').trim();
 }
 
 // Antologías, guías y extras comparten nombre con la obra, pero no son la obra
@@ -428,22 +439,29 @@ const EXTRAS = /\b(anthology|fanbook|guidebook|guide book|artbook|art book|datab
 const titulosDe = obra => new Set([obra.titulo, obra.titulos && obra.titulos.romaji, obra.titulos && obra.titulos.ingles, ...(obra.sinonimos || [])]
     .filter(Boolean).map(normalizarTitulo));
 
+// Lo que MangaUpdates agrega a los nombres de las novelas («Overlord (Novel)»), porque casi siempre hay un manga que se llama igual
+const ACLARACION_NOVELA = /\s*\((?:light |web )?novel\)\s*$/i;
+
 /* Qué tan bien coincide un resultado de MangaUpdates con la obra:
    3 = mismo título principal; 2 = mismo título con una aclaración, como "Sweet Home (KIM Carnby)";
-   1 = coincide solo uno de sus otros nombres; 0 = no es la obra (otro año, otro tipo o un extra). */
+   1 = coincide solo uno de sus otros nombres; 0 = no es la obra (otro año, otro tipo o un extra).
+   El año de una novela puede ser el de su versión en internet, anterior a los tomos: con el mismo
+   título se aceptan hasta 6 años antes (hay una sola novela con ese nombre). */
 export function coincidencia(obra, resultado){
     const registro = resultado.record || resultado;
+    const novela = obra.tipo === 'novela';
     const nuestros = titulosDe(obra);
     const anio = obra.inicio ? Number(obra.inicio.slice(0, 4)) : null;
     const anioMU = Number(registro.year) || null;
-    if (anio && anioMU && Math.abs(anioMU - anio) > 1) return 0;
-    if (registro.type && registro.type.toLowerCase() !== obra.tipo) return 0;
-    const titulo = normalizarTitulo(registro.title);
+    if (anio && anioMU && (anioMU - anio > 1 || anio - anioMU > (novela ? 6 : 1))) return 0;
+    if (registro.type && registro.type.toLowerCase() !== (novela ? 'novel' : obra.tipo)) return 0;
+    const nombreDe = t => novela ? String(t || '').replace(ACLARACION_NOVELA, '') : t;
+    const titulo = normalizarTitulo(nombreDe(registro.title));
     const extra = titulo.match(EXTRAS);
     if (extra && ![...nuestros].some(t => t.includes(extra[1]))) return 0;
     if (nuestros.has(titulo)) return 3;
     if (nuestros.has(normalizarTitulo(String(registro.title || '').replace(/\s*\([^)]*\)\s*$/, '')))) return 2;
-    if (resultado.hit_title && nuestros.has(normalizarTitulo(resultado.hit_title))) return 1;
+    if (resultado.hit_title && nuestros.has(normalizarTitulo(nombreDe(resultado.hit_title)))) return 1;
     return 0;
 }
 
@@ -475,7 +493,8 @@ export function capitulosDeMangaUpdates(serie){
     const estado = String(serie.status || '');
     const numeros = patron => [...estado.matchAll(patron)].map(m => Number(m[1])).filter(n => Number.isFinite(n) && n > 0 && n < 100000);
     const ultimo = Math.max(0, Number(serie.latest_chapter) || 0, ...numeros(/(\d+)\s+chapters?\b/gi));
-    const tomos = Math.max(0, ...numeros(/(\d+)\s+volumes?\b/gi));
+    // «10 LN Volumes (Ongoing) 8 Web Volumes (Complete)»: cuentan los tomos de la novela, no los de su versión en internet
+    const tomos = Math.max(0, ...numeros(/(\d+)\s+(?:LN\s+|light\s+novel\s+)?volumes?\b/gi));
     return capitulosPlausibles({ ultimo, tomos });
 }
 
@@ -490,6 +509,9 @@ export function capitulosPlausibles(c){
     if (ultimo && tomos && (ultimo < tomos || (tomos >= 3 && ultimo < 2 * tomos))) ultimo = null;
     return ultimo || tomos ? { ultimo, tomos } : null;
 }
+
+// Una novela se cuenta por tomos: sus «capítulos» son los de adentro de cada tomo (o los de su versión en internet)
+export const soloTomos = c => (c && c.tomos) ? { ultimo: null, tomos: c.tomos } : null;
 
 // Capítulos y tomos de varias fuentes (MangaUpdates, Kitsu y MangaDex): el mayor número creíble de cada uno
 export function juntarCapitulos(...fuentes){

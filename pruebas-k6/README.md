@@ -7,7 +7,7 @@
 Revisa con pocos lectores a la vez que todo funcione en la página en vivo:
 
 - La portada, los estilos y los scripts, las páginas de términos y privacidad, `robots.txt`, `sitemap.xml` y la página de «no encontrada».
-- `datos/lista.json` y `datos/populares.json`: que sean JSON válido y estén al día.
+- `datos/lista.json` y `datos/populares.json`: que sean JSON válido y estén al día; y `datos/nombres.json` (los otros nombres, para buscar), que responda.
 - Fichas y páginas de obra al azar (y siempre Berserk).
 - Supabase: que esté despierto, con Google y Discord activos, y que sin entrar no se pueda leer ninguna biblioteca.
 - La caché del navegador: que los archivos que se piden con su huella (`?v=`) se guarden un año y que la portada y los datos se revisen en cada visita (ver «Editar la página» en el README principal).

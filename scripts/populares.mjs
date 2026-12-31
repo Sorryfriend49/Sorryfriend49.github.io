@@ -6,7 +6,7 @@
    1. Lee el catálogo (obras.json).
    2. Pide a AniList, de a varias obras por consulta, sus últimos 50 días de actividad
       (AniList da 25 días por página: se piden las dos primeras páginas).
-   3. Por tipo (manga, manhwa, manhua) ordena las obras por su actividad de hoy, de los
+   3. Por tipo (manga, manhwa, manhua y novela) ordena las obras por su actividad de hoy, de los
       últimos 7 días y de los últimos 30, y guarda las primeras en datos/populares.json
       junto con cuántos lectores nuevos sumaron en ese tiempo.
    4. Guarda también, de cada obra, los números del día (en "diario"): cuántos la tienen en
@@ -26,10 +26,10 @@ const ANILIST = 'https://graphql.anilist.co';
 const AGENTE = 'FrozenProject/1.0 (+https://frozen-project.vercel.app)';
 const PAUSA = 2200;              // AniList hoy permite unas 30 consultas por minuto
 const OBRAS_POR_CONSULTA = 8;    // 8 obras × 50 días por consulta: liviana para AniList
-const PRIMERAS = 5;              // se guardan las 5 primeras de cada tipo (Inicio muestra 2)
+const PRIMERAS = 5;              // se guardan las 5 primeras de cada tipo (Inicio muestra 1 o 2)
 const DIA = 86400;
 export const EN_VITRINA = 5;     // portadas del abanico de Inicio
-export const TIPOS = ['manga', 'manhwa', 'manhua'];
+export const TIPOS = ['manga', 'manhwa', 'manhua', 'novela'];
 export const PERIODOS = { hoy: 1, semana: 7, mes: 30 };
 
 const CONSULTA = `query ($ids: [Int], $p: Int) {

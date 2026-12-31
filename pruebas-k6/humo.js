@@ -200,6 +200,12 @@ export function revision(datos){
         }, critico);
         check(lista, { [`lista.json: actualizada hace menos de ${DIAS_LISTA} días`]: () => actualizado && diasDesde(actualizado) < DIAS_LISTA });
 
+        // Los otros nombres de cada obra, que la página baja al ir a buscar (por número de AniList: 30002 es Berserk)
+        const nombres = http.get(`${BASE}/datos/nombres.json`, { headers: conCabeceras(), tags: { tipo: 'datos' } });
+        let otros = {};
+        try { otros = nombres.json() || {}; } catch (e) { otros = {}; }
+        check(nombres, { 'nombres.json: responde 200 y es JSON válido': r => r.status === 200 && Array.isArray(otros['30002']) && otros['30002'].length > 0 });
+
         const populares = http.get(`${BASE}/datos/populares.json`, { headers: conCabeceras(), tags: { tipo: 'datos' } });
         let generado = null;
         let vitrina = [];

@@ -37,7 +37,9 @@ export const GENEROS = {
     'musica': 'Música', 'psicologico': 'Psicológico', 'recuentos-de-la-vida': 'Recuentos de la vida',
     'romance': 'Romance', 'sobrenatural': 'Sobrenatural', 'suspenso': 'Suspenso', 'terror': 'Terror'
 };
-export const TIPOS = { manga: 'Manga', manhwa: 'Manhwa', manhua: 'Manhua' };
+export const TIPOS = { manga: 'Manga', manhwa: 'Manhwa', manhua: 'Manhua', novela: 'Novela' };
+// Como la busca la gente en Google: «overlord novela ligera»
+const TIPO_COMPLETO = { ...TIPOS, novela: 'Novela ligera' };
 export const ESTADOS = {
     'terminado': 'Terminada', 'en-publicacion': 'En publicación', 'pausado': 'En pausa',
     'cancelado': 'Cancelada', 'proximamente': 'Por estrenar'
@@ -49,7 +51,7 @@ const GRUPOS_LECTURA = [
     { titulo: 'Tomos impresos y digitales', cumple: e => e.tipo === 'tomos', conIdioma: true },
     { titulo: 'En su idioma original', cumple: e => e.tipo === 'original', conIdioma: true }
 ];
-export const IDIOMA_ORIGINAL = { manga: 'ja', manhwa: 'ko', manhua: 'zh' };
+export const IDIOMA_ORIGINAL = { manga: 'ja', manhwa: 'ko', manhua: 'zh', novela: 'ja' };
 export const NOMBRES_FUENTES = { anilist: 'AniList', kitsu: 'Kitsu', mangaupdates: 'MangaUpdates', myanimelist: 'MyAnimeList' };
 export const NOMBRES_TEMAS = {
     arte: 'el arte', historia: 'la historia', personajes: 'los personajes', ritmo: 'el ritmo', final: 'el final',
@@ -68,6 +70,7 @@ const ICONO_COMPARTIR = trazo('<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" 
 
 const formatoNumero = new Intl.NumberFormat('es');
 const ICONO_AFUERA = trazo('<path d="M14 5h5v5M19 5l-8.5 8.5M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/>', 14);
+const ICONO_SIGUE = trazo('<path d="M9 5l7 7-7 7"/>', 12, 2.6);
 const ICONO_ATRAS = trazo('<path d="M15 18l-6-6 6-6"/>', 18, 2.2);
 const formatoLectores = new Intl.NumberFormat('es', { notation: 'compact' });
 const formatoPuntaje = new Intl.NumberFormat('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -144,17 +147,17 @@ export function descripcion(o, f, { maximo = Infinity } = {}){
     const cuando = {
         'en-publicacion': inicio ? `, en publicación desde ${inicio}` : ', en publicación',
         'terminado': inicio ? (fin && fin !== inicio ? ` (${inicio}-${fin})` : ` (${inicio})`) : '',
-        'cancelado': inicio ? ` (${inicio}), cancelado` : ', cancelado',
+        'cancelado': (inicio ? ` (${inicio})` : '') + (o.tipo === 'novela' ? ', cancelada' : ', cancelado'),
         'pausado': inicio ? ` (${inicio}), en pausa` : ', en pausa',
         'proximamente': ', por estrenar'
     }[o.estado] ?? (inicio ? ` (${inicio})` : '');
-    const frases = [`${TIPOS[o.tipo]}${de}${cuando}.`];
+    const frases = [`${TIPO_COMPLETO[o.tipo]}${de}${cuando}.`];
     const generos = o.generos.map(g => GENEROS[g]).filter(Boolean).slice(0, 4);
     if (generos.length) frases.push(enumerar(generos.map((g, i) => i ? g.toLowerCase() : g)) + '.');
     const p = puntaje(o);
     if (p != null) frases.push(`Puntaje de la comunidad: ${textoPuntaje(p)}/10.`);
     const hay = [];
-    if (f && Array.isArray(f.enlaces) && f.enlaces.length) hay.push('dónde leerlo');
+    if (f && Array.isArray(f.enlaces) && f.enlaces.length) hay.push(o.tipo === 'novela' ? 'dónde leerla' : 'dónde leerlo');
     if (f && f.anime && Array.isArray(f.anime.obras) && f.anime.obras.length) hay.push('su anime');
     if (f && f.lectura && Array.isArray(f.lectura.orden) && f.lectura.orden.length >= 2) hay.push('el orden de lectura');
     if (f && f.comunidad && Array.isArray(f.comunidad.recomendaciones) && f.comunidad.recomendaciones.length) hay.push('qué leer después');
@@ -168,7 +171,7 @@ export function descripcion(o, f, { maximo = Infinity } = {}){
 // Datos para Google (schema.org): qué obra es, de quién, desde cuándo y dónde más está
 export function datosEstructurados(o, f, texto){
     const t = o.titulos || {};
-    const otros = [...new Set([t.romaji, t.ingles, t.nativo].filter(x => x && x.toLowerCase() !== o.titulo.toLowerCase()))];
+    const otros = [...new Set([t.romaji, t.ingles, f && f.nativo].filter(x => x && x.toLowerCase() !== o.titulo.toLowerCase()))];
     const autores = (f && Array.isArray(f.autores) ? f.autores : []).filter(a => a && a.nombre);
     const ids = o.ids || {};
     const mismos = [
@@ -177,7 +180,7 @@ export function datosEstructurados(o, f, texto){
     ].filter(Boolean);
     const datos = {
         '@context': 'https://schema.org',
-        '@type': 'ComicSeries',
+        '@type': o.tipo === 'novela' ? 'BookSeries' : 'ComicSeries',
         name: o.titulo,
         alternateName: otros.length ? otros : null,
         url: urlObra(o.id),
@@ -196,10 +199,10 @@ export function datosEstructurados(o, f, texto){
 }
 
 // ---------- Partes de la ficha (como en catalogo.js) ----------
-function otrosTitulos(o){
+function otrosTitulos(o, f){
     const igual = (a, b) => a.toLowerCase() === b.toLowerCase();
     const romaji = o.titulos && o.titulos.romaji;
-    const nativo = o.titulos && o.titulos.nativo;
+    const nativo = f && f.nativo;
     const partes = [];
     if (romaji && !igual(romaji, o.titulo)) partes.push(html`${romaji}`);
     if (nativo && !igual(nativo, o.titulo) && !(romaji && igual(nativo, romaji))) partes.push(html`<span lang="${IDIOMA_ORIGINAL[o.tipo]}">${nativo}</span>`);
@@ -216,12 +219,12 @@ function textoAutores(autores){
     });
 }
 
-// Tiempo de lectura, aproximado (igual que en catalogo.js): en el manga, unos 45 minutos por tomo;
-// en manhwa y manhua, que se leen por capítulos, unos 5 minutos por capítulo
-const MINUTOS_POR_TOMO = 45;
+// Tiempo de lectura, aproximado (igual que en catalogo.js): en el manga, unos 45 minutos por tomo; en
+// manhwa y manhua, que se leen por capítulos, unos 5 minutos por capítulo; en las novelas, unas 4 horas por tomo
+const MINUTOS_POR_TOMO = { manga: 45, novela: 240 };
 const MINUTOS_POR_CAPITULO = 5;
 export function textoLectura(tipo, tomos, capitulos){
-    const minutos = tipo === 'manga' && tomos > 0 ? tomos * MINUTOS_POR_TOMO
+    const minutos = MINUTOS_POR_TOMO[tipo] && tomos > 0 ? tomos * MINUTOS_POR_TOMO[tipo]
         : capitulos > 0 ? capitulos * MINUTOS_POR_CAPITULO : 0;
     if (!minutos) return '';
     if (minutos < 60) return 'menos de una hora';
@@ -295,11 +298,13 @@ export function barrasTemas(temas){
     return html`<div class="temas-resenas"><h3 class="temas-titulo">Qué elogian<span class="muestra-elogio"></span> y qué critican<span class="muestra-critica"></span></h3><ul class="temas-lista">${filas}</ul></div>`;
 }
 
-// El tipo, el estado, si está en español y los sellos, bajo el título
+// El tipo, el estado, si está en español, los sellos y el enlace a su novela (o a su manga), bajo el título
 function etiquetasDeLaObra(o, f, contexto){
     const estado = ESTADOS[o.estado];
+    const otra = (Array.isArray(o.ver) ? o.ver : []).map(n => contexto.porAniList.get(n)).filter(Boolean)
+        .sort((a, b) => contexto.puesto.get(a.id) - contexto.puesto.get(b.id))[0];
     return html`<div class="etiquetas">${etiquetaTipo(o.tipo)}${estado ? span('etiqueta-estado', estado) : ''}${o.es === 1 ? html`<span class="etiqueta-estado" title="Con edición o plataforma oficial en español">En español</span>` : ''}${sellosDe(o, (f && f.comunidad) || null, contexto).map(s =>
-        html`<span class="sello sello-${s.clave}" title="${s.ayuda}">${crudo(s.icono)}<span>${s.texto}</span><span class="solo-lectores">: ${s.ayuda}</span></span>`)}</div>`;
+        html`<span class="sello sello-${s.clave}" title="${s.ayuda}">${crudo(s.icono)}<span>${s.texto}</span><span class="solo-lectores">: ${s.ayuda}</span></span>`)}${otra ? html`<a class="etiqueta-estado etiqueta-version" href="${direccionObra(otra.id)}">También en ${TIPOS[otra.tipo].toLowerCase()}${crudo(ICONO_SIGUE)}</a>` : ''}</div>`;
 }
 
 // Puntaje, el de cada comunidad y el reparto de votos (sin los números que cambian cada día)
@@ -395,25 +400,40 @@ function mini({ propia = null, x = null, datos = [], paso = 0, aqui = false }){
         : html`<li><a class="mini-obra" href="${`https://anilist.co/manga/${x.anilist}`}"${afuera}>${contenido}</a></li>`;
 }
 
-function miniRelacionada(n, contexto, { aqui = false, paso = 0, relacion = '' } = {}){
+// El tipo se dice si no hay otra cosa que decir, o si una es novela y la otra no (se suelen llamar igual)
+function miniRelacionada(o, n, contexto, { aqui = false, paso = 0, relacion = '' } = {}){
     const propia = contexto.porAniList.get(n.anilist) || null;
     const anio = propia ? String(propia.inicio || '').slice(0, 4) : (n.anio ? String(n.anio) : '');
-    const tipo = TIPOS[propia ? propia.tipo : n.tipo] || TIPOS.manga;
-    return mini({ propia, x: n, paso, aqui, datos: aqui ? [] : [relacion, n.formato === 'one-shot' ? 'one-shot' : relacion ? '' : tipo, anio] });
+    const tipo = TIPOS[propia ? propia.tipo : n.tipo] ? (propia ? propia.tipo : n.tipo) : 'manga';
+    const cruza = (tipo === 'novela') !== (o.tipo === 'novela');
+    return mini({ propia, x: n, paso, aqui, datos: aqui ? [] : [relacion, n.formato === 'one-shot' ? 'one-shot' : !relacion ? TIPOS[tipo] : cruza ? TIPOS[tipo].toLowerCase() : '', anio] });
 }
 
-// Orden de lectura (precuelas y secuelas en orden) e historias relacionadas
+// Una versión: «novela original», «adaptación» u «otra versión» (el título de la sección ya dice en qué formato está)
+function miniVersion(n, contexto){
+    const propia = contexto.porAniList.get(n.anilist) || null;
+    const anio = propia ? String(propia.inicio || '').slice(0, 4) : (n.anio ? String(n.anio) : '');
+    const relacion = n.relacion === 'original' ? `${(TIPOS[n.tipo] || TIPOS.manga).toLowerCase()} original` : n.relacion;
+    return mini({ propia, x: n, datos: [relacion, anio] });
+}
+
+// Orden de lectura (precuelas y secuelas en orden), su novela o su manga, e historias relacionadas
 function lectura(o, f, contexto){
     const l = (f && f.lectura) || null;
     const valida = n => n && Number.isInteger(n.anilist) && (contexto.porAniList.has(n.anilist) || n.titulo);
     const orden = l && Array.isArray(l.orden) ? l.orden.filter(valida) : [];
+    const versiones = l && Array.isArray(l.versiones) ? l.versiones.filter(valida) : [];
     const relacionadas = l && Array.isArray(l.relacionadas) ? l.relacionadas.filter(valida) : [];
     const partes = [];
     if (orden.length >= 2 && orden.some(n => n.anilist === o.ids.anilist)){
-        partes.push(html`<h2>Orden de lectura</h2><ol class="recomendadas" role="list">${orden.map((n, i) => miniRelacionada(n, contexto, { aqui: n.anilist === o.ids.anilist, paso: i + 1 }))}</ol>`);
+        partes.push(html`<h2>Orden de lectura</h2><ol class="recomendadas" role="list">${orden.map((n, i) => miniRelacionada(o, n, contexto, { aqui: n.anilist === o.ids.anilist, paso: i + 1 }))}</ol>`);
+    }
+    if (versiones.length){
+        const formatos = [...new Set(versiones.map(n => (TIPOS[n.tipo] || TIPOS.manga).toLowerCase()))];
+        partes.push(html`<h2>También en ${enumerar(formatos)}</h2><ul class="recomendadas">${versiones.map(n => miniVersion(n, contexto))}</ul>`);
     }
     if (relacionadas.length){
-        partes.push(html`<h2>Historias relacionadas</h2><ul class="recomendadas">${relacionadas.map(n => miniRelacionada(n, contexto, { relacion: n.relacion }))}</ul>`);
+        partes.push(html`<h2>Historias relacionadas</h2><ul class="recomendadas">${relacionadas.map(n => miniRelacionada(o, n, contexto, { relacion: n.relacion }))}</ul>`);
         if (l.masRelacionadas > 0 && Number.isInteger(o.ids.anilist)) partes.push(html`<p class="nota-ficha">${enlaceAfuera(`y ${l.masRelacionadas} más en AniList`, `https://anilist.co/manga/${o.ids.anilist}`)}</p>`);
     }
     return partes.length ? html`<section class="caja caja-lectura">${partes}</section>` : '';
@@ -438,7 +458,7 @@ function recomendadas(f, contexto){
         .filter(r => r && Number.isInteger(r.anilist) && (contexto.porAniList.has(r.anilist) || r.titulo));
     if (!recs.length) return '';
     return html`<section class="caja caja-recomendadas"><h2>Si te gustó, los lectores recomiendan</h2><ul class="recomendadas">${recs.map(r =>
-        mini({ propia: contexto.porAniList.get(r.anilist) || null, x: r }))}</ul></section>`;
+        mini({ propia: contexto.porAniList.get(r.anilist) || null, x: r, datos: r.tipo === 'novela' ? [TIPOS.novela] : [] }))}</ul></section>`;
 }
 
 // ---------- La página entera ----------
@@ -447,7 +467,7 @@ export function armarPagina(o, f, contexto){
     const texto = descripcion(o, f);
     const corta = descripcion(o, f, { maximo: MAX_DESCRIPCION });
     const grande = portadaGrande(o);
-    const tipo = TIPOS[o.tipo];
+    const tipo = TIPO_COMPLETO[o.tipo];
     const anilist = Number.isInteger(o.ids && o.ids.anilist) ? o.ids.anilist : null;
     // (al final se quitan las líneas que quedan vacías cuando una parte no aplica a esta obra)
     return `<!DOCTYPE html>
@@ -520,7 +540,7 @@ export function armarPagina(o, f, contexto){
                 <div class="ficha-cuerpo">
                     <div class="ficha-cabecera">
                         ${html`<h1 id="tituloObra">${o.titulo}</h1>`}
-                        ${otrosTitulos(o)}
+                        ${otrosTitulos(o, f)}
                         ${etiquetasDeLaObra(o, f, contexto)}
                     </div>
                     <div class="ficha-lado">

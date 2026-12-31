@@ -7,7 +7,7 @@
    De las que siguen saliendo, además, todos los días pide a MangaUpdates el último capítulo
    publicado (capítulos al día: así el aviso +N de Mi biblioteca llega al día hábil siguiente).
    Si MangaUpdates y Kitsu solo la cuentan por tomos (o no está en MangaUpdates), los capítulos
-   vienen de MangaDex.
+   vienen de MangaDex. Las novelas se cuentan por tomos: solo se revisan en su renovación completa.
    Para renovarlas todas de una vez: TODAS=si node scripts/comunidad.mjs
    Para saltarse los capítulos al día (por ejemplo, al probar): CAPITULOS_AL_DIA=no
    1. Lee el catálogo (obras.json).
@@ -29,7 +29,7 @@ import {
     METODO, combinarPuntajes, analizarDistribucion, analizarResenas, calcularTendencia, coincidencia, elegirSerie,
     normalizarTitulo, redondear, capitulosDeMangaUpdates, frasesConTemas, tonosConPalabras, evaluarTono, sumarEvaluaciones, aciertoEquilibrado,
     analizarActividad, prepararEtiquetas, prepararRecomendaciones, capitulosPlausibles, juntarCapitulos, fuentesConPuntaje,
-    capitulosDeMangaDex, elegirMangaDex, MIN_RESENAS_TEMAS
+    capitulosDeMangaDex, elegirMangaDex, soloTomos, MIN_RESENAS_TEMAS
 } from './analisis.mjs';
 import { crearClasificador } from './tono.mjs';
 import { necesitaResumen, VERSION_RESUMEN, MIN_RESENAS_RESUMEN } from './resumenes.mjs';
@@ -255,9 +255,11 @@ async function traerMangaUpdates(pedir, obra, guardado, fecha){
     const titulos = [obra.titulos && obra.titulos.ingles, obra.titulo, obra.titulos && obra.titulos.romaji, ...(obra.sinonimos || []).slice(0, 3)]
         .filter(t => t && !vistos.has(normalizarTitulo(t)) && vistos.add(normalizarTitulo(t)));
     const resultados = [];
+    // Las novelas se buscan solo entre novelas: si no, los mangas y los doujinshi que se llaman igual las tapan
+    const soloNovelas = obra.tipo === 'novela' ? { type: ['Novel'] } : {};
     for (const titulo of titulos){
         const r = await pedir(`${MANGAUPDATES}/series/search`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ search: titulo, perpage: 10 })
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ search: titulo, perpage: 10, ...soloNovelas })
         });
         resultados.push(...(r.results || []));
         const mejor = elegirSerie(obra, resultados);
@@ -463,8 +465,9 @@ export async function ejecutar({
             // Si sigue saliendo, su último capítulo sí se pregunta hoy (solo se suma: si MangaUpdates
             // corrige a la baja, lo corrige la vuelta semanal, que no parte de lo guardado)
             let capitulos = capitulosPlausibles(previo.capitulos);
-            // (no se pregunta otra vez si ya se renovó por completo hoy, en una vuelta anterior de la tarea)
-            if (capitulosAlDia && siguenSaliendo(obra) && previo.revisada !== fecha){
+            // (no se pregunta otra vez si ya se renovó por completo hoy, en una vuelta anterior de la tarea;
+            // a las novelas tampoco: sacan un tomo cada varios meses)
+            if (capitulosAlDia && obra.tipo !== 'novela' && siguenSaliendo(obra) && previo.revisada !== fecha){
                 const antes = (capitulos && capitulos.ultimo) || 0;
                 const muGuardada = guardado.mangaupdates && (guardado.emparejador || 1) >= EMPAREJADOR ? guardado.mangaupdates : null;
                 // Cómo le fue a cada sitio con esta obra: 'respondio', 'fallo' o null (no se le preguntó,
@@ -565,7 +568,8 @@ export async function ejecutar({
         // código), y si MangaDex no da un capítulo (no responde, la borraron o vació su lista), se queda
         // el último que tenía
         const frescos = juntarCapitulos(mu && mu.capitulos, kitsu && kitsu.capitulos);
-        if (siguenSaliendo(obra) && (guardado.mangadex || (mu && !(frescos && frescos.ultimo)))){
+        if (obra.tipo === 'novela') capitulos = soloTomos(capitulos);        // y no están en MangaDex
+        else if (siguenSaliendo(obra) && (guardado.mangadex || (mu && !(frescos && frescos.ultimo)))){
             const teniaMangaDex = Boolean(guardado.mangadex);
             const md = sitioMD.activo ? await preguntarMangaDex(obra, guardado, { intentos: 4, tomos: capitulos && capitulos.tomos }) : null;
             const deMD = md && !md.borrada ? md.capitulos : null;

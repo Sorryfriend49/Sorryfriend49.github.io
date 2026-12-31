@@ -1,8 +1,8 @@
 # Lo más popular de hoy, de la semana y del mes (panel de Inicio).
 # Dos veces al día pide a AniList la actividad diaria de todas las obras del catálogo
 # (scripts/populares.mjs) y guarda datos/populares.json. Cada lunes elige también las cinco obras
-# aclamadas que salen en el abanico de Inicio. Es liviano (unas 22 consultas con
-# 211 obras, ~1 minuto) y gratis: GitHub no cobra las tareas de los repositorios públicos.
+# aclamadas que salen en el abanico de Inicio. Es liviano (una consulta por cada 8 obras: con
+# 800, unos 4 minutos) y gratis: GitHub no cobra las tareas de los repositorios públicos.
 # Para correrla a mano: pestaña Actions > "Lo más popular" > Run workflow.
 name: Lo más popular
 
@@ -26,7 +26,7 @@ concurrency:
 jobs:
   populares:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v5

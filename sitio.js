@@ -35,7 +35,7 @@
 
     function tituloDePagina(seccion){
         return seccion === 'inicio'
-            ? `${NOMBRE_SITIO} | Reseñas de manga, manhwa y manhua`
+            ? `${NOMBRE_SITIO} | Reseñas de manga, manhwa, manhua y novelas`
             : `${SECCIONES[seccion]} | ${NOMBRE_SITIO}`;
     }
 
@@ -123,7 +123,7 @@
     function cargarListas(){
         if (!listas) listas = Promise.all([
             pedirParte('link', { rel: 'stylesheet', href: 'listas.css?v=e29fa625' }),
-            pedirParte('script', { src: 'listas.js?v=6c54c2db' })
+            pedirParte('script', { src: 'listas.js?v=5cfe3da7' })
         ]).then(() => window.FrozenListas.empezar()).catch(error => {
             listas = null;
             const aviso = document.querySelector('#cargandoListas li');

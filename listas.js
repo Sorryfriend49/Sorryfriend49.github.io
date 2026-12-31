@@ -195,6 +195,7 @@
 
     // Las de Frozen Project se arman solas con los datos del catálogo, y cambian con ellos
     const deMejorAPeor = lista => lista.sort(Catalogo.ORDENES.valorados);
+    const paraEmpezar = tipo => obras => obras.filter(o => o.tipo === tipo && puntaje(o) >= 80).sort(Catalogo.ORDENES.populares);
     const DE_FROZEN = [
         { id: 'frozen-mejores', titulo: 'Las 10 mejor valoradas', ver: '#catalogo?orden=valorados',
             descripcion: 'Las de mejor puntaje juntando lo que opinan AniList, MyAnimeList, Kitsu y MangaUpdates.',
@@ -202,18 +203,27 @@
         { id: 'frozen-semana', titulo: 'Lo más leído de la semana', ver: '#catalogo?orden=tendencia',
             descripcion: 'Las obras con más movimiento en AniList en los últimos 7 días. Cambia cada día.',
             elegir: obras => obras.sort(Catalogo.ORDENES.tendencia) },
-        { id: 'frozen-manhwa', titulo: 'Manhwas para empezar', ver: '#catalogo?tipo=manhwa',
-            descripcion: 'Los más leídos entre los que tienen 8 o más de puntaje.',
-            elegir: obras => obras.filter(o => o.tipo === 'manhwa' && puntaje(o) >= 80).sort(Catalogo.ORDENES.populares) },
         { id: 'frozen-joyas', titulo: 'Joyas que casi nadie ha leído', ver: '#catalogo?col=joyas',
             descripcion: 'Muy bien valoradas y, aun así, entre el tercio menos leído del catálogo.',
             elegir: obras => deMejorAPeor(obras.filter(o => Catalogo.cumpleColeccion(o, 'joyas'))) },
+        { id: 'frozen-manga', titulo: 'Mangas para empezar', ver: '#catalogo?tipo=manga',
+            descripcion: 'Los más leídos entre los que tienen 8 o más de puntaje.',
+            elegir: paraEmpezar('manga') },
+        { id: 'frozen-manhwa', titulo: 'Manhwas para empezar', ver: '#catalogo?tipo=manhwa',
+            descripcion: 'Los más leídos entre los que tienen 8 o más de puntaje.',
+            elegir: paraEmpezar('manhwa') },
+        { id: 'frozen-novela', titulo: 'Novelas para empezar', ver: '#catalogo?tipo=novela',
+            descripcion: 'Las novelas ligeras más leídas entre las que tienen 8 o más de puntaje.',
+            elegir: paraEmpezar('novela') },
         { id: 'frozen-cortas', titulo: 'Para leer en un fin de semana', ver: '#catalogo?col=cortas&orden=valorados',
-            descripcion: 'Ya terminaron y tienen menos de 60 capítulos: empiezas el viernes y sabes el final el domingo.',
+            descripcion: 'Ya terminaron y son cortas: empiezas el viernes y sabes el final el domingo.',
             elegir: obras => deMejorAPeor(obras.filter(o => Catalogo.cumpleColeccion(o, 'cortas'))) },
+        { id: 'frozen-un-tomo', titulo: 'Novelas de un solo tomo', ver: '#catalogo?tipo=novela&estado=terminado&largo=cortas&orden=valorados',
+            descripcion: 'Historias completas en un solo libro, de la mejor valorada para abajo.',
+            elegir: obras => deMejorAPeor(obras.filter(o => o.tipo === 'novela' && Catalogo.cumpleColeccion(o, 'cortas'))) },
         { id: 'frozen-largas', titulo: 'Largas que valen cada capítulo', ver: '#catalogo?largo=largas&orden=valorados',
             descripcion: 'Más de 150 capítulos y de lo mejor valorado, para quien no quiere que se acabe.',
-            elegir: obras => deMejorAPeor(obras.filter(o => o.cap > 150)) }
+            elegir: obras => deMejorAPeor(obras.filter(o => o.tipo !== 'novela' && o.cap > 150)) }
     ];
     let lasDeFrozen = [];
     function armarLasDeFrozen(){
@@ -463,6 +473,7 @@
             const q = portal.buscar.value.replace(/\s+/g, ' ').trim();
             if (q !== vista.q) cambiar({ q });
         };
+        portal.buscar.addEventListener('focus', Catalogo.pedirNombres);
         portal.buscar.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(buscar, 350); });
         portal.buscar.addEventListener('keydown', e => { if (e.key === 'Enter') buscar(); });
         portal.orden.addEventListener('change', () => cambiar({ orden: portal.orden.value }));
@@ -1572,13 +1583,14 @@
                 return b;
             }));
             const obras = buscando ? Catalogo.buscarObras(q, CUANTAS_A_ESCOGER) : (conAlgo.find(f => f.clave === fuente) || { obras: [] }).obras.map(o => ({ o }));
-            const muestra = obras.map(x => x.o.id).join(' ') || q;
+            const muestra = obras.map(x => x.o.id + (x.alias || '')).join(' ') || q;
             if (lista.dataset.muestra === muestra){ agregar.alDia(); return; }
             lista.dataset.muestra = muestra;
             lista.replaceChildren(...(obras.length ? obras.map(opcion) : [crear('li', 'estado-lista', `Ninguna obra del catálogo coincide con «${q.trim()}».`)]));
             lista.scrollTop = 0;
             agregar.alDia();
         };
+        agregar.buscar.addEventListener('focus', Catalogo.pedirNombres);
         agregar.buscar.addEventListener('input', () => agregar.pintar());
         // Enter agrega la primera y deja listo para la siguiente
         agregar.buscar.addEventListener('keydown', ev => {
@@ -1920,6 +1932,11 @@
     Biblioteca.alCambiar(() => {
         if (pagina && pagina.lista) pagina.ponerLeidas();
         if (editor && editor.datos && !esCelular.matches) editor.agregar.pintar();
+    });
+    // Llegaron los otros nombres de las obras: lo que se esté buscando se completa
+    Catalogo.alLlegarNombres(() => {
+        if (editor && editor.datos && editor.agregar.buscar.value.trim()) editor.agregar.pintar();
+        else if (vista && vista.tipo === 'explorar' && portal.el && vista.q) pintarActivos();
     });
     // Entraste o saliste: lo tuyo es otro
     Cuenta.alCambiar(usuario => {

@@ -15,8 +15,9 @@
 # Para renovarlas todas de una vez (por ejemplo, si cambia la forma de calcular): Run workflow
 # con "Renovar todas las obras" marcado.
 #
-# Obras nuevas: de lunes a viernes entran solas hasta 20 (scripts/nuevas.mjs). Para agregar una
-# a mano, suma su número de AniList a catalogo.json (la tarea corre sola al guardarlo).
+# Obras nuevas: de lunes a viernes entran solas hasta 30 mangas, manhwas y manhuas y hasta 10
+# novelas (scripts/nuevas.mjs). Para agregar una a mano, suma su número de AniList a
+# catalogo.json (la tarea corre sola al guardarlo).
 # Para correrla a mano: pestaña Actions > "Opinión de la comunidad" > Run workflow.
 # MyAnimeList usa una clave gratis (app "Frozen Project", uso no comercial) guardada en
 # Settings > Secrets and variables > Actions como MAL_CLIENT_ID. Si algún día deja de
@@ -47,6 +48,10 @@ on:
         type: choice
         options: ['no', 'simular', 'agregar']
         default: 'no'
+      novelas:
+        description: 'Con lo de arriba: cuántas novelas esta vez (vacío: las 10 de cada día)'
+        type: string
+        default: ''
   push:
     branches: [main]
     paths:                      # también corre cuando cambia el catálogo o el algoritmo
@@ -67,9 +72,9 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    # Por niveles, un día normal con unas 200 obras tarda pocos minutos; renovarlas todas,
-    # unos 25. Las tareas de los repositorios públicos son gratis: se deja margen.
-    timeout-minutes: 90
+    # Por niveles, un día normal con unas 800 obras tarda unos 12 minutos, y con 2.500, cerca de
+    # una hora. Las tareas de los repositorios públicos son gratis: se deja margen.
+    timeout-minutes: 180
     outputs:
       hay: ${{ steps.repartir.outputs.hay }}
       maquinas: ${{ steps.repartir.outputs.maquinas }}
@@ -93,12 +98,14 @@ jobs:
           path: .modelos
           key: modelo-sentimiento-${{ hashFiles('scripts/package-lock.json') }}
 
-      # De lunes a viernes entran solas hasta 20 obras nuevas (scripts/nuevas.mjs: 10 en tendencia
-      # o estrenos y 10 populares que faltan). Si AniList falla, el resto de la tarea sigue igual.
+      # De lunes a viernes entran solas obras nuevas (scripts/nuevas.mjs: la mitad en tendencia o
+      # estrenos y la mitad populares que faltan). Si AniList falla, el resto de la tarea sigue igual.
       - name: Buscar obras nuevas
         if: github.event_name == 'schedule' || inputs.obras_nuevas == 'simular' || inputs.obras_nuevas == 'agregar'
         continue-on-error: true
         run: node scripts/nuevas.mjs ${{ inputs.obras_nuevas == 'simular' && '--simular' || '' }} ${{ inputs.obras_nuevas == 'agregar' && '--forzar' || '' }}
+        env:
+          NOVELAS: ${{ inputs.novelas }}
 
       - name: Actualizar el catálogo desde AniList
         run: node scripts/catalogo.mjs
@@ -237,7 +244,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add datos/comunidad.json datos/lista.json datos/fichas/ obra/ sitemap.xml
+          git add datos/comunidad.json datos/lista.json datos/nombres.json datos/fichas/ obra/ sitemap.xml
           if git diff --cached --quiet; then
             echo "No hay resúmenes nuevos."
             echo "cambios=no" >> "$GITHUB_OUTPUT"

@@ -9,13 +9,13 @@
    - Apenas se pueda: las nuevas, las atrasadas (si una tarea falló, o si cambió su estado)
      y las que se quedaron sin resumen.
    Lo liviano de AniList (puntaje, reparto de votos y popularidad) se renueva todos los días
-   para todas. Así, con 2000 obras serían unas 230 completas por día en vez de 2000 un lunes.
+   para todas. Así, con 2000 obras serían unas 280 completas por día en vez de 2000 un lunes.
 =================================== */
 export const CICLO_EN_PUBLICACION = 5;      // días hábiles entre dos revisiones: una semana
 export const CICLO_TERMINADAS = 20;         // cuatro semanas
 export const ATRASO_EN_PUBLICACION = 8;     // días de calendario sin revisar: se adelanta
 export const ATRASO_TERMINADAS = 31;
-export const TOPE_POR_DIA = 300;            // obras completas por día como máximo (unos 30 minutos)
+export const TOPE_POR_DIA = 450;            // obras completas por día como máximo (cerca de una hora)
 export const TOPE_SIN_RESUMEN = 15;         // de ellas, cuántas solo porque les falta el resumen
 
 const DIA = 86400000;

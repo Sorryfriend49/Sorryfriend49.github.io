@@ -657,6 +657,13 @@ option, optgroup{
     color: #cfe0f5;
 }
 
+/* Las novelas, con fondo: suelen tener un manga con el mismo nombre y una portada parecida */
+.tipo-novela{
+    border-color: rgba(168, 198, 236, .5);
+    background: var(--profundo);
+    color: #fff;
+}
+
 .etiqueta-estado{
     display: inline-flex;
     align-items: center;
@@ -1719,6 +1726,29 @@ body.ficha-abierta main > .seccion{
     margin-top: 2px;
 }
 
+/* De un manga a su novela, o al revés */
+.etiqueta-version{
+    position: relative;
+    gap: 3px;
+    border-color: var(--borde-fuerte);
+    background: none;
+    color: var(--cristal);
+    transition: background var(--suave), color var(--suave);
+}
+
+.etiqueta-version::after{
+    content: '';
+    position: absolute;
+    inset: -11px -4px;           /* más grande para el dedo que lo que se ve */
+}
+
+@media (hover: hover){
+    .etiqueta-version:hover{
+        background: var(--cristal-suave);
+        color: var(--hielo);
+    }
+}
+
 .sello{
     display: inline-flex;
     align-items: center;
@@ -2660,6 +2690,10 @@ body.ficha-abierta main > .seccion{
     background: var(--critica);
 }
 
+.perfil-parte.tipo-novela{
+    background: var(--boton-encima);
+}
+
 .lista-biblioteca{
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2686,6 +2720,14 @@ body.ficha-abierta main > .seccion{
 }
 
 /* Capítulos que salieron después del tuyo */
+.guardada-portada .tipo{
+    position: absolute;
+    left: 5px;
+    bottom: 5px;
+    padding: 1px 5px;
+    font-size: 10px;
+}
+
 .marca-sin-leer{
     position: absolute;
     top: 5px;

@@ -48,7 +48,7 @@ const responder = (datos, estado, guardar) => new Response(pagina(datos), {
 
 export async function GET(pedido){
     const codigo = codigoDe(pedido.url);
-    const generica = { titulo: 'Una lista en Frozen Project', descripcion: 'Tops y recomendaciones de manga, manhwa y manhua hechas por lectores.', imagen: `${SITIO}/vista-previa.jpg`, destino: codigo ? `/#listas?lista=${codigo}` : '/#listas', url: `${SITIO}/#listas` };
+    const generica = { titulo: 'Una lista en Frozen Project', descripcion: 'Tops y recomendaciones de manga, manhwa, manhua y novelas hechas por lectores.', imagen: `${SITIO}/vista-previa.jpg`, destino: codigo ? `/#listas?lista=${codigo}` : '/#listas', url: `${SITIO}/#listas` };
     if (!codigo) return responder(generica, 404, 'public, s-maxage=3600');
     let lista;
     try { lista = await pedirLista(codigo); }
