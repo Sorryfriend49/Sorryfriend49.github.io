@@ -171,10 +171,10 @@
         "nativo": "呪術廻戦"
       },
       "sinonimos": [
+        "Guerra de Hechiceros",
         "Sorcery Fight",
         "주술회전",
         "咒术回战",
-        "Guerra de Hechiceros",
         "Batalha de Feiticeiros",
         "JJK",
         "มหาเวทย์ผนึกมาร",
@@ -695,16 +695,16 @@
         "nativo": "進撃の巨人"
       },
       "sinonimos": [
+        "Ataque a los Titanes",
+        "Ataque de los Titanes",
         "Atak Tytanów",
         "SnK",
         "AoT",
         "Ataque dos Titãs",
-        "Ataque a los Titanes",
         "L'Attacco dei Giganti",
         "Titana Saldırı",
         "Útok titánů",
-        "Titaanien sota - Attack on Titan",
-        "Атака на титанов"
+        "Titaanien sota - Attack on Titan"
       ],
       "tipo": "manga",
       "estado": "terminado",
@@ -895,8 +895,8 @@
         "nativo": "鬼滅の刃"
       },
       "sinonimos": [
-        "KnY",
         "Guardianes de la Noche",
+        "KnY",
         "Miecz zabójcy demonów",
         "Les Rôdeurs de la nuit",
         "İblis Keser",
@@ -1249,11 +1249,11 @@
         "nativo": "おやすみプンプン"
       },
       "sinonimos": [
+        "Buenas noches, Punpun",
         "Dobranoc, Punpunie",
         "Bonne nuit Punpun!",
         "Boa Noite Punpun",
         "Bona nit, Punpun",
-        "Buenas noches, Punpun",
         "Gute Nacht, Punpun",
         "잘자 뿡뿡",
         "晚安布布",
@@ -2660,10 +2660,10 @@
         "nativo": "전지적 독자 시점"
       },
       "sinonimos": [
+        "Lector omnisciente",
         "Omniscient Reader's Viewpoint",
         "ORV",
         "Punkt Widzenia Wszechwiedzącego Czytelnika",
-        "Lector omnisciente",
         "Lecteur Omniscient",
         "Der allwissende Leser",
         "전독시",
@@ -2877,9 +2877,9 @@
         "nativo": "후레자식"
       },
       "sinonimos": [
+        "Bastardo",
         "不肖子",
         "Bâtard",
-        "Bastardo",
         "バスタード",
         "Kopile",
         "Bastard. Сволочь."
@@ -2965,15 +2965,15 @@
         "nativo": "역대급 영지 설계사"
       },
       "sinonimos": [
+        "El mejor desarrollador inmobiliario",
+        "The Greatest Estate Developer -El mejor ingeniero del mundo-",
         "The World's Best Engineer",
         "The Greatest Estate Designer",
-        "El mejor desarrollador inmobiliario",
         "史詩級領地設計師",
         "史上最高の領地設計士",
         "史诗级领地设计师",
         "ยอดสถาปนิกผู้พิทักษ์อาณาจักร",
-        "Niezrównany Inżynier",
-        "The Greatest Estate Developer -El mejor ingeniero del mundo-"
+        "Niezrównany Inżynier"
       ],
       "tipo": "manhwa",
       "estado": "terminado",
@@ -3145,8 +3145,8 @@
         "nativo": "수평선"
       },
       "sinonimos": [
-        "Горизонт",
         "El horizonte",
+        "Горизонт",
         "水平线",
         "เส้นขอบฟ้า",
         "Крайнебо",
@@ -3241,9 +3241,9 @@
         "nativo": "입학용병"
       },
       "sinonimos": [
+        "Mercenario adolescente",
         "Mercenary Enrollment",
         "High School Mercenary",
-        "Mercenario adolescente",
         "High School Soldier",
         "入学傭兵",
         "少年佣兵",
@@ -4085,11 +4085,11 @@
         "nativo": "妖神记"
       },
       "sinonimos": [
-        "Tales of Demons & Gods",
-        "TODAG",
         "Una Vida Del Demonio",
         "Cuentos de Demonios y Dioses",
         "Historias De Dioses Y Demonios",
+        "Tales of Demons & Gods",
+        "TODAG",
         "เรื่องราวของปีศาจและเทพเจ้า",
         "요신기"
       ],
@@ -4505,9 +4505,9 @@
         "nativo": "天官赐福"
       },
       "sinonimos": [
+        "La Bendicion Oficial Del Cielo",
         "Heaven Official’s Blessing",
         "TGCF",
-        "La Bendicion Oficial Del Cielo",
         "천관사복",
         "สวรรค์ประทานพร",
         "Thiên quan tứ phúc",
@@ -6100,13 +6100,13 @@
         "nativo": "古見さんは、コミュ症です。"
       },
       "sinonimos": [
+        "Komi-san no puede comunicarse",
         "Comi san ha Comyusho desu",
         "Komi-san wa Communication Shougai desu.",
         "Komi-san wa Comyushou desu.",
         "Miss Komi is Bad at Communication.",
         "Komi-san Can't Communicate",
         "Komi-san Has a Communication Disorder",
-        "Komi-san no puede comunicarse",
         "古见同学有交流障碍症",
         "โฉมงามพูดไม่เก่งกับผองเพื่อนไม่เต็มเต็ง",
         "Komi cherche ses mots"
@@ -8017,6 +8017,7 @@
         "nativo": "葬送のフリーレン"
       },
       "sinonimos": [
+        "FRIEREN: Más allá del fin del viaje",
         "Frieren at the Funeral",
         "장송의 프리렌",
         "Frieren: Oltre la Fine del Viaggio",
@@ -8025,8 +8026,7 @@
         "Frieren – Nach dem Ende der Reise",
         "葬送的芙莉蓮",
         "Frieren After \"The End\"",
-        "Frieren: Remnants of the Departed",
-        "Frieren. U kresu drogi"
+        "Frieren: Remnants of the Departed"
       ],
       "tipo": "manga",
       "estado": "en-publicacion",
@@ -8159,6 +8159,7 @@
         "nativo": "とんがり帽子のアトリエ"
       },
       "sinonimos": [
+        "El Atelier de Sombreros de Mago",
         "L'Atelier des Sorciers",
         "Atelier spiczastych kapeluszy",
         "Atelier of Witch Hat",
@@ -8166,7 +8167,6 @@
         " 고깔모자의 아틀리에",
         "Ateliér špičatých klobouků",
         "Xưởng phép thuật",
-        "El Atelier de Sombreros de Mago",
         " จอมเวทฝึกหัดกับหมวกมหัศจรรย์",
         "Ательє чаклунських капелюхів"
       ],
@@ -9017,10 +9017,10 @@
         "nativo": "アオのハコ"
       },
       "sinonimos": [
+        "La caja azul",
         "青色之箱",
         "กล่องรักวัยใส",
         "Niebieskie pudełko",
-        "La caja azul",
         "青春之箱",
         "蓝箱",
         "푸른 상자"
@@ -9191,9 +9191,9 @@
         "nativo": "ダンジョン飯"
       },
       "sinonimos": [
+        "Tragones y Mazmorras",
         "Dungeon Food",
         "Dungeon Meal",
-        "Tragones y Mazmorras",
         "Gloutons et Dragons",
         "Подземное питание",
         "던전밥",
@@ -9592,10 +9592,10 @@
         "nativo": "화산귀환"
       },
       "sinonimos": [
+        "El retorno del Monte Hua",
         "Return of The Mount Hua Sect",
         "Return of the Flowery Mountain Sect",
         "Le retour du clan Hwasan",
-        "El retorno del Monte Hua",
         "劍尊歸來",
         "หวนคืนสู่ฮวาซาน",
         "剑尊归来"
@@ -9670,10 +9670,10 @@
         "nativo": "백작가의 망나니가 되었다"
       },
       "sinonimos": [
+        "La Basura De La Familia Del Conde",
         "TCF",
         "Trash Count",
         "Trash of the Count's Family",
-        "La Basura De La Familia Del Conde",
         "伯爵家の暴れん坊になった",
         "成为伯爵家的废物",
         "變成伯爵家的混混",
@@ -9864,11 +9864,11 @@
         "nativo": "멸망 이후의 세계"
       },
       "sinonimos": [
+        "El mundo después del cataclismo",
         "The World After the End",
         "หลังวันสิ้นโลก",
         "滅亡後的世界",
-        "灭亡之后的世界",
-        "El mundo después del cataclismo"
+        "灭亡之后的世界"
       ],
       "tipo": "manhwa",
       "estado": "en-publicacion",
@@ -10274,8 +10274,8 @@
         "nativo": "투신전생기"
       },
       "sinonimos": [
-        "Reincarnation of the Suicidal Battle God",
         "Doom Breaker: Venganza contra los Dioses",
+        "Reincarnation of the Suicidal Battle God",
         "鬥神轉生記",
         "斗神转生记",
         "เกิดใหม่นักรบพันธุ์ระห่ำ"
@@ -10479,6 +10479,8 @@
         "nativo": "어느 날 공주가 되어버렸다"
       },
       "sinonimos": [
+        "Un día me convertí en princesa",
+        "De repente me convertí en una princesa",
         "Suddenly Became A Princess One Day",
         "Dites-Moi, Princesse!",
         "One Day, I Became a Princess",
@@ -10486,9 +10488,7 @@
         "WMMAP",
         "ある日、お姫様になってしまった件について",
         "Однажды я стала принцессой",
-        "อยู่ๆ ฉันก็กลายเป็นเจ้าหญิง",
-        "Plötzlich Prinzessin",
-        "Un día me convertí en princesa"
+        "อยู่ๆ ฉันก็กลายเป็นเจ้าหญิง"
       ],
       "tipo": "manhwa",
       "estado": "terminado",
@@ -10730,11 +10730,11 @@
         "nativo": "별을 품은 소드마스터"
       },
       "sinonimos": [
+        "Maestro de espadas estelar",
         "Star-Embracing Swordmaster",
         "ยอดนักดาบผู้โอบอุ้มดารา",
         "星剑大师",
-        "星耀劍士",
-        "Maestro de espadas estelar"
+        "星耀劍士"
       ],
       "tipo": "manhwa",
       "estado": "en-publicacion",
@@ -10877,8 +10877,8 @@
         "nativo": "그녀가 공작저로 가야 했던 사정"
       },
       "sinonimos": [
-        "Why Raeliana Ended Up at the Duke's Mansion",
         "Cómo Raeliana acabó en la mansión del Duque",
+        "Why Raeliana Ended Up at the Duke's Mansion",
         "Raeliana – Warum sie die Verlobte des Dukes wurde",
         "Comment j'ai survécu au Manoir Wynknight",
         "彼女が公爵邸に行った理由",
@@ -11164,11 +11164,11 @@
         "nativo": "도굴왕"
       },
       "sinonimos": [
+        "El rey saqueador de tumbas",
         "Der König der Grabräuber",
         "盗掘王",
         "盜墓王",
-        "我独自盗墓",
-        "El rey saqueador de tumbas"
+        "我独自盗墓"
       ],
       "tipo": "manhwa",
       "estado": "terminado",
@@ -11747,14 +11747,14 @@
         "nativo": "这个婚反正也要完蛋"
       },
       "sinonimos": [
+        "Este matrimonio está destinado a fracasar",
         "這場婚姻注定凋零",
         "The Broken Ring: Um Casamento Fadado ao Fracasso",
         "ปลายทางวิวาห์นี้มีแต่ล่ม",
         "I Gyeolhoneun Eochapi Manghage Doeeoitda",
         "The Broken Ring - To małżeństwo i tak się rozpadnie",
         "The Broken Ring : This Marriage Will Fail Anyway",
-        "이 결혼은 어차피 망하게 되어 있다",
-        "Este matrimonio está destinado a fracasar"
+        "이 결혼은 어차피 망하게 되어 있다"
       ],
       "tipo": "manhua",
       "estado": "en-publicacion",
@@ -12057,10 +12057,10 @@
         "nativo": "经久"
       },
       "sinonimos": [
+        "Danzando en tu corazón",
         "Youth Days",
         "Salad Days",
         "Ballerino",
-        "Danzando en tu corazón",
         "내 마음속에서 피루엣"
       ],
       "tipo": "manhua",
@@ -12636,11 +12636,11 @@
         "nativo": "炎炎ノ消防隊"
       },
       "sinonimos": [
+        "La brigada de bomberos de las llamas",
         "หน่วยผจญคนไฟลุก",
         "Blazing Fire Brigade",
         "Fire Brigade of Flames",
         "Fire Force: Alev Gücü",
-        "La brigada de bomberos de las llamas",
         "Бригада пылающего пламени",
         "炎炎消防隊",
         "장장 노 소방대"
@@ -12931,10 +12931,10 @@
         "nativo": "転生したらスライムだった件"
       },
       "sinonimos": [
+        "Aquella Vez en que me Convertí en Slime",
         "Regarding Reincarnated to Slime",
         "TenSura",
         "Meine Wiedergeburt als Schleim in einer anderen Welt",
-        "Aquella Vez en que me Convertí en Slime",
         "Moi, quand je me réincarne en Slime",
         "Vita da slime",
         "Kun jälleensynnyin hirviönä",
@@ -15214,8 +15214,8 @@
         "nativo": "血の轍"
       },
       "sinonimos": [
-        "A Trail of Blood",
         "Rastros de Sangre",
+        "A Trail of Blood",
         "Les Liens du sang",
         "สายเลือดวิปริต",
         "Tracce di Sangue",
@@ -16013,11 +16013,11 @@
         "nativo": "光が死んだ夏"
       },
       "sinonimos": [
+        "El verano en que Hikaru murio",
         "หน้าร้อนที่ฮิคารุจากไป",
         "Der Sommer, in dem Hikaru starb",
         "O Verão em que Hikaru Morreu",
         "Lato, kiedy umarł Hikaru",
-        "El verano en que Hikaru murio",
         "L'estate in cui Hikaru è morto",
         "光逝去的夏天",
         "Літо, коли помер Хікару",
@@ -16261,6 +16261,7 @@
         "nativo": "薬屋のひとりごと"
       },
       "sinonimos": [
+        "Los diarios de la boticaria",
         "Zapiski zielarki",
         "Les Carnets de l'apothicaire",
         "I diari della speziale",
@@ -16269,8 +16270,7 @@
         "Монолог Травниці",
         "Diários de Uma Apotecária",
         "藥師少女的獨語",
-        "药屋少女的呢喃",
-        "Los diarios de la boticaria"
+        "药屋少女的呢喃"
       ],
       "tipo": "manga",
       "estado": "en-publicacion",
@@ -16766,8 +16766,8 @@
         "nativo": "僕だけがいない街"
       },
       "sinonimos": [
-        "The Town Where Only I am Missing",
         "Desaparecido",
+        "The Town Where Only I am Missing",
         "Poissa - Erased",
         "Город, в котором меня нет",
         "รีไววัล ย้อนอดีตไขปริศนา",
@@ -16949,10 +16949,10 @@
         "nativo": "3月のライオン"
       },
       "sinonimos": [
+        "El león de marzo",
         "Sangatsu no Lion",
         "Lion of March",
         "Un marzo da leoni",
-        "El león de marzo",
         "Marcowy lew",
         "O Leão de Março",
         "Sư Tử Tháng 3",
@@ -17337,8 +17337,8 @@
         "nativo": "タコピーの原罪"
       },
       "sinonimos": [
-        "Octoppi's Original Sin",
         "El Pecado Original de Takopi",
+        "Octoppi's Original Sin",
         "O Pecado Original de Takopi",
         "章魚嗶的原罪",
         "Takopi und die Sache mit dem Glück",
@@ -17740,9 +17740,9 @@
         "nativo": "薫る花は凛と咲く"
       },
       "sinonimos": [
+        "La Nobleza de las Flores",
         "薰香花朵凛然綻放",
         "Kaoruhana",
-        "La Nobleza de las Flores",
         "Kaoru und Rin: So nah und doch so fern",
         "Kaoru i Rin. Rozkwitając z tobą",
         "Bloom",
@@ -17994,9 +17994,9 @@
         "nativo": "極主夫道"
       },
       "sinonimos": [
+        "Gokushufudo: El Yakuza Amo de Casa",
         "The Way of the House Husband",
         "La Via del Grembiule",
-        "Gokushufudo: El Yakuza Amo de Casa",
         "Yakuza w fartuszku. Kodeks perfekcyjnego pana domu",
         "Gokushufudou: The Way of the House Husband",
         "Yakuza goes Hausmann",
@@ -18403,8 +18403,8 @@
         "nativo": "スキップとローファー"
       },
       "sinonimos": [
-        "Skip and Loafer - Nhịp Bước Tuổi Xanh",
         "Skip y Loafer",
+        "Skip and Loafer - Nhịp Bước Tuổi Xanh",
         "スキロー",
         "스킵과 로퍼"
       ],
@@ -18493,9 +18493,9 @@
         "nativo": "ゆびさきと恋々"
       },
       "sinonimos": [
+        "Signos de Afecto",
         "Ein Zeichen der Zuneigung",
         "손끝과 연연",
-        "Signos de Afecto",
         "Кохання на кінчиках пальців",
         "Znaki naszych uczuć",
         "Yubiren",
@@ -18751,10 +18751,10 @@
         "nativo": "五等分の花嫁"
       },
       "sinonimos": [
-        "5-toubun no Hanayome",
-        "The Five Wedded Brides",
         "Somos quintillizas",
         "Las Quintillizas",
+        "5-toubun no Hanayome",
+        "The Five Wedded Brides",
         "As Quíntuplas",
         "Sposób na pięcioraczki",
         "Eşsiz Beşizler",
@@ -18933,13 +18933,13 @@
         "nativo": "よふかしのうた"
       },
       "sinonimos": [
+        "El Canto de la Noche",
         "Night Owl Song",
         "Song of the Night Walkers",
         "เพลงรักมนุษย์ค้างคาว",
         "Zew nocy",
         "彻夜之歌",
         "Call of the Night: Canções da Noite",
-        "El Canto de la Noche",
         "철야의 노래",
         "Khúc Hát Đêm Thâu"
       ],
@@ -19064,9 +19064,9 @@
         "nativo": "暁のヨナ"
       },
       "sinonimos": [
+        "Yona, Princesa del Amanecer",
         "AkaYona",
         "Yona: The Girl Standing in the Blush of Dawn",
-        "Yona, Princesa del Amanecer",
         "Yona w blasku świtu",
         "Yona - Prinzessin der Morgendämmerung",
         "Yona - Công chúa bình minh",
@@ -20974,9 +20974,9 @@
         "nativo": "어쩌다보니 천생연분"
       },
       "sinonimos": [
+        "Quizás fue el Destino",
         "Match Made in Heaven by Chance",
         "偶然成了天生一對",
-        "Quizás fue el Destino",
         "โชคชะตานำพารัก"
       ],
       "tipo": "manhwa",
@@ -21135,8 +21135,8 @@
         "nativo": "회귀한 용병은 다 계획이 있다"
       },
       "sinonimos": [
-        "The Regressed Mercenary’s Machinations",
         "El mercenario que regresó tiene un plan",
+        "The Regressed Mercenary’s Machinations",
         "逆行傭兵は全て計画済み",
         "重生佣兵王的复仇",
         "重生傭兵的完美計畫",
@@ -21438,10 +21438,10 @@
         "nativo": "게임 속 바바리안으로 살아남기"
       },
       "sinonimos": [
+        "Sobreviviendo al juego como un bárbaro",
         "เอาชีวิตรอดในเกมฉบับคนเถื่อน",
         "化身野蛮人在异界生存",
-        "變成蠻族！遊戲生存戰",
-        "Sobreviviendo al juego como un bárbaro"
+        "變成蠻族！遊戲生存戰"
       ],
       "tipo": "manhwa",
       "estado": "en-publicacion",
@@ -21814,10 +21814,10 @@
         "nativo": "재혼 황후"
       },
       "sinonimos": [
+        "La emperatriz divorciada",
         "The Second Marriage",
         "L'Impératrice Remariée",
         "Die neuvermählte Kaiserin",
-        "La emperatriz divorciada",
         "再婚承認を要求します",
         "再婚皇后",
         "การแต่งงานครั้งใหม่ของจักรพรรดินี",
@@ -21991,8 +21991,8 @@
         "nativo": "내 최애는 막차를 탄다"
       },
       "sinonimos": [
-        "末班车上的Crush",
         "Mi bias toma el último tren",
+        "末班车上的Crush",
         "與本命的末班車"
       ],
       "tipo": "manhwa",
@@ -22072,12 +22072,12 @@
         "nativo": "청춘 블라썸"
       },
       "sinonimos": [
+        "Temporada de flores",
         "Youth Blossom",
         "Cheongchun Beullasseom",
         "青春选择题",
         "戀愛的季節",
-        "青春ブロッサム",
-        "Temporada de flores"
+        "青春ブロッサム"
       ],
       "tipo": "manhwa",
       "estado": "terminado",
@@ -22493,9 +22493,9 @@
         "nativo": "여신강림"
       },
       "sinonimos": [
+        "Secretos de belleza",
         "Descent of a Goddess",
         "The Secret of Angel",
-        "Secretos de belleza",
         "Nữ thần giáng thế",
         "女神降临",
         "女神降臨",
@@ -23694,9 +23694,9 @@
         "nativo": "最爱你的那十年"
       },
       "sinonimos": [
+        "Los 10 años en que más te amé",
         "The 10 Years I loved you the most",
         "Les 10 années où je t'ai le plus aimé",
-        "Los 10 años en que más te amé",
         "The Decade of Deep Love",
         "시작부터 끝까지"
       ],
@@ -24529,6 +24529,7 @@
         "nativo": "寿命を買い取ってもらった。一年につき、一万円で。"
       },
       "sinonimos": [
+        "El precio de mi vida",
         "Mikkakan no Koufuku",
         "I sold my life for ten thousand yen per year.",
         "Sprzedałem swoje życie za 10 000 jenów rocznie",
@@ -24536,8 +24537,7 @@
         "以一年一萬圓的價格，賣掉我剩餘的壽命。",
         " Ich habe mein Leben für 10.000 Yen pro Jahr verkauft",
         "Ba ngày hạnh phúc",
-        "Le prix du reste de ma vie",
-        "El precio de mi vida"
+        "Le prix du reste de ma vie"
       ],
       "tipo": "manga",
       "estado": "terminado",
@@ -24759,9 +24759,9 @@
         "nativo": "惡の華"
       },
       "sinonimos": [
+        "Las Flores del Mal",
         "Blossom of Evil",
         "Les Fleurs du mal",
-        "Las Flores del Mal",
         "I fiori del male",
         "As Flores do Mal",
         "Die Blumen des Bösen - Aku no Hana",
@@ -25152,16 +25152,16 @@
         "nativo": "地縛少年 花子くん"
       },
       "sinonimos": [
+        "Hanako-Kun, El Fantasma del Lavabo",
+        "Hanako-Kun y los misterios de la Academia Kamome",
         "지박소년 하나코 군",
         "Hanako, duch ze szkolnej toalety",
         "Hanako-Kun e os mistérios do colégio Kamome",
-        "Hanako-Kun, El Fantasma del Lavabo",
         "地缚少年花子君",
         "ฮานาโกะคุง วิญญาณติดที่",
         "Hanako kun - I sette misteri dell'Accademia Kamome",
         "\"Cậu\" ma nhà xí Hanako",
-        "Туалетний привид Ханако",
-        "Туалетный мальчик Ханако"
+        "Туалетний привид Ханако"
       ],
       "tipo": "manga",
       "estado": "en-publicacion",
@@ -25724,16 +25724,16 @@
         "nativo": "ヲタクに恋は難しい"
       },
       "sinonimos": [
+        "Qué difícil es el amor para un otaku",
+        "Wotakoi: Qué difícil es el amor para los otaku",
         "WotaKoi",
         "It’s Difficult to Love an Otaku",
         "Love is Hard for an Otaku",
         "Keine Cheats für die Liebe",
-        "Qué difícil es el amor para un otaku",
         "Wotakoi: O amor é dificil para otakus",
         "Otaku Otaku",
         "Wotakoi. Miłość jest trudna dla otaku",
-        "Так сложно любить отаку",
-        "ยากแท้จริงหนอรักของโอตาคุ"
+        "Так сложно любить отаку"
       ],
       "tipo": "manga",
       "estado": "terminado",
@@ -27987,9 +27987,9 @@
         "nativo": "百瀬アキラの初恋破綻中。"
       },
       "sinonimos": [
+        "Akira Momose fracasa en el amor",
         "Momose Akira's First Love is a Failure.",
         "Momose Akira's First Love Is Coming Apart.",
-        "Akira Momose fracasa en el amor",
         "Les premières amours difficiles d’Akira Momose"
       ],
       "tipo": "manga",
@@ -28112,6 +28112,8 @@
         "nativo": "スーパーの裏でヤニ吸うふたり"
       },
       "sinonimos": [
+        "Fumando juntos detrás del súper",
+        "Fumando atrás del súper con vos",
         "A Story About Smoking at the Back of the Supermarket",
         "スーパーの裏でヤニ吸う話",
         "Super no Ura de Yani Suu Hanashi",
@@ -28119,8 +28121,6 @@
         "躲在超市後門抽菸的兩人",
         "Paląc z tobą na tyłach sklepu",
         "Smoking Behind The Supermarket",
-        "Fumando juntos detrás del súper",
-        "Fumando atrás del súper con vos",
         "Перекур за супермаркетом з тобою"
       ],
       "tipo": "manga",
@@ -28450,9 +28450,9 @@
         "nativo": "帝乃三姉妹は案外、チョロい。"
       },
       "sinonimos": [
+        "Lidiar con las hermanas Mikadono es pan comido",
         "The Mikadono sisters are surprisingly easy to deal with.",
-        "미카도노 세 자매는 의외로 쉽다",
-        "Lidiar con las hermanas Mikadono es pan comido"
+        "미카도노 세 자매는 의외로 쉽다"
       ],
       "tipo": "manga",
       "estado": "en-publicacion",
@@ -28627,6 +28627,7 @@
         "nativo": "気になってる人が男じゃなかった"
       },
       "sinonimos": [
+        "El chico que me gusta no es un chico",
         "The Person She Fell For Wasn't A Boy",
         "คนที่เธอปิ๊ง ความจริงไม่ใช่ผู้ชาย",
         "La persona che mi piace non è un ragazzo",
@@ -28634,7 +28635,6 @@
         "Chłopak, który jej się spodobał wcale nie jest chłopakiem",
         "O cara que estou a fim não é um cara?!",
         "She Wasn't a Guy",
-        "El chico que me gusta no es un chico",
         "TGSWIIWAGAA",
         "Хлопець, який їй сподобався, — не хлопець"
       ],
@@ -28943,10 +28943,10 @@
         "nativo": "マギ"
       },
       "sinonimos": [
-        "Magi - Labyrinth of Magic",
         "Mag: El Laberinto de Magia",
-        "Magi: O Labirinto da Magia",
         "Magi El laberinto de la magia",
+        "Magi - Labyrinth of Magic",
+        "Magi: O Labirinto da Magia",
         "MAGI魔奇少年",
         "마기"
       ],
@@ -29814,12 +29814,12 @@
         "nativo": "魔入りました！入間くん"
       },
       "sinonimos": [
+        "Iruma-kun en el instituto demoníaco",
         "入间同学入魔了",
         "Welcome to Demon School, Iruma-kun!",
         "Iruma w szkole demonów",
         "อิรุมะคุง พจญในแดนปีศาจ!",
         "Iruma giá đáo!",
-        "Iruma-kun en el instituto demoníaco",
         "Iruma à l’école des démons",
         "入間同學入魔了！ "
       ],
@@ -31099,16 +31099,16 @@
         "nativo": "とつくにの少女"
       },
       "sinonimos": [
+        "La Pequeña Forastera: Siúil, a Rún",
+        "La Chica del Exterior",
         "Foreign Girl",
         "Siúil, a Rún",
         "Dziewczynka w Krainie Przeklętych",
         "A Menina do Outro Lado",
         "L'enfant et le maudit",
-        "La Pequeña Forastera: Siúil, a Rún",
         "Девочка из Чужеземья",
         "Cô gái nơi Xứ ngoài",
-        "Дівчинка з того боку",
-        "A Menina Que Veio do Outro Lado"
+        "Дівчинка з того боку"
       ],
       "tipo": "manga",
       "estado": "terminado",
@@ -32982,10 +32982,10 @@
         "nativo": "トモダチゲーム"
       },
       "sinonimos": [
+        "Tomodachi Game: Los juegos de la amistad",
         "Friend Game",
         "친구게임",
         "โทโมดาจิ เกมมิตรภาพ",
-        "Tomodachi Game: Los juegos de la amistad",
         "Przyjacielskie rozgrywki",
         "Friends Games"
       ],
@@ -33768,9 +33768,9 @@
         "nativo": "용사의 발라드"
       },
       "sinonimos": [
+        "La balada del guerrero",
         "Ode of the Brave",
         "The Hero's Ballad",
-        "La balada del guerrero",
         "勇者之歌",
         "ลำนำแห่งอัศวิน"
       ],
@@ -34432,6 +34432,7 @@
         "nativo": "可愛いだけじゃない式守さん"
       },
       "sinonimos": [
+        "Shikimori es más que una cara bonita",
         "That Girl Isn't Just Cute",
         "That Girl Is Not Just Cute",
         "Kawaii Dake janai Onnanoko Manga",
@@ -34440,7 +34441,6 @@
         "귀엽기만 한 게 아닌 시키모리 양",
         "คุณชิกิโมริไม่ได้น่ารักแค่อย่างเดียวนะ",
         "Shikimori n'est pas juste mignonne",
-        "Shikimori es más que una cara bonita",
         "我家女友可不止可爱呢"
       ],
       "tipo": "manga",
@@ -34957,6 +34957,8 @@
         "nativo": "君のことが大大大大大好きな100人の彼女"
       },
       "sinonimos": [
+        "Mis 100 novias que me quieren mogollón mogollón",
+        "Mis 100 novias que me quieren mucho mucho",
         "รักรักรักรักรักเธอหมดหัวใจจากแฟนสาว100คน",
         "100 Kanojo",
         "100Kano",
@@ -34964,9 +34966,7 @@
         "너를 너무너무너무너무 좋아하는 100명의 그녀",
         "超超超超超喜歡你的100個女朋友",
         "Les 100 petites amies qui t'aiiiment à en mourir",
-        "Le 100 ragazze che ti amano tanto tanto tanto tanto tanto",
-        "Mis 100 novias que me quieren mogollón mogollón",
-        "Mis 100 novias que me quieren mucho mucho"
+        "Le 100 ragazze che ti amano tanto tanto tanto tanto tanto"
       ],
       "tipo": "manga",
       "estado": "en-publicacion",
@@ -35217,9 +35217,9 @@
         "nativo": "山田くんとLv999の恋をする"
       },
       "sinonimos": [
+        "Mi amor por Yamada está al Nv. 999",
         "My Lv999 Love for Yamada-kun",
         "Loving Yamada at LV999!",
-        "Mi amor por Yamada está al Nv. 999",
         "Kocham Yamadę na 999 poziomie!",
         "Tình yêu lvl.999 của Yamada và ",
         "Minha História de Amor com Yamada-kun Nível 999",
@@ -35826,10 +35826,10 @@
         "nativo": "회귀한 공작가의 막내도련님은 암살자"
       },
       "sinonimos": [
+        "El joven señor renacido es un asesino",
         "The Regressed Son of a Duke Is an Assassin",
         "The Regressed Youngest Son of the Duke is an Assassin",
-        "ลูกชายคนเล็กของดยุกคือมือสังหาร",
-        "El joven señor renacido es un asesino"
+        "ลูกชายคนเล็กของดยุกคือมือสังหาร"
       ],
       "tipo": "manhwa",
       "estado": "en-publicacion",
@@ -36360,8 +36360,8 @@
         "nativo": "君に届け"
       },
       "sinonimos": [
-        "Reaching You",
         "Llegando a Ti",
+        "Reaching You",
         "Que Chegue a Você",
         "Sawako",
         "Nguyện ước yêu thương",
@@ -36750,9 +36750,9 @@
         "nativo": "しまなみ誰そ彼"
       },
       "sinonimos": [
+        "Sombras sobre Shimanami",
         "岛并黄昏",
         "Éclat(s) d'âme",
-        "Sombras sobre Shimanami",
         "Wer bist du zur blauen Stunde?",
         "เพียงพบ บรรจบฝัน",
         "Nasze marzenia o zmierzchu",
@@ -36822,12 +36822,12 @@
         "nativo": "さびしすぎてレズ風俗に行きましたレポ"
       },
       "sinonimos": [
+        "Mi experiencia lesbiana con la soledad",
         "The Private Report on My Lesbian Experience With Loneliness",
         " Minha Experiência Lésbica Com A Solidão ",
         "Solitude d'un autre genre",
         "Moje lesbijskie doświadczenia w walce z samotnością ",
         "Моя интимная жизнь с одиночеством",
-        "Mi experiencia lesbiana con la soledad",
         "Мій лесбійський досвід самотности",
         "Meine lesbische Erfahrung mit Einsamkeit",
         "La mia prima volta - My Lesbian Experience with Loneliness",
@@ -37346,11 +37346,11 @@
         "nativo": "ヴァニタスの手記"
       },
       "sinonimos": [
+        "Los Apuntes de Vanitas",
         "Memoir of Vanitas",
         "Vanitas no Tehai",
         "Vanitas no Shuki",
         "Księga Vanitasa",
-        "Los Apuntes de Vanitas",
         "Les mémoires de Vanitas",
         "瓦尼塔斯的手记",
         "Мемуары Ванитаса",
@@ -38143,10 +38143,10 @@
         "nativo": "회귀검가의 서자가 사는 법"
       },
       "sinonimos": [
+        "El bastardo regresado del Clan de la Espada",
         "Regressing as the Reincarnated Bastard of the Sword Clan",
         "ラグナール～回帰の剣士～",
         "Ragnar : L’Héritier de la Lame",
-        "El bastardo regresado del Clan de la Espada",
         "บุตรอัปยศแห่งตระกูลนักดาบ"
       ],
       "tipo": "manhwa",
@@ -38978,9 +38978,9 @@
         "nativo": "おもいでエマノン"
       },
       "sinonimos": [
+        "Emanon Recuerdos",
         "Wspomnienia Emanon",
         "Souvenirs d'Emanon",
-        "Emanon Recuerdos",
         "Lembranças de Emanon",
         "Воспоминания Эманон",
         "Спогади Еманон"
@@ -39995,8 +39995,8 @@
         "nativo": "이세계 캠핑으로 힐링 라이프"
       },
       "sinonimos": [
-        "Healing Life Through Camping in Another World",
         "Acampando en otro Mundo: buscandole el sazon a la vida",
+        "Healing Life Through Camping in Another World",
         "ตั้งแคมป์ฮีลใจในต่างโลก",
         "異世界露營療癒生活"
       ],
@@ -40284,8 +40284,8 @@
         "nativo": "LIAR GAME"
       },
       "sinonimos": [
-        "ライアーゲーム",
         "Liar Game: El Juego de los Mentirosos",
+        "ライアーゲーム",
         "라이어 게임"
       ],
       "tipo": "manga",
@@ -40972,11 +40972,11 @@
         "nativo": "君は放課後インソムニア"
       },
       "sinonimos": [
+        "Insomnes después de la escuela",
         "Insomniaques",
         "ถ้านอนไม่หลับไปนับดาวกันไหม",
         "Bezsenność po szkole",
         "Insones – Caçando Estrelas Depois da Aula",
-        "Insomnes después de la escuela",
         "君ソム",
         "Kimisomu",
         "너는 방과후 인섬니아"
@@ -41454,10 +41454,10 @@
         "nativo": "나 혼자 탑에서 농사"
       },
       "sinonimos": [
+        "El granjero en el calabozo de la torre",
         "Solo Farming in the Tower",
         "ปลูกผักพิชิตหอคอย",
-        "我獨自在高塔種田",
-        "El granjero en el calabozo de la torre"
+        "我獨自在高塔種田"
       ],
       "tipo": "manhwa",
       "estado": "en-publicacion",
@@ -42007,10 +42007,10 @@
         "nativo": "となりの怪物くん"
       },
       "sinonimos": [
+        "El Monstruo de al Lado",
         "Tonari no Kaibutsukun",
         "The Monster Next Door",
         "My Neighbor Monster-kun",
-        "El Monstruo de al Lado",
         "Bestia z ławki obok",
         "Чудовище за соседней партой",
         "Le Garçon d'à côté"
@@ -42578,8 +42578,8 @@
         "nativo": "からかい上手の高木さん"
       },
       "sinonimos": [
-        "Skilled Teaser Takagi-san",
         "Takagi-san Experta en Bromas Pesadas",
+        "Skilled Teaser Takagi-san",
         "Nicht schon wieder, Takagi-san!",
         "Quand Takagi me taquine",
         "Takagi - A Mestra das Pegadinhas",
@@ -42809,10 +42809,10 @@
         "nativo": "蜘蛛ですが、なにか？"
       },
       "sinonimos": [
+        "Sí, soy una araña, ¿qué pasa?",
         "So I'm a spider what about it?",
         " what about it?",
         "แมงมุมแล้วไง ข้องใจเหรอคะ ",
-        "Sí, soy una araña, ¿qué pasa?",
         "轉生成蜘蛛又怎樣！"
       ],
       "tipo": "manga",
@@ -42909,11 +42909,11 @@
         "nativo": "桜蘭高校ホスト部"
       },
       "sinonimos": [
+        "Instituto Ouran Host Club",
         "OHSHC",
         "Romantic Egoist",
         "Colégio Ouran Host Club",
         "Гостевой клуб лицея Оран",
-        "Instituto Ouran Host Club",
         "Host Club - Amore in affitto",
         "오란고교 호스트부",
         "Host club - Le Lycée de la séduction",
@@ -43918,11 +43918,11 @@
         "nativo": "やんちゃギャルの安城さん"
       },
       "sinonimos": [
+        "Anjo, la chica traviesa",
         "Anjou-san",
         "Yancha Gal's Anjou-san",
         "Anjou, A Naughty Girl",
         "คุณอันโจหยอกนักเพราะรักนะ",
-        "Anjo, la chica traviesa",
         "Mischievous Gal Anjou-san"
       ],
       "tipo": "manga",
@@ -44112,9 +44112,9 @@
         "nativo": "あしたのジョー"
       },
       "sinonimos": [
+        "Joe del Mañana",
         "Rocky Joe",
         "Tomorrow's Joe",
-        "Joe del Mañana",
         "Boy Action II",
         "Ashita no Joe - Em Busca do Amanhã",
         "내일의 죠"
@@ -44378,9 +44378,9 @@
         "nativo": "幸色のワンルーム"
       },
       "sinonimos": [
+        "Una Habitación del Color de la Felicidad",
         "Sachiiro no One Room",
         "Pokój w kolorach szczęścia",
-        "Una Habitación del Color de la Felicidad",
         "Color of Happiness",
         "Una stanza di felicità",
         "Pokoj v barvách štěstí"
@@ -45178,11 +45178,11 @@
         "nativo": "내가 키운 S급들"
       },
       "sinonimos": [
+        "Los clase S que crié",
         "The S-Classes That I Raised",
         "The S-Grades I Raised",
         "我培育的S級們",
-        "我培养的S级们",
-        "Los clase S que crié"
+        "我培养的S级们"
       ],
       "tipo": "manhwa",
       "estado": "en-publicacion",
@@ -45266,10 +45266,10 @@
         "nativo": "스터디그룹"
       },
       "sinonimos": [
+        "Grupo de estudio",
         "スタディー・グループ",
         "流氓讀書會",
-        "痞子学霸",
-        "Grupo de estudio"
+        "痞子学霸"
       ],
       "tipo": "manhwa",
       "estado": "terminado",
@@ -47899,12 +47899,12 @@
         "nativo": "君と綴るうたかた"
       },
       "sinonimos": [
+        "Un amor de tinta y espuma",
         "KimiTsuzu",
         "きみつづ",
         "ร้อยเรียงรักไปกับเธอ",
         "Notre été éphémère",
         "Der Sommer, als du da warst",
-        "Un amor de tinta y espuma",
         "Áng phù du mùa hạ"
       ],
       "tipo": "manga",
@@ -48000,11 +48000,11 @@
         "nativo": "月刊少女野崎くん"
       },
       "sinonimos": [
+        "Nozaki y su revista mensual para chicas",
         "Gekkan Shoujo Nozaki Kun",
         "Mistrz romansu Nozaki",
         "Nozaki & Truyện tranh thiếu nữ",
         "L'Assistente Del Mese",
-        "Nozaki y su revista mensual para chicas",
         "Nozaki, mistr romantiky",
         "月刊少女野崎同"
       ],
@@ -48180,11 +48180,11 @@
         "nativo": "道産子ギャルはなまらめんこい"
       },
       "sinonimos": [
+        "Esa gal de Hokkaido es demasiado linda",
         "Dosanko Gyaru Is Mega Cute",
         "Dosanko Gyaru wa Namaramenkoi",
         "Dosanko Gyaru ha Namaramenkoi",
         "สาวแกลเมืองเหนือน่าฮักขนาด",
-        "Esa gal de Hokkaido es demasiado linda",
         "Dosakoi",
         "どさこい",
         "도산코 갸루는 참말로 귀여워"
@@ -49146,9 +49146,9 @@
         "nativo": "튜토리얼 탑의 고인물"
       },
       "sinonimos": [
+        "El jugador avanzado de la torre del tutorial",
         "The Tutorial Tower of the Advanced Player ",
         "L'Expert de la Tour Tutoriel",
-        "El jugador avanzado de la torre del tutorial",
         "Der Fortgeschrittene Spieler des Tutorialturms",
         "チュートリアル塔の廃人",
         "被塔诅咒的猎人",
@@ -49293,9 +49293,9 @@
         "nativo": "神様がうそをつく。"
       },
       "sinonimos": [
+        "Los Dioses Mienten",
         "Kami-sama ga Uso o Tsuku.",
         "Gods Tell Lies",
-        "Los Dioses Mienten",
         "Kłamstwa bogów",
         "Ông trời nói dối",
         "Our summer holiday",
@@ -49713,11 +49713,11 @@
         "nativo": "賭ケグルイ"
       },
       "sinonimos": [
+        "Kakegurui: Jugadores dementes",
         "Kakegurui - Szał hazardu",
         "Kakegurui – Das Leben ist ein Spiel",
         "โคตรเซียนโรงเรียนพนัน",
-        "Gambling School",
-        "Kakegurui: Jugadores dementes"
+        "Gambling School"
       ],
       "tipo": "manga",
       "estado": "en-publicacion",
@@ -50150,8 +50150,8 @@
         "nativo": "黄泉のツガイ"
       },
       "sinonimos": [
-        "Kontraduety z zaświatów",
         "Espíritus del Inframundo",
+        "Kontraduety z zaświatów",
         "Das Band der Unterwelt",
         "Цуґаї потойбіччя",
         "Tsugai - Daemons of the Shadow Realm",
@@ -51096,10 +51096,10 @@
         "nativo": "夜桜さんちの大作戦"
       },
       "sinonimos": [
-        "Missão: Família Yozakura",
         "Misión: Familia Yozakura",
-        "ปฏิบัติการลับบ้านโยซากุระ",
         "La misión de la familia Yozakura",
+        "Missão: Família Yozakura",
+        "ปฏิบัติการลับบ้านโยซากุระ",
         "Миссия семьи Ёдзакура",
         "Nhiệm vụ tối thượng nhà Yozakura",
         "夜櫻家大作戰",
@@ -51313,9 +51313,9 @@
         "nativo": "ひげを剃る。そして女子高生を拾う。"
       },
       "sinonimos": [
+        "Higehiro. Me rechazaron. Me afeité. Una chica más joven se vino a casa conmigo. ",
         "I Shaved. Then I Brought a High School Girl Home.",
         "โกนหนวดไปทำงาน แล้วกลับบ้านมาพบเธอ",
-        "Higehiro. Me rechazaron. Me afeité. Una chica más joven se vino a casa conmigo. ",
         "刮掉鬍子的我與撿到的女高中生"
       ],
       "tipo": "manga",
@@ -52448,10 +52448,10 @@
         "nativo": "집구석 절대자"
       },
       "sinonimos": [
+        "El recluso absoluto",
         "Le Roi de la Maison",
         "家之王者",
-        "โทษที พื้นที่นี้ห้ามออก!",
-        "El recluso absoluto"
+        "โทษที พื้นที่นี้ห้ามออก!"
       ],
       "tipo": "manhwa",
       "estado": "en-publicacion",
@@ -52925,9 +52925,9 @@
         "nativo": "カッコウの許嫁"
       },
       "sinonimos": [
+        "Una pareja de cucos",
         "The Cuckoo’s Fiancee",
         "รักอลวนคนสลับบ้าน",
-        "Una pareja de cucos",
         "杜鵑婚約"
       ],
       "tipo": "manga",
@@ -54277,11 +54277,11 @@
         "nativo": "時々ボソッとロシア語でデレる隣のアーリャさん"
       },
       "sinonimos": [
+        "Alya a veces me susurra en ruso",
         "Tokidoki Bosotto Russiago de Dereru Tonari no Aarya-san",
         "My Deskmate Alya Sometimes Hides Her Feelings in Russian",
         "Roshidere",
         "ロシデレ",
-        "Alya a veces me susurra en ruso",
         "가끔씩 툭하고 러시아어로 부끄러워하는 옆자리의 아랴 양"
       ],
       "tipo": "manga",
@@ -54964,8 +54964,8 @@
         "nativo": "악녀는 모래시계를 되돌린다"
       },
       "sinonimos": [
-        "The Villainess Reverses the Hourglass",
         "La villana retrocede el reloj de arena",
+        "The Villainess Reverses the Hourglass",
         "反派女主的时间沙漏",
         "悪女は砂時計をひっくり返す",
         "时光沙漏·逆转命运的少女",
@@ -56409,11 +56409,11 @@
         "nativo": "君の膵臓をたべたい"
       },
       "sinonimos": [
+        "Quiero comerme tu páncreas",
         "Je veux manger ton pancréas",
         "Chcę zjeść twoją trzustkę",
         "ตับอ่อนเธอนั้น ขอฉันเถอะนะ",
         "Chci sníst tvoji slinivku",
-        "Quiero comerme tu páncreas",
         "我想吃掉你的胰臟",
         "Quero Comer Seu Pâncreas",
         "Хочу з’їсти твою підшлункову",
@@ -56677,10 +56677,10 @@
         "nativo": "하루만 네가 되고 싶어"
       },
       "sinonimos": [
+        "Tu trono",
         "I Want to Be You, Just for a Day",
         "I Wanna Be U",
         "La duchesse déchue",
-        "Tu trono",
         "Dein Thron",
         "惡女的變身",
         "以你之名",
@@ -56849,10 +56849,10 @@
       },
       "sinonimos": [
         "El ocaso de la luna",
+        "En La Hermosa Luna Crepuscular",
         "皎潔深宵之月",
         "Ton visage au clair de lune",
         "Mooning Over You",
-        "En La Hermosa Luna Crepuscular",
         "Чарівний місяць у повечір’ї",
         "Sob a Luz da Lua",
         "Trăng chiều rực",
@@ -57652,8 +57652,8 @@
         "nativo": "소녀더와일즈"
       },
       "sinonimos": [
-        "Girl the Wild's",
         "Las chicas de Wilds",
+        "Girl the Wild's",
         "少女・ザ・ワイルズ",
         "狂野少女",
         "วีน เหวี่ยง WILD มัธยมสาวพันธุ์ดุ"
@@ -57946,8 +57946,8 @@
         "nativo": "ホタルの嫁入り"
       },
       "sinonimos": [
-        "Les noces des lucioles",
         "La boda de las luciérnagas",
+        "Les noces des lucioles",
         "螢火蟲的出嫁",
         "반딧불이의 혼례",
         "Zaślubiny świetlików",
@@ -58154,8 +58154,8 @@
         "nativo": "憂国のモリアーティ"
       },
       "sinonimos": [
-        "Moriarty's Patriotism",
         "Moriarty el Patriota",
+        "Moriarty's Patriotism",
         "Moriarty, o patriota",
         "Moriarty",
         "Patriootti Moriarty",
@@ -59131,10 +59131,10 @@
         "nativo": "사형집행관"
       },
       "sinonimos": [
+        "El verdugo",
         "Shikei shikkō hito",
         "死刑執行人",
-        "เพชฌฆาตลงทัณฑ์",
-        "El verdugo"
+        "เพชฌฆาตลงทัณฑ์"
       ],
       "tipo": "manhwa",
       "estado": "en-publicacion",
@@ -59671,8 +59671,8 @@
         "nativo": "正反対な君と僕"
       },
       "sinonimos": [
-        "相反的你和我",
         "Tú y yo somos polos opuestos",
+        "相反的你和我",
         "ลุ้นรักฉบับคู่ต่างขั้ว",
         "Tentang Kita yang Bertolak Belakang",
         "Tani & Suzuki - You and I are polar opposites",
@@ -60600,10 +60600,10 @@
         "nativo": "킬러 배드로"
       },
       "sinonimos": [
+        "Pedro, el asesino",
         "Killer Pietro",
         "นักฆ่าย้อนวัย",
-        "杀手巴德罗",
-        "Pedro, el asesino"
+        "杀手巴德罗"
       ],
       "tipo": "manhwa",
       "estado": "en-publicacion",
@@ -61869,10 +61869,10 @@
         "nativo": "어떤 계모님의 메르헨"
       },
       "sinonimos": [
+        "El cuento de hadas de una madrastra",
         "The Fantasie of a Stepmother",
         "Merveilleuse marâtre",
         "Das Märchen von der Stiefmutter",
-        "El cuento de hadas de una madrastra",
         "ある継母のメルヘン",
         "某個繼母的童話",
         "某个继母的童话",
@@ -62099,11 +62099,11 @@
         "nativo": "환생했더니 대공의 셋째 아들"
       },
       "sinonimos": [
+        "Reencarné como el tercer hijo del gran duque",
         "A Mercenary’s Rebirth Among Nobles",
         "Reincarnated as the Archduke’s Third Son",
         "轉生為大公家的三兒子",
-        "บุตรคนที่สามของแกรนด์ดยุก",
-        "Reencarné como el tercer hijo del gran duque"
+        "บุตรคนที่สามของแกรนด์ดยุก"
       ],
       "tipo": "manhwa",
       "estado": "en-publicacion",
@@ -62634,8 +62634,8 @@
         "nativo": "月曜日のたわわ"
       },
       "sinonimos": [
-        "วันจันทร์คือวันดึ๋งดึ๋ง",
-        "Me pesan los lunes"
+        "Me pesan los lunes",
+        "วันจันทร์คือวันดึ๋งดึ๋ง"
       ],
       "tipo": "manga",
       "estado": "en-publicacion",
@@ -62748,8 +62748,8 @@
         "nativo": "식후경"
       },
       "sinonimos": [
-        "After a Meal",
         "Una placentera comida",
+        "After a Meal",
         "36.5度的晚餐",
         "Ăn xong rồi tính"
       ],
@@ -63537,10 +63537,10 @@
         "nativo": "佐々木と宮野"
       },
       "sinonimos": [
+        "Sasaki y Miyano",
         "Sasaki và Miyano",
         "ซาซากิกับมิยาโนะ",
         "Sasaki i Miyano",
-        "Sasaki y Miyano",
         "Sasaki e Miyano",
         "사사키와 미야노 "
       ],
@@ -64964,12 +64964,12 @@
         "nativo": "ロンリーガールに逆らえない"
       },
       "sinonimos": [
+        "Un secreto entre ella y yo",
         "Can't Defy the Lonely Girl",
         "I can't refuse Lonely Girl's request.",
         "無法拒絕孤單女孩",
         "론리 걸에게 거역할 수 없어",
-        "คำขอวันละข้อจากสาวน้อยเดียวดาย",
-        "Un secreto entre ella y yo"
+        "คำขอวันละข้อจากสาวน้อยเดียวดาย"
       ],
       "tipo": "manga",
       "estado": "terminado",
@@ -65168,13 +65168,13 @@
         "nativo": "赤髪の白雪姫"
       },
       "sinonimos": [
+        "La Blancanieves Pelirroja",
         "Akagami no Shirayukihime",
         "Red-haired Snow White",
         "Hachigatsu no Shikisai",
         "Bokura wo Tsunaide",
         "Four-season Color of August",
         "Bind Us",
-        "La Blancanieves Pelirroja",
         "Shirayuki. Śnieżka o czerwonych włosach",
         "Natsuyasumi 00 Nichime",
         "สโนไวท์ผมแดง"
@@ -65271,9 +65271,9 @@
         "nativo": "海辺のエトランゼ"
       },
       "sinonimos": [
+        "Un extraño a la orilla del mar",
         "Étranger de la plage",
         "Umibe no Etranger",
-        "Un extraño a la orilla del mar",
         "Ein Fremder am Strand",
         "Nieznajomy na Plaży",
         "Estranho à Beira-Mar",
@@ -68205,12 +68205,12 @@
         "nativo": "아기가 생겼어요"
       },
       "sinonimos": [
+        "Positivamente tuya",
         "我有孩子了",
         "子供ができました",
         "理事長和我的祕密關係",
         "Plötzlich ein Baby",
-        "Sweet Baby",
-        "Positivamente tuya"
+        "Sweet Baby"
       ],
       "tipo": "manhwa",
       "estado": "terminado",
@@ -68557,11 +68557,11 @@
         "nativo": "カードキャプターさくら"
       },
       "sinonimos": [
+        "Sakura, Cazadora de Cartas",
         "Card Captor Sakura",
         "Cardcaptors",
         "Cardcaptor Sakura: Master of the Clow",
         "CCS",
-        "Sakura, Cazadora de Cartas",
         "Sakura, la Caçadora de Cartes",
         "סאקורה לוכדת הקלפים",
         "Сакура, собирательница карт",
@@ -68920,13 +68920,13 @@
         "nativo": "お隣の天使様にいつの間にか駄目人間にされていた件"
       },
       "sinonimos": [
+        "El ángel de al lado me mima demasiado",
         "She is the neighbor Angel, I am spoilt by her.",
         "The Case of the Neighbourhood Angel Turning into a Degenerate Unaware",
         "The Case of Being Turned into a Good-for-nothing by my Neighbour the Angel",
         "ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว",
         "關於我在無意間被隔壁的天使變成廢柴這件事",
-        "Aku Dimanjakan Tetanggaku yang Seperti Malaikat",
-        "El ángel de al lado me mima demasiado"
+        "Aku Dimanjakan Tetanggaku yang Seperti Malaikat"
       ],
       "tipo": "manga",
       "estado": "en-publicacion",
@@ -69106,11 +69106,11 @@
         "nativo": "全职觉醒"
       },
       "sinonimos": [
+        "Multiclase: El despertar omnipotente",
         "Full-Time Awakening",
         "Omni-Class: Unlimited Awakening",
         "ผู้ปลุกพลังไร้ขีดจำกัด",
-        "무한 직업 각성자",
-        "Multiclase: El despertar omnipotente"
+        "무한 직업 각성자"
       ],
       "tipo": "manhua",
       "estado": "en-publicacion",
@@ -71997,6 +71997,7 @@
         "nativo": "加瀬さんシリーズ"
       },
       "sinonimos": [
+        "Kase y las campanillas azules",
         "Morning Glory and Kase-san.",
         "Asagao to Kase-san.",
         "Obentou to Kase-san. ",
@@ -72005,8 +72006,7 @@
         "Shoutokeiki to Kase-san. ",
         "Kase-san and an Apron",
         "Epuron to Kase-san. ",
-        "Kase-san and Cherry Blossoms",
-        "Sakura to Kase-san."
+        "Kase-san and Cherry Blossoms"
       ],
       "tipo": "manga",
       "estado": "terminado",
@@ -73118,11 +73118,11 @@
         "nativo": "私の推しは悪役令嬢。"
       },
       "sinonimos": [
+        "Me Enamoré de la Villana",
         "I Favor the Villainess",
         "WataOshi",
         "Watashino Oshiwa Akuyakureijou",
         "ทำไงดีเกมนี้นางร้ายน่ารัก",
-        "Me Enamoré de la Villana",
         "我的推是壞人大小姐。",
         "Tôi yêu nữ phản diện",
         "내 최애는 악역 영애"
@@ -73756,8 +73756,8 @@
         "nativo": "ふたり明日もそれなりに"
       },
       "sinonimos": [
-        "The Two Gets by Tomorrow Too, More or Less.",
-        "Nos las arreglaremos (más o menos)"
+        "Nos las arreglaremos (más o menos)",
+        "The Two Gets by Tomorrow Too, More or Less."
       ],
       "tipo": "manga",
       "estado": "terminado",
@@ -73814,10 +73814,10 @@
         "nativo": "달빛조각사"
       },
       "sinonimos": [
+        "El Legendario Escultor de la Luz Lunar",
         "Moonlight Engraver",
         "Легендарный лунный скульптор",
         "Legende du Sculpteur Crepusculaire",
-        "El Legendario Escultor de la Luz Lunar",
         "Dalbicjogaksa",
         "ประติมากรนักล่าแห่งแสงจันทร์"
       ],
@@ -74905,10 +74905,10 @@
         "nativo": "쪽팔려게임"
       },
       "sinonimos": [
+        "El juego de la vergüenza",
         "Embarrassment Game",
         "丟臉遊戲",
-        "Vas-y, ose.",
-        "El juego de la vergüenza"
+        "Vas-y, ose."
       ],
       "tipo": "manhwa",
       "estado": "en-publicacion",
@@ -76198,8 +76198,8 @@
         "nativo": "악녀를 죽여 줘"
       },
       "sinonimos": [
-        "Lady Eris – Nur der Tod kann mich erlösen",
         "Matar a la Villana",
+        "Lady Eris – Nur der Tod kann mich erlösen",
         "Töte die Teufelin!",
         "悪女を殺して",
         "殺死惡女",
@@ -76912,10 +76912,10 @@
         "nativo": "三日間の幸福"
       },
       "sinonimos": [
+        "Tres días de felicidad",
         "Ba ngày hạnh phúc",
         "三日間的幸福",
         "Ich habe mein Leben für 10.000 Yen pro Jahr verkauft",
-        "Tres días de felicidad",
         "Pour trois jours de bonheur, j'ai vendu le reste de ma vie",
         "Три дня счастья",
         "สุข สาม วัน",
@@ -78065,11 +78065,11 @@
         "nativo": "この素晴らしい世界に祝福を!"
       },
       "sinonimos": [
+        "Konosuba: ¡Bendito sea este maravilloso mundo!",
         "ขอให้โชคดีมีชัยในโลกแฟนตาซี",
         "Да благословят боги этот прекрасный мир!",
         "為美好的世界獻上祝福！",
-        "이 멋진 세계에 축복을!",
-        "Konosuba: ¡Bendito sea este maravilloso mundo!"
+        "이 멋진 세계에 축복을!"
       ],
       "tipo": "novela",
       "estado": "terminado",
@@ -78789,11 +78789,11 @@
         "nativo": "薬屋のひとりごと"
       },
       "sinonimos": [
+        "Los diarios de la boticaria",
         "สืบคดีปริศนา หมอยาตำรับโคมแดง",
         "Dược sư tự sự",
         "Les Carnets de l'Apothicaire",
         "藥師少女的獨語",
-        "Los diarios de la boticaria",
         "I diari della speziale",
         "Diários de uma Apotecária",
         "Die Tagebücher der Apothekerin",
@@ -79427,13 +79427,13 @@
         "nativo": "蜘蛛ですが、なにか？"
       },
       "sinonimos": [
+        "¡Soy una araña! ¿Y qué?",
         "So I'm a spider what about it?",
         "So I'm a Spider So What?",
         "แมงมุมแล้วไง ข้องใจเหรอคะ ",
         "Ich bin eine Spinne, na und?",
         "轉生成蜘蛛又怎樣！",
-        "거미입니다만, 문제라도?",
-        "¡Soy una araña! ¿Y qué?"
+        "거미입니다만, 문제라도?"
       ],
       "tipo": "novela",
       "estado": "terminado",
@@ -81078,10 +81078,10 @@
         "nativo": "私の推しは悪役令嬢。"
       },
       "sinonimos": [
+        "Me enamoré de la villana",
         "I Favor the Villainess",
         "WataOshi",
         "Watashino Oshiwa Akuyakureijou",
-        "Me enamoré de la villana",
         "Me Apaixonei pela Vilã!",
         "ทำไงดีเกมนี้นางร้ายน่ารัก",
         "Tôi yêu nữ phản diện",
@@ -81554,11 +81554,11 @@
         "nativo": "本好きの下剋上 ~司書になるためには手段を選んでいられません~ 第一部「兵士の娘」"
       },
       "sinonimos": [
+        "El Ratón de Biblioteca",
         "Ascendance of a Bookworm ~I'll do anything to become a librarian~ Part 1 Daughter of a Soldier",
         "Honzuki no Gekokujou Part 1",
         "Ascendance of a Bookworm Part 1",
         "การปฏิวัติของสาวน้อยหนอนหนังสือ ภาค 1 ลูกสาวทหาร",
-        "El Ratón de Biblioteca",
         "La Petite Faiseuse de Livres",
         " O Sonho de uma Apaixonada por Livros: Parte 1",
         "小書痴的下剋上：為了成為圖書管理員不擇手段！【第一部】士兵的女兒",
