@@ -64,6 +64,11 @@ const enEspanol = t => (EN_ESPANOL.test(t) && !EN_INGLES.test(t)) || /[ñ¿¡]/.
 const ROMANIZADO = /\((soseol|xiaoshuo)\)/i;
 const TONOS = /[āēīōūǖǎěǐǒǔǚ]|[a-z][àèìòùǜ]/i;
 const PINYIN = /[ǎěǐǒǔǖǘǚǜ]/i;                // tildes que solo lleva el chino en letras latinas (el japonés también usa ō y ū)
+// Caracteres simplificados: se escriben así en China y no en Japón (allí son 実, 時, 剣, 竜…)
+const SIMPLIFICADO = /[们这说为时实现开关门问间马鸟鱼龙剑书长东车见贝风飞语话讲请让认识读谁调谈记论设计许该详误课证评诉词试谢诡录战灵师级绝圣过还进远连选达运动势击杀执扫换拥护报拟拦抢掷摆验赏吕传吗]/;
+// Un título en chino con letras latinas y sin tildes: «Gu Fang Bu Zi Shang» (tres palabras o más, todas de sílabas chinas)
+const SILABAS = /^(?:(?:[bpmfdtnlgkhjqxzcsrwy]|[zcs]h)?(?:[iu]?a(?:i|o|ng?)?|i?ong|u?o|ou|[iu]?e|ei|er|eng?|ing?|un|ui|iu|[iuv]))+$/i;
+const enPinyin = t => { const palabras = String(t || '').replace(/['’]/g, '').split(/[^\p{L}]+/u).filter(Boolean); return palabras.length >= 3 && palabras.every(p => SILABAS.test(p)); };
 
 // Los nombres de la serie, sin repetir: { principal, nativos, romanizados, otros }
 export function nombresDe(serie){
@@ -107,7 +112,9 @@ export function idiomaDe(serie, { entrada = {}, adaptacion = null } = {}){
     if (/\bXian(xia|huan)?\b|Wuxia|Cultivation/.test([...categorias].join(' ')) || nombres.some(n => PINYIN.test(n))) return 'zh';
     // Por sus nombres, solo si no hay duda. Un nombre en caracteres chinos no basta: muchas japonesas no llevan kana en
     // el suyo («異世界拷問姫»), y las chinas famosas también tienen nombre en coreano
-    return nombres.some(n => HANGUL.test(n)) && !nombres.some(n => HAN.test(n)) ? 'ko' : null;
+    const enCoreano = nombres.some(n => HANGUL.test(n)), enChino = nombres.some(n => HAN.test(n));
+    if (enCoreano) return enChino ? null : 'ko';
+    return nombres.some(n => SIMPLIFICADO.test(n)) ? 'zh' : null;
 }
 
 /* ---------- Capítulos, tomos y estado ----------
@@ -467,7 +474,7 @@ export function motivoParaNo(serie, { adaptacion = null, titulos = new Set() } =
 /* Un nombre que se entienda: el principal, salvo que sea la romanización de otro idioma y haya uno en inglés */
 export function tituloPara(serie, adaptacion = null){
     const { principal, otros } = nombresDe(serie);
-    if (!TONOS.test(principal)) return principal;
+    if (!TONOS.test(principal) && !enPinyin(principal)) return principal;
     return otros.find(t => EN_INGLES.test(t) && !TONOS.test(t)) || (adaptacion && adaptacion.titulo) || principal;
 }
 
