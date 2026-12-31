@@ -10826,7 +10826,7 @@
           "nativo": "코리타"
         },
         {
-          "nombre": "Green Kyrin",
+          "nombre": "Green Kirin",
           "rol": "historia y arte",
           "nativo": "기린그린"
         }
@@ -24337,7 +24337,7 @@
           "nativo": "맠엘라하"
         },
         {
-          "nombre": "Green Kyrin",
+          "nombre": "Green Kirin",
           "rol": "historia y arte",
           "nativo": "기린그린"
         }
@@ -51261,7 +51261,7 @@
           "nativo": "사람살려."
         },
         {
-          "nombre": "Green Kyrin",
+          "nombre": "Green Kirin",
           "rol": "historia y arte",
           "nativo": "기린그린"
         }
@@ -67509,10 +67509,10 @@
         "世上沒有壞勇者"
       ],
       "tipo": "manhwa",
-      "estado": "en-publicacion",
+      "estado": "terminado",
       "inicio": "2024-11-01",
-      "fin": null,
-      "capitulos": null,
+      "fin": "2026-11-20",
+      "capitulos": 104,
       "tomos": null,
       "autores": [
         {
