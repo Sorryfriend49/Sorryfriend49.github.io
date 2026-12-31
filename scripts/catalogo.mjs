@@ -17,6 +17,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { crearCliente, leerJSON, escribirJSON, dormir } from './comunidad.mjs';
 import { slug, tipoDe } from './analisis.mjs';
 import { traerRelaciones, armarLectura, armarAnime } from './relaciones.mjs';
+import { enEspanol } from './espanol.mjs';
 
 const ANILIST = 'https://graphql.anilist.co';
 const POR_PAGINA = 50;
@@ -142,7 +143,9 @@ export function prepararObra(m, entrada){
     const titulo = entrada.titulo || (m.title && (m.title.english || m.title.romaji)) || String(m.id);
     const titulos = { romaji: m.title.romaji || null, ingles: m.title.english || null, nativo: m.title.native || null };
     const propios = new Set([titulo, titulos.romaji, titulos.ingles, titulos.nativo].filter(Boolean).map(t => t.toLowerCase()));
-    const sinonimos = [...new Set((m.synonyms || []).filter(s => s && !propios.has(s.toLowerCase())))].slice(0, 10);
+    // Los que están en español van primero: AniList puede tener más de 10, y la gente la busca por ese
+    const sinonimos = [...new Set((m.synonyms || []).filter(s => s && !propios.has(s.toLowerCase())))]
+        .sort((a, b) => Number(enEspanol(b)) - Number(enEspanol(a))).slice(0, 10);
     const obra = {
         id: entrada.id,
         titulo,

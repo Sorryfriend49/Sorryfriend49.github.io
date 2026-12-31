@@ -139,7 +139,7 @@
         return resenas;
     }
     function cargarListas(){
-        if (!listas) listas = pedirApartado('listas.css?v=344200a5', 'listas.js?v=c1282c14').then(() => window.FrozenListas.empezar()).catch(error => {
+        if (!listas) listas = pedirApartado('listas.css?v=344200a5', 'listas.js?v=268fe445').then(() => window.FrozenListas.empezar()).catch(error => {
             listas = null;
             const aviso = document.querySelector('#cargandoListas li');
             if (aviso){

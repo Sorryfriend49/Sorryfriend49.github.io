@@ -1,0 +1,24 @@
+# Temporal: corre la tarea de las novelas de verdad, pero no guarda nada.
+name: Novelas (temporal)
+on:
+  push:
+    branches: [novelas-previa]
+permissions:
+  contents: read
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - run: node scripts/novelas.mjs --agregar
+        env:
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+          NOVELAS_KZ: '5'
+      - run: node scripts/lista.mjs && git diff --stat | tail -20
+      - run: |
+          node -e '
+          const d=JSON.parse(require("fs").readFileSync("datos/novelas.json"));
+          for(const o of d.obras.slice(-7)) console.log("NUEVA "+JSON.stringify(o));
+          console.log("en espera",d.enEspera.length,"descartadas",Object.keys(d.descartadas).length);'
