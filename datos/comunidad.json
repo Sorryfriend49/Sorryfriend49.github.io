@@ -5264,7 +5264,13 @@
         "lectores": 0.0026,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la belleza y el ambiente relajante que transmite la obra, describiéndola como una experiencia muy placentera. Aprecian mucho el arte, que complementa perfectamente la atmósfera tranquila y cotidiana de la serie. Se menciona que la ambientación, inspirada en Venecia, enriquece profundamente la narrativa.",
+        "resenas": 6,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-31"
+      },
       "capitulos": {
         "ultimo": 67,
         "tomos": 12
@@ -29600,7 +29606,13 @@
         "lectores": 0.0022,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan que, bajo una premisa cómica, la obra presenta una historia brillante que mezcla varios géneros. Señalan que el desarrollo de personajes es uno de sus puntos más fuertes, logrando que el lector sienta emociones profundas. Además, aprecian la revelación de verdades complejas en las etapas finales de la narrativa.",
+        "resenas": 5,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-31"
+      },
       "capitulos": {
         "ultimo": null,
         "tomos": 22
@@ -37876,7 +37888,13 @@
         "lectores": 0.0019,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la construcción del mundo, la historia y el desarrollo de los personajes como puntos fuertes de la obra. No obstante, hay opiniones divididas, pues algunos lectores critican la ejecución de ciertos aspectos narrativos. Un punto específico de debate es la calidad del desenlace de la historia.",
+        "resenas": 10,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-31"
+      },
       "capitulos": {
         "ultimo": null,
         "tomos": 26
@@ -50516,7 +50534,13 @@
         "lectores": 0.0013,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la profundidad psicológica de la obra y la tensión de la competencia entre las clases en el instituto. Varios mencionan que la historia es un viaje emocional intenso y bien construido. Se señala que el protagonista es un personaje complejo, aunque algunos lectores critican su falta de autenticidad emocional.",
+        "resenas": 7,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-31"
+      },
       "capitulos": {
         "ultimo": null,
         "tomos": 14
@@ -53339,7 +53363,13 @@
         "lectores": 0.002,
         "dias": 7
       },
-      "resumen": null,
+      "resumen": {
+        "texto": "Los lectores destacan la historia como una obra maestra romántica con profundas ideas filosóficas sobre el valor de la vida. Aprecian mucho el desarrollo de los personajes y la calidad de la narrativa. Además, el final de la novela es calificado como sumamente satisfactorio y emotivo.",
+        "resenas": 9,
+        "modelo": "Gemma 4",
+        "version": 1,
+        "fecha": "2026-12-31"
+      },
       "capitulos": {
         "ultimo": null,
         "tomos": 1
