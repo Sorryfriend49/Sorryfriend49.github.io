@@ -16,9 +16,13 @@ toque(){ adb shell input tap "$(dp "$1")" "$(dp "$2")"; }
 desliza(){ adb shell input swipe "$(dp 200)" "$(dp "$1")" "$(dp 200)" "$(dp "$2")" "$3"; }
 echo "pantalla: $(adb shell wm size | tail -1), densidad $densidad"
 
+# Primero sin internet, para ver el aviso; después vuelve y se debe cargar solo
+adb shell cmd connectivity airplane-mode enable; sleep 3
 adb shell am start -W -n $p/android.app.NativeActivity
-sleep 3; foto 1-abriendo
-sleep 15; foto 2-catalogo; viva "catálogo"
+sleep 4; foto 1-sin-conexion; viva "sin conexión"
+adb shell cmd connectivity airplane-mode disable
+for i in $(seq 1 30); do adb shell ping -c 1 -W 2 frozen-project.vercel.app > /dev/null 2>&1 && break; sleep 2; done; echo "internet a los $((i * 2)) s"
+sleep 25; foto 2-catalogo; viva "catálogo"
 
 desliza 700 200 250; sleep 0.4; foto 3-bajando; sleep 4; foto 4-mas-abajo; viva "bajar"
 for i in 1 2 3 4 5; do desliza 250 750 200; done; sleep 2

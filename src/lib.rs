@@ -131,6 +131,9 @@ struct App {
     pedidas: HashSet<usize>,
     abierta: Option<usize>,
     firma: usize, // el tamaño de la última lista, para no rehacer nada si llega la misma
+    dia: String,  // de cuándo son los datos que se ven
+    intentos: u32,
+    reintento: slint::Timer, // uno solo: al ponerlo otra vez, el de antes se olvida
     medida: Option<Medida>,
 }
 
@@ -300,6 +303,13 @@ fn llego(que: Llegada) {
                 repintar();
             }
             avisar(&if de_internet { format!("Datos del {dia}") } else { format!("Datos guardados del {dia}") });
+            con(|a| {
+                a.dia = dia;
+                if de_internet {
+                    a.intentos = 0;
+                }
+            });
+            hay_falla(false);
             if let Some(m) = con(|a| a.medida.as_mut().and_then(|m| m.datos_listos())).flatten() {
                 m();
             }
@@ -336,9 +346,17 @@ fn llego(que: Llegada) {
         }
         Llegada::Fallo { tarea, error } => match tarea {
             Tarea::Lista => {
-                let hay = con(|a| !a.obras.is_empty()).unwrap_or(false);
-                avisar(if hay { "Sin conexión: se ven los datos guardados" } else { "No se pudo cargar el catálogo. Revisa tu conexión." });
                 eprintln!("lista: {error}");
+                let Some((hay, dia)) = con(|a| {
+                    a.intentos += 1;
+                    // Se vuelve a intentar solo: a los 2 segundos, a los 4, a los 8… hasta una vez por minuto
+                    a.reintento.start(slint::TimerMode::SingleShot, Duration::from_secs(2u64.pow(a.intentos.min(6)).min(60)), pedir_lista);
+                    (!a.obras.is_empty(), a.dia.clone())
+                }) else {
+                    return;
+                };
+                avisar(&if hay { format!("Sin conexión · datos del {dia}") } else { "Sin conexión".to_string() });
+                hay_falla(!hay);
             }
             Tarea::Portada { indice, .. } => {
                 con(|a| a.pedidas.remove(&indice));
@@ -349,6 +367,22 @@ fn llego(que: Llegada) {
                 }
             }
         },
+    }
+}
+
+fn pedir_lista() {
+    if let Some(cola) = con(|a| a.cola.clone()) {
+        cola.pedir(Tarea::Lista);
+    }
+}
+
+/// Sin nada que mostrar, se dice en el centro, con un botón para volver a intentar
+fn hay_falla(si: bool) {
+    if let Some(v) = con(|a| a.ventana.clone()).and_then(|v| v.upgrade()) {
+        v.global::<Datos>().set_falla(si);
+        if si {
+            v.global::<Datos>().set_cuenta("".into());
+        }
     }
 }
 
@@ -486,7 +520,13 @@ fn bajar_solo() {
     if let Some(v) = ventana.upgrade() {
         v.set_bajada(-7200.0);
     }
-    slint::Timer::single_shot(Duration::from_secs(8), || {
+    slint::Timer::single_shot(Duration::from_secs(8), move || {
+        // Una foto de cómo la dibujó este equipo
+        if let Some(foto) = ventana.upgrade().and_then(|v| v.window().take_snapshot().ok())
+            && let Some(archivo) = con(|a| a.medida.as_ref().map(|m| m.archivo.with_extension("png"))).flatten()
+        {
+            let _ = image::save_buffer(archivo, foto.as_bytes(), foto.width(), foto.height(), image::ExtendedColorType::Rgba8);
+        }
         con(|a| {
             let (memoria, columnas) = (red::memoria_mb(), a.columnas);
             if let Some(m) = a.medida.as_mut() {
@@ -560,6 +600,9 @@ pub fn correr() -> Result<(), slint::PlatformError> {
             pedidas: HashSet::new(),
             abierta: None,
             firma: 0,
+            dia: String::new(),
+            intentos: 0,
+            reintento: slint::Timer::default(),
             medida,
         })
     });
@@ -597,6 +640,13 @@ pub fn correr() -> Result<(), slint::PlatformError> {
         }
     });
     d.on_abrir(|i| abrir(i as usize));
+    d.on_reintentar(|| {
+        hay_falla(false);
+        if let Some(v) = con(|a| a.ventana.clone()).and_then(|v| v.upgrade()) {
+            v.global::<Datos>().set_cuenta("Cargando…".into());
+        }
+        pedir_lista();
+    });
     let v = ventana.as_weak();
     d.on_cerrar(move || {
         con(|a| a.abierta = None);

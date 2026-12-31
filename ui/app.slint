@@ -41,6 +41,7 @@ export global Datos {
     in property <[Fila]> filas;
     in property <string> cuenta: "Cargando…";
     in property <string> aviso;
+    in property <bool> falla;            // no hay conexión ni datos guardados
     in property <Ficha> ficha;
     in property <bool> abierta;
     in-out property <string> tipo;
@@ -49,6 +50,7 @@ export global Datos {
     callback rejilla(int, length);      // cuántas columnas hay y qué ancho tiene cada portada
     callback abrir(int);
     callback cerrar();
+    callback reintentar();
 }
 
 global Tema {
@@ -525,6 +527,23 @@ export component Ventana inherits Window {
                         obra: obra;
                         tocada => { Datos.abrir(obra.indice); teclas.focus(); }
                     }
+                }
+            }
+        }
+
+        if Datos.falla: Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: parent.height * 0.42;
+            width: min(parent.width - 2 * root.orilla, 380px);
+            height: sin.preferred-height;
+            sin := VerticalLayout {
+                spacing: 8px;
+                Text { text: "No se pudo cargar el catálogo"; color: Tema.hielo; font-family: Tema.titulos; font-size: 20px; font-weight: 600; horizontal-alignment: center; wrap: word-wrap; }
+                Text { text: "Revisa tu conexión. Apenas vuelva, se carga solo."; color: Tema.suave; font-size: 14px; horizontal-alignment: center; wrap: word-wrap; }
+                HorizontalLayout {
+                    alignment: center;
+                    padding-top: 8px;
+                    Pildora { texto: "Volver a intentar"; elegida: true; tocada => { Datos.reintentar(); } }
                 }
             }
         }

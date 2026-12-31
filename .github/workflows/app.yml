@@ -22,18 +22,8 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, '[solo celular]') }}
     runs-on: windows-latest
     timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - nombre: normal            # dibuja con femtovg (OpenGL): el programa más liviano
-            opciones: ''
-            banderas: '-C target-feature=+crt-static'   # que abra sin instalar nada más
-          - nombre: skia              # dibuja con Skia (Direct3D), el motor de Chrome y de Android
-            opciones: '--features skia'
-            banderas: ''              # las piezas ya armadas de Skia no vienen con lo de arriba
     env:
-      RUSTFLAGS: ${{ matrix.banderas }}
+      RUSTFLAGS: '-C target-feature=+crt-static'   # que abra sin instalar nada más
     steps:
       - uses: actions/checkout@v5
       - name: Rust al día
@@ -46,15 +36,15 @@ jobs:
           path: |
             ~/.cargo/registry
             target
-          key: win-${{ matrix.nombre }}-${{ hashFiles('Cargo.lock') }}
+          key: win-normal-${{ hashFiles('Cargo.lock') }}
       - name: Armar
-        run: cargo build --release --locked --bin frozen-prueba ${{ matrix.opciones }}
+        run: cargo build --release --locked --bin frozen-prueba
       - name: Cuánto pesa
         shell: bash
         run: ls -l target/release/frozen-prueba.exe
       - uses: actions/upload-artifact@v7
         with:
-          name: windows-${{ matrix.nombre }}
+          name: windows
           path: target/release/frozen-prueba.exe
           retention-days: 7
 
