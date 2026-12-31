@@ -34,6 +34,7 @@ import {
 import { crearClasificador } from './tono.mjs';
 import { necesitaResumen, VERSION_RESUMEN, MIN_RESENAS_RESUMEN } from './resumenes.mjs';
 import { elegirDelDia, siguenSaliendo } from './niveles.mjs';
+import { enEspanol, nombresEnEspanol } from './espanol.mjs';
 
 const AGENTE = 'FrozenProject/1.0 (+https://sorryfriend49.github.io)';
 const ANILIST = 'https://graphql.anilist.co';
@@ -244,7 +245,7 @@ async function traerMangaUpdates(pedir, obra, guardado, fecha){
     if (guardado && guardado.mangaupdates){
         const serie = await pedir(`${MANGAUPDATES}/series/${guardado.mangaupdates}`);
         return { id: guardado.mangaupdates, titulo: serie.title || guardado.mangaupdatesTitulo, datos: datosMangaUpdates(serie),
-            capitulos: capitulosDeMangaUpdates(serie), novela: novelaOriginal(serie), buscado: guardado.buscado };
+            capitulos: capitulosDeMangaUpdates(serie), novela: novelaOriginal(serie), espanol: nombresEnEspanol(serie), buscado: guardado.buscado };
     }
     if (guardado && guardado.buscado && diasEntre(guardado.buscado, fecha) < DIAS_PARA_REBUSCAR){
         return { id: null, datos: null, buscado: guardado.buscado, sinConsulta: true };   // ya se buscó hace poco y no estaba
@@ -252,7 +253,7 @@ async function traerMangaUpdates(pedir, obra, guardado, fecha){
     // Se busca con el título en inglés, el principal, el romaji y hasta 3 sinónimos (p. ej. "19 Days"),
     // se juntan los resultados y se elige el mejor; se para antes si aparece el mismo título principal.
     const vistos = new Set();
-    const titulos = [obra.titulos && obra.titulos.ingles, obra.titulo, obra.titulos && obra.titulos.romaji, ...(obra.sinonimos || []).slice(0, 3)]
+    const titulos = [obra.titulos && obra.titulos.ingles, obra.titulo, obra.titulos && obra.titulos.romaji, ...(obra.sinonimos || []).filter(t => !enEspanol(t)).slice(0, 3)]
         .filter(t => t && !vistos.has(normalizarTitulo(t)) && vistos.add(normalizarTitulo(t)));
     const resultados = [];
     // Las novelas se buscan solo entre novelas: si no, los mangas y los doujinshi que se llaman igual las tapan
@@ -271,7 +272,7 @@ async function traerMangaUpdates(pedir, obra, guardado, fecha){
         let detalles = null;
         try { detalles = await pedir(`${MANGAUPDATES}/series/${serie.series_id}`); } catch { detalles = null; }
         return { id: serie.series_id, titulo: serie.title, nueva: true, votos: serie.rating_votes, anio: serie.year,
-            datos: datosMangaUpdates(detalles || serie), capitulos: capitulosDeMangaUpdates(detalles || serie), novela: novelaOriginal(detalles), buscado: fecha };
+            datos: datosMangaUpdates(detalles || serie), capitulos: capitulosDeMangaUpdates(detalles || serie), novela: novelaOriginal(detalles), espanol: nombresEnEspanol(detalles), buscado: fecha };
     }
     return { id: null, datos: null, buscado: fecha };
 }
@@ -290,7 +291,7 @@ async function traerMangaDex(pedir, obra, guardado, fecha, { intentos = 4, tomos
             return { id: null, buscado: guardado.mangadexBuscado, sinConsulta: true };   // ya se buscó hace poco y no estaba
         }
         const vistos = new Set();
-        const titulos = [obra.titulos && obra.titulos.ingles, obra.titulo, obra.titulos && obra.titulos.romaji, ...(obra.sinonimos || []).slice(0, 2)]
+        const titulos = [obra.titulos && obra.titulos.ingles, obra.titulo, obra.titulos && obra.titulos.romaji, ...(obra.sinonimos || []).filter(t => !enEspanol(t)).slice(0, 2)]
             .filter(t => t && !vistos.has(normalizarTitulo(t)) && vistos.add(normalizarTitulo(t)));
         const encontradas = [];
         let elegida = null;
@@ -580,6 +581,8 @@ export async function ejecutar({
             if (mu.id){ guardado.mangaupdates = mu.id; guardado.mangaupdatesTitulo = mu.titulo; }
             // La novela original de un manhwa o un manhua: novelas.mjs la trae, y su ficha lleva de una a la otra
             if (mu.novela && (obra.tipo === 'manhwa' || obra.tipo === 'manhua')) guardado.novela = mu.novela;
+            // Cómo se llama en español, para buscarla por ese nombre (lista.mjs los suma a los de AniList)
+            if (mu.espanol && mu.espanol.length) guardado.espanol = mu.espanol;
             guardado.buscado = mu.buscado;
             guardado.emparejador = EMPAREJADOR;
             if (mu.datos) fuentes.mangaupdates = mu.datos;

@@ -1462,21 +1462,23 @@
                 return b;
             }));
             const obras = buscando ? Catalogo.buscarObras(q, CUANTAS_A_ESCOGER) : (conAlgo.find(f => f.clave === fuente) || { obras: [] }).obras.map(o => ({ o }));
-            const muestra = obras.map(x => x.o.id + (x.alias || '')).join(' ') || q;
+            const parecidas = obras.length ? [] : Catalogo.obrasParecidas(q);
+            const muestra = [...obras, ...parecidas].map(x => x.o.id + (x.alias || '')).join(' ') + (obras.length ? '' : ` ¿${q}?`);
             if (lista.dataset.muestra === muestra){ agregar.alDia(); return; }
             lista.dataset.muestra = muestra;
-            lista.replaceChildren(...(obras.length ? obras.map(opcion) : [crear('li', 'estado-lista', `Ninguna obra del catálogo coincide con «${q.trim()}».`)]));
+            lista.replaceChildren(...(obras.length ? [] : [crear('li', 'estado-lista', parecidas.length ? `Ninguna obra se llama «${q.trim()}». ¿Buscabas alguna de estas?` : `Ninguna obra del catálogo coincide con «${q.trim()}».`)]),
+                ...[...obras, ...parecidas].map(opcion));
             lista.scrollTop = 0;
             agregar.alDia();
         };
         agregar.buscar.addEventListener('focus', Catalogo.pedirNombres);
         agregar.buscar.addEventListener('input', () => agregar.pintar());
-        // Enter agrega la primera y deja listo para la siguiente
+        // Enter agrega la primera y deja listo para la siguiente (si ninguna se llama así, no: hay que elegirla)
         agregar.buscar.addEventListener('keydown', ev => {
             if (ev.key !== 'Enter') return;
             ev.preventDefault();
             const primera = lista.querySelector('.agregar-obra[aria-pressed="false"]');
-            if (!primera || !agregar.buscar.value.trim()) return;
+            if (!primera || !agregar.buscar.value.trim() || lista.querySelector('.estado-lista')) return;
             ponerObra(e, primera.dataset.obra);
             agregar.buscar.value = '';
             agregar.pintar();

@@ -855,12 +855,12 @@
     {"anilist":71865,"id":"jojos-bizarre-adventure-purple-smoke-distortion-novela","titulo":"JoJo's Bizarre Adventure: Purple Smoke Distortion","agregada":"2026-12-31"}
   ],
   "novelas": [
-    {"mangaupdates":"bscy5i1","id":"omniscient-readers-viewpoint-novela","titulo":"Omniscient Reader's Viewpoint","agregada":"2026-12-31","inicio":"2018","fin":"2020","nombres":["Lector omnisciente"],"enlaces":[["Ize Press","https://yenpress.com/titles/9798400903526-omniscient-reader-s-viewpoint-novel-vol-1","en","tomos"]]},
+    {"mangaupdates":"bscy5i1","id":"omniscient-readers-viewpoint-novela","titulo":"Omniscient Reader's Viewpoint","agregada":"2026-12-31","inicio":"2018","fin":"2020","nombres":["Lector omnisciente","ORV"],"enlaces":[["Ize Press","https://yenpress.com/titles/9798400903526-omniscient-reader-s-viewpoint-novel-vol-1","en","tomos"]]},
     {"mangaupdates":"cpn4pby","id":"lord-of-mysteries-novela","titulo":"Lord of Mysteries","agregada":"2026-12-31"},
     {"mangaupdates":"npoecii","id":"heaven-officials-blessing-novela","titulo":"Heaven Official's Blessing","agregada":"2026-12-31","enlaces":[["Norma Editorial","https://www.lineadanmei.normaeditorial.com/colecciones/la-bendicion-del-oficial-del-cielo/","es","tomos"],["Seven Seas","https://sevenseasentertainment.com/series/heaven-officials-blessing-tian-guan-ci-fu-novel/","en","tomos"]]},
     {"mangaupdates":"gmhmng6","id":"legendary-moonlight-sculptor-novela","titulo":"Legendary Moonlight Sculptor","agregada":"2026-12-31"},
     {"mangaupdates":"621v4gu","id":"solo-leveling-novela","titulo":"Solo Leveling","agregada":"2026-12-31","enlaces":[["Ivrea Argentina","https://www.ivrea.com.ar/titulo/solo-leveling-novela/","es","tomos"]]},
-    {"mangaupdates":"i9pwrh4","id":"grandmaster-of-demonic-cultivation-mo-dao-zu-shi-novela","titulo":"Grandmaster of Demonic Cultivation: Mo Dao Zu Shi","agregada":"2026-12-31","nombres":["El Gran Maestro de la Cultivación Demoníaca"],"enlaces":[["Norma Editorial","https://www.lineadanmei.normaeditorial.com/colecciones/el-gran-maestro-de-la-cultivacion-demoniaca/","es","tomos"],["Seven Seas","https://sevenseasentertainment.com/series/grandmaster-of-demonic-cultivation-mo-dao-zu-shi-novel/","en","tomos"]]},
+    {"mangaupdates":"i9pwrh4","id":"grandmaster-of-demonic-cultivation-mo-dao-zu-shi-novela","titulo":"Grandmaster of Demonic Cultivation: Mo Dao Zu Shi","agregada":"2026-12-31","nombres":["El Gran Maestro de la Cultivación Demoníaca","MDZS"],"enlaces":[["Norma Editorial","https://www.lineadanmei.normaeditorial.com/colecciones/el-gran-maestro-de-la-cultivacion-demoniaca/","es","tomos"],["Seven Seas","https://sevenseasentertainment.com/series/grandmaster-of-demonic-cultivation-mo-dao-zu-shi-novel/","en","tomos"]]},
     {"mangaupdates":"l1g53so","id":"tales-of-demons-and-gods-novela","titulo":"Tales of Demons and Gods","agregada":"2026-12-31"},
     {"mangaupdates":"96njoye","id":"against-the-gods-novela","titulo":"Against the Gods","agregada":"2026-12-31"},
     {"mangaupdates":"7cp3w86","id":"soul-land-novela","titulo":"Soul Land","agregada":"2026-12-31"},
@@ -962,7 +962,7 @@
     {"mangaupdates":"iz9ynpz","id":"how-to-win-my-husband-over-novela","titulo":"How to Win My Husband Over","agregada":"2026-12-31"},
     {"mangaupdates":"3p2lq8p","id":"66-666-years-advent-of-the-dark-mage-novela","titulo":"66,666 Years: Advent of the Dark Mage","agregada":"2026-12-31"},
     {"mangaupdates":"vy42e4u","id":"who-dares-slander-my-senior-brother-novela","titulo":"Who Dares Slander My Senior Brother","agregada":"2026-12-31"},
-    {"mangaupdates":"ozdvqx","id":"the-villainess-lives-twice-novela","titulo":"The Villainess Lives Twice","agregada":"2026-12-31"},
+    {"mangaupdates":"ozdvqx","id":"the-villainess-lives-twice-novela","titulo":"The Villainess Lives Twice","agregada":"2026-12-31","nombres":["La villana vive dos veces"]},
     {"mangaupdates":"uy2ghka","id":"the-return-of-the-disaster-class-hero-novela","titulo":"The Return of the Disaster-Class Hero","agregada":"2026-12-31"},
     {"mangaupdates":"7xthyil","id":"a-villains-will-to-survive-novela","titulo":"A Villain's Will to Survive","agregada":"2026-12-31"},
     {"mangaupdates":"aln4wlk","id":"princess-agents-novela","titulo":"Princess Agents","agregada":"2026-12-31"},
@@ -1001,7 +1001,7 @@
     {"mangaupdates":"bc9je6u","id":"the-legendary-spearman-returns-novela","titulo":"The Legendary Spearman Returns","agregada":"2026-12-31"},
     {"mangaupdates":"yv28pqa","id":"dungeon-reset-novela","titulo":"Dungeon Reset","agregada":"2026-12-31"},
     {"mangaupdates":"iouxkov","id":"marry-my-husband-novela","titulo":"Marry My Husband","agregada":"2026-12-31"},
-    {"mangaupdates":"xwmv1fl","id":"a-business-proposal-novela","titulo":"A Business Proposal","agregada":"2026-12-31"},
+    {"mangaupdates":"xwmv1fl","id":"a-business-proposal-novela","titulo":"A Business Proposal","agregada":"2026-12-31","nombres":["Propuesta laboral"]},
     {"mangaupdates":"2dtovlq","id":"fortune-telling-lady-novela","titulo":"Fortune-Telling Lady","agregada":"2026-12-31"},
     {"mangaupdates":"ukgaztd","id":"ill-just-save-the-world-and-retire-novela","titulo":"I'll Just Save the World and Retire","agregada":"2026-12-31"},
     {"mangaupdates":"k5ea6t8","id":"flirting-with-the-villains-dad-novela","titulo":"Flirting with the Villain's Dad","agregada":"2026-12-31"},
@@ -1023,7 +1023,7 @@
     {"mangaupdates":"bvu7jr4","id":"kill-the-dragon-novela","titulo":"Kill the Dragon","agregada":"2026-12-31"},
     {"mangaupdates":"f47mvxs","id":"surviving-as-a-genius-on-borrowed-time-novela","titulo":"Surviving as a Genius on Borrowed Time","agregada":"2026-12-31"},
     {"mangaupdates":"okz54db","id":"kill-the-villainess-novela","titulo":"Kill the Villainess","agregada":"2026-12-31"},
-    {"mangaupdates":"lw8noka","id":"faraway-wanderers-novela","titulo":"Faraway Wanderers","agregada":"2026-12-31","enlaces":[["Seven Seas","https://sevenseasentertainment.com/series/faraway-wanderers-deluxe-hardcover-novel/","en","tomos"]]},
+    {"mangaupdates":"lw8noka","id":"faraway-wanderers-novela","titulo":"Faraway Wanderers","agregada":"2026-12-31","nombres":["Word of Honor"],"enlaces":[["Seven Seas","https://sevenseasentertainment.com/series/faraway-wanderers-deluxe-hardcover-novel/","en","tomos"]]},
     {"mangaupdates":"b3nfz2n","id":"omniscient-readers-viewpoint-side-story-novela","titulo":"Omniscient Reader's Viewpoint Side Story","agregada":"2026-12-31"},
     {"mangaupdates":"lv2g4sr","id":"global-examination-novela","titulo":"Global Examination","agregada":"2026-12-31"},
     {"mangaupdates":"y477fg9","id":"the-abandoned-empress-novela","titulo":"The Abandoned Empress","agregada":"2026-12-31"},
@@ -1046,6 +1046,8 @@
     {"mangaupdates":"jdoz51p","id":"the-villainess-flips-the-script-novela","titulo":"The Villainess Flips the Script!","agregada":"2026-12-31"},
     {"mangaupdates":"n35jtaz","id":"liu-yao-the-revitalization-of-fuyao-sect-novela","titulo":"Liu Yao: The Revitalization of Fuyao Sect","agregada":"2026-12-31","idioma":"zh"},
     {"mangaupdates":"8p09xg9","id":"peerless-wushuang-novela","titulo":"Peerless: Wushuang","agregada":"2026-12-31","idioma":"zh"},
-    {"mangaupdates":"plcaeq2","id":"general-and-i-novela","titulo":"General and I","agregada":"2026-12-31","idioma":"zh","nombres":["Gu Fang Bu Zi Shang"]}
+    {"mangaupdates":"plcaeq2","id":"general-and-i-novela","titulo":"General and I","agregada":"2026-12-31","idioma":"zh","nombres":["Gu Fang Bu Zi Shang"]},
+    {"mangaupdates":"kw9aovn","titulo":"Lovely Runner"},
+    {"mangaupdates":"9zcfzpy","titulo":"Perfect Marriage Revenge"}
   ]
 }

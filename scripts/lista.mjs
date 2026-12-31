@@ -6,8 +6,8 @@
      (títulos, portada, tipo, géneros, fecha, puntaje, lectores, etiquetas…), una obra por
      línea. Es lo único que baja la página al abrir.
    - datos/nombres.json: los otros nombres de cada obra, por su número (ver claveDe): primero el
-     original («» si no tiene) y después los demás. Son el 40 % del peso y solo hacen falta para
-     buscar: se bajan al ir a hacerlo.
+     original («» si no tiene), después los que están en español y al final los demás. Son el 40 % del
+     peso y solo hacen falta para buscar: se bajan al ir a hacerlo.
    - datos/fichas/<id>.json: lo demás, que se baja recién al abrir la ficha de esa obra
      (quién la creó, dónde leer, el orden de lectura, el anime, la opinión completa de la
      comunidad, el resumen y las recomendaciones).
@@ -22,6 +22,7 @@ import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { capitulosPlausibles, claveDe, combinarPuntajes, etiquetasAlDia, fuentesConPuntaje } from './analisis.mjs';
+import { enEspanol } from './espanol.mjs';
 
 export const CARPETA_FICHAS = 'datos/fichas';
 const PORTADAS = 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/';
@@ -207,6 +208,30 @@ export function juntarNovelas(catalogo, comunidad, novelas, ids){
     return { catalogo: { ...catalogo, obras: [...conSuNovela, ...obras] }, comunidad: comunidad ? { ...comunidad, obras: { ...comunidad.obras, ...opiniones } } : { obras: opiniones } };
 }
 
+/* Los nombres en español de cada obra, para encontrarla por el que uno oyó: los de AniList, los de MangaUpdates
+   (comunidad.mjs los anota en datos/ids.json) y los de su otra versión, si el título original es el mismo (la novela
+   se encuentra por el nombre de su manhwa, y al revés). Van antes que los demás */
+const MAX_EN_ESPANOL = 6, MAX_OTROS = 10;
+// Como compara el buscador de la página (normalizar, en catalogo.js): dos que quedan iguales son el mismo
+const paraBuscar = t => String(t || '').normalize('NFKC').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export function conNombresEnEspanol(catalogo, ids){
+    const guardados = (ids && ids.obras) || {};
+    const obras = (catalogo && catalogo.obras) || [];
+    const porNumero = new Map(obras.filter(o => o && claveDe(o) !== null).map(o => [claveDe(o), o]));
+    const suyos = o => [...(o.sinonimos || []).filter(enEspanol), ...((guardados[String(claveDe(o))] || {}).espanol || [])];
+    const original = o => paraBuscar(o.titulos && o.titulos.nativo);
+    return { ...catalogo, obras: obras.map(o => {
+        if (!o || claveDe(o) === null) return o;
+        const versiones = ((o.lectura && o.lectura.versiones) || []).map(v => porNumero.get(v.anilist)).filter(x => x && original(x) && original(x) === original(o));
+        const t = o.titulos || {};
+        const vistos = new Set([o.titulo, t.romaji, t.ingles, t.nativo].filter(Boolean).map(paraBuscar));
+        const nuevo = nombre => { const n = paraBuscar(nombre); return Boolean(n) && !vistos.has(n) && Boolean(vistos.add(n)); };
+        const enEspanolSon = [o, ...versiones].flatMap(suyos).filter(nuevo).slice(0, MAX_EN_ESPANOL);
+        const sinonimos = [...enEspanolSon, ...(o.sinonimos || []).filter(nuevo).slice(0, MAX_OTROS)];
+        return { ...o, sinonimos };
+    }) };
+}
+
 export function armarLista(catalogo, comunidad, historial = null){
     const porNumero = (comunidad && comunidad.obras) || {};
     // «Hoy» para la evolución del puntaje: cuándo se generó la opinión de la comunidad
@@ -350,8 +375,9 @@ export async function escribirLista({ raiz, registro = console.log } = {}){
     const comunidad = await leer(ruta('datos/comunidad.json'), null);
     const historial = await leer(ruta('datos/historial.json'), null);
     const novelas = await leer(ruta('datos/novelas.json'), null);
-    const juntas = juntarNovelas(catalogo, comunidad, novelas, await leer(ruta('datos/ids.json'), null));
-    const { lista, nombres, fichas } = armarLista(juntas.catalogo, juntas.comunidad, historial);
+    const ids = await leer(ruta('datos/ids.json'), null);
+    const juntas = juntarNovelas(catalogo, comunidad, novelas, ids);
+    const { lista, nombres, fichas } = armarLista(conNombresEnEspanol(juntas.catalogo, ids), juntas.comunidad, historial);
 
     await mkdir(ruta(CARPETA_FICHAS), { recursive: true });
     await writeFile(ruta('datos/lista.json'), textoLista(lista));

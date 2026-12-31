@@ -19,7 +19,10 @@
       "mangaupdates": 45334600346,
       "mangaupdatesTitulo": "20 Seiki Shounen",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "amigo símbolo chicos del siglo XX"
+      ]
     },
     "30004": {
       "kitsu": "17",
@@ -75,14 +78,21 @@
       "mangaupdates": 3479935384,
       "mangaupdatesTitulo": "Death Note",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Cuaderno de la Muerte"
+      ]
     },
     "30022": {
       "kitsu": "60",
       "mangaupdates": 36164756587,
       "mangaupdatesTitulo": "Rurouni Kenshin",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Kenshin, el guerrero samurái",
+        "Rurouni Kenshin: Una historia romántica de un espadachín de la era Meiji"
+      ]
     },
     "30024": {
       "kitsu": "64",
@@ -124,7 +134,10 @@
       "mangaupdates": 71865329587,
       "mangaupdatesTitulo": "Ouran Koukou Host Club",
       "buscado": "2026-12-04",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Instituto Ouran Host Club"
+      ]
     },
     "30031": {
       "kitsu": "81",
@@ -166,7 +179,10 @@
       "mangaupdates": 14516254239,
       "mangaupdatesTitulo": "Shaman King",
       "buscado": "2026-12-25",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El rey shaman"
+      ]
     },
     "30051": {
       "kitsu": "133",
@@ -265,7 +281,10 @@
       "mangaupdates": 48962893190,
       "mangaupdatesTitulo": "GTO",
       "buscado": "2026-11-24",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El gran maestro Onizuka"
+      ]
     },
     "30399": {
       "kitsu": "904",
@@ -370,7 +389,10 @@
       "mangaupdates": 29376415100,
       "mangaupdatesTitulo": "Mugen no Juunin",
       "buscado": "2026-12-03",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Hoja Del Inmortal"
+      ]
     },
     "30664": {
       "kitsu": "1500",
@@ -391,7 +413,10 @@
       "mangaupdates": 42358856015,
       "mangaupdatesTitulo": "Shin Seiki Evangelion",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Neogénesis Evangelion"
+      ]
     },
     "30731": {
       "kitsu": "1613",
@@ -454,14 +479,20 @@
       "mangaupdates": 54569174352,
       "mangaupdatesTitulo": "Kozure Ookami",
       "buscado": "2026-12-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Lobo Solitário"
+      ]
     },
     "30908": {
       "kitsu": "1984",
       "mangaupdates": 62703903593,
       "mangaupdatesTitulo": "Soul Eater",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Devorador de almas"
+      ]
     },
     "30909": {
       "kitsu": "1986",
@@ -524,21 +555,30 @@
       "mangaupdates": 76941273872,
       "mangaupdatesTitulo": "Hokuto no Ken",
       "buscado": "2026-12-29",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Puño de la Estrella del Norte"
+      ]
     },
     "31224": {
       "kitsu": "2704",
       "mangaupdates": 63298688127,
       "mangaupdatesTitulo": "3-gatsu no Lion",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El león de marzo"
+      ]
     },
     "31303": {
       "kitsu": "2843",
       "mangaupdates": 10716443918,
       "mangaupdatesTitulo": "Ashita no Joe",
       "buscado": "2026-12-07",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Joe del mañana"
+      ]
     },
     "31320": {
       "kitsu": "2864",
@@ -589,7 +629,10 @@
       "mangaupdates": 4507270726,
       "mangaupdatesTitulo": "JoJo no Kimyou na Bouken Part 7: Steel Ball Run",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La extraña aventura de JoJo Parte 7: La carrera de las bolas de acero"
+      ]
     },
     "32921": {
       "kitsu": "6182",
@@ -603,21 +646,30 @@
       "mangaupdates": 42553317740,
       "mangaupdatesTitulo": "JoJo no Kimyou na Bouken Part 4: Diamond wa Kudakenai",
       "buscado": "2026-12-01",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La extraña aventura de JoJo Parte 4: El diamante es inquebrantable"
+      ]
     },
     "33008": {
       "kitsu": "6417",
       "mangaupdates": 63711986459,
       "mangaupdatesTitulo": "JoJo no Kimyou na Bouken Part 5: Ougon no Kaze",
       "buscado": "2026-11-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La extraña aventura de JoJo parte 5: El viento dorado"
+      ]
     },
     "33009": {
       "kitsu": "6423",
       "mangaupdates": 2655353745,
       "mangaupdatesTitulo": "JoJo no Kimyou na Bouken Part 6: Stone Ocean",
       "buscado": "2026-11-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La extraña Aventura de JoJo Parte 6: El Océano de Piedra"
+      ]
     },
     "33031": {
       "kitsu": "6490",
@@ -645,7 +697,10 @@
       "mangaupdates": 1613386561,
       "mangaupdatesTitulo": "Kimi ni Todoke",
       "buscado": "2026-12-01",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Llegando a ti"
+      ]
     },
     "33438": {
       "kitsu": "7534",
@@ -687,14 +742,20 @@
       "mangaupdates": 71129172831,
       "mangaupdatesTitulo": "Akagami no Shirayukihime",
       "buscado": "2026-12-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La blancanieves pelirroja"
+      ]
     },
     "34632": {
       "kitsu": "9964",
       "mangaupdates": 21944750964,
       "mangaupdatesTitulo": "Oyasumi Punpun",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Buenas noches, Punpun"
+      ]
     },
     "35249": {
       "mangaupdates": 38399657317,
@@ -859,7 +920,10 @@
       "mangaupdates": 21260119751,
       "mangaupdatesTitulo": "Tonari no Kaibutsu-kun",
       "buscado": "2026-12-04",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Monstruo de al lado"
+      ]
     },
     "43949": {
       "kitsu": "24594",
@@ -880,7 +944,10 @@
       "mangaupdates": 25082474853,
       "mangaupdatesTitulo": "Magi - Labyrinth of Magic",
       "buscado": "2026-11-25",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Magi: El Laberinto de la Magia"
+      ]
     },
     "44893": {
       "kitsu": "25187",
@@ -934,7 +1001,11 @@
       "mangaupdates": 37877877786,
       "mangaupdatesTitulo": "Akatsuki no Yona",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Yona en el amanecer",
+        "Yona, princesa del amanecer"
+      ]
     },
     "52651": {
       "kitsu": "13806",
@@ -948,7 +1019,10 @@
       "mangaupdates": 23393951235,
       "mangaupdatesTitulo": "Shingeki no Kyojin",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Ataque a los titanes"
+      ]
     },
     "53751": {
       "kitsu": "15562",
@@ -967,14 +1041,21 @@
       "mangaupdates": 7375807293,
       "mangaupdatesTitulo": "Noragami",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Dios callejero",
+        "El dios errante"
+      ]
     },
     "54705": {
       "kitsu": "17216",
       "mangaupdates": 71290549806,
       "mangaupdatesTitulo": "Aku no Hana",
       "buscado": "2026-11-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Las Flores Del Mal"
+      ]
     },
     "54903": {
       "kitsu": "17631",
@@ -1044,7 +1125,10 @@
       "mangaupdates": 25063880907,
       "mangaupdatesTitulo": "Gekkan Shoujo Nozaki-kun",
       "buscado": "2026-12-09",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Nozaki y su revista mensual para chicas"
+      ]
     },
     "59983": {
       "kitsu": "23815",
@@ -1058,14 +1142,20 @@
       "mangaupdates": 16971017958,
       "mangaupdatesTitulo": "Annarasumanara",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Annarasumanara: El sonido de la magia"
+      ]
     },
     "60315": {
       "kitsu": "616",
       "mangaupdates": 50098119382,
       "mangaupdatesTitulo": "Last Game",
       "buscado": "2026-12-10",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El último juego"
+      ]
     },
     "61499": {
       "kitsu": "2811",
@@ -1119,14 +1209,21 @@
       "mangaupdates": 8805866526,
       "mangaupdatesTitulo": "Hibi Chouchou",
       "buscado": "2026-12-18",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mariposa del día"
+      ]
     },
     "66213": {
       "kitsu": "14180",
       "mangaupdates": 31206577832,
       "mangaupdatesTitulo": "Monster Musume no Iru Nichijou",
       "buscado": "2026-12-21",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mi vida con las chicas monstruo",
+        "Vida diaria con chicas monstruo"
+      ]
     },
     "66267": {
       "kitsu": "14261",
@@ -1182,7 +1279,10 @@
       "mangaupdates": 60899029545,
       "mangaupdatesTitulo": "Boku Dake ga Inai Machi",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Desaparecido"
+      ]
     },
     "69883": {
       "kitsu": "19682",
@@ -1238,14 +1338,20 @@
       "mangaupdates": 62758791984,
       "mangaupdatesTitulo": "Nanatsu no Taizai",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Los siete pecados capitales"
+      ]
     },
     "74489": {
       "kitsu": "24211",
       "mangaupdates": 23040144902,
       "mangaupdatesTitulo": "Houseki no Kuni",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La tierra de las gemas"
+      ]
     },
     "74929": {
       "kitsu": "24478",
@@ -1266,7 +1372,10 @@
       "mangaupdates": 55349520718,
       "mangaupdatesTitulo": "Girls of the Wild's",
       "buscado": "2026-12-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Las chicas de Wilds"
+      ]
     },
     "75757": {
       "kitsu": "1554",
@@ -1301,7 +1410,10 @@
       "mangaupdates": 28035998976,
       "mangaupdatesTitulo": "Darwin's Game",
       "buscado": "2026-12-21",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El juego de Darwin"
+      ]
     },
     "79865": {
       "kitsu": "7393",
@@ -1322,7 +1434,10 @@
       "mangaupdates": 29099963540,
       "mangaupdatesTitulo": "Kami-sama ga Uso o Tsuku.",
       "buscado": "2026-12-10",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Los dioses mienten"
+      ]
     },
     "85134": {
       "kitsu": "14109",
@@ -1357,7 +1472,10 @@
       "mangaupdates": 13015731700,
       "mangaupdatesTitulo": "Tower of God",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Torre de Dios"
+      ]
     },
     "85155": {
       "kitsu": "26193",
@@ -1469,7 +1587,10 @@
       "mangaupdates": 48323372619,
       "mangaupdatesTitulo": "Tate no Yuusha no Nariagari",
       "buscado": "2026-12-02",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Ascenso del Héroe del Escudo"
+      ]
     },
     "85446": {
       "kitsu": "25779",
@@ -1520,7 +1641,12 @@
       "mangaupdates": 7784635154,
       "mangaupdatesTitulo": "Karakai Jouzu no Takagi-san",
       "buscado": "2026-12-04",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La Maestra de las Bromas: Takagi - San",
+        "Takagi-san, experta en bromas pesadas",
+        "Takagi: la Maestra de las Bromas"
+      ]
     },
     "85564": {
       "kitsu": "25541",
@@ -1534,7 +1660,10 @@
       "mangaupdates": 33387177009,
       "mangaupdatesTitulo": "Koi to Uso",
       "buscado": "2026-12-31",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Amor y Mentiras"
+      ]
     },
     "85611": {
       "kitsu": "26401",
@@ -1548,7 +1677,10 @@
       "mangaupdates": 55423443357,
       "mangaupdatesTitulo": "Umibe no Étranger",
       "buscado": "2026-12-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Un extraño a la orilla del mar"
+      ]
     },
     "85734": {
       "kitsu": "36786",
@@ -1598,7 +1730,10 @@
       "mangaupdates": 50189847461,
       "mangaupdatesTitulo": "19 Days",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "19 días"
+      ]
     },
     "85869": {
       "kitsu": "35878",
@@ -1606,7 +1741,10 @@
       "mangaupdatesTitulo": "The Legendary Moonlight Sculptor",
       "buscado": "2026-12-30",
       "emparejador": 2,
-      "novela": 36188383542
+      "novela": 36188383542,
+      "espanol": [
+        "El Legendario Escultor de la Luz Lunar"
+      ]
     },
     "85887": {
       "kitsu": "27382",
@@ -1641,7 +1779,10 @@
       "mangaupdates": 19088665446,
       "mangaupdatesTitulo": "Dungeon Meshi",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Tragones y Mazmorras"
+      ]
     },
     "86099": {
       "kitsu": "47067",
@@ -1669,7 +1810,10 @@
       "mangaupdates": 71019989107,
       "mangaupdatesTitulo": "Yagate Kimi ni Naru",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Al final me convertiré en ti"
+      ]
     },
     "86238": {
       "kitsu": "26844",
@@ -1711,7 +1855,10 @@
       "mangaupdates": 21252377923,
       "mangaupdatesTitulo": "Kobayashi-san Chi no Maidragon",
       "buscado": "2026-12-28",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La sirvienta dragón de la señorita Kobayashi"
+      ]
     },
     "86310": {
       "kitsu": "36201",
@@ -1739,14 +1886,22 @@
       "mangaupdates": 270105846,
       "mangaupdatesTitulo": "Tensei Shitara Slime datta Ken",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Aquella vez que me convertí en slime",
+        "Aquella vez que reencarné en Slime",
+        "Esa vez cuando me reencarné como un limo"
+      ]
     },
     "86406": {
       "kitsu": "37174",
       "mangaupdates": 71825800702,
       "mangaupdatesTitulo": "Kumo desuga, Nanika? (Novel)",
       "buscado": "2026-12-31",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "¡Soy una araña! ¿y qué?"
+      ]
     },
     "86481": {
       "kitsu": "25516",
@@ -1774,7 +1929,10 @@
       "mangaupdates": 63849864477,
       "mangaupdatesTitulo": "Ganbare! Nakamura-kun!!",
       "buscado": "2026-12-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "¡¡No te rindas, Nakamura!!"
+      ]
     },
     "86551": {
       "kitsu": "38449",
@@ -1795,7 +1953,10 @@
       "mangaupdates": 68520397079,
       "mangaupdatesTitulo": "Vanitas no Karte",
       "buscado": "2026-12-01",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Los apuntes de Vanitas"
+      ]
     },
     "86607": {
       "kitsu": "36536",
@@ -1816,14 +1977,22 @@
       "mangaupdatesTitulo": "Tales of Demons and Gods",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 45800007288
+      "novela": 45800007288,
+      "espanol": [
+        "Cuentos de Demonios y Dioses",
+        "Historias De Dioses Y Demonios"
+      ]
     },
     "86717": {
       "kitsu": "36095",
       "mangaupdates": 33573739016,
       "mangaupdatesTitulo": "Wotaku ni Koi wa Muzukashii",
       "buscado": "2026-11-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El amor es difícil para los otaku",
+        "Qué difícil es el amor para un otaku"
+      ]
     },
     "86720": {
       "kitsu": "32253",
@@ -1837,7 +2006,10 @@
       "mangaupdates": 76316594426,
       "mangaupdatesTitulo": "Totsukuni no Shoujo",
       "buscado": "2026-11-26",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La pequeña forastera: Siúil, a Rún"
+      ]
     },
     "86848": {
       "kitsu": "39293",
@@ -1851,14 +2023,21 @@
       "mangaupdates": 27148870074,
       "mangaupdatesTitulo": "Kumo desuga, Nanika?",
       "buscado": "2026-12-04",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Soy una araña, y que?",
+        "Soy una araña, ¿qué pasa?"
+      ]
     },
     "86964": {
       "kitsu": "37696",
       "mangaupdates": 76354207868,
       "mangaupdatesTitulo": "Bastard (HWANG Youngchan)",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Bastardo"
+      ]
     },
     "87170": {
       "kitsu": "37643",
@@ -1879,21 +2058,30 @@
       "mangaupdates": 67770256255,
       "mangaupdatesTitulo": "Shimanami Tasogare",
       "buscado": "2026-12-01",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Sombras sobre Shimanami - Shimanami tasogare"
+      ]
     },
     "87213": {
       "kitsu": "37540",
       "mangaupdates": 71866833169,
       "mangaupdatesTitulo": "Yuragi-sou no Yuuna-san",
       "buscado": "2026-12-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Yuuna-san de las Termas Yuragi."
+      ]
     },
     "87216": {
       "kitsu": "37280",
       "mangaupdates": 36271319846,
       "mangaupdatesTitulo": "Kimetsu no Yaiba",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Guardianes de la noche"
+      ]
     },
     "87217": {
       "kitsu": "36743",
@@ -1976,7 +2164,10 @@
       "mangaupdates": 35878738529,
       "mangaupdatesTitulo": "Sabishisugite Lesbian Fuzoku ni Ikimashita Report",
       "buscado": "2026-12-01",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mi experiencia lesbiana con la soledad"
+      ]
     },
     "91170": {
       "kitsu": "26774",
@@ -2060,7 +2251,10 @@
       "mangaupdates": 49456376337,
       "mangaupdatesTitulo": "Fumetsu no Anata e",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "A ti, el inmortal"
+      ]
     },
     "97842": {
       "kitsu": "37997",
@@ -2074,7 +2268,10 @@
       "mangaupdates": 76377197465,
       "mangaupdatesTitulo": "Komi-san wa Komyushou desu.",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Komi-san no puede comunicarse"
+      ]
     },
     "98112": {
       "kitsu": "39107",
@@ -2102,14 +2299,20 @@
       "mangaupdates": 26643241978,
       "mangaupdatesTitulo": "Tongari Boushi no Atelier",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Atelier del Sombrero Puntiagudo"
+      ]
     },
     "98328": {
       "kitsu": "38861",
       "mangaupdates": 36804249355,
       "mangaupdatesTitulo": "Jagaaaaaan",
       "buscado": "2026-11-26",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Jagaan"
+      ]
     },
     "98334": {
       "kitsu": "38882",
@@ -2157,7 +2360,10 @@
       "mangaupdates": 58788033640,
       "mangaupdatesTitulo": "Yuukoku no Moriarty",
       "buscado": "2026-12-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Moriarty, el patriota"
+      ]
     },
     "98587": {
       "kitsu": "39242",
@@ -2199,7 +2405,11 @@
       "mangaupdates": 15124812002,
       "mangaupdatesTitulo": "Kusuriya no Hitorigoto",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El monólogo del farmacéutico",
+        "Los diarios de la boticaria"
+      ]
     },
     "99026": {
       "kitsu": "34948",
@@ -2220,7 +2430,10 @@
       "mangaupdates": 13658543295,
       "mangaupdatesTitulo": "Bijin Onna Joushi Takizawa-san",
       "buscado": "2026-11-26",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mi Hermosa Jefa Takizawa-san"
+      ]
     },
     "99549": {
       "kitsu": "39782",
@@ -2234,7 +2447,10 @@
       "mangaupdates": 63996219906,
       "mangaupdatesTitulo": "Kimi no Suizou wo Tabetai",
       "buscado": "2026-12-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Quiero comerme tu páncreas"
+      ]
     },
     "99775": {
       "kitsu": "39881",
@@ -2255,7 +2471,10 @@
       "mangaupdates": 21192936031,
       "mangaupdatesTitulo": "Kanojo, Okarishimasu",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Me gustaría alquilar una novia"
+      ]
     },
     "100207": {
       "kitsu": "40186",
@@ -2269,7 +2488,11 @@
       "mangaupdates": 39568149365,
       "mangaupdatesTitulo": "Go-Toubun no Hanayome",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Las Quintillizas",
+        "Somos quintillizas"
+      ]
     },
     "100456": {
       "kitsu": "40268",
@@ -2283,14 +2506,20 @@
       "mangaupdates": 71874625769,
       "mangaupdatesTitulo": "Sachi-iro no One Room",
       "buscado": "2026-12-07",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Una habitación del color de la felicidad"
+      ]
     },
     "100568": {
       "kitsu": "56757",
       "mangaupdates": 8879080689,
       "mangaupdatesTitulo": "The Horizon",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El horizonte"
+      ]
     },
     "100664": {
       "kitsu": "40324",
@@ -2304,7 +2533,10 @@
       "mangaupdates": 17742616178,
       "mangaupdatesTitulo": "Here U Are",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Te encontré"
+      ]
     },
     "100937": {
       "kitsu": "40474",
@@ -2318,7 +2550,10 @@
       "mangaupdates": 65988109643,
       "mangaupdatesTitulo": "Sweet Home (KIM Carnby)",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Dulce Hogar"
+      ]
     },
     "100991": {
       "kitsu": "40548",
@@ -2367,7 +2602,10 @@
       "mangaupdates": 64749371267,
       "mangaupdatesTitulo": "Imamade Ichido mo Onna-atsukai Sareta koto ga nai Onna Kishi o Onna-atsukai Suru Manga",
       "buscado": "2026-12-18",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Una historia que trata de una mujer caballero que nunca ha sido tratada como una mujer."
+      ]
     },
     "101503": {
       "kitsu": "40920",
@@ -2381,7 +2619,10 @@
       "mangaupdates": 23801312094,
       "mangaupdatesTitulo": "Jujutsu Kaisen",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Jujutsu Kaisen: Guerra de hechiceros"
+      ]
     },
     "101557": {
       "kitsu": "52757",
@@ -2396,7 +2637,10 @@
       "mangaupdatesTitulo": "Grandmaster of Demonic Cultivation: Mo Dao Zu Shi",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 39769796632
+      "novela": 39769796632,
+      "espanol": [
+        "El Fundador del Diabolismo"
+      ]
     },
     "101583": {
       "kitsu": "41006",
@@ -2410,7 +2654,10 @@
       "mangaupdates": 14825146013,
       "mangaupdatesTitulo": "Sokushi Cheat ga Saikyousugite, Isekai no Yatsura ga Marude Aite ni Naranai ndesuga. -ΑΩ-",
       "buscado": "2026-12-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Otro Mundo No Tiene Ninguna Posibilidad Frente Al Poder De La Muerte Instantánea"
+      ]
     },
     "101625": {
       "kitsu": "40812",
@@ -2502,7 +2749,10 @@
       "mangaupdates": 3550903119,
       "mangaupdatesTitulo": "True Beauty",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Secretos de belleza"
+      ]
     },
     "104063": {
       "kitsu": "54545",
@@ -2536,7 +2786,10 @@
       "mangaupdates": 47923162793,
       "mangaupdatesTitulo": "Isekai Ojisan",
       "buscado": "2026-12-24",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mi tío es de otro mundo"
+      ]
     },
     "104660": {
       "kitsu": "55549",
@@ -2552,7 +2805,10 @@
       "mangaupdatesTitulo": "The Reason Why Raeliana Ended up at the Duke's Mansion",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 29404144660
+      "novela": 29404144660,
+      "espanol": [
+        "La razón por la que Raeliana terminó en la masión del duque"
+      ]
     },
     "105011": {
       "kitsu": "54329",
@@ -2685,7 +2941,11 @@
       "mangaupdates": 10076623491,
       "mangaupdatesTitulo": "Eleceed",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Electricidad veloz",
+        "Velocidad eléctrica"
+      ]
     },
     "107098": {
       "kitsu": "51379",
@@ -2727,7 +2987,10 @@
       "mangaupdates": 11880466295,
       "mangaupdatesTitulo": "Kawaii Dake ja nai Shikimori-san",
       "buscado": "2026-11-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Shikimori es más que una cara bonita"
+      ]
     },
     "107518": {
       "kitsu": "54562",
@@ -2742,7 +3005,12 @@
       "mangaupdatesTitulo": "Who Made Me a Princess?",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 52043066945
+      "novela": 52043066945,
+      "espanol": [
+        "De repente me convertí en una princesa",
+        "Princesa encantadora",
+        "Un dia me converti en una princesa"
+      ]
     },
     "107540": {
       "kitsu": "54664",
@@ -2771,14 +3039,21 @@
       "mangaupdatesTitulo": "Doctor Elise: The Royal Lady With the Lamp",
       "buscado": "2026-12-25",
       "emparejador": 2,
-      "novela": 14283639652
+      "novela": 14283639652,
+      "espanol": [
+        "Doctor Elise: Reina del bisturí",
+        "Reina de bisturí, Elise"
+      ]
     },
     "107966": {
       "kitsu": "54378",
       "mangaupdates": 63936957555,
       "mangaupdatesTitulo": "My Wife Is a Demon Queen",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mi esposa es una reina demonio"
+      ]
     },
     "107987": {
       "kitsu": "55421",
@@ -2815,7 +3090,10 @@
       "mangaupdatesTitulo": "Release That Witch",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 68723491091
+      "novela": 68723491091,
+      "espanol": [
+        "Libera a esa bruja"
+      ]
     },
     "108428": {
       "kitsu": "54118",
@@ -2850,7 +3128,10 @@
       "mangaupdates": 74016938794,
       "mangaupdatesTitulo": "Watashi no Oshi wa Akuyaku Reijou. (Novel)",
       "buscado": "2026-12-31",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Me enamoré de la villana"
+      ]
     },
     "109285": {
       "mangaupdates": 4563152379,
@@ -2863,13 +3144,19 @@
       "mangaupdates": 77250972524,
       "mangaupdatesTitulo": "Yamada-kun to Lv999 no Koi wo Suru",
       "buscado": "2026-11-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mi amor por Yamada esta al Nv 999"
+      ]
     },
     "109728": {
       "mangaupdates": 1289931428,
       "mangaupdatesTitulo": "Koori Zokusei Danshi to Cool na Douryou Joshi",
       "buscado": "2026-12-24",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El chico de hielo y su genial colega femenina"
+      ]
     },
     "109957": {
       "kitsu": "54690",
@@ -2897,7 +3184,10 @@
       "mangaupdates": 54166680352,
       "mangaupdatesTitulo": "Futari Ashitamo Sorenarini",
       "buscado": "2026-12-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "No las Arreglaremos"
+      ]
     },
     "110462": {
       "kitsu": "54877",
@@ -2905,21 +3195,31 @@
       "mangaupdatesTitulo": "Tomb Raider King",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 75893508755
+      "novela": 75893508755,
+      "espanol": [
+        "El rey de las tumbas",
+        "El rey saqueador de tumbas"
+      ]
     },
     "110472": {
       "kitsu": "55749",
       "mangaupdates": 58507620453,
       "mangaupdatesTitulo": "Study Group",
       "buscado": "2026-12-08",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Grupo de estudio"
+      ]
     },
     "110473": {
       "kitsu": "55867",
       "mangaupdates": 59855718774,
       "mangaupdatesTitulo": "Kimi wa Houkago Insomnia",
       "buscado": "2026-12-03",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Insomnes Después de la Escuela"
+      ]
     },
     "110605": {
       "kitsu": "55656",
@@ -2953,28 +3253,40 @@
       "mangaupdatesTitulo": "The Fantasie of a Stepmother",
       "buscado": "2026-12-21",
       "emparejador": 2,
-      "novela": 53877923642
+      "novela": 53877923642,
+      "espanol": [
+        "El cuento de hadas de una madrastra"
+      ]
     },
     "111149": {
       "kitsu": "55048",
       "mangaupdates": 13820663332,
       "mangaupdatesTitulo": "Yozakura-san Chi no Daisakusen",
       "buscado": "2026-12-11",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La misión de la familia Yozakura"
+      ]
     },
     "111189": {
       "kitsu": "56016",
       "mangaupdates": 22765007599,
       "mangaupdatesTitulo": "Yubisaki to Renren",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Signos de afecto"
+      ]
     },
     "111233": {
       "kitsu": "55099",
       "mangaupdates": 57601415104,
       "mangaupdatesTitulo": "Yofukashi no Uta",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Canto de la Noche"
+      ]
     },
     "111258": {
       "kitsu": "55512",
@@ -2988,20 +3300,31 @@
       "mangaupdates": 76021093664,
       "mangaupdatesTitulo": "Dosanko Gyaru wa Namara Menkoi",
       "buscado": "2026-12-09",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Esa gal de Hokkaido es demasiado linda"
+      ]
     },
     "111593": {
       "mangaupdates": 46911101271,
       "mangaupdatesTitulo": "The 10 Years I loved you the most",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Los 10 años en que más te amé",
+        "Los diez años que más te amé"
+      ]
     },
     "112275": {
       "mangaupdates": 47862176271,
       "buscado": "2026-11-16",
       "emparejador": 2,
       "mangaupdatesTitulo": "Heaven Official's Blessing (Bilibili)",
-      "novela": 51618628314
+      "novela": 51618628314,
+      "espanol": [
+        "Bendición del oficial del cielo",
+        "La bendición del oficial del cielo"
+      ]
     },
     "112378": {
       "mangaupdates": 29459496111,
@@ -3043,7 +3366,11 @@
       "mangaupdatesTitulo": "The Remarried Empress",
       "buscado": "2026-11-17",
       "emparejador": 2,
-      "novela": 19855978244
+      "novela": 19855978244,
+      "espanol": [
+        "La emperatriz de volvio a casar",
+        "La emperatriz divorciada"
+      ]
     },
     "113076": {
       "kitsu": "55480",
@@ -3056,14 +3383,20 @@
       "mangaupdates": 62688067415,
       "mangaupdatesTitulo": "Salad Days (Jing Shui Bian)",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Danzando en tu corazón"
+      ]
     },
     "113488": {
       "kitsu": "55387",
       "mangaupdates": 47112913103,
       "mangaupdatesTitulo": "Weak Hero",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Un héroe débil"
+      ]
     },
     "113501": {
       "kitsu": "56084",
@@ -3092,7 +3425,10 @@
       "mangaupdatesTitulo": "FFF-Class Trashero",
       "buscado": "2026-12-11",
       "emparejador": 2,
-      "novela": 56438347389
+      "novela": 56438347389,
+      "espanol": [
+        "Heroe Basura de Clase FFF"
+      ]
     },
     "114027": {
       "kitsu": "57035",
@@ -3106,21 +3442,32 @@
       "mangaupdates": 45845255888,
       "mangaupdatesTitulo": "Kakkou no Iinazuke",
       "buscado": "2026-12-14",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La prometida del cuco",
+        "Una pareja de cucos"
+      ]
     },
     "114416": {
       "kitsu": "55856",
       "mangaupdates": 23862878832,
       "mangaupdatesTitulo": "Kimi no Koto ga Dai Dai Dai Dai Daisuki na 100-nin no Kanojo",
       "buscado": "2026-11-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Las 100 novias que te quieren mucho mucho mucho mucho mucho"
+      ]
     },
     "114542": {
       "kitsu": "55460",
       "mangaupdates": 48943800313,
       "mangaupdatesTitulo": "Your Throne",
       "buscado": "2026-12-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Quiero ser tú, solo por un día",
+        "Tu trono"
+      ]
     },
     "114605": {
       "kitsu": "55797",
@@ -3128,7 +3475,12 @@
       "mangaupdatesTitulo": "Latna Saga: Survival of a Sword King",
       "buscado": "2026-11-17",
       "emparejador": 2,
-      "novela": 41404603715
+      "novela": 41404603715,
+      "espanol": [
+        "Las flipantes aventuras del rey de la espada en otro mundo",
+        "Registros de supervivencia del Rey de la Espada del Otro Mundo",
+        "Rey de la espada"
+      ]
     },
     "114791": {
       "kitsu": "55829",
@@ -3148,7 +3500,10 @@
       "mangaupdates": 1701302859,
       "mangaupdatesTitulo": "Unholy Blood",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Sangre vengadora"
+      ]
     },
     "115122": {
       "kitsu": "55883",
@@ -3167,7 +3522,11 @@
       "mangaupdates": 46141317364,
       "mangaupdatesTitulo": "Veil",
       "buscado": "2026-12-10",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Veil 1 - La calidez del naranja",
+        "Veil 2 - La calma del negro"
+      ]
     },
     "116186": {
       "kitsu": "56566",
@@ -3189,7 +3548,10 @@
       "mangaupdatesTitulo": "The Devil Butler",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 49211275932
+      "novela": 49211275932,
+      "espanol": [
+        "Emperador Demoniaco"
+      ]
     },
     "116382": {
       "kitsu": "56065",
@@ -3197,7 +3559,10 @@
       "mangaupdatesTitulo": "The Villainess Turns the Hourglass",
       "buscado": "2026-12-15",
       "emparejador": 2,
-      "novela": 12307162204
+      "novela": 12307162204,
+      "espanol": [
+        "La villana retrocede el reloj de arena"
+      ]
     },
     "116506": {
       "kitsu": "56028",
@@ -3233,7 +3598,10 @@
       "mangaupdates": 17997087747,
       "mangaupdatesTitulo": "Oshi no Ko",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Hijos predilectos"
+      ]
     },
     "117324": {
       "mangaupdates": 75579530443,
@@ -3261,14 +3629,21 @@
       "mangaupdates": 33309873901,
       "mangaupdatesTitulo": "Beware the Villainess!",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "¡Cuidado con la mujer malvada!",
+        "¡Cuidado con la villana!"
+      ]
     },
     "117620": {
       "kitsu": "60500",
       "mangaupdates": 1402490203,
       "mangaupdatesTitulo": "Kimi to Tsuzuru Utakata",
       "buscado": "2026-12-09",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Un amor de tinta y espuma"
+      ]
     },
     "118269": {
       "kitsu": "58500",
@@ -3290,35 +3665,53 @@
       "mangaupdates": 4081439862,
       "mangaupdatesTitulo": "Villains Are Destined to Die",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El único final de la villana es la muerte",
+        "La muerte es el único final para la villana"
+      ]
     },
     "118424": {
       "kitsu": "56270",
       "mangaupdates": 17066552636,
       "mangaupdatesTitulo": "The Archmage Returns After 4000 Years",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El flipante mago regresa después de 4 milenios",
+        "El gran mago regresa después de 4000 años"
+      ]
     },
     "118586": {
       "kitsu": "56355",
       "mangaupdates": 66296374554,
       "mangaupdatesTitulo": "Sousou no Frieren",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Frieren: Más allá del Fin del Viaje"
+      ]
     },
     "118695": {
       "kitsu": "57391",
       "mangaupdates": 37800906240,
       "mangaupdatesTitulo": "Watashi no Oshi wa Akuyaku Reijou.",
       "buscado": "2026-12-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Me enamoré de la villana",
+        "Mi Oshi Es Una Villa Noble"
+      ]
     },
     "119174": {
       "kitsu": "57103",
       "mangaupdates": 1380408849,
       "mangaupdatesTitulo": "The Boxer",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El boxeador"
+      ]
     },
     "119257": {
       "kitsu": "56452",
@@ -3326,7 +3719,11 @@
       "mangaupdatesTitulo": "Omniscient Reader",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 25659407449
+      "novela": 25659407449,
+      "espanol": [
+        "Lector omnisciente",
+        "Punto de vista de lector omnisciente"
+      ]
     },
     "119276": {
       "kitsu": "56500",
@@ -3334,7 +3731,10 @@
       "mangaupdatesTitulo": "The Advanced Player of the Tutorial Tower",
       "buscado": "2026-12-10",
       "emparejador": 2,
-      "novela": 63835111349
+      "novela": 63835111349,
+      "espanol": [
+        "El jugador avanzado de la torre del tutorial"
+      ]
     },
     "119363": {
       "kitsu": "56704",
@@ -3353,7 +3753,10 @@
       "mangaupdates": 39882263655,
       "mangaupdatesTitulo": "The Spark in Your Eyes",
       "buscado": "2026-12-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Cegado por el sol poniente"
+      ]
     },
     "119821": {
       "kitsu": "59316",
@@ -3387,7 +3790,10 @@
       "mangaupdates": 76874161220,
       "mangaupdatesTitulo": "Log-In Murim",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Inicio de sesión en el murim"
+      ]
     },
     "120440": {
       "kitsu": "58503",
@@ -3395,14 +3801,21 @@
       "mangaupdatesTitulo": "Positively Yours",
       "buscado": "2026-12-25",
       "emparejador": 2,
-      "novela": 65727113402
+      "novela": 65727113402,
+      "espanol": [
+        "Positivamente tuya"
+      ]
     },
     "120502": {
       "kitsu": "57842",
       "mangaupdates": 68233124088,
       "mangaupdatesTitulo": "Uruwashi no Yoi no Tsuki",
       "buscado": "2026-12-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El ocaso de la luna",
+        "En la hermosa luna crepuscular"
+      ]
     },
     "120760": {
       "kitsu": "56808",
@@ -3424,13 +3837,19 @@
       "mangaupdatesTitulo": "Nano Machine",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 31554232693
+      "novela": 31554232693,
+      "espanol": [
+        "El despiadado Demonio Celestial"
+      ]
     },
     "121565": {
       "mangaupdates": 74574654029,
       "mangaupdatesTitulo": "Seasons of Blossom",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Temporada de flores"
+      ]
     },
     "121753": {
       "kitsu": "56909",
@@ -3451,7 +3870,10 @@
       "mangaupdates": 56855323414,
       "mangaupdatesTitulo": "See You in My 19th Life",
       "buscado": "2026-12-31",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Resurrección"
+      ]
     },
     "122063": {
       "kitsu": "59169",
@@ -3487,7 +3909,10 @@
       "mangaupdatesTitulo": "Lout of Count's Family",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 63936978061
+      "novela": 63936978061,
+      "espanol": [
+        "La basura de la familia del Conde"
+      ]
     },
     "123739": {
       "kitsu": "57378",
@@ -3495,7 +3920,10 @@
       "mangaupdatesTitulo": "Under the Oak Tree",
       "buscado": "2026-11-17",
       "emparejador": 2,
-      "novela": 48024547398
+      "novela": 48024547398,
+      "espanol": [
+        "Debajo del roble"
+      ]
     },
     "124577": {
       "kitsu": "57484",
@@ -3503,7 +3931,10 @@
       "mangaupdatesTitulo": "Return to Player",
       "buscado": "2026-12-23",
       "emparejador": 2,
-      "novela": 18592749445
+      "novela": 18592749445,
+      "espanol": [
+        "El retorno del jugador"
+      ]
     },
     "124676": {
       "kitsu": "59657",
@@ -3568,7 +3999,10 @@
       "mangaupdates": 61711869758,
       "mangaupdatesTitulo": "Teenage Mercenary",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mercenario adolescente"
+      ]
     },
     "126559": {
       "kitsu": "61911",
@@ -3604,7 +4038,10 @@
       "mangaupdatesTitulo": "SSS-Class Revival Hunter",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 19580515185
+      "novela": 19580515185,
+      "espanol": [
+        "Cazador suicida de clase SSS"
+      ]
     },
     "128448": {
       "kitsu": "59972",
@@ -3618,7 +4055,10 @@
       "mangaupdates": 53668180174,
       "mangaupdatesTitulo": "Jungle Juice",
       "buscado": "2026-12-15",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Jugo de la jungla"
+      ]
     },
     "129210": {
       "kitsu": "58844",
@@ -3634,34 +4074,50 @@
       "mangaupdatesTitulo": "The Tutorial Is Too Tough!",
       "buscado": "2026-12-01",
       "emparejador": 2,
-      "novela": 2157546093
+      "novela": 2157546093,
+      "espanol": [
+        "El tutorial es demasiado difícil"
+      ]
     },
     "129956": {
       "mangaupdates": 47043095526,
       "mangaupdatesTitulo": "A Man's Man",
       "buscado": "2026-12-18",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Hombre auténtico",
+        "Hombre de verdad"
+      ]
     },
     "130149": {
       "kitsu": "59357",
       "mangaupdates": 66426531763,
       "mangaupdatesTitulo": "Villain to Kill",
       "buscado": "2026-11-26",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Un villano para matar"
+      ]
     },
     "130229": {
       "kitsu": "59034",
       "mangaupdates": 37560902795,
       "mangaupdatesTitulo": "Shotgun Boy",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Chico Escopeta"
+      ]
     },
     "130300": {
       "mangaupdates": 51391606639,
       "mangaupdatesTitulo": "Father, I Don't Want This Marriage",
       "buscado": "2026-12-29",
       "emparejador": 2,
-      "novela": 21196561190
+      "novela": 21196561190,
+      "espanol": [
+        "Papá, no me quiero casar con él"
+      ]
     },
     "130429": {
       "kitsu": "59037",
@@ -3669,7 +4125,10 @@
       "mangaupdatesTitulo": "I Shall Master This Family",
       "buscado": "2026-11-17",
       "emparejador": 2,
-      "novela": 16647041479
+      "novela": 16647041479,
+      "espanol": [
+        "Yo seré la nueva jefa del clan"
+      ]
     },
     "130511": {
       "kitsu": "58886",
@@ -3677,7 +4136,10 @@
       "mangaupdatesTitulo": "The Player Who Can't Level Up",
       "buscado": "2026-11-17",
       "emparejador": 2,
-      "novela": 61359175176
+      "novela": 61359175176,
+      "espanol": [
+        "El jugador que no puede subir de nivel"
+      ]
     },
     "130687": {
       "kitsu": "59932",
@@ -3706,7 +4168,10 @@
       "mangaupdates": 76745838065,
       "mangaupdatesTitulo": "Hero Killer (Beolkkul)",
       "buscado": "2026-12-24",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La asesina de héroes"
+      ]
     },
     "132144": {
       "kitsu": "59455",
@@ -3714,7 +4179,13 @@
       "mangaupdatesTitulo": "Return of the Blossoming Blade",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 64418075872
+      "novela": 64418075872,
+      "espanol": [
+        "El regreso de la secta del Monte Hua",
+        "El retorno de la hoja del Ciruelo",
+        "El retorno del Monte Hua",
+        "Secta de la montaña"
+      ]
     },
     "132165": {
       "kitsu": "59857",
@@ -3722,14 +4193,20 @@
       "mangaupdatesTitulo": "Kill the Villainess",
       "buscado": "2026-12-31",
       "emparejador": 2,
-      "novela": 53511125087
+      "novela": 53511125087,
+      "espanol": [
+        "Mata a la villana"
+      ]
     },
     "132182": {
       "kitsu": "59240",
       "mangaupdates": 8517620677,
       "mangaupdatesTitulo": "Ao no Hako",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La caja azul."
+      ]
     },
     "134066": {
       "kitsu": "60192",
@@ -3760,14 +4237,21 @@
       "mangaupdatesTitulo": "Descended from Divinity",
       "buscado": "2026-11-24",
       "emparejador": 2,
-      "novela": 75394653046
+      "novela": 75394653046,
+      "espanol": [
+        "El demonio celestial no puede llevar una vida normal"
+      ]
     },
     "136220": {
       "kitsu": "60196",
       "mangaupdates": 3796218942,
       "mangaupdatesTitulo": "Doom Breaker",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Doom Breaker: Venganza contra los Dioses",
+        "Reencarnación del dios de la batalla suicida"
+      ]
     },
     "136331": {
       "kitsu": "60240",
@@ -3782,7 +4266,10 @@
       "mangaupdates": 54351362408,
       "mangaupdatesTitulo": "All Hail the Sect Leader",
       "buscado": "2026-12-15",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La secta más fuerte de todos los tiempos"
+      ]
     },
     "136807": {
       "kitsu": "60475",
@@ -3797,7 +4284,10 @@
       "mangaupdatesTitulo": "Yomi no Tsugai",
       "buscado": "2026-12-11",
       "emparejador": 2,
-      "mangadex": "b340d77a-6bfe-4f33-8352-4d305ecf264c"
+      "mangadex": "b340d77a-6bfe-4f33-8352-4d305ecf264c",
+      "espanol": [
+        "Espíritus del Inframundo"
+      ]
     },
     "137280": {
       "kitsu": "60628",
@@ -3805,7 +4295,10 @@
       "mangaupdatesTitulo": "I'm the Max-Level Newbie",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 56960471268
+      "novela": 56960471268,
+      "espanol": [
+        "Novato Solo a Nivel Máximo"
+      ]
     },
     "137304": {
       "kitsu": "60873",
@@ -3827,7 +4320,10 @@
       "mangaupdatesTitulo": "66,666 Years: Advent of the Dark Mage",
       "buscado": "2026-12-09",
       "emparejador": 2,
-      "novela": 8046374425
+      "novela": 8046374425,
+      "espanol": [
+        "El Mago Oscuro Se Reencarna Después De 66, 666 Años"
+      ]
     },
     "137623": {
       "kitsu": "60847",
@@ -3847,7 +4343,10 @@
       "mangaupdates": 41097037681,
       "mangaupdatesTitulo": "Okiraku Ryoushu no Tanoshii Ryouchi Bouei ~Seisan-kei Majutsu de Na mo na Kimura wo Saikyou no Jousai Toshi ni~",
       "buscado": "2026-12-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El arte de gobernar relajadamente: la historia de un señor feudal que convirtió lo ordinario en lo extraordinario"
+      ]
     },
     "137969": {
       "kitsu": "60637",
@@ -3869,7 +4368,11 @@
       "mangaupdatesTitulo": "Level Up With the Gods",
       "buscado": "2026-11-17",
       "emparejador": 2,
-      "novela": 22170748687
+      "novela": 22170748687,
+      "espanol": [
+        "Nivelando con los Dioses",
+        "Subiendo de nivel junto a los Dioses"
+      ]
     },
     "138366": {
       "kitsu": "60556",
@@ -3927,14 +4430,22 @@
       "mangaupdatesTitulo": "The Greatest Estate Developer",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 22557445324
+      "novela": 22557445324,
+      "espanol": [
+        "El mejor desarrollador inmobiliario",
+        "El Mejor Ingeniero del Mundo",
+        "Loco Frontera"
+      ]
     },
     "140475": {
       "kitsu": "63153",
       "mangaupdates": 31409091299,
       "mangaupdatesTitulo": "Kaoru Hana wa Rin to Saku",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La nobleza de las flores"
+      ]
     },
     "141007": {
       "kitsu": "61570",
@@ -3942,7 +4453,10 @@
       "mangaupdatesTitulo": "How to Use a Returner",
       "buscado": "2026-12-10",
       "emparejador": 2,
-      "novela": 25905812445
+      "novela": 25905812445,
+      "espanol": [
+        "Manual de instrucciones del reencarnado"
+      ]
     },
     "141013": {
       "kitsu": "61511",
@@ -3950,7 +4464,11 @@
       "mangaupdatesTitulo": "How to Win My Husband Over",
       "buscado": "2026-12-18",
       "emparejador": 2,
-      "novela": 41315131799
+      "novela": 41315131799,
+      "espanol": [
+        "Cómo hacer que mi marido esté de mi lado",
+        "Cómo poner a mi esposo de mi lado"
+      ]
     },
     "141076": {
       "kitsu": "62399",
@@ -3980,7 +4498,10 @@
       "mangaupdatesTitulo": "The Legendary Spearman Returns",
       "buscado": "2026-12-24",
       "emparejador": 2,
-      "novela": 24686221206
+      "novela": 24686221206,
+      "espanol": [
+        "El retorno del legendario caballero de la lanza"
+      ]
     },
     "141705": {
       "mangaupdates": 54083649331,
@@ -4000,7 +4521,10 @@
       "mangaupdates": 47240416797,
       "mangaupdatesTitulo": "My S-Class Hunters",
       "buscado": "2026-12-08",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Los clase S que crié"
+      ]
     },
     "142021": {
       "kitsu": "64628",
@@ -4014,7 +4538,10 @@
       "mangaupdates": 2188379375,
       "mangaupdatesTitulo": "Chounin A wa Akuyaku Reijou o Doushitemo Sukuitai: Dobu to Sora to Koori no Himegimi",
       "buscado": "2026-12-11",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Aldeano A quiere salvar a la villana ¡Sin importar qué!"
+      ]
     },
     "142254": {
       "mangaupdates": 25363339768,
@@ -4028,21 +4555,31 @@
       "mangaupdatesTitulo": "I Am the Fated Villain",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 39778790328
+      "novela": 39778790328,
+      "espanol": [
+        "El Villano del Destino"
+      ]
     },
     "142352": {
       "kitsu": "62310",
       "mangaupdates": 31271042750,
       "mangaupdatesTitulo": "Best Teacher Baek",
       "buscado": "2026-12-03",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Instructor estelar, Maestro Baek",
+        "Maestro Baek, el instructor estrella"
+      ]
     },
     "142568": {
       "kitsu": "61927",
       "mangaupdates": 76276804978,
       "mangaupdatesTitulo": "Takopii no Genzai",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El pecado original de Takopi"
+      ]
     },
     "142894": {
       "kitsu": "62184",
@@ -4050,7 +4587,10 @@
       "mangaupdatesTitulo": "My In-Laws Are Obsessed With Me",
       "buscado": "2026-12-28",
       "emparejador": 2,
-      "novela": 46341776964
+      "novela": 46341776964,
+      "espanol": [
+        "La Familia de Mi Esposo Está Obsesionada Conmigo"
+      ]
     },
     "143031": {
       "kitsu": "63749",
@@ -4086,7 +4626,10 @@
       "mangaupdates": 58524655910,
       "mangaupdatesTitulo": "Demon Devourer",
       "buscado": "2026-12-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Mago Devorador de Talentos"
+      ]
     },
     "144866": {
       "kitsu": "62491",
@@ -4107,14 +4650,22 @@
       "mangaupdates": 39426575272,
       "mangaupdatesTitulo": "The World After the Fall",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El mundo después del cataclismo",
+        "El mundo después del fin",
+        "El mundo después del final"
+      ]
     },
     "146139": {
       "kitsu": "62858",
       "mangaupdates": 20504442429,
       "mangaupdatesTitulo": "Maybe Meant to Be",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Quizás fue el destino"
+      ]
     },
     "146267": {
       "kitsu": "63747",
@@ -4128,7 +4679,10 @@
       "mangaupdates": 56620565348,
       "mangaupdatesTitulo": "Jack Be Invincible",
       "buscado": "2026-12-21",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Legendario Hijo Menor De La Casa Del Marques"
+      ]
     },
     "146983": {
       "kitsu": "62923",
@@ -4142,7 +4696,11 @@
       "mangaupdates": 73648673800,
       "mangaupdatesTitulo": "Suupaa no Ura de Yani Suu Hanashi",
       "buscado": "2026-11-25",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Fumando atrás del súper con vos",
+        "Fumando juntos detrás del súper"
+      ]
     },
     "147329": {
       "kitsu": "62979",
@@ -4163,7 +4721,10 @@
       "mangaupdates": 73921502966,
       "mangaupdatesTitulo": "Seihantai na Kimi to Boku",
       "buscado": "2026-12-18",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Tu y yo somos polos opuestos"
+      ]
     },
     "148082": {
       "kitsu": "63973",
@@ -4185,14 +4746,20 @@
       "mangaupdates": 57627310429,
       "mangaupdatesTitulo": "Operation: True Love",
       "buscado": "2026-12-31",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Operación: Amor Puro"
+      ]
     },
     "149544": {
       "kitsu": "63232",
       "mangaupdates": 28792959847,
       "mangaupdatesTitulo": "Ki ni Natteru Hito ga Otoko ja Nakatta",
       "buscado": "2026-11-25",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El chico que me gusta no es un chico"
+      ]
     },
     "149736": {
       "mangaupdates": 66504050692,
@@ -4242,14 +4809,20 @@
       "mangaupdates": 14583554237,
       "mangaupdatesTitulo": "Futsuu ni Kiite Kure",
       "buscado": "2026-12-28",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Solamente Escuchala"
+      ]
     },
     "151460": {
       "kitsu": "63925",
       "mangaupdates": 14348001305,
       "mangaupdatesTitulo": "Absolute Sword Sense",
       "buscado": "2026-11-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El espadachín absoluto"
+      ]
     },
     "151512": {
       "kitsu": "63710",
@@ -4257,7 +4830,10 @@
       "mangaupdatesTitulo": "My Blasted Reincarnated Life",
       "buscado": "2026-11-23",
       "emparejador": 2,
-      "novela": 73074336025
+      "novela": 73074336025,
+      "espanol": [
+        "Maldita reencarnación"
+      ]
     },
     "152128": {
       "kitsu": "63926",
@@ -4300,7 +4876,10 @@
       "mangaupdates": 31552147067,
       "mangaupdatesTitulo": "Designated Bully",
       "buscado": "2026-12-10",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El matón a cargo"
+      ]
     },
     "153284": {
       "kitsu": "63977",
@@ -4308,14 +4887,20 @@
       "mangaupdatesTitulo": "After Ten Millennia in Hell",
       "buscado": "2026-11-30",
       "emparejador": 2,
-      "novela": 31564107951
+      "novela": 31564107951,
+      "espanol": [
+        "Jugador que regresó 10.000 años después"
+      ]
     },
     "153432": {
       "kitsu": "64051",
       "mangaupdates": 49838489832,
       "mangaupdatesTitulo": "The Reaper (INKYO)",
       "buscado": "2026-12-15",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La parca de la muerte lunar"
+      ]
     },
     "153513": {
       "kitsu": "64088",
@@ -4329,7 +4914,10 @@
       "mangaupdates": 31481924256,
       "mangaupdatesTitulo": "The Art of Reincarnation",
       "buscado": "2026-12-21",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Estándar de la Reencarnación"
+      ]
     },
     "154008": {
       "kitsu": "64168",
@@ -4349,7 +4937,10 @@
       "mangaupdatesTitulo": "Lucky Me: I Secretly Cultivated for 1,000 Years",
       "buscado": "2026-11-17",
       "emparejador": 2,
-      "novela": 9961717419
+      "novela": 9961717419,
+      "espanol": [
+        "Providencia de Primer Nivel: Cultiva en Silencio Durante Miles de Años"
+      ]
     },
     "154349": {
       "kitsu": "64916",
@@ -4371,7 +4962,10 @@
       "mangaupdatesTitulo": "Helmut (Kim Nan Sae)",
       "buscado": "2026-12-03",
       "emparejador": 2,
-      "novela": 235893021
+      "novela": 235893021,
+      "espanol": [
+        "Helmut: El niño abandonado"
+      ]
     },
     "155485": {
       "kitsu": "64755",
@@ -4379,14 +4973,20 @@
       "mangaupdatesTitulo": "Dungeon Odyssey",
       "buscado": "2026-12-01",
       "emparejador": 2,
-      "novela": 76277006271
+      "novela": 76277006271,
+      "espanol": [
+        "Odisea en la Mazmorra"
+      ]
     },
     "155618": {
       "kitsu": "65022",
       "mangaupdates": 48409718158,
       "mangaupdatesTitulo": "The Great Wizard Transcendent",
       "buscado": "2026-12-31",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El archimago que trascendiendo a través de la regresión"
+      ]
     },
     "156867": {
       "kitsu": "65194",
@@ -4429,7 +5029,10 @@
       "mangaupdatesTitulo": "Reborn Rich",
       "buscado": "2026-12-03",
       "emparejador": 2,
-      "novela": 61596799847
+      "novela": 61596799847,
+      "espanol": [
+        "El hijo menor de un conglomerado"
+      ]
     },
     "159142": {
       "kitsu": "66631",
@@ -4443,7 +5046,12 @@
       "mangaupdatesTitulo": "Mother's Contract Marriage",
       "buscado": "2026-12-10",
       "emparejador": 2,
-      "novela": 35186455399
+      "novela": 35186455399,
+      "espanol": [
+        "El contrato matrimonial de mamá",
+        "Mi Madre se Caso por Contrato",
+        "Mi mamá se casó por contrato"
+      ]
     },
     "159439": {
       "mangaupdates": 57444291766,
@@ -4456,14 +5064,21 @@
       "mangaupdates": 59049915845,
       "mangaupdatesTitulo": "Pick Me Up!",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "¡Escógeme! Gacha Infinito"
+      ]
     },
     "159445": {
       "kitsu": "65558",
       "mangaupdates": 56277213428,
       "mangaupdatesTitulo": "A Modern Man Who Got Transmigrated Into the Murim World",
       "buscado": "2026-12-24",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Hombre del siglo XI en la antigüedad",
+        "Un hombre moderno que transmigró al mundo murim"
+      ]
     },
     "159655": {
       "mangaupdates": 60257346801,
@@ -4492,21 +5107,31 @@
       "mangaupdates": 39304353491,
       "mangaupdatesTitulo": "My Disciples Are All Villains",
       "buscado": "2026-12-25",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mis Discípulos son Todos Grandes Villanos"
+      ]
     },
     "160693": {
       "kitsu": "66066",
       "mangaupdates": 28848041818,
       "mangaupdatesTitulo": "Cheonhwa Archive's Young Master",
       "buscado": "2026-11-24",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Gran Archivo Divino",
+        "El joven maestro del Gran Archivo Celestial"
+      ]
     },
     "160980": {
       "kitsu": "66535",
       "mangaupdates": 22904829999,
       "mangaupdatesTitulo": "Log into the Future",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Iniciando sesión en 10.000 años en el futuro"
+      ]
     },
     "161433": {
       "kitsu": "66841",
@@ -4521,7 +5146,10 @@
       "mangaupdates": 42660213665,
       "mangaupdatesTitulo": "Tanbo de Hirotta Onna Kishi, Inaka de Ore no Yome da to Omowareteiru",
       "buscado": "2026-12-25",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Encontré a una Mujer Caballero en un Campo de Arroz, en el Campo Creen Que Es Mi Esposa"
+      ]
     },
     "162412": {
       "kitsu": "66478",
@@ -4557,21 +5185,33 @@
       "mangaupdates": 12770925855,
       "mangaupdatesTitulo": "Revenge of the Baskerville Bloodhound",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El perro de metal",
+        "La venganza del sabueso de la espada sangrienta",
+        "La Venganza del Sabueso de Sangre de Hierro"
+      ]
     },
     "164222": {
       "kitsu": "66779",
       "mangaupdates": 45403722734,
       "mangaupdatesTitulo": "Chronicles of the Demon Faction",
       "buscado": "2026-12-01",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Crónicas de la facción del demonio",
+        "Crónicas de la facción Demoniaca"
+      ]
     },
     "164599": {
       "kitsu": "67366",
       "mangaupdates": 27796601141,
       "mangaupdatesTitulo": "Not Your Typical Reincarnation Story",
       "buscado": "2026-12-24",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Una atípica historia de reencarnación"
+      ]
     },
     "164857": {
       "kitsu": "67775",
@@ -4579,7 +5219,11 @@
       "mangaupdatesTitulo": "Surviving the Game as a Barbarian",
       "buscado": "2026-11-17",
       "emparejador": 2,
-      "novela": 43785699474
+      "novela": 43785699474,
+      "espanol": [
+        "Sobreviviendo al juego como un bárbaro",
+        "Sobreviviendo en el Juego como un bárbaro"
+      ]
     },
     "164920": {
       "mangaupdates": 14420118185,
@@ -4599,21 +5243,31 @@
       "mangaupdates": 61777034741,
       "mangaupdatesTitulo": "The Knight King Who Returned With a God",
       "buscado": "2026-12-11",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Rey Caballero que regresó con un Dios"
+      ]
     },
     "166154": {
       "kitsu": "67611",
       "mangaupdates": 20034156153,
       "mangaupdatesTitulo": "The Player Hides His Past",
       "buscado": "2026-12-08",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El jugador oculta su pasado",
+        "El pasado oculto del jugador"
+      ]
     },
     "166658": {
       "kitsu": "66933",
       "mangaupdates": 33457087483,
       "mangaupdatesTitulo": "The Top Dungeon Farmer",
       "buscado": "2026-12-04",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El granjero en el calabozo de la torre"
+      ]
     },
     "166851": {
       "kitsu": "69729",
@@ -4627,7 +5281,10 @@
       "mangaupdates": 27902891655,
       "mangaupdatesTitulo": "Necromancer, the Ultimate Scourge!",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "¡Nigromante, La Llegada del Desastre!"
+      ]
     },
     "167649": {
       "kitsu": "68711",
@@ -4635,14 +5292,23 @@
       "mangaupdatesTitulo": "The Academy's Genius Swordsman",
       "buscado": "2026-11-23",
       "emparejador": 2,
-      "novela": 45031486070
+      "novela": 45031486070,
+      "espanol": [
+        "El increíble maestro de la espada",
+        "El maestro de la espada genio de la academia",
+        "El maestro genio de la espada de la academia"
+      ]
     },
     "167834": {
       "kitsu": "68296",
       "mangaupdates": 25821490516,
       "mangaupdatesTitulo": "The Martial God Who Regressed Back to Level 2",
       "buscado": "2026-11-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Dios marcial que regresó al nivel 2",
+        "El Dios marcial que retrocedió al nivel 2"
+      ]
     },
     "168147": {
       "mangaupdates": 60720883720,
@@ -4670,7 +5336,10 @@
       "mangaupdatesTitulo": "The Reincarnated Assassin Is a Swordmaster",
       "buscado": "2026-12-04",
       "emparejador": 2,
-      "novela": 37376257442
+      "novela": 37376257442,
+      "espanol": [
+        "El asesino que reencarnó como un genio espadachín"
+      ]
     },
     "168843": {
       "kitsu": "74702",
@@ -4706,7 +5375,10 @@
       "mangaupdates": 36302230109,
       "mangaupdatesTitulo": "Ogami Tsumiki to Kinichijou.",
       "buscado": "2026-12-02",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Tsumiki Omori y la extraña vida cotidiana"
+      ]
     },
     "169978": {
       "kitsu": "70326",
@@ -4728,7 +5400,11 @@
       "mangaupdates": 27558584427,
       "mangaupdatesTitulo": "The Stellar Swordmaster",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El maestro de la espada acogedor de estrellas",
+        "Maestro de espadas estelar"
+      ]
     },
     "170466": {
       "kitsu": "70225",
@@ -4736,21 +5412,33 @@
       "mangaupdatesTitulo": "Cry, or Better Yet, Beg",
       "buscado": "2026-12-31",
       "emparejador": 2,
-      "novela": 76867251404
+      "novela": 76867251404,
+      "espanol": [
+        "Del llanto a la humillación",
+        "Llora, o mejor aún, suplica"
+      ]
     },
     "170688": {
       "kitsu": "69558",
       "mangaupdates": 11930339093,
       "mangaupdatesTitulo": "Killer Peter",
       "buscado": "2026-12-21",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El asesino Pietro",
+        "Pedro, el asesino",
+        "Viejo sabroso"
+      ]
     },
     "170894": {
       "kitsu": "70200",
       "mangaupdates": 22108062520,
       "mangaupdatesTitulo": "The 100th Regression of the Max-Level Player",
       "buscado": "2026-12-15",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La regresión 100 del jugador de nivel máximo"
+      ]
     },
     "170956": {
       "kitsu": "68920",
@@ -4793,7 +5481,10 @@
       "mangaupdatesTitulo": "The Extra's Academy Survival Guide",
       "buscado": "2026-11-16",
       "emparejador": 2,
-      "novela": 30058435942
+      "novela": 30058435942,
+      "espanol": [
+        "Guía de supervivencia del extra de la academia"
+      ]
     },
     "172729": {
       "kitsu": "71178",
@@ -4807,7 +5498,14 @@
       "mangaupdates": 30092046865,
       "mangaupdatesTitulo": "Black and White Martial Emperor",
       "buscado": "2026-12-25",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Emperador eclipse",
+        "Emperador marcial de la luna y el sol",
+        "Emperador marcial de la luz y oscuridad",
+        "Emperador marcial del sol y la luna",
+        "Las flipantes aventuras del Señor de la noche y del día"
+      ]
     },
     "173020": {
       "kitsu": "70480",
@@ -4821,7 +5519,10 @@
       "mangaupdates": 2299416720,
       "mangaupdatesTitulo": "Houkago Kitaku Biyori",
       "buscado": "2026-12-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Camino a Casa Después de la Escuela"
+      ]
     },
     "173233": {
       "kitsu": "71712",
@@ -4829,7 +5530,10 @@
       "mangaupdatesTitulo": "A Flame Reborn",
       "buscado": "2026-12-23",
       "emparejador": 2,
-      "novela": 53378235426
+      "novela": 53378235426,
+      "espanol": [
+        "El regreso de la familia caída"
+      ]
     },
     "174104": {
       "kitsu": "71313",
@@ -4844,7 +5548,10 @@
       "mangaupdates": 63459475634,
       "mangaupdatesTitulo": "Majo to Youhei",
       "buscado": "2026-12-21",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La bruja y el mercenario"
+      ]
     },
     "174315": {
       "kitsu": "71334",
@@ -4865,14 +5572,23 @@
       "mangaupdatesTitulo": "The Reborn Young Lord Is an Assassin",
       "buscado": "2026-12-01",
       "emparejador": 2,
-      "novela": 45033231374
+      "novela": 45033231374,
+      "espanol": [
+        "El asesino que retornó como el hijo del Duque",
+        "El joven señor renacido es un asesino",
+        "El pibe que retorna como el hijo menor"
+      ]
     },
     "175946": {
       "kitsu": "71426",
       "mangaupdates": 66602465958,
       "mangaupdatesTitulo": "Myst, Might, Mayhem",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El Dios caótico de la fuerza extraordinaria",
+        "Monarca del Caos"
+      ]
     },
     "176740": {
       "kitsu": "71535",
@@ -4887,14 +5603,21 @@
       "mangaupdatesTitulo": "Reincarnated Murim Lord",
       "buscado": "2026-12-03",
       "emparejador": 2,
-      "novela": 849570112
+      "novela": 849570112,
+      "espanol": [
+        "Demonio Celestial de la Reencarnación",
+        "Renacido como el demonio"
+      ]
     },
     "176804": {
       "kitsu": "71384",
       "mangaupdates": 66862916301,
       "mangaupdatesTitulo": "The Archvillain's Dying Nanny",
       "buscado": "2026-12-22",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La Niñera Moribunda del Villano"
+      ]
     },
     "176812": {
       "mangaupdates": 55536067196,
@@ -4907,13 +5630,20 @@
       "mangaupdates": 51407986519,
       "mangaupdatesTitulo": "The Executioner (Lee Jehwan)",
       "buscado": "2026-12-18",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El verdugo"
+      ]
     },
     "177096": {
       "mangaupdates": 19942150512,
       "mangaupdatesTitulo": "Tonari no Seki no Yatsu ga Eroi me de Mitekuru Hanashi",
       "buscado": "2026-11-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La persona de al lado me mira con esos ojos",
+        "La persona de al lado me mira con ojos pervertidos"
+      ]
     },
     "177544": {
       "kitsu": "72287",
@@ -4927,7 +5657,10 @@
       "mangaupdates": 35590700362,
       "mangaupdatesTitulo": "The Knight Only Lives Today",
       "buscado": "2026-11-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Caballero en eterna regresión"
+      ]
     },
     "178379": {
       "kitsu": "72166",
@@ -4947,7 +5680,10 @@
       "mangaupdatesTitulo": "For My Own Good",
       "buscado": "2026-12-24",
       "emparejador": 2,
-      "novela": 66540180433
+      "novela": 66540180433,
+      "espanol": [
+        "Me jubilaré después de salvar el mundo"
+      ]
     },
     "179445": {
       "kitsu": "72442",
@@ -4961,14 +5697,22 @@
       "mangaupdates": 33058312529,
       "mangaupdatesTitulo": "Peaceful Camping Life in Another World",
       "buscado": "2026-12-03",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Acampando en otro Mundo: buscandole el sazon a la vida"
+      ]
     },
     "179655": {
       "kitsu": "78836",
       "mangaupdates": 46939239188,
       "mangaupdatesTitulo": "The Genius Murim Fitness Trainer",
       "buscado": "2026-12-07",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El entrenador genio de artes marciales",
+        "El genio de artes marciales",
+        "El genio entrenador de artes marciales"
+      ]
     },
     "180166": {
       "kitsu": "71663",
@@ -4983,7 +5727,10 @@
       "mangaupdates": 70802283135,
       "mangaupdatesTitulo": "Momose Akira no Hatsukoi Hatan-chuu.",
       "buscado": "2026-11-25",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Akira Momose Fracasa en el Amor"
+      ]
     },
     "180752": {
       "kitsu": "72926",
@@ -5003,7 +5750,12 @@
       "mangaupdates": 71134784449,
       "mangaupdatesTitulo": "The Princess Is Secretly a Fangirl",
       "buscado": "2026-12-21",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La princesa oculta su fanatismo",
+        "Soy una princesa que trabaja duro",
+        "Una princesa que trabaja duro por su favorito"
+      ]
     },
     "180890": {
       "kitsu": "72726",
@@ -5011,7 +5763,10 @@
       "mangaupdatesTitulo": "Shadow of the Supreme",
       "buscado": "2026-11-30",
       "emparejador": 2,
-      "novela": 40693266017
+      "novela": 40693266017,
+      "espanol": [
+        "Amigo de la infancia del zenit"
+      ]
     },
     "180891": {
       "kitsu": "72603",
@@ -5025,14 +5780,21 @@
       "mangaupdates": 76121091282,
       "mangaupdatesTitulo": "Surviving the Apocalypse",
       "buscado": "2026-12-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Sobreviviendo al apocalipsis"
+      ]
     },
     "181545": {
       "kitsu": "74506",
       "mangaupdates": 69623294104,
       "mangaupdatesTitulo": "Goblin's Ascent: From Loser to Winner",
       "buscado": "2026-12-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "De duende a Dios Goblin",
+        "El ascenso del goblin: de perdedor a ganador"
+      ]
     },
     "182000": {
       "kitsu": "73231",
@@ -5046,14 +5808,21 @@
       "mangaupdates": 74631868688,
       "mangaupdatesTitulo": "The Regressed Mercenary Has a Plan",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El mercenario que regresó tiene un plan",
+        "Las conspiraciones del mercenario regresado"
+      ]
     },
     "182139": {
       "kitsu": "73230",
       "mangaupdates": 14798302513,
       "mangaupdatesTitulo": "My Avatars' Path to Greatness",
       "buscado": "2026-11-26",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mis alter egos son seres trascendentales"
+      ]
     },
     "182330": {
       "kitsu": "73243",
@@ -5067,7 +5836,10 @@
       "mangaupdates": 16225693527,
       "mangaupdatesTitulo": "The Roguish Guard in a Medieval Fantasy",
       "buscado": "2026-12-21",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Un guardia de seguridad loco en una fantasía medieval"
+      ]
     },
     "182852": {
       "mangaupdates": 51623639373,
@@ -5088,14 +5860,20 @@
       "mangaupdates": 61802483239,
       "mangaupdatesTitulo": "Absolute Reign",
       "buscado": "2026-11-26",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Dominio absoluto"
+      ]
     },
     "183367": {
       "kitsu": "73685",
       "mangaupdates": 76307312357,
       "mangaupdatesTitulo": "The Count's Secret Maid",
       "buscado": "2026-12-08",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La Doncella Secreta del Conde"
+      ]
     },
     "183376": {
       "kitsu": "73157",
@@ -5103,7 +5881,10 @@
       "mangaupdatesTitulo": "Chronicles of a Doomed Prodigy",
       "buscado": "2026-11-24",
       "emparejador": 2,
-      "novela": 32906424880
+      "novela": 32906424880,
+      "espanol": [
+        "Sobreviviendo como un genio con tiempo prestado"
+      ]
     },
     "183545": {
       "kitsu": "73784",
@@ -5131,14 +5912,23 @@
       "mangaupdates": 32895221226,
       "mangaupdatesTitulo": "The Bastard of Swordborne",
       "buscado": "2026-12-02",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Como vive un bastardo en su regresión",
+        "El bastardo regresado del clan de la espada",
+        "La regresión del bastardo reencarnado del clan de la espada",
+        "Regresando como el bastardo reencarnado del clan de la espada"
+      ]
     },
     "184347": {
       "kitsu": "73439",
       "mangaupdates": 66892705111,
       "mangaupdatesTitulo": "Bad Born Blood",
       "buscado": "2026-11-27",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Sangre maldita"
+      ]
     },
     "184476": {
       "mangaupdates": 16653438855,
@@ -5151,7 +5941,10 @@
       "mangaupdates": 10381352233,
       "mangaupdatesTitulo": "The Academy's Sashimi Sword Master",
       "buscado": "2026-11-27",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Conquistando la academia con solo un cuchillo de sashimi"
+      ]
     },
     "184773": {
       "kitsu": "74108",
@@ -5164,14 +5957,20 @@
       "mangaupdates": 28528306452,
       "mangaupdatesTitulo": "The Sichuan Tang Clan's Entomologist",
       "buscado": "2026-12-03",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El maestro del veneno del Clan Tang Sichuan"
+      ]
     },
     "185816": {
       "kitsu": "73832",
       "mangaupdates": 33693980950,
       "mangaupdatesTitulo": "The Heavenly Demon Wants a Quiet Life",
       "buscado": "2026-12-02",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El demonio celestial quiere una vida tranquila"
+      ]
     },
     "185978": {
       "kitsu": "76165",
@@ -5199,7 +5998,11 @@
       "mangaupdates": 14217420473,
       "mangaupdatesTitulo": "Ultimate Shut-in",
       "buscado": "2026-12-14",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El recluso absoluto",
+        "El soberano del hogar"
+      ]
     },
     "186330": {
       "kitsu": "74373",
@@ -5219,7 +6022,10 @@
       "mangaupdates": 44562696846,
       "mangaupdatesTitulo": "Illusion Hunter from Another World",
       "buscado": "2026-12-21",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El cazador de otro mundo que es malinterpretado"
+      ]
     },
     "186506": {
       "kitsu": "74858",
@@ -5281,20 +6087,30 @@
       "mangaupdates": 21349312008,
       "mangaupdatesTitulo": "My Bias Gets on the Last Train",
       "buscado": "2026-11-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mi bias toma el último tren"
+      ]
     },
     "187994": {
       "kitsu": "77235",
       "mangaupdates": 51608018527,
       "mangaupdatesTitulo": "A Lovely Meal",
       "buscado": "2026-12-22",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Después de comer",
+        "Una placentera comida"
+      ]
     },
     "188155": {
       "mangaupdates": 11916856578,
       "mangaupdatesTitulo": "The Genius Swordsman of Mount Hua",
       "buscado": "2026-12-02",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El genio espadachín fantasma de la Secta del Monte Hua"
+      ]
     },
     "188157": {
       "kitsu": "78034",
@@ -5309,7 +6125,10 @@
       "mangaupdates": 8321788645,
       "mangaupdatesTitulo": "You Think It's Easy Rewriting a Story?",
       "buscado": "2026-12-24",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "No es fácil reescribir una historia"
+      ]
     },
     "188621": {
       "kitsu": "76163",
@@ -5324,7 +6143,10 @@
       "mangaupdatesTitulo": "Miss Pendleton",
       "buscado": "2026-12-22",
       "emparejador": 2,
-      "novela": 8676623103
+      "novela": 8676623103,
+      "espanol": [
+        "Señorita Pendleton"
+      ]
     },
     "188781": {
       "kitsu": "75088",
@@ -5338,20 +6160,29 @@
       "mangaupdates": 42430990104,
       "mangaupdatesTitulo": "The White Tower's Rogue Mage",
       "buscado": "2026-12-08",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El chico problemático de la torre mágica"
+      ]
     },
     "189647": {
       "kitsu": "75565",
       "mangaupdates": 53428892891,
       "mangaupdatesTitulo": "God-Tier Assassin: I Am the Shadow",
       "buscado": "2026-12-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Asesino de Nivel Divino: Yo Soy la Sombra"
+      ]
     },
     "189667": {
       "mangaupdates": 53098533196,
       "mangaupdatesTitulo": "The Civil Servant of the Sword Returns",
       "buscado": "2026-12-18",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La regresión del funcionario de gobierno más fuerte"
+      ]
     },
     "189679": {
       "kitsu": "75055",
@@ -5379,7 +6210,10 @@
       "mangaupdates": 27820920916,
       "mangaupdatesTitulo": "Perfect Life System: Double Cash for Her Favor",
       "buscado": "2026-12-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Perfect Life System: ¡Gastos que Multiplican!"
+      ]
     },
     "191203": {
       "kitsu": "75159",
@@ -5434,7 +6268,10 @@
       "mangaupdates": 10642841594,
       "mangaupdatesTitulo": "Eunhae Merchant Guild's Youngest Son",
       "buscado": "2026-12-01",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El hijo menor del Grupo Mercantil Eunhae"
+      ]
     },
     "193817": {
       "kitsu": "76270",
@@ -5455,7 +6292,10 @@
       "mangaupdates": 28502488727,
       "mangaupdatesTitulo": "Reincarnation of the Fist King",
       "buscado": "2026-11-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Reencarnación del Rey del Puño"
+      ]
     },
     "194672": {
       "mangaupdates": 44055968025,
@@ -5468,7 +6308,10 @@
       "mangaupdates": 59450236290,
       "mangaupdatesTitulo": "A Regressor's Tale of Cultivation",
       "buscado": "2026-12-04",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La Leyenda de Cultivación de un Regresor"
+      ]
     },
     "195334": {
       "kitsu": "75955",
@@ -5489,7 +6332,10 @@
       "mangaupdates": 19956282201,
       "mangaupdatesTitulo": "Arelyn Is Sick and Tired",
       "buscado": "2026-12-25",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El protagonista masculino esta obsesionado con mi salud"
+      ]
     },
     "195914": {
       "kitsu": "76057",
@@ -5511,7 +6357,10 @@
       "mangaupdatesTitulo": "Barbarian's Adventure in a Fantasy World",
       "buscado": "2026-12-11",
       "emparejador": 2,
-      "novela": 64059871612
+      "novela": 64059871612,
+      "espanol": [
+        "La aventura de un bárbaro en un mundo de fantasía"
+      ]
     },
     "196875": {
       "kitsu": "76410",
@@ -5525,7 +6374,10 @@
       "mangaupdates": 23256084215,
       "mangaupdatesTitulo": "All-Class Awakening: God Slayer",
       "buscado": "2026-12-28",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Multiclase: El despertar omnipotente"
+      ]
     },
     "197272": {
       "kitsu": "76430",
@@ -5539,7 +6391,10 @@
       "mangaupdates": 44144850527,
       "mangaupdatesTitulo": "The Classmate",
       "buscado": "2026-12-31",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Compañero de clase"
+      ]
     },
     "198359": {
       "kitsu": "77693",
@@ -5657,7 +6512,10 @@
       "mangaupdates": 58565223103,
       "mangaupdatesTitulo": "Dumped... Then I Became a Martial God",
       "buscado": "2026-12-17",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Me Dejaron... Y me Convertí en el Dios Marcial"
+      ]
     },
     "202986": {
       "mangaupdates": 14091348129,
@@ -5685,7 +6543,10 @@
       "mangaupdates": 45921394693,
       "mangaupdatesTitulo": "Reincarnated as the Grand Duke's Third Son",
       "buscado": "2026-12-22",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Reencarné como el tercer hijo del gran duque"
+      ]
     },
     "203593": {
       "kitsu": "77103",
@@ -5735,7 +6596,10 @@
       "mangaupdates": 22096434083,
       "mangaupdatesTitulo": "The Sword-Eating Swordmaster",
       "buscado": "2026-12-14",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El maestro devorador de espadas"
+      ]
     },
     "204974": {
       "kitsu": "77218",
@@ -5749,7 +6613,10 @@
       "mangaupdates": 77118639085,
       "mangaupdatesTitulo": "I Dare You",
       "buscado": "2026-12-31",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El juego de la vergüenza"
+      ]
     },
     "206766": {
       "kitsu": "77778",
@@ -5763,7 +6630,10 @@
       "mangaupdates": 9966721797,
       "mangaupdatesTitulo": "The Glutton: Devourer of Kings",
       "buscado": "2026-12-04",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Glotón: El devorador de reyes"
+      ]
     },
     "207089": {
       "kitsu": "77581",
@@ -5791,7 +6661,10 @@
       "mangaupdates": 26362302118,
       "mangaupdatesTitulo": "The Shepherd Wizard",
       "buscado": "2026-12-03",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "El pastor hechicero"
+      ]
     },
     "208654": {
       "kitsu": "78721",
@@ -5881,7 +6754,11 @@
       "mangaupdates": 75459129320,
       "mangaupdatesTitulo": "Serim's Golden Rule",
       "buscado": "2026-12-14",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La Regla de Hierro de Serim",
+        "Los principios de Serim"
+      ]
     },
     "214050": {
       "kitsu": "78780",
@@ -5908,21 +6785,31 @@
       "mangaupdates": 14706434398,
       "mangaupdatesTitulo": "I Kidnapped the Poison King's Daughter",
       "buscado": "2026-12-29",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Secuestré a la hija menor del clan Tang de Sichuan"
+      ]
     },
     "214453": {
       "kitsu": "78861",
       "mangaupdates": 50239896198,
       "mangaupdatesTitulo": "30 Years Have Passed Since the Prologue",
       "buscado": "2026-11-23",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Han pasado 30 años y solo era el prólogo"
+      ]
     },
     "214900": {
       "kitsu": "79043",
       "mangaupdates": 51199997856,
       "mangaupdatesTitulo": "Waiting in the Wheat Field",
       "buscado": "2026-12-16",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "Mi Esposa Me Esperaba En El Campo De Trigo",
+        "Mi Esposa Sigue Esperando En Los Campos De Trigo"
+      ]
     },
     "215080": {
       "kitsu": "79381",
@@ -5949,7 +6836,10 @@
       "mangaupdates": 7711126577,
       "mangaupdatesTitulo": "The Warrior's Ballad",
       "buscado": "2026-11-30",
-      "emparejador": 2
+      "emparejador": 2,
+      "espanol": [
+        "La balada del guerrero"
+      ]
     },
     "217098": {
       "kitsu": "79209",

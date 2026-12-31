@@ -82,7 +82,9 @@ Si se olvida, GitHub lo hace solo al subir el cambio (`k6.yml`) y guarda la corr
 
 Las obras nuevas entran solas de lunes a viernes: hasta 30 mangas, manhwas y manhuas, y hasta 10 novelas japonesas, la mitad en tendencia o recién salidas y la mitad de las más leídas que faltan. Las reglas (2.500 lectores o más en AniList, 1.500 si es una novela; puntaje de 60 o más; nunca para adultos) y los cupos están arriba de `scripts/nuevas.mjs`.
 
-En AniList no hay novelas coreanas ni chinas: esas las trae `scripts/novelas.mjs` de MangaUpdates (con el puntaje y la portada de MyAnimeList, si están ahí). Entran hasta 5 al día: primero la novela original de cada manhwa o manhua del catálogo, y después las más populares del mes, sin las de adultos.
+En AniList no hay novelas coreanas ni chinas: esas las trae `scripts/novelas.mjs` de MangaUpdates (con el puntaje y la portada de MyAnimeList, si están ahí). Entran hasta 5 al día: primero la novela original de cada manhwa o manhua del catálogo, y después las más populares, sin las de adultos. Las que solo tienen una portada chica esperan, y completan los días en que faltan.
+
+Cada obra se encuentra por todos sus nombres. Los que están en español se juntan de AniList y de MangaUpdates (`scripts/espanol.mjs` los reconoce) y van primero; si falta uno en una novela, se agrega en `"nombres"`, en su línea de `catalogo.json`. Si ninguna se llama como lo que buscaste, la página muestra las que más se parecen.
 
 También se puede hacer a mano en `catalogo.json`:
 
