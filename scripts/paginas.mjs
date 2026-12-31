@@ -403,14 +403,14 @@ function miniRelacionada(o, n, contexto, { aqui = false, paso = 0, relacion = ''
     const anio = propia ? String(propia.inicio || '').slice(0, 4) : (n.anio ? String(n.anio) : '');
     const tipo = TIPOS[propia ? propia.tipo : n.tipo] ? (propia ? propia.tipo : n.tipo) : 'manga';
     const cruza = (tipo === 'novela') !== (o.tipo === 'novela');
-    return mini({ propia, x: n, paso, aqui, datos: aqui ? [] : [relacion, n.formato === 'one-shot' ? 'one-shot' : relacion && !cruza ? '' : TIPOS[tipo], anio] });
+    return mini({ propia, x: n, paso, aqui, datos: aqui ? [] : [relacion, n.formato === 'one-shot' ? 'one-shot' : !relacion ? TIPOS[tipo] : cruza ? TIPOS[tipo].toLowerCase() : '', anio] });
 }
 
-// Una versión: «Novela original», «Adaptación» u «Otra versión» (el título de la sección ya dice en qué formato está)
+// Una versión: «novela original», «adaptación» u «otra versión» (el título de la sección ya dice en qué formato está)
 function miniVersion(n, contexto){
     const propia = contexto.porAniList.get(n.anilist) || null;
     const anio = propia ? String(propia.inicio || '').slice(0, 4) : (n.anio ? String(n.anio) : '');
-    const relacion = n.relacion === 'original' ? `${TIPOS[n.tipo] || TIPOS.manga} original` : n.relacion;
+    const relacion = n.relacion === 'original' ? `${(TIPOS[n.tipo] || TIPOS.manga).toLowerCase()} original` : n.relacion;
     return mini({ propia, x: n, datos: [relacion, anio] });
 }
 

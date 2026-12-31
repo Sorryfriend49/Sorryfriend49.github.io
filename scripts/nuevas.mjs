@@ -17,7 +17,7 @@
    (quedan anotadas en datos/agregadas.json).
    Después, catalogo.mjs les pone nombre y portada, y comunidad.mjs las revisa ese mismo día.
    Para ver cuáles entrarían sin cambiar nada: node scripts/nuevas.mjs --simular
-   Para que entren más novelas de una vez (solo a mano): NOVELAS=50 node scripts/nuevas.mjs --forzar
+   Para que entren de una vez las 50 novelas más leídas que faltan: NOVELAS=50 node scripts/nuevas.mjs --forzar
 =================================== */
 import { appendFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -79,9 +79,10 @@ export function motivoParaNo(m, origen, { enCatalogo, bloqueadas, titulos, grupo
 }
 
 /* Elige las de hoy de un grupo. listas: { tendencia, estrenos, populares, prometedoras } (como las da
-   AniList); desdeEstreno: FuzzyDateInt desde el que una obra cuenta como estreno.
+   AniList); desdeEstreno: FuzzyDateInt desde el que una obra cuenta como estreno; soloPopulares: sin
+   guardar la mitad para tendencias y estrenos (para empezar un grupo por las más leídas).
    Devuelve [{ m, origen }] en el orden en que entran. */
-export function elegirNuevas(listas, contexto, { cupo = GRUPOS.dibujo.porDia, desdeEstreno = 0 } = {}){
+export function elegirNuevas(listas, contexto, { cupo = GRUPOS.dibujo.porDia, desdeEstreno = 0, soloPopulares = false } = {}){
     const mitad = Math.ceil(cupo / 2);
     const elegidas = [];
     const usadas = new Set();
@@ -107,8 +108,8 @@ export function elegirNuevas(listas, contexto, { cupo = GRUPOS.dibujo.porDia, de
     const grupo3 = [...(listas.prometedoras || [])].sort((a, b) => (b.meanScore || 0) - (a.meanScore || 0) || (b.popularity || 0) - (a.popularity || 0))
         .map(m => ({ m, origen: 'prometedora' }));
 
-    tomar(grupo1, mitad);
-    tomar(grupo2, mitad);
+    if (!soloPopulares) tomar(grupo1, mitad);
+    tomar(grupo2, soloPopulares ? cupo : mitad);
     // Si de un lado no alcanzaron: más tendencias, después prometedoras y al final más populares
     tomar(grupo1, cupo);
     tomar(grupo3, cupo);
@@ -130,7 +131,7 @@ async function traerLista(pedir, variables, paginas, { basta = null } = {}){
 }
 
 // Lo que ofrece AniList hoy para un grupo, ya elegido
-async function buscarEnGrupo(pedir, grupo, contexto, fecha, cupo){
+async function buscarEnGrupo(pedir, grupo, contexto, fecha, { cupo, soloPopulares }){
     const { minLectores, formatos, paginas } = grupo;
     const base = { formatos, minimo: minLectores - 1 };
     const haceUnAnio = fechaAniList(fecha, 365);
@@ -141,7 +142,7 @@ async function buscarEnGrupo(pedir, grupo, contexto, fecha, cupo){
         populares: await traerLista(pedir, { ...base, orden: ['POPULARITY_DESC'] }, paginas.populares, { basta: alcanzan }),
         prometedoras: await traerLista(pedir, { ...base, orden: ['SCORE_DESC'], desde: fechaAniList(fecha, 730) }, paginas.prometedoras)
     };
-    return elegirNuevas(listas, contexto, { cupo, desdeEstreno: haceUnAnio });
+    return elegirNuevas(listas, contexto, { cupo, desdeEstreno: haceUnAnio, soloPopulares });
 }
 
 export async function buscarNuevas({
@@ -152,7 +153,7 @@ export async function buscarNuevas({
     registro = console.log,
     simular = false,
     forzar = false,                // también el fin de semana (solo a mano)
-    novelas = null                 // cuántas novelas esta vez (solo a mano); si no, las de cada día
+    novelas = null                 // cuántas novelas esta vez (solo a mano: las más leídas que faltan); si no, las de cada día
 } = {}){
     const fecha = ahora.toISOString().slice(0, 10);
     const ruta = nombre => join(raiz, nombre);
@@ -190,7 +191,7 @@ export async function buscarNuevas({
         const titulos = new Set((catalogo.obras || []).filter(o => suya(o.tipo))
             .flatMap(o => [o.titulo, o.titulos && o.titulos.romaji, o.titulos && o.titulos.ingles]).filter(Boolean).map(normalizarTitulo));
         // Si AniList falla con un grupo, el otro entra igual
-        try { elegidas.push(...await buscarEnGrupo(pedir, grupo, { enCatalogo, bloqueadas, titulos, grupo }, fecha, cupo)); }
+        try { elegidas.push(...await buscarEnGrupo(pedir, grupo, { enCatalogo, bloqueadas, titulos, grupo }, fecha, { cupo, soloPopulares: aMano !== null })); }
         catch (error){
             fallo = error;
             registro(`${comoSeLlaman}: no se pudieron buscar (${error.message}).`);

@@ -431,7 +431,7 @@ const EXTRAS = /\b(anthology|fanbook|guidebook|guide book|artbook|art book|datab
 const titulosDe = obra => new Set([obra.titulo, obra.titulos && obra.titulos.romaji, obra.titulos && obra.titulos.ingles, ...(obra.sinonimos || [])]
     .filter(Boolean).map(normalizarTitulo));
 
-// Lo que MangaUpdates agrega al título de las novelas, porque casi siempre hay un manga con el mismo nombre
+// Lo que MangaUpdates agrega a los nombres de las novelas («Overlord (Novel)»), porque casi siempre hay un manga que se llama igual
 const ACLARACION_NOVELA = /\s*\((?:light |web )?novel\)\s*$/i;
 
 /* Qué tan bien coincide un resultado de MangaUpdates con la obra:
@@ -447,12 +447,13 @@ export function coincidencia(obra, resultado){
     const anioMU = Number(registro.year) || null;
     if (anio && anioMU && (anioMU - anio > 1 || anio - anioMU > (novela ? 6 : 1))) return 0;
     if (registro.type && registro.type.toLowerCase() !== (novela ? 'novel' : obra.tipo)) return 0;
-    const titulo = normalizarTitulo(novela ? String(registro.title || '').replace(ACLARACION_NOVELA, '') : registro.title);
+    const nombreDe = t => novela ? String(t || '').replace(ACLARACION_NOVELA, '') : t;
+    const titulo = normalizarTitulo(nombreDe(registro.title));
     const extra = titulo.match(EXTRAS);
     if (extra && ![...nuestros].some(t => t.includes(extra[1]))) return 0;
     if (nuestros.has(titulo)) return 3;
     if (nuestros.has(normalizarTitulo(String(registro.title || '').replace(/\s*\([^)]*\)\s*$/, '')))) return 2;
-    if (resultado.hit_title && nuestros.has(normalizarTitulo(resultado.hit_title))) return 1;
+    if (resultado.hit_title && nuestros.has(normalizarTitulo(nombreDe(resultado.hit_title)))) return 1;
     return 0;
 }
 

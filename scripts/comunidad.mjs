@@ -255,9 +255,11 @@ async function traerMangaUpdates(pedir, obra, guardado, fecha){
     const titulos = [obra.titulos && obra.titulos.ingles, obra.titulo, obra.titulos && obra.titulos.romaji, ...(obra.sinonimos || []).slice(0, 3)]
         .filter(t => t && !vistos.has(normalizarTitulo(t)) && vistos.add(normalizarTitulo(t)));
     const resultados = [];
+    // Las novelas se buscan solo entre novelas: si no, los mangas y los doujinshi que se llaman igual las tapan
+    const soloNovelas = obra.tipo === 'novela' ? { type: ['Novel'] } : {};
     for (const titulo of titulos){
         const r = await pedir(`${MANGAUPDATES}/series/search`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ search: titulo, perpage: 10 })
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ search: titulo, perpage: 10, ...soloNovelas })
         });
         resultados.push(...(r.results || []));
         const mejor = elegirSerie(obra, resultados);
