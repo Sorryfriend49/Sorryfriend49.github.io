@@ -1,0 +1,491 @@
+/* ===================================
+   FROZEN PROJECT: estilos de las reseñas de los lectores
+   Se bajan con resenas.js al acercarse a su caja en la ficha de una obra (y con obra.js en su página propia). Usan
+   los colores y los botones de styles.css, y los campos y las ventanas de escribir.css.
+   Orden: los mandos · una reseña · respuestas · escribir la tuya · celular · movimiento.
+=================================== */
+
+/* ---------- Los mandos (la invitación a escribir está en styles.css) ---------- */
+.lectores-orden{
+    display: flex;
+    gap: 6px;
+    margin-top: 16px;
+}
+
+.lectores-pie{
+    margin-top: 12px;
+}
+
+.lectores-orden:empty, .lectores-pie:empty{
+    display: none;
+}
+
+/* ---------- Una reseña ---------- */
+.resenas-lista{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.resena{
+    padding: 18px 0 8px;
+    outline: none;
+}
+
+.lectores-arriba + .lectores-orden:empty + .resenas-lista > .resena:first-child, .resena + .resena{
+    border-top: 1px solid var(--borde);
+}
+
+.lectores-arriba + .lectores-orden:empty + .resenas-lista:not(:empty){
+    margin-top: 14px;
+}
+
+.resena:focus-visible, .respuesta:focus-visible{
+    outline: 2px solid var(--acero);
+    outline-offset: 4px;
+    border-radius: var(--r-chico);
+}
+
+/* La tuya va primero y en su propio marco */
+.resena.mia{
+    padding: 14px 16px 6px;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: var(--r);
+    background: var(--elevado);
+}
+
+.resena-cabeza{
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.cara{
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-family: var(--titulos);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--fondo);
+}
+
+.tono-0{ background: #a8c6ec; }
+.tono-1{ background: #7cb3ea; }
+.tono-2{ background: #b9b4f0; }
+.tono-3{ background: #8fd3d8; }
+.tono-4{ background: #c9d6e6; }
+.tono-5{ background: #92b9c9; }
+
+.resena-quien{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    line-height: 1.35;
+}
+
+.resena-quien strong{
+    font-weight: 600;
+    color: var(--hielo);
+    overflow-wrap: anywhere;
+}
+
+.resena-tuya{
+    padding: 1px 8px;
+    border-radius: var(--r-pildora);
+    background: var(--cristal-suave);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cristal);
+}
+
+.resena-fecha{
+    font-size: 13px;
+    color: var(--texto-tenue);
+}
+
+.resena-cabeza .resena-fecha{
+    flex-basis: 100%;
+}
+
+.resena-nota{
+    flex: none;
+    font-family: var(--titulos);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto-suave);
+}
+
+.resena-nota strong{
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--hielo);
+}
+
+.resena-cuerpo{
+    margin-top: 10px;
+}
+
+.resena-texto{
+    max-width: 72ch;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.resena-texto.recortada{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    overflow: hidden;
+}
+
+.resena-marca, .resena-aviso{
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.resena-aviso{
+    margin: 12px 0 0;
+    padding: 9px 12px;
+    border-radius: var(--r-chico);
+    background: var(--cristal-suave);
+    color: var(--texto);
+}
+
+.resena-spoiler{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 12px 14px;
+    border: 1px dashed var(--borde-fuerte);
+    border-radius: var(--r-chico);
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.resena-spoiler .boton-secundario{
+    min-height: 38px;
+}
+
+/* Lo que se puede hacer con ella */
+.resena-acciones{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    margin-top: 4px;
+}
+
+.enlace-resena{
+    min-height: 44px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--texto-suave);
+    transition: color var(--suave);
+}
+
+.enlace-resena[hidden]{
+    display: none;
+}
+
+.leer-completa{
+    min-height: 36px;
+    margin-bottom: -4px;
+    font-weight: 600;
+    color: var(--cristal);
+}
+
+.reportar-resena{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    color: var(--texto-tenue);
+}
+
+.reportar-resena svg{
+    width: 15px;
+    height: 15px;
+}
+
+.resena-utiles{
+    font-size: 13.5px;
+    color: var(--texto-suave);
+}
+
+.boton-util{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    margin-block: 5px;
+    padding: 0 13px 0 11px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r-pildora);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--texto-suave);
+    transition: background var(--suave), border-color var(--suave), color var(--suave);
+}
+
+.boton-util .cuantos{
+    font-variant-numeric: tabular-nums;
+}
+
+.boton-util[aria-pressed="true"]{
+    border-color: var(--cristal);
+    background: var(--profundo);
+    color: #fff;
+}
+
+@media (hover: hover){
+    .enlace-resena:hover{
+        color: var(--hielo);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .boton-util:hover{
+        border-color: var(--borde-fuerte);
+        color: var(--hielo);
+    }
+}
+
+/* ---------- Respuestas ---------- */
+.resena-hilo:not(:empty){
+    margin: 4px 0 10px;
+    padding-left: 16px;
+    border-left: 2px solid var(--borde);
+}
+
+.respuestas{
+    display: grid;
+    gap: 6px;
+}
+
+.respuesta{
+    display: flex;
+    gap: 10px;
+    padding-top: 6px;
+}
+
+.respuesta .cara{
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+}
+
+.respuesta > div{
+    flex: 1;
+    min-width: 0;
+}
+
+.respuesta .resena-texto{
+    margin-top: 2px;
+    font-size: 14.5px;
+}
+
+.respuesta .resena-acciones{
+    margin-top: 0;
+}
+
+.respuesta .reportar-resena{
+    margin-left: 0;
+}
+
+.respuesta .enlace-resena{
+    min-height: 36px;
+    font-size: 13px;
+}
+
+.responder{
+    display: grid;
+    gap: 6px;
+    padding: 10px 0 6px;
+}
+
+.responder .ventana-botones, .redactor .ventana-botones{
+    margin-top: 4px;
+}
+
+/* ---------- Escribir la tuya ---------- */
+.redactor{
+    display: grid;
+    gap: 14px;
+}
+
+.redactor h3{
+    margin: 0;
+    outline: none;
+}
+
+.notas legend{
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+.notas legend span{
+    font-weight: 400;
+    color: var(--texto-tenue);
+}
+
+.notas-fila{
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+    max-width: 520px;
+}
+
+.nota{
+    position: relative;
+    cursor: pointer;
+}
+
+.nota input{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.nota span{
+    display: grid;
+    place-items: center;
+    height: 44px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r-chico);
+    background: var(--campo);
+    font-family: var(--titulos);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--texto-suave);
+    transition: background var(--suave), border-color var(--suave), color var(--suave);
+}
+
+.nota.hasta-aqui span{
+    border-color: var(--borde-fuerte);
+    background: var(--profundo);
+    color: #fff;
+}
+
+.nota input:checked + span{
+    border-color: var(--cristal);
+    background: var(--cristal);
+    color: var(--fondo);
+}
+
+.nota input:focus-visible + span{
+    outline: 2px solid var(--acero);
+    outline-offset: 2px;
+}
+
+@media (hover: hover){
+    .nota:hover span{
+        border-color: var(--cristal);
+    }
+}
+
+.notas-dice{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 34px;
+    font-size: 14px;
+    color: var(--hielo);
+}
+
+.notas-dice .enlace-resena{
+    min-height: 34px;
+}
+
+.redactor .campo textarea{
+    min-height: 118px;
+    max-height: 420px;
+    line-height: 1.55;
+}
+
+.redactor .elegir, .responder .elegir{
+    margin-block: -6px;
+}
+
+.redactor .firma, .responder .firma{
+    padding: 4px 0;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 768px){
+    .notas-fila{
+        gap: 4px;
+    }
+
+    .resena-hilo:not(:empty){
+        padding-left: 12px;
+    }
+
+    .resena.mia{
+        padding: 13px 13px 4px;
+    }
+
+    .resena-acciones{
+        gap: 0 14px;
+    }
+
+    /* Aquí no cabe el texto: queda la bandera, con su nombre para los lectores de pantalla. Va fija a la derecha:
+       si lo demás no cabe en un renglón, ella no baja */
+    .resena-acciones:has(> .reportar-resena){
+        position: relative;
+        padding-right: 34px;
+    }
+
+    .reportar-resena{
+        position: absolute;
+        top: 0;
+        right: -14px;
+        justify-content: center;
+        min-width: 44px;
+    }
+
+    .respuesta .reportar-resena{
+        position: static;
+        justify-content: flex-start;
+    }
+
+    .reportar-resena span{
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .reportar-resena svg{
+        width: 17px;
+        height: 17px;
+    }
+}
+
+/* En la página propia de la obra van sin sus botones: el aire de abajo lo pone la reseña */
+.resena:not(:has(> .resena-acciones)){
+    padding-bottom: 16px;
+}
+
+/* ---------- Movimiento ---------- */
+@media (prefers-reduced-motion: no-preference){
+    .resena, .lectores-invita, .redactor, .respuestas, .responder{
+        animation: encender 240ms ease backwards;
+    }
+}

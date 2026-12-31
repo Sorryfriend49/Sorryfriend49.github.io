@@ -1,11 +1,11 @@
 /* ===================================
    FROZEN PROJECT: la lista liviana del catálogo y una ficha por obra
-   La página no baja obras.json ni datos/comunidad.json (con miles de obras serían muchos
-   megas). Este programa arma, a partir de ellos:
+   La página no baja obras.json, datos/comunidad.json ni datos/novelas.json (con miles de obras
+   serían muchos megas). Este programa arma, a partir de ellos:
    - datos/lista.json: lo que necesitan el catálogo, los filtros, Inicio y la biblioteca
      (títulos, portada, tipo, géneros, fecha, puntaje, lectores, etiquetas…), una obra por
      línea. Es lo único que baja la página al abrir.
-   - datos/nombres.json: los otros nombres de cada obra, por su número de AniList: primero el
+   - datos/nombres.json: los otros nombres de cada obra, por su número (ver claveDe): primero el
      original («» si no tiene) y después los demás. Son el 40 % del peso y solo hacen falta para
      buscar: se bajan al ir a hacerlo.
    - datos/fichas/<id>.json: lo demás, que se baja recién al abrir la ficha de esa obra
@@ -21,7 +21,7 @@
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { capitulosPlausibles, etiquetasAlDia, fuentesConPuntaje } from './analisis.mjs';
+import { capitulosPlausibles, claveDe, combinarPuntajes, etiquetasAlDia, fuentesConPuntaje } from './analisis.mjs';
 
 export const CARPETA_FICHAS = 'datos/fichas';
 const PORTADAS = 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/';
@@ -40,18 +40,22 @@ const sinVacios = objeto => Object.fromEntries(Object.entries(objeto).filter(([,
    las mismas obras (el que escribe y el que dibuja), van juntos: «Más de Carnby Kim y Yeong-Chan Hwang».
    Devuelve una función: obra -> [{ autores: [nombres], obras: [ids] }] */
 export const MAX_DEL_AUTOR = 8;
-const nombreClave = nombre => String(nombre || '').normalize('NFKC').trim().toLowerCase();
-export function indiceDeAutores(catalogo, porAniList = {}){
-    const obrasDe = new Map();      // nombre en minúsculas -> [{ id, anilist, lectores }]
+// «Tian Can Tudou» y «Tian Can Tu Dou» son la misma persona: no cuentan espacios, guiones ni tildes
+const nombreClave = nombre => String(nombre || '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+export function indiceDeAutores(catalogo, porNumero = {}){
+    const tambien = new Map();      // otro nombre de la misma persona -> el que se usa aquí (lo anota novelas.mjs)
+    for (const o of (catalogo && catalogo.obras) || []) for (const a of (o && Array.isArray(o.autores)) ? o.autores : []) if (a && a.otro) tambien.set(nombreClave(a.otro), nombreClave(a.nombre));
+    const quienEs = a => { const clave = nombreClave(a && a.nombre); return tambien.get(clave) || clave; };
+    const obrasDe = new Map();      // esa clave -> [{ id, numero, lectores }]
     for (const o of (catalogo && catalogo.obras) || []){
         if (!o || !o.id || !Array.isArray(o.autores)) continue;
-        const c = porAniList[String(o.ids && o.ids.anilist)] || null;
+        const c = porNumero[String(claveDe(o))] || null;
         const lectores = (c && c.popularidad) || (o.comunidad && o.comunidad.anilist && o.comunidad.anilist.popularidad) || 0;
         for (const a of o.autores){
-            const clave = nombreClave(a && a.nombre);
+            const clave = quienEs(a);
             if (!clave) continue;
             if (!obrasDe.has(clave)) obrasDe.set(clave, []);
-            if (!obrasDe.get(clave).some(x => x.id === o.id)) obrasDe.get(clave).push({ id: o.id, anilist: o.ids && o.ids.anilist, lectores });
+            if (!obrasDe.get(clave).some(x => x.id === o.id)) obrasDe.get(clave).push({ id: o.id, numero: claveDe(o), lectores });
         }
     }
     return o => {
@@ -59,8 +63,8 @@ export function indiceDeAutores(catalogo, porAniList = {}){
         const lectura = (o && o.lectura) || {};
         const yaSalen = new Set([lectura.orden, lectura.versiones, lectura.relacionadas].flatMap(l => l || []).map(n => n && n.anilist));
         for (const a of (o && Array.isArray(o.autores)) ? o.autores : []){
-            const otras = (obrasDe.get(nombreClave(a && a.nombre)) || [])
-                .filter(x => x.id !== o.id && !yaSalen.has(x.anilist))
+            const otras = (obrasDe.get(quienEs(a)) || [])
+                .filter(x => x.id !== o.id && !yaSalen.has(x.numero))
                 .sort((x, y) => y.lectores - x.lectores || x.id.localeCompare(y.id))
                 .slice(0, MAX_DEL_AUTOR)
                 .map(x => x.id);
@@ -73,17 +77,17 @@ export function indiceDeAutores(catalogo, porAniList = {}){
     };
 }
 
-/* «Para ti» (Inicio): las otras obras del catálogo relacionadas con una, por su número de AniList.
+/* «Para ti» (Inicio): las otras obras del catálogo relacionadas con una, por su número (ver claveDe).
    h: de la misma historia (orden de lectura, su novela o su manga, e historias relacionadas), a: de los mismos autores,
-   r: las que recomiendan los lectores de AniList, en su orden. La página junta estas pistas con tu
+   r: las que recomiendan los lectores de AniList (o MangaUpdates, en sus novelas), en su orden. La página junta estas pistas con tu
    biblioteca, en tu navegador, para recomendarte obras. Devuelve null si no hay ninguna. */
-export function relacionadasDe(o, { enCatalogo, anilistDe, grupos = [], recomendaciones = [] }){
-    const propio = o && o.ids && o.ids.anilist;
+export function relacionadasDe(o, { enCatalogo, numeroDe, grupos = [], recomendaciones = [] }){
+    const propio = claveDe(o);
     const solo = ids => [...new Set(ids)].filter(id => Number.isInteger(id) && id !== propio && enCatalogo.has(id));
     const lectura = (o && o.lectura) || {};
     const rel = {
         h: solo([...(lectura.orden || []), ...(lectura.versiones || []), ...(lectura.relacionadas || [])].map(n => n && n.anilist)),
-        a: solo(grupos.flatMap(g => (g && g.obras) || []).map(id => anilistDe.get(id))),
+        a: solo(grupos.flatMap(g => (g && g.obras) || []).map(id => numeroDe.get(id))),
         r: solo((recomendaciones || []).map(x => x && x.anilist))
     };
     const conAlgo = sinVacios(rel);
@@ -117,21 +121,108 @@ export function puntajeDeAntes(historial, idAniList, hoy){
     return candidatas.length ? [candidatas[0].valor, candidatas[0].dias] : null;
 }
 
+/* Las novelas coreanas y chinas (datos/novelas.json, ver novelas.mjs) se juntan con las demás obras, como si
+   hubieran salido de obras.json y de datos/comunidad.json, y cada una queda enlazada con sus adaptaciones y con
+   las otras novelas de su historia. ids: datos/ids.json (qué novela es la original de cada manhwa o manhua, y el
+   número de cada obra en MangaUpdates, para sus recomendaciones). Devuelve { catalogo, comunidad } nuevos. */
+const MAX_RECOMENDADAS_NOVELA = 6;
+const TEMAS_SUFICIENTES = 5, MAX_TEMAS_NOVELA = 8;
+// Novelas que se parecen: comparten temas (etiquetas; pesa más el que tienen pocas) y casi los mismos géneros. No se
+// mezclan las de amor con las de pura acción, ni las de romance entre chicos o entre chicas con las demás.
+// novelas: [{ mu, etiquetas: [ids], generos, lectores }]. Devuelve una función: número -> los de las que más se le parecen
+const PARECIDO_MINIMO = 0.3, GENEROS_EN_COMUN = 0.4;
+const DE_PAREJAS = ['boys-love', 'yuri'];
+export function parecidas(novelas){
+    const cuantas = {};
+    novelas.forEach(n => n.etiquetas.forEach(e => { cuantas[e] = (cuantas[e] || 0) + 1; }));
+    const peso = e => Math.log(novelas.length / cuantas[e]) ** 2;
+    const largo = new Map(novelas.map(n => [n, Math.sqrt(n.etiquetas.reduce((suma, e) => suma + peso(e), 0)) || 1]));
+    const deAmor = n => n.generos.includes('romance') && !n.generos.includes('accion');
+    const deAccion = n => n.generos.includes('accion') && !n.generos.includes('romance');
+    const combinan = (a, b) => !(deAmor(a) && deAccion(b)) && !(deAccion(a) && deAmor(b)) && DE_PAREJAS.every(e => a.etiquetas.includes(e) === b.etiquetas.includes(e));
+    const porMU = new Map(novelas.map(n => [n.mu, n]));
+    return mu => {
+        const n = porMU.get(mu);
+        return novelas.filter(otra => otra !== n && combinan(n, otra)).map(otra => {
+            const temas = n.etiquetas.filter(e => otra.etiquetas.includes(e)).reduce((suma, e) => suma + peso(e), 0) / (largo.get(n) * largo.get(otra));
+            const iguales = n.generos.filter(g => otra.generos.includes(g)).length;
+            const generos = iguales / (n.generos.length + otra.generos.length - iguales || 1);
+            const parecido = temas && generos >= GENEROS_EN_COMUN ? temas * 0.65 + generos * 0.35 : 0;
+            return { mu: otra.mu, parecido, orden: parecido + Math.log10((otra.lectores || 0) + 10) * 0.03 };
+        }).filter(x => x.parecido >= PARECIDO_MINIMO).sort((x, y) => y.orden - x.orden || x.mu - y.mu).map(x => x.mu);
+    };
+}
+
+export function juntarNovelas(catalogo, comunidad, novelas, ids){
+    const suyas = ((novelas && novelas.obras) || []).filter(n => n && n.id && n.ids && Number.isInteger(n.ids.mu) && n.portada);
+    if (!suyas.length) return { catalogo, comunidad };
+    const guardados = (ids && ids.obras) || {};
+    const media = Number(comunidad && comunidad.mediaCatalogo) || 75;
+    const comics = ((catalogo && catalogo.obras) || []).filter(o => o && o.ids && Number.isInteger(o.ids.anilist));
+    const lectoresDe = o => (o.comunidad && o.comunidad.anilist && o.comunidad.anilist.popularidad) || 0;
+    const novelaDe = o => (guardados[String(o.ids.anilist)] || {}).novela;
+    const estan = new Set(suyas.map(n => n.ids.mu));
+    // Número de MangaUpdates -> el de aquí: las novelas de esta lista y las obras de AniList que también están ahí
+    const deMU = new Map(suyas.map(n => [n.ids.mu, -n.ids.mu]));
+    for (const o of comics){ const n = Number((guardados[String(o.ids.anilist)] || {}).mangaupdates); if (n && !deMU.has(n)) deMU.set(n, o.ids.anilist); }
+    const adaptaciones = new Map();
+    for (const o of [...comics].sort((a, b) => lectoresDe(b) - lectoresDe(a))){
+        const n = novelaDe(o);
+        if (estan.has(n)) adaptaciones.set(n, [...(adaptaciones.get(n) || []), o.ids.anilist]);
+    }
+    const conSuNovela = ((catalogo && catalogo.obras) || []).map(o => {
+        const n = o && o.ids && Number.isInteger(o.ids.anilist) ? novelaDe(o) : null;
+        return !estan.has(n) ? o : { ...o, lectura: { ...(o.lectura || {}), versiones: [{ anilist: -n, relacion: 'original' }, ...((o.lectura && o.lectura.versiones) || [])] } };
+    });
+    // Qué leer después: las que MangaUpdates relaciona con ella, las que recomiendan los lectores de su cómic (en
+    // novela, si está aquí) y, para completar, las que más se le parecen
+    const opinion = (comunidad && comunidad.obras) || {};
+    const comicDe = new Map(comics.map(o => [o.ids.anilist, o]));
+    const enNovela = anilist => { const n = comicDe.has(anilist) ? novelaDe(comicDe.get(anilist)) : null; return estan.has(n) ? -n : anilist; };
+    const delComic = anilist => ((opinion[String(anilist)] || {}).recomendaciones || []).filter(r => r && comicDe.has(r.anilist)).map(r => enNovela(r.anilist));
+    // Sus temas: los que votan en MangaUpdates y, si son pocos, también los de su cómic en AniList (es la misma historia)
+    const temasDe = n => {
+        const suyos = n.etiquetas || [];
+        const delCuento = (adaptaciones.get(n.ids.mu) || []).slice(0, 1).flatMap(anilist => etiquetasAlDia((opinion[String(anilist)] || {}).etiquetas)).filter(e => !e.en && !suyos.some(x => x.id === e.id));
+        return { propios: suyos.length >= TEMAS_SUFICIENTES ? suyos : [...suyos, ...delCuento.map(({ id, nombre }) => ({ id, nombre }))].slice(0, MAX_TEMAS_NOVELA), todos: [...suyos, ...delCuento].map(e => e.id) };
+    };
+    const temas = new Map(suyas.map(n => [n.ids.mu, temasDe(n)]));
+    const seParecen = parecidas(suyas.map(n => ({ mu: n.ids.mu, etiquetas: temas.get(n.ids.mu).todos, generos: n.generos || [], lectores: n.lectores })));
+    const obras = [], opiniones = {};
+    for (const n of suyas){
+        const versiones = (adaptaciones.get(n.ids.mu) || []).map(anilist => ({ anilist, relacion: 'adaptación' }));
+        const relacionadas = (n.relacionadas || []).filter(([mu]) => estan.has(mu) && mu !== n.ids.mu).map(([mu, relacion]) => ({ anilist: -mu, relacion }));
+        const yaSalen = new Set([...versiones, ...relacionadas].map(x => x.anilist));
+        const terminada = n.estado === 'terminado';
+        obras.push({ ...n, capitulos: terminada ? n.capitulos : null, tomos: terminada ? n.tomos : null, porCapitulos: Boolean(n.capitulos),
+            lectura: versiones.length || relacionadas.length ? sinVacios({ versiones, relacionadas }) : null });
+        opiniones[String(-n.ids.mu)] = {
+            puntaje: combinarPuntajes(n.fuentes, media), fuentes: n.fuentes || {}, popularidad: n.lectores || null, listas: n.listas || null, etiquetas: temas.get(n.ids.mu).propios,
+            capitulos: n.capitulos || n.tomos ? { ultimo: n.capitulos || null, tomos: n.tomos || null } : null,
+            recomendaciones: [...new Set([...(n.recomendadas || []).map(mu => deMU.get(mu)), ...versiones.flatMap(v => delComic(v.anilist)).slice(0, 4), ...seParecen(n.ids.mu).map(mu => -mu)]
+                .filter(x => x && x !== -n.ids.mu && !yaSalen.has(x)))].slice(0, MAX_RECOMENDADAS_NOVELA).map(anilist => ({ anilist })),
+            revisada: n.revisada || null
+        };
+    }
+    return { catalogo: { ...catalogo, obras: [...conSuNovela, ...obras] }, comunidad: comunidad ? { ...comunidad, obras: { ...comunidad.obras, ...opiniones } } : { obras: opiniones } };
+}
+
 export function armarLista(catalogo, comunidad, historial = null){
-    const porAniList = (comunidad && comunidad.obras) || {};
+    const porNumero = (comunidad && comunidad.obras) || {};
     // «Hoy» para la evolución del puntaje: cuándo se generó la opinión de la comunidad
     const hoy = comunidad && typeof comunidad.generado === 'string' ? comunidad.generado.slice(0, 10) : null;
     const etiquetas = {};
     const obras = [];
-    const nombres = new Map();      // número de AniList -> [nombre original, los otros…]
+    const nombres = new Map();      // número de la obra -> [nombre original, los otros…]
     const fichas = new Map();
-    const masDelAutor = indiceDeAutores(catalogo, porAniList);
-    const delCatalogo = ((catalogo && catalogo.obras) || []).filter(o => o && o.id && o.ids && Number.isInteger(o.ids.anilist));
-    const enCatalogo = new Set(delCatalogo.map(o => o.ids.anilist));
-    const anilistDe = new Map(delCatalogo.map(o => [o.id, o.ids.anilist]));
+    const masDelAutor = indiceDeAutores(catalogo, porNumero);
+    const delCatalogo = ((catalogo && catalogo.obras) || []).filter(o => o && o.id && claveDe(o) !== null);
+    const enCatalogo = new Set(delCatalogo.map(claveDe));
+    const numeroDe = new Map(delCatalogo.map(o => [o.id, claveDe(o)]));
     for (const o of (catalogo && catalogo.obras) || []){
         if (!o || !o.id || !o.titulo) continue;
-        const c = porAniList[String(o.ids && o.ids.anilist)] || null;
+        const numero = claveDe(o);
+        const c = porNumero[String(numero)] || null;
         const grupos = masDelAutor(o);
         const anilist = (o.comunidad && o.comunidad.anilist) || {};
         const deLaObra = etiquetasAlDia(c && c.etiquetas);
@@ -140,12 +231,13 @@ export function armarLista(catalogo, comunidad, historial = null){
         // Capítulos publicados hasta ahora (MangaUpdates, Kitsu o MangaDex), sin los imposibles
         const publicados = capitulosPlausibles(c && c.capitulos);
         const fuentes = fuentesConPuntaje(c && c.fuentes);
-        const novela = o.tipo === 'novela';
+        // Las novelas se cuentan por tomos, salvo las que salieron en internet (las coreanas y casi todas las chinas)
+        const novela = o.tipo === 'novela' && !o.porCapitulos;
         // Tomos de una novela que sigue saliendo: los publicados. AniList a veces ya cuenta los anunciados
         const tomosNovela = novela ? (o.estado !== 'terminado' && publicados && publicados.tomos) || o.tomos || (publicados && publicados.tomos) || null : null;
         const t = o.titulos || {};
         const otros = Array.isArray(o.sinonimos) ? o.sinonimos : [];
-        if ((t.nativo || otros.length) && o.ids && Number.isInteger(o.ids.anilist)) nombres.set(o.ids.anilist, [t.nativo || '', ...otros]);
+        if ((t.nativo || otros.length) && numero !== null) nombres.set(numero, [t.nativo || '', ...otros]);
         // Lo que la página necesita sin abrir la ficha (los géneros van siempre, aunque estén vacíos)
         obras.push({ ...sinVacios({
             id: o.id,
@@ -153,6 +245,8 @@ export function armarLista(catalogo, comunidad, historial = null){
             // (el inglés, solo si no es el mismo título; el original va en la ficha y en nombres.json)
             titulos: sinVacios({ romaji: t.romaji, ingles: t.ingles === o.titulo ? null : t.ingles }),
             tipo: o.tipo,
+            // De dónde es, solo en las novelas que no son japonesas: 'ko', 'zh' o 'en'
+            idioma: o.idioma,
             estado: o.estado,
             inicio: o.inicio,
             // Tiene dónde leerla o comprar los tomos en español (oficial): filtro «En español» del catálogo
@@ -161,11 +255,13 @@ export function armarLista(catalogo, comunidad, historial = null){
             anime: o.anime && o.anime.estrenado ? 1 : null,
             // Capítulos (filtro «Extensión»): los de AniList si ya terminó; si sigue saliendo, los
             // publicados hasta ahora según MangaUpdates, Kitsu o MangaDex (lo mismo que dice la ficha).
-            // Las novelas se cuentan por tomos: ahí van sus tomos
+            // Las novelas se cuentan por tomos: ahí van sus tomos (y «caps» marca las que van por capítulos)
             cap: tomosNovela || (!novela && (o.capitulos || (publicados && publicados.ultimo))) || null,
+            caps: o.porCapitulos ? 1 : null,
             generos: o.generos,
             portada: typeof o.portada === 'string' && o.portada.startsWith(PORTADAS) ? o.portada.slice(PORTADAS.length) : o.portada,
             portadaGrande: o.portadaGrande,
+            chica: o.chica ? 1 : null,          // su portada mide menos de lo que ocupa: se muestra enmarcada
             color: o.color,
             ids: o.ids,
             // Opinión en corto: puntaje combinado (y de qué comunidades), votos, confianza, lectores, actividad, tendencia y etiquetas
@@ -175,6 +271,8 @@ export function armarLista(catalogo, comunidad, historial = null){
                 confianza: c && c.puntaje ? c.puntaje.confianza : null,
                 fuentes: c && c.puntaje ? Object.keys(fuentes) : null,      // de qué comunidades sale el puntaje
                 lectores: (c && c.popularidad) || anilist.popularidad || null,
+                // En las que no están en AniList ese número es una cuenta para ordenarlas: aquí, el de verdad y de qué sitio es
+                listas: c && c.listas,
                 semana: Number.isFinite(actividad.semana) ? actividad.semana : null,
                 leyendo: actividad.leyendo || null,
                 tendencia: c && c.tendencia && Number.isFinite(c.tendencia.lectores) ? [c.tendencia.lectores, c.tendencia.dias || 7] : null,
@@ -182,12 +280,12 @@ export function armarLista(catalogo, comunidad, historial = null){
                 // Colecciones del catálogo (ver esAclamada y divideOpiniones) y el puntaje de hace un mes
                 acl: c && esAclamada(fuentes) ? 1 : null,
                 div: c && divideOpiniones(c.distribucion) ? 1 : null,
-                antes: c && c.puntaje && hoy ? puntajeDeAntes(historial, String(o.ids.anilist), hoy) : null
+                antes: c && c.puntaje && hoy ? puntajeDeAntes(historial, String(numero), hoy) : null
             }),
             // Su novela, o sus versiones con dibujos, si están en el catálogo (la ficha lleva de una a la otra)
             ver: ((o.lectura && o.lectura.versiones) || []).map(n => n.anilist).filter(n => enCatalogo.has(n)),
             // Pistas para «Para ti» en Inicio (ver relacionadasDe)
-            rel: relacionadasDe(o, { enCatalogo, anilistDe, grupos, recomendaciones: c && c.recomendaciones })
+            rel: relacionadasDe(o, { enCatalogo, numeroDe, grupos, recomendaciones: c && c.recomendaciones })
         }), generos: Array.isArray(o.generos) ? o.generos : [] });
         // Lo que se baja al abrir la ficha
         fichas.set(o.id, sinVacios({
@@ -251,7 +349,9 @@ export async function escribirLista({ raiz, registro = console.log } = {}){
     const catalogo = await leer(ruta('obras.json'), { obras: [] });
     const comunidad = await leer(ruta('datos/comunidad.json'), null);
     const historial = await leer(ruta('datos/historial.json'), null);
-    const { lista, nombres, fichas } = armarLista(catalogo, comunidad, historial);
+    const novelas = await leer(ruta('datos/novelas.json'), null);
+    const juntas = juntarNovelas(catalogo, comunidad, novelas, await leer(ruta('datos/ids.json'), null));
+    const { lista, nombres, fichas } = armarLista(juntas.catalogo, juntas.comunidad, historial);
 
     await mkdir(ruta(CARPETA_FICHAS), { recursive: true });
     await writeFile(ruta('datos/lista.json'), textoLista(lista));

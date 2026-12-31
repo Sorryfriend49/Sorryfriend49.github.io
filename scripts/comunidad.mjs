@@ -27,7 +27,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
     METODO, combinarPuntajes, analizarDistribucion, analizarResenas, calcularTendencia, coincidencia, elegirSerie,
-    normalizarTitulo, redondear, capitulosDeMangaUpdates, frasesConTemas, tonosConPalabras, evaluarTono, sumarEvaluaciones, aciertoEquilibrado,
+    normalizarTitulo, redondear, capitulosDeMangaUpdates, novelaOriginal, frasesConTemas, tonosConPalabras, evaluarTono, sumarEvaluaciones, aciertoEquilibrado,
     analizarActividad, prepararEtiquetas, prepararRecomendaciones, capitulosPlausibles, juntarCapitulos, fuentesConPuntaje,
     capitulosDeMangaDex, elegirMangaDex, soloTomos, MIN_RESENAS_TEMAS
 } from './analisis.mjs';
@@ -244,7 +244,7 @@ async function traerMangaUpdates(pedir, obra, guardado, fecha){
     if (guardado && guardado.mangaupdates){
         const serie = await pedir(`${MANGAUPDATES}/series/${guardado.mangaupdates}`);
         return { id: guardado.mangaupdates, titulo: serie.title || guardado.mangaupdatesTitulo, datos: datosMangaUpdates(serie),
-            capitulos: capitulosDeMangaUpdates(serie), buscado: guardado.buscado };
+            capitulos: capitulosDeMangaUpdates(serie), novela: novelaOriginal(serie), buscado: guardado.buscado };
     }
     if (guardado && guardado.buscado && diasEntre(guardado.buscado, fecha) < DIAS_PARA_REBUSCAR){
         return { id: null, datos: null, buscado: guardado.buscado, sinConsulta: true };   // ya se buscó hace poco y no estaba
@@ -271,7 +271,7 @@ async function traerMangaUpdates(pedir, obra, guardado, fecha){
         let detalles = null;
         try { detalles = await pedir(`${MANGAUPDATES}/series/${serie.series_id}`); } catch { detalles = null; }
         return { id: serie.series_id, titulo: serie.title, nueva: true, votos: serie.rating_votes, anio: serie.year,
-            datos: datosMangaUpdates(detalles || serie), capitulos: capitulosDeMangaUpdates(detalles || serie), buscado: fecha };
+            datos: datosMangaUpdates(detalles || serie), capitulos: capitulosDeMangaUpdates(detalles || serie), novela: novelaOriginal(detalles), buscado: fecha };
     }
     return { id: null, datos: null, buscado: fecha };
 }
@@ -578,6 +578,8 @@ export async function ejecutar({
         }
         if (mu){
             if (mu.id){ guardado.mangaupdates = mu.id; guardado.mangaupdatesTitulo = mu.titulo; }
+            // La novela original de un manhwa o un manhua: novelas.mjs la trae, y su ficha lleva de una a la otra
+            if (mu.novela && (obra.tipo === 'manhwa' || obra.tipo === 'manhua')) guardado.novela = mu.novela;
             guardado.buscado = mu.buscado;
             guardado.emparejador = EMPAREJADOR;
             if (mu.datos) fuentes.mangaupdates = mu.datos;

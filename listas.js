@@ -2,7 +2,8 @@
    FROZEN PROJECT: listas para compartir
    Tops y recomendaciones que arma la gente («Mi top 10 de manhwa»). Una lista es pública (sale en Explorar)
    o privada: no sale en ninguna parte y solo la abre quien tenga su enlace.
-   Este archivo y listas.css se bajan al entrar al apartado (cargarListas, en sitio.js). Sus direcciones:
+   Este archivo y listas.css se bajan al entrar al apartado (cargarListas, en sitio.js), junto con escribir.js, que
+   trae las ventanas, tu nombre público y la revisión de lo que se escribe. Sus direcciones:
      #listas                 explorar (?q= buscar · ?orden=recientes · ?de= las de un autor · ?con= las que traen una obra)
      #listas?ver=mias        las tuyas, la que dejaste a medias y las que te gustaron
      #listas?lista=<código>  una lista
@@ -12,9 +13,10 @@
    una, lo que llevas queda en este navegador. Lo que escribe la gente se pone siempre como texto, nunca como HTML.
 =================================== */
 (() => {
-    const { Frozen, FrozenCatalogo: Catalogo, FrozenCuenta: Cuenta, FrozenBiblioteca: Biblioteca } = window;
+    const { Frozen, FrozenCatalogo: Catalogo, FrozenCuenta: Cuenta, FrozenBiblioteca: Biblioteca, FrozenEscribir: Escribir } = window;
     const zona = document.getElementById('zonaListas');
-    const { crear, trazo, imagenPortada, colorDePlaca, avisar, puntaje, textoPuntaje } = Catalogo;
+    const { crear, imagenPortada, colorDePlaca, avisar, puntaje, textoPuntaje } = Catalogo;
+    const { icono, plantilla, boton, enlace, leerNav, guardarNav, estirar, abrirVentana, preguntar, explicar, revisarTexto } = Escribir;
 
     const MAX_OBRAS = 100;            // por lista. Estos topes también los revisa la base
     const MIN_PUBLICA = 3;            // obras que necesita para ser pública
@@ -31,51 +33,9 @@
     const formatoFecha = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short', year: 'numeric' });
 
     // ---------- Pequeñas ayudas ----------
-    const ICONOS = {
-        mas: '<path d="M12 5v14M5 12h14"/>',
-        listo: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-        cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
-        atras: '<path d="M15 18l-6-6 6-6"/>',
-        buscar: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
-        compartir: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4.1M8.3 13.2l7.4 4.1"/>',
-        candado: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-        mundo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4.7 5.4-4.7 12.6 0 18M12 3c4.7 5.4 4.7 12.6 0 18"/>',
-        lapiz: '<path d="M4.5 19.5l1-4.2L16.3 4.5a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.7 18.5z"/><path d="M14.3 6.5l3.2 3.2"/>',
-        corazon: '<path d="M12 20.5s-7.3-4.5-9.3-9c-1.5-3.3.5-7 4-7 2.2 0 3.7 1.2 5.3 3.2 1.6-2 3.1-3.2 5.3-3.2 3.5 0 5.5 3.7 4 7-2 4.5-9.3 9-9.3 9z"/>',
-        enlace: '<path d="M10 14a4.2 4.2 0 0 0 6 0l3.2-3.2a4.2 4.2 0 0 0-6-6L12 6"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3.2 3.2a4.2 4.2 0 0 0 6 6L12 18"/>',
-        copo: '<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
-        bajar: '<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>',
-        historia: '<rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M6 16.5l3.6-3.6 3 3 2.2-2.2 3.2 3.2"/><path d="M10 7.8h.01" stroke-width="3"/>',
-        guardar: '<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/>',
-        asa: '<path stroke-width="3" d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>'
-    };
-    const icono = (nombre, tamano = 18) => trazo(ICONOS[nombre], tamano);
-    // Solo para lo que está escrito aquí: lo de la gente entra después, como texto
-    function plantilla(html){
-        const t = document.createElement('template');
-        t.innerHTML = html.trim();
-        return t.content.firstElementChild;
-    }
-    function boton(clase, texto, alTocar, dibujo){
-        const b = crear('button', clase);
-        b.type = 'button';
-        if (dibujo) b.innerHTML = icono(dibujo);
-        if (texto) b.append(crear('span', null, texto));
-        if (alTocar) b.addEventListener('click', alTocar);
-        return b;
-    }
-    function enlace(clase, texto, href, dibujo){
-        const a = crear('a', clase);
-        a.href = href;
-        if (dibujo) a.innerHTML = icono(dibujo);
-        a.append(crear('span', null, texto));
-        return a;
-    }
     const cuantasObras = n => n === 1 ? '1 obra' : `${formatoNumero.format(n)} obras`;
     const enumerar = lista => lista.length < 2 ? lista.join('') : `${lista.slice(0, -1).join(', ')} y ${lista[lista.length - 1]}`;
     const obrasDe = ids => (ids || []).map(id => Catalogo.obra(id)).filter(Boolean);
-    const leerNav = clave => { try { return sessionStorage.getItem(clave); } catch (e){ return null; } };
-    const guardarNav = (clave, valor) => { try { if (valor) sessionStorage.setItem(clave, valor); else sessionStorage.removeItem(clave); } catch (e){} };
 
     // ---------- Las direcciones ----------
     const hashLista = id => '#listas?lista=' + encodeURIComponent(id);
@@ -199,7 +159,8 @@
     const DE_FROZEN = [
         { id: 'frozen-mejores', titulo: 'Las 10 mejor valoradas', ver: '#catalogo?orden=valorados',
             descripcion: 'Las de mejor puntaje juntando lo que opinan AniList, MyAnimeList, Kitsu y MangaUpdates.',
-            elegir: obras => deMejorAPeor(obras) },
+            // (con al menos tres de esas comunidades: el de una sola no se puede comparar con el de cuatro)
+            elegir: obras => deMejorAPeor(obras.filter(o => o.op && (o.op.fuentes || []).length >= 3)) },
         { id: 'frozen-semana', titulo: 'Lo más leído de la semana', ver: '#catalogo?orden=tendencia',
             descripcion: 'Las obras con más movimiento en AniList en los últimos 7 días. Cambia cada día.',
             elegir: obras => obras.sort(Catalogo.ORDENES.tendencia) },
@@ -213,8 +174,11 @@
             descripcion: 'Los más leídos entre los que tienen 8 o más de puntaje.',
             elegir: paraEmpezar('manhwa') },
         { id: 'frozen-novela', titulo: 'Novelas para empezar', ver: '#catalogo?tipo=novela',
-            descripcion: 'Las novelas ligeras más leídas entre las que tienen 8 o más de puntaje.',
-            elegir: paraEmpezar('novela') },
+            descripcion: 'Las novelas ligeras japonesas más leídas entre las que tienen 8 o más de puntaje.',
+            elegir: obras => paraEmpezar('novela')(obras.filter(o => !o.idioma)) },
+        { id: 'frozen-novelas-web', titulo: 'Novelas coreanas y chinas para empezar', ver: '#catalogo?tipo=novela',
+            descripcion: 'De estas salen muchos de los manhwas y manhuas que conoces. Las más leídas entre las que tienen 8 o más de puntaje.',
+            elegir: obras => paraEmpezar('novela')(obras.filter(o => o.idioma)) },
         { id: 'frozen-cortas', titulo: 'Para leer en un fin de semana', ver: '#catalogo?col=cortas&orden=valorados',
             descripcion: 'Ya terminaron y son cortas: empiezas el viernes y sabes el final el domingo.',
             elegir: obras => deMejorAPeor(obras.filter(o => Catalogo.cumpleColeccion(o, 'cortas'))) },
@@ -370,51 +334,6 @@
         }
     }
 
-    // ---------- Diálogos ----------
-    let numeroDialogo = 0;
-    function abrirVentana(titulo, ...contenido){
-        const d = crear('dialog', 'dialogo');
-        const cabecera = crear('div', 'dialogo-cabecera');
-        const h = crear('h2', null, titulo);
-        h.id = `ventanaListas${++numeroDialogo}`;
-        d.setAttribute('aria-labelledby', h.id);
-        const cerrar = boton('boton-icono dialogo-cerrar', '', () => d.close(), 'cerrar');
-        cerrar.setAttribute('aria-label', 'Cerrar');
-        cabecera.append(h, cerrar);
-        d.append(cabecera, ...contenido);
-        d.addEventListener('click', e => {
-            const r = d.getBoundingClientRect();
-            if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
-        });
-        d.addEventListener('close', () => setTimeout(() => d.remove(), 400));      // cuando ya se fue
-        document.body.append(d);
-        d.showModal();
-        return d;
-    }
-    // Una pregunta con sus respuestas: [{ texto, valor, clase }]. Devuelve la elegida, o null si se cerró
-    function preguntar(titulo, texto, respuestas){
-        return new Promise(resolver => {
-            let elegida = null;
-            const botones = crear('div', 'ventana-botones');
-            const d = abrirVentana(titulo, crear('p', null, texto), botones);
-            botones.append(...respuestas.map(r => boton(r.clase || 'boton-secundario', r.texto, () => { elegida = r.valor; d.close(); })));
-            d.addEventListener('close', () => resolver(elegida));
-        });
-    }
-    // Lo que dice la base cuando no deja hacer algo, en palabras de la página
-    function explicar(error){
-        const codigo = error && error.code;
-        const mensaje = (error && error.message) || '';
-        if (codigo === '23505') return 'Ese nombre ya lo usa otra persona. Prueba con otro.';
-        if (codigo === 'P0001') return mensaje.replace(/\.?$/, '.');
-        if (codigo === '23514' && /apodo_libre/.test(mensaje)) return 'Ese nombre está reservado. Prueba con otro.';
-        if (codigo === '23514' && /apodo/.test(mensaje)) return 'Ese nombre no se puede usar: de 2 a 24 letras o números, sin enlaces.';
-        if (codigo === '23514' && /publica_con_algo/.test(mensaje)) return `Para ser pública necesita al menos ${MIN_PUBLICA} obras.`;
-        if (codigo === '23514') return 'Hay un texto que no se puede guardar: revisa que no tenga enlaces ni símbolos raros.';
-        if (navigator.onLine === false) return 'No hay conexión. Lo que llevas quedó en este navegador: inténtalo cuando vuelva.';
-        return 'No se pudo guardar. Lo que llevas quedó en este navegador: inténtalo otra vez en un momento.';
-    }
-
     // ---------- Explorar y Mis listas: comparten el título y las pestañas ----------
     const portal = { altura: 0 };
     const publicas = { clave: null, cuando: 0, vez: 0, listas: [], hayMas: false };
@@ -509,7 +428,7 @@
     function pintarActivos(){
         const quitar = (clave, texto) => {
             const b = boton('filtro-activo', texto, null, null);
-            b.insertAdjacentHTML('beforeend', trazo(ICONOS.cerrar, 13, 2.6));
+            b.insertAdjacentHTML('beforeend', icono('cerrar', 13, 2.6));
             b.dataset.quitar = clave;
             b.setAttribute('aria-label', `Quitar: ${texto}`);
             return b;
@@ -610,7 +529,7 @@
     }
 
     // ---------- Mis listas ----------
-    const mias = { listas: null, gustadas: [], apodo: null, cuando: 0, pedido: null };
+    const mias = { listas: null, gustadas: [], cuando: 0, pedido: null };
     function cargarMias(){
         if (mias.listas && Date.now() - mias.cuando < AL_DIA) return Promise.resolve(mias);
         if (!mias.pedido){
@@ -618,13 +537,13 @@
             const pedido = mias.pedido = (async () => {
                 const sb = await Cuenta.cliente();
                 const revisar = ({ data, error }) => { if (error) throw error; return data; };
-                const [listas, perfil, gustadas] = await Promise.all([
+                const [listas, gustadas] = await Promise.all([
                     sb.from('listas').select(COLUMNAS).order('cambiada', { ascending: false }).then(revisar),
-                    sb.from('perfiles').select('apodo').maybeSingle().then(revisar),
-                    sb.rpc('listas_que_me_gustan').then(revisar)
+                    sb.rpc('listas_que_me_gustan').then(revisar),
+                    Escribir.saberApodo({ fresco: true })
                 ]);
                 if (Cuenta.usuario() !== de && (Cuenta.usuario() || {}).id !== de.id) throw new Error('Cambió la cuenta');
-                Object.assign(mias, { listas: listas.map(l => anotar({ ...l, mia: true })), gustadas: (gustadas || []).map(anotar), apodo: perfil ? perfil.apodo : null, cuando: Date.now() });
+                Object.assign(mias, { listas: listas.map(l => anotar({ ...l, mia: true })), gustadas: (gustadas || []).map(anotar), cuando: Date.now() });
                 pintarCuentaMias();
                 return mias;
             })().finally(() => { if (mias.pedido === pedido) mias.pedido = null; });
@@ -632,7 +551,7 @@
         return mias.pedido;
     }
     function olvidarMias(){
-        Object.assign(mias, { listas: null, gustadas: [], apodo: null, cuando: 0, pedido: null, pinta: null });
+        Object.assign(mias, { listas: null, gustadas: [], cuando: 0, pedido: null, pinta: null });
         conocidas.forEach((l, id) => { if (!l.frozen) conocidas.delete(id); });
     }
     function pintarCuentaMias(){
@@ -913,7 +832,8 @@
         b.addEventListener('click', async () => {
             const l = p.lista;
             if (!Cuenta.usuario()){
-                Cuenta.entrar({ titulo: 'Entra para darle me gusta', texto: 'Con tu cuenta, las listas que te gustan quedan guardadas en «Mis listas». Es gratis.' });
+                Cuenta.entrar({ titulo: 'Entra para darle me gusta', texto: 'Con tu cuenta, las listas que te gustan quedan guardadas en «Mis listas». Es gratis.',
+                    alEntrar: () => avisar('Ya entraste. Toca «Me gusta» otra vez.') });
                 return;
             }
             const antes = { megusta: Boolean(l.megusta), gustos: l.gustos || 0 };
@@ -978,54 +898,12 @@
         }
     }
 
-    function reportar(l){
-        if (!Cuenta.usuario()){
-            Cuenta.entrar({ titulo: 'Entra para reportar', texto: 'Pedimos la cuenta para que nadie reporte dos veces la misma lista. Quien la hizo no sabrá que fuiste tú.' });
-            return;
-        }
-        const formulario = plantilla(`
-            <form class="reportar">
-                <p>Quien la hizo no sabrá que fuiste tú.</p>
-                <fieldset>
-                    <legend class="solo-lectores">¿Qué tiene de malo?</legend>
-                    <label class="elegir"><input type="radio" name="motivo" value="ofensiva" required><span>Es ofensiva o acosa a alguien</span></label>
-                    <label class="elegir"><input type="radio" name="motivo" value="spam"><span>Es spam o publicidad</span></label>
-                    <label class="elegir"><input type="radio" name="motivo" value="mas18"><span>Tiene contenido sexual</span></label>
-                    <label class="elegir"><input type="radio" name="motivo" value="otra"><span>Otra cosa</span></label>
-                </fieldset>
-                <div class="ventana-botones"><button class="boton-principal" type="submit">Reportar</button></div>
-            </form>`);
-        const d = abrirVentana('Reportar esta lista', formulario);
-        formulario.addEventListener('submit', async e => {
-            e.preventDefault();
-            const motivo = new FormData(formulario).get('motivo');
-            formulario.querySelector('button').disabled = true;
-            try {
-                await Cuenta.pedir('reportar_lista', { codigo: l.id, motivo });
-                d.close();
-                avisar('Gracias: la vamos a revisar.');
-            } catch (error){
-                d.close();
-                avisar('No se pudo enviar el reporte. Inténtalo otra vez.');
-            }
-        });
-    }
-
-    // ---------- Lo que escribe la gente ----------
-    // Lo mismo que revisa la base (texto_sano): sin caracteres invisibles ni enlaces. Aquí se limpia lo que se
-    // puede y se explica lo demás. Devuelve { texto } o { falta: 'por qué no' }
-    const INVISIBLES = /[\u0001-\u0008\u000B-\u001F\u007F-\u009F\u200B\u200C\u200E\u200F\u2028-\u202E\u2060-\u2069\uFEFF]/g;
-    const UN_ENLACE = /(https?:\S*|www\.\S*|[\p{L}\p{N}_.+-]+@[\p{L}\p{N}-]+\.\p{L}{2,})|(?:^|[^\p{L}\p{N}_])([\p{L}\p{N}-]{2,}\.(?:com|net|org|info|io|gg|me|tv|xyz|link|shop|store|ru|cc|co|ly|app|site|online|top|club))(?![\p{L}\p{N}_])/iu;
-    function revisarTexto(valor, { min = 0, max, que, renglones = false }){
-        let texto = String(valor || '').normalize('NFC').replace(/\r\n?/g, '\n').replace(/\t/g, ' ').replace(INVISIBLES, '').replace(/(\p{M})\p{M}{2,}/gu, '$1');
-        texto = renglones ? texto.replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n') : texto.replace(/\s+/g, ' ');
-        texto = texto.trim();
-        if ([...texto].length < min) return { texto, falta: texto ? `${que} es muy corto: al menos ${min} letras.` : `Falta ${que.toLowerCase()}.` };
-        if ([...texto].length > max) return { texto, falta: `${que} es muy largo: hasta ${max} letras.` };
-        const [, suelto, sitio] = texto.match(UN_ENLACE) || [];
-        if (suelto || sitio) return { texto, falta: `«${(suelto || sitio).slice(0, 40)}» parece un enlace, y en las listas no se pueden poner. Quítalo o sepáralo con un espacio.` };
-        return { texto };
-    }
+    const reportar = l => Escribir.reportar({
+        titulo: 'Reportar esta lista',
+        porque: 'Pedimos la cuenta para que nadie reporte dos veces la misma lista. Quien la hizo no sabrá que fuiste tú.',
+        motivos: [['ofensiva', 'Es ofensiva o acosa a alguien'], ['spam', 'Es spam o publicidad'], ['mas18', 'Tiene contenido sexual'], ['otra', 'Otra cosa']],
+        enviar: motivo => Cuenta.pedir('reportar_lista', { codigo: l.id, motivo })
+    });
 
     // ---------- Lo que llevas sin guardar (queda en este navegador) ----------
     const VACIA = { titulo: '', descripcion: '', publica: true, numerada: true, obras: [] };
@@ -1136,6 +1014,7 @@
             guardar: $('.editor-barra .boton-principal'), borrar: $('.editor-borrar'), lugarAgregar: $('.agregar-lugar')
         });
         e.vitrina.append(e.mazo = crearMazo([], { huecos: 5, tamanos: TAMANOS_MAZO_GRANDE }));
+        e.firmar = Escribir.ponerFirma(e.firma, { vive: () => editor === e, alSaber: () => { if (e.datos) e.pintarBolsillo(); } });
         $('.ficha-volver').addEventListener('click', volver);
         e.el.classList.add('llegando-lista');
         prepararEditor(e, $);
@@ -1155,7 +1034,7 @@
             e.datos = leerBorradores()[id] || ordenarDatos(guardada || VACIA);
             e.el.classList.remove('llegando-lista');
             e.pintar();
-            pintarFirma(e);
+            e.firmar.pintar();
             if (ibaAGuardar(id)) seguirGuardando(e);
         })();
         return e.el;
@@ -1199,7 +1078,7 @@
             const [titulo, abajo] = e.bolsillo.children;
             titulo.textContent = e.datos.titulo.trim() || 'Sin título todavía';
             titulo.classList.toggle('falta', !e.datos.titulo.trim());
-            abajo.replaceChildren(...(mias.apodo ? [crear('span', null, `por ${mias.apodo}`)] : []), crear('span', null, cuantasObras(e.datos.obras.length)));
+            abajo.replaceChildren(...(Escribir.apodo() ? [crear('span', null, `por ${Escribir.apodo()}`)] : []), crear('span', null, cuantasObras(e.datos.obras.length)));
         };
         // Algo cambió: se ve en el mazo y en los botones, y queda en este navegador
         e.cambio = () => {
@@ -1269,13 +1148,6 @@
         };
         prepararAgregar(e);
         prepararArrastre(e);
-    }
-    // El campo crece con el texto (donde listas.css no puede solo)
-    const CRECEN_SOLOS = window.CSS && CSS.supports('field-sizing', 'content');
-    function estirar(campo){
-        if (CRECEN_SOLOS || !campo.isConnected) return;
-        campo.style.height = 'auto';
-        campo.style.height = `${campo.scrollHeight + 2}px`;
     }
 
     // ---------- Las obras de la lista que estás armando ----------
@@ -1568,7 +1440,7 @@
                 const puesta = puestas.has(b.dataset.obra);
                 if (b.getAttribute('aria-pressed') === String(puesta)) return;
                 b.setAttribute('aria-pressed', String(puesta));
-                b.lastElementChild.innerHTML = trazo(puesta ? ICONOS.listo : ICONOS.mas, 16, 2.4);
+                b.lastElementChild.innerHTML = icono(puesta ? 'listo' : 'mas', 16, 2.4);
             });
             $('.panel-pie button').textContent = puestas.size ? `Listo: ${cuantasObras(puestas.size)}` : 'Listo';
         };
@@ -1639,62 +1511,6 @@
         editor.agregar.pintar();
     });
 
-    // ---------- Tu nombre público ----------
-    // Se escoge al guardar la primera lista. Nunca se propone el de Google o Discord: puede ser el de verdad
-    async function pintarFirma(e, { abierta = false, falta = '' } = {}){
-        const pintar = (...nodos) => { if (editor === e){ e.firma.replaceChildren(...nodos); e.firma.hidden = !nodos.length; } };
-        if (!Cuenta.usuario()){ pintar(); return; }
-        try { await cargarMias(); }
-        catch (error){ pintar(); return; }
-        if (e.datos) e.pintarBolsillo();
-        if (mias.apodo && !abierta){
-            const p = crear('p', 'firma-dice', 'Firmas como ');
-            p.append(crear('strong', null, mias.apodo));
-            pintar(p, boton('enlace-seccion', 'Cambiar', () => pintarFirma(e, { abierta: true })));
-            return;
-        }
-        const campo = plantilla(`
-            <div class="campo">
-                <label for="apodoLista">Tu nombre público</label>
-                <div class="fila-campo"><input type="text" id="apodoLista" maxlength="24" placeholder="Puede ser un apodo" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="ayudaApodo faltaApodo"></div>
-                <p class="campo-falta" id="faltaApodo"></p>
-                <p class="campo-ayuda" id="ayudaApodo">Con él firmas tus listas. Es lo único tuyo que ven los demás: ni tu correo ni tu nombre de Google o Discord.</p>
-            </div>`);
-        const entrada = campo.querySelector('input');
-        entrada.value = mias.apodo || '';
-        entrada.setAttribute('aria-invalid', String(Boolean(falta)));
-        campo.querySelector('.campo-falta').textContent = falta;
-        entrada.addEventListener('input', () => { campo.querySelector('.campo-falta').textContent = ''; entrada.setAttribute('aria-invalid', 'false'); });
-        if (mias.apodo){
-            const poner = async () => { if (await guardarApodo(e)) pintarFirma(e); };
-            campo.querySelector('.fila-campo').append(boton('boton-secundario', 'Cambiar', poner));
-            entrada.addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); poner(); } });
-        }
-        pintar(campo);
-        if (abierta || falta) entrada.focus();
-    }
-    async function guardarApodo(e){
-        const entrada = e.firma.querySelector('input');
-        const { texto, falta } = revisarTexto(entrada ? entrada.value : '', { min: 2, max: 24, que: 'Tu nombre público' });
-        const negar = async porque => {
-            await pintarFirma(e, { abierta: true, falta: porque });
-            const otra = e.firma.querySelector('input');
-            if (otra){ otra.value = entrada ? entrada.value : ''; otra.focus({ preventScroll: true }); otra.scrollIntoView({ block: 'center', behavior: menosMovimiento.matches ? 'auto' : 'smooth' }); }
-            return false;
-        };
-        if (falta) return negar(texto ? falta : 'Escoge el nombre con el que vas a firmar.');
-        if (/[@#/\\<>"]/.test(texto)) return negar('Usa solo letras, números y espacios.');
-        if (texto === mias.apodo) return true;
-        const sb = await Cuenta.cliente();
-        const { error } = mias.apodo
-            ? await sb.from('perfiles').update({ apodo: texto }).eq('usuario', Cuenta.usuario().id)
-            : await sb.from('perfiles').insert({ apodo: texto });
-        if (error) return negar(explicar(error));
-        mias.apodo = texto;
-        mias.cuando = publicas.cuando = 0;
-        return true;
-    }
-
     // ---------- Guardar y borrar ----------
     async function guardarLista(e){
         if (e.guardando || !e.datos) return;
@@ -1711,9 +1527,7 @@
         e.guardar.disabled = true;
         e.guardar.textContent = 'Guardando…';
         try {
-            await cargarMias();
-            const firma = e.firma.querySelector('input');
-            if ((!mias.apodo || (firma && firma.value.trim() !== mias.apodo)) && !(await guardarApodo(e))) return;
+            if (!(await e.firmar.guardar())) return;
             const sb = await Cuenta.cliente();
             const consulta = e.id === 'nueva' ? sb.from('listas').insert(limpia) : sb.from('listas').update(limpia).eq('id', e.id);
             const { data, error } = await consulta.select(COLUMNAS).single();
@@ -1750,9 +1564,9 @@
         try { await cargarMias(); }
         catch (error){ avisar(explicar(error)); return; }
         if (editor !== e) return;
-        if (mias.apodo){ guardarLista(e); return; }
-        await pintarFirma(e, { abierta: true });
-        e.firma.scrollIntoView({ block: 'center', behavior: menosMovimiento.matches ? 'auto' : 'smooth' });
+        if (Escribir.apodo()){ guardarLista(e); return; }
+        await e.firmar.pintar({ abierta: true });
+        Escribir.llevarA(e.firma);
         avisar('Falta un paso: escoge tu nombre público y guarda.');
     }
     async function borrarLista(e){
@@ -1938,6 +1752,7 @@
         if (editor && editor.datos && editor.agregar.buscar.value.trim()) editor.agregar.pintar();
         else if (vista && vista.tipo === 'explorar' && portal.el && vista.q) pintarActivos();
     });
+    Escribir.alCambiarApodo(() => { mias.cuando = publicas.cuando = 0; });       // cambió la firma de tus listas
     // Entraste o saliste: lo tuyo es otro
     Cuenta.alCambiar(usuario => {
         olvidarMias();
@@ -1946,7 +1761,7 @@
         if (vista.tipo === 'mias') pintarMias();
         else if (pagina && !(pagina.lista && pagina.lista.frozen)) pagina.cargar();
         else if (editor){
-            pintarFirma(editor);
+            editor.firmar.pintar();
             if (usuario) seguirGuardando(editor);
         }
     });

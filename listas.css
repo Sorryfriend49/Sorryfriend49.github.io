@@ -1,7 +1,7 @@
 /* ===================================
    FROZEN PROJECT: estilos del apartado Listas
    Se baja con listas.js, al entrar al apartado (cargarListas, en sitio.js), y usa los colores, los botones y
-   las píldoras de styles.css. Orden: mazo · tarjetas · portada del apartado · una lista · hacer una lista ·
+   las píldoras de styles.css, y los campos y las ventanas de escribir.css. Orden: mazo · tarjetas · portada del apartado · una lista · hacer una lista ·
    agregar obras · diálogos · pantallas medianas · celular · movimiento.
    La idea: cada lista es un mazo que sale de su bolsillo. En la tarjeta asoman las cinco primeras portadas; en su
    página es el mismo mazo, más grande.
@@ -1100,79 +1100,12 @@
     padding: 18px 20px 20px;
 }
 
-.campo{
-    display: grid;
-    gap: 6px;
-}
-
-.campo label, .quienes legend{
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--texto-suave);
-}
-
-.campo label span{
-    font-weight: 400;
-    color: var(--texto-tenue);
-}
-
-.campo input, .campo textarea, .fila-editar textarea{
-    width: 100%;
-    min-width: 0;
-    padding: 10px 14px;
-    border: 1px solid var(--borde);
-    border-radius: var(--r);
-    background: var(--campo);
-    color: var(--texto);
-    font: inherit;
-    font-size: var(--control);
-    transition: border-color var(--suave);
-}
-
-.campo textarea, .fila-editar textarea{
-    display: block;
-    resize: none;
-    line-height: 1.45;
-    field-sizing: content;
-    max-height: 220px;
-}
-
-.campo input::placeholder, .campo textarea::placeholder, .fila-editar textarea::placeholder{
-    color: var(--texto-tenue);
-    opacity: 1;
-}
-
-@media (hover: hover){
-    .campo input:hover, .campo textarea:hover, .fila-editar textarea:hover{
-        border-color: var(--borde-fuerte);
-    }
-}
-
 #tituloLista{
     font-family: var(--titulos);
     font-size: 21px;
     font-weight: 700;
     letter-spacing: -.01em;
     color: var(--hielo);
-}
-
-[aria-invalid="true"]{
-    border-color: #fca5a5 !important;
-}
-
-.campo-falta{
-    font-size: 13px;
-    font-weight: 500;
-    color: #fca5a5;
-}
-
-.campo-falta:empty{
-    display: none;
-}
-
-.campo-ayuda{
-    font-size: 13px;
-    color: var(--texto-suave);
 }
 
 /* Pública o privada */
@@ -1184,6 +1117,9 @@
 
 .quienes legend{
     margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-suave);
 }
 
 .quien{
@@ -1463,32 +1399,6 @@
     color: var(--texto-suave);
 }
 
-.firma{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px 14px;
-}
-
-.firma .campo{
-    flex: 1;
-}
-
-.firma-dice strong{
-    color: var(--hielo);
-}
-
-.fila-campo{
-    display: flex;
-    gap: 8px;
-    max-width: 440px;
-}
-
-.fila-campo input{
-    height: 44px;
-}
-
 /* Guardar siempre está a la mano. Lo que queda debajo de la barra se va apagando */
 .editor-barra{
     position: sticky;
@@ -1667,44 +1577,6 @@
 .historia + .ventana-botones{
     justify-content: center;
     min-height: 44px;            /* los botones llegan con la imagen: que la ventana no crezca */
-}
-
-.ventana-botones{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 18px;
-}
-
-.reportar fieldset{
-    display: grid;
-    margin-top: 10px;
-}
-
-.elegir{
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    padding: 4px 8px;
-    margin-inline: -8px;
-    border-radius: var(--r-chico);
-    font-size: 14px;
-    color: var(--texto);
-    cursor: pointer;
-}
-
-.elegir input{
-    flex: none;
-    width: 20px;
-    height: 20px;
-    accent-color: var(--acero);
-}
-
-@media (hover: hover){
-    .elegir:hover{
-        background: var(--cristal-suave);
-    }
 }
 
 .escoger-obra{
@@ -2213,10 +2085,6 @@
 
     .agregar-obra{
         padding: 7px 8px;
-    }
-
-    .ventana-botones > *{
-        flex: 1 1 auto;
     }
 }
 

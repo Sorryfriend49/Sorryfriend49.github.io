@@ -16,8 +16,10 @@
 # con "Renovar todas las obras" marcado.
 #
 # Obras nuevas: de lunes a viernes entran solas hasta 30 mangas, manhwas y manhuas y hasta 10
-# novelas (scripts/nuevas.mjs). Para agregar una a mano, suma su número de AniList a
+# novelas japonesas (scripts/nuevas.mjs). Para agregar una a mano, suma su número de AniList a
 # catalogo.json (la tarea corre sola al guardarlo).
+# Las novelas coreanas y chinas no están en AniList: vienen de MangaUpdates (scripts/novelas.mjs),
+# y entran solas hasta 5 al día.
 # Para correrla a mano: pestaña Actions > "Opinión de la comunidad" > Run workflow.
 # MyAnimeList usa una clave gratis (app "Frozen Project", uso no comercial) guardada en
 # Settings > Secrets and variables > Actions como MAL_CLIENT_ID. Si algún día deja de
@@ -49,7 +51,11 @@ on:
         options: ['no', 'simular', 'agregar']
         default: 'no'
       novelas:
-        description: 'Con lo de arriba: cuántas novelas esta vez (vacío: las 10 de cada día)'
+        description: 'Con lo de arriba: cuántas novelas japonesas esta vez (vacío: las 10 de cada día)'
+        type: string
+        default: ''
+      novelas_kz:
+        description: 'Con lo de arriba: cuántas novelas coreanas y chinas esta vez (vacío: las 5 de cada día)'
         type: string
         default: ''
   push:
@@ -117,6 +123,16 @@ jobs:
         env:
           MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
           TODAS: ${{ inputs.todas && 'si' || '' }}
+
+      # Va después de la comunidad, que anota de qué novela viene cada manhwa y manhua. Si MangaUpdates
+      # o MyAnimeList fallan, el resto de la tarea sigue igual y las novelas quedan como estaban.
+      - name: Novelas coreanas y chinas
+        continue-on-error: true
+        run: node scripts/novelas.mjs ${{ (github.event_name == 'schedule' || inputs.obras_nuevas == 'agregar') && '--agregar' || '' }}
+        env:
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+          TODAS: ${{ inputs.todas && 'si' || '' }}
+          NOVELAS_KZ: ${{ inputs.novelas_kz }}
 
       # Lo que baja la página: la lista liviana y una ficha por obra (scripts/lista.mjs). Después,
       # la página propia de cada obra (obra/<id>/, para compartirla y para Google) y el mapa del
