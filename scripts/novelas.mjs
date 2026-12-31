@@ -17,8 +17,9 @@
 
    Cada día hábil entran solas hasta 5: primero las novelas originales de los manhwas y manhuas del catálogo
    (las anota comunidad.mjs en datos/ids.json) y después las que más se ven en MangaUpdates, si su portada se ve
-   bien. Nunca obras para adultos, ni las que estén en "excluidas" (ahí también vale el código de MangaUpdates). Cada una se renueva por completo al llegar y después una vez por semana si sigue saliendo, o cada
-   4 semanas si ya terminó. Si MangaUpdates no responde, todo queda como estaba.
+   bien. Nunca obras para adultos, ni las que estén en "excluidas" (ahí también vale el código de MangaUpdates).
+   Cada una se renueva por completo al llegar y después una vez por semana si sigue saliendo, o cada 4 semanas si
+   ya terminó. Si MangaUpdates no responde, todo queda como estaba.
    Para probarlo en tu PC: node scripts/novelas.mjs   (--agregar: también las nuevas; --simular: sin cambiar nada)
 =================================== */
 import { appendFile, writeFile } from 'node:fs/promises';
@@ -29,6 +30,7 @@ import { escribirCatalogo, EDITORIALES } from './catalogo.mjs';
 import { redondear, slug, normalizarTitulo } from './analisis.mjs';
 import { ETIQUETAS, ETIQUETAS_OCULTAS } from './etiquetas.mjs';
 import { diaHabil } from './niveles.mjs';
+import { enEspanol, nombresEnEspanol } from './espanol.mjs';
 
 const MANGAUPDATES = 'https://api.mangaupdates.com/v1';
 const MAL = 'https://api.myanimelist.net/v2';
@@ -58,16 +60,20 @@ const ACLARACION = /\s*[(（[][^()（）[\]]*[)）\]]\s*$/;
 export const sinAclaracion = t => String(t || '').replace(/([)）\]])['"]+\s*$/, '$1').replace(ACLARACION, '').replace(ACLARACION, '').replace(/^([^(]*?)\s*novela?\)$/i, '$1').replace(/\s+/g, ' ').trim();
 // Letras latinas del inglés, del español y de la romanización (ā, ǎ…); deja afuera el vietnamita, el turco, el polaco…
 const LATINO = /^[\x20-\x7e’‘“”–—…áéíóúüñÁÉÍÓÚÜÑ¿¡āēīōūǖǎěǐǒǔǚàèìòùǜ]+$/;
-const EN_ESPANOL = /(^|\s)(el|los|las|del|una?|por|para|con|mi|su|sin|señor|emperatriz|villana|princesa|cielos?|sistema|hombres)(?=\s|$)|^la\s.*[oa]s?$/i;
 const EN_INGLES = /\b(the|of|a|an|is|in|to|my|and|for|with|i|i'm|how|who|from|by|as|on|at|not|was|be)\b/i;
-const enEspanol = t => (EN_ESPANOL.test(t) && !EN_INGLES.test(t)) || /[ñ¿¡]/.test(t);
 const ROMANIZADO = /\((soseol|xiaoshuo)\)/i;
 const TONOS = /[āēīōūǖǎěǐǒǔǚ]|[a-z][àèìòùǜ]/i;
 const PINYIN = /[ǎěǐǒǔǖǘǚǜ]/i;                // tildes que solo lleva el chino en letras latinas (el japonés también usa ō y ū)
-// Caracteres simplificados: se escriben así en China y no en Japón (allí son 実, 時, 剣, 竜…)
-const SIMPLIFICADO = /[们这说为时实现开关门问间马鸟鱼龙剑书长东车见贝风飞语话讲请让认识读谁调谈记论设计许该详误课证评诉词试谢诡录战灵师级绝圣过还进远连选达运动势击杀执扫换拥护报拟拦抢掷摆验赏吕传吗]/;
-// Un título en chino con letras latinas y sin tildes: «Gu Fang Bu Zi Shang» (tres palabras o más, todas de sílabas chinas)
-const SILABAS = /^(?:(?:[bpmfdtnlgkhjqxzcsrwy]|[zcs]h)?(?:[iu]?a(?:i|o|ng?)?|i?ong|u?o|ou|[iu]?e|ei|er|eng?|ing?|un|ui|iu|[iuv]))+$/i;
+// Las sílabas del chino en letras latinas. Un título con tres palabras o más, todas de esas sílabas, está en pinyin
+// («Gu Fang Bu Zi Shang»); casi ninguno japonés pasa: «Isekai Tensei» no, porque «i» y «ten» no existen en chino
+const SILABAS = new RegExp('^(?:' + [
+    '[bpm](?:iao|ian|ing|ang|eng|ai|an|ao|ei|en|ie|in|ou|a|e|i|o|u)', 'f(?:ang|eng|an|ei|en|ou|a|o|u)',
+    'd(?:iao|ian|ing|ang|eng|ong|uan|ai|an|ao|ei|en|ia|ie|iu|ou|ui|un|uo|a|e|i|u)', 't(?:iao|ian|ing|ang|eng|ong|uan|ai|an|ao|ie|ou|ui|un|uo|a|e|i|u)',
+    '[nl](?:iang|iao|ian|ing|ang|eng|ong|uan|ai|an|ao|ei|en|ia|ie|in|iu|ou|ue|un|uo|a|e|i|u|v)',
+    '[gkh](?:uang|uai|uan|ang|eng|ong|ai|an|ao|ei|en|ou|ua|ui|un|uo|a|e|u)', '[jqx](?:iang|iong|iao|ian|ing|uan|ia|ie|in|iu|ue|un|i|u)',
+    '(?:zh|ch|sh)(?:uang|uai|uan|ang|eng|ong|ai|an|ao|ei|en|ou|ua|ui|un|uo|a|e|i|u)', '[zcs](?:uan|ang|eng|ong|ai|an|ao|ei|en|ou|ui|un|uo|a|e|i|u)',
+    'r(?:ang|eng|ong|uan|an|ao|en|ou|ua|ui|un|uo|e|i|u)', 'y(?:ang|ing|ong|uan|an|ao|in|ou|ue|un|a|e|i|o|u)', 'w(?:ang|eng|ai|an|ei|en|a|o|u)', 'ang|ai|an|ao|er|ou|a|e|o'
+].join('|') + ')+$', 'i');
 const enPinyin = t => { const palabras = String(t || '').replace(/['’]/g, '').split(/[^\p{L}]+/u).filter(Boolean); return palabras.length >= 3 && palabras.every(p => SILABAS.test(p)); };
 
 // Los nombres de la serie, sin repetir: { principal, nativos, romanizados, otros }
@@ -92,9 +98,21 @@ export function nombresDe(serie){
 }
 
 /* De qué país es: lo que dice la entrada de catalogo.json; si no, las categorías de MangaUpdates, el tipo de su
-   adaptación, la página donde salió y sus nombres. null: japonesa o no se sabe (no entra) */
+   adaptación, quién la publicó, la página donde salió y sus nombres. null: japonesa o no se sabe (no entra) */
 const ORIGINALES = { ko: /(^|\.)(naver\.com|naver\.me|kakao\.com|ridibooks\.com|munpia\.com|joara\.com|novelpia\.com|bookcube\.com|onestory\.co\.kr|mrblue\.com)$/,
     zh: /(^|\.)(qidian\.com|jjwxc\.net|zongheng\.com|17k\.com|faloo\.com|sfacg\.com|ciweimao\.com|qimao\.com|fanqienovel\.com|shuqi\.com|tangsanshu\.com)$/ };
+// Las páginas y editoriales que solo publican obras de su país, como las escribe MangaUpdates (sin espacios ni signos)
+const PUBLICAN = { ko: /^(naver|munpia|kakao|ridi|novelpia|joara|bookcube|kwbooks|dcmedia|dcbooks|dncmedia|rokmedia|clproduction|breathe$|raonem|jcmedia|yeondam|papyrus|seednovel)/,
+    zh: /^(qidian|jjwxc|jinjiang|17k|yuewen|zongheng|sfacg|zhulang|faloo|ciweimao|fanqie|qimao|shuqi|chuangshi|hongxiu|xiaoxiang|motie|tadu|heiyan|ueishiang|angelpublishing)/ };
+// La descripción trae enlaces a la obra original y, aparte, a sus traducciones («**Official Translation:** [Korean](…)»): esas no cuentan
+function sinTraducciones(descripcion){
+    let traduccion = false;
+    return String(descripcion || '').split('\n').filter(linea => {
+        if (/official\s+(\w+\s+)?translation/i.test(linea)) traduccion = true;
+        else if (/^\s*\*\*|\boriginal\b/i.test(linea)) traduccion = false;
+        return !traduccion;
+    }).join('\n');
+}
 export function idiomaDe(serie, { entrada = {}, adaptacion = null } = {}){
     if (['ko', 'zh', 'en'].includes(entrada.idioma)) return entrada.idioma;
     const categorias = new Set(lista(serie.categories).map(c => c.category));
@@ -105,16 +123,18 @@ export function idiomaDe(serie, { entrada = {}, adaptacion = null } = {}){
     if (adaptacion && adaptacion.tipo === 'manhua') return 'zh';
     if (['Adapted to Manhua', 'Adapted to Donghua', 'Adapted to Chinese Drama', 'Danmei', 'Xianxia'].some(c => categorias.has(c))) return 'zh';
     if (['Adapted to Manhwa', 'Adapted to Webtoon', 'Adapted to Korean Drama', 'South Korea'].some(c => categorias.has(c))) return 'ko';
-    const dominios = [...String(serie.description || '').matchAll(/\((https?:[^)\s]+)\)/g)].map(m => dominioDe(m[1]));
+    const originales = lista(serie.publishers).filter(p => p.type === 'Original').map(p => String(p.publisher_name || '').toLowerCase().replace(/[^a-z0-9]/g, ''));
+    const paises = Object.keys(PUBLICAN).filter(idioma => originales.some(p => PUBLICAN[idioma].test(p)));
+    if (paises.length === 1) return paises[0];
+    const dominios = [...sinTraducciones(serie.description).matchAll(/\((https?:[^)\s]+)\)/g)].map(m => dominioDe(m[1]));
     for (const [idioma, re] of Object.entries(ORIGINALES)) if (dominios.some(d => re.test(d))) return idioma;
     const nombres = lista(serie.associated).map(x => String((x && x.title) || ''));
     if (nombres.some(n => KANA.test(n))) return null;
     if (/\bXian(xia|huan)?\b|Wuxia|Cultivation/.test([...categorias].join(' ')) || nombres.some(n => PINYIN.test(n))) return 'zh';
     // Por sus nombres, solo si no hay duda. Un nombre en caracteres chinos no basta: muchas japonesas no llevan kana en
     // el suyo («異世界拷問姫»), y las chinas famosas también tienen nombre en coreano
-    const enCoreano = nombres.some(n => HANGUL.test(n)), enChino = nombres.some(n => HAN.test(n));
-    if (enCoreano) return enChino ? null : 'ko';
-    return nombres.some(n => SIMPLIFICADO.test(n)) ? 'zh' : null;
+    if (enPinyin(sinAclaracion(serie.title))) return 'zh';
+    return nombres.some(n => HANGUL.test(n)) && !nombres.some(n => HAN.test(n)) ? 'ko' : null;
 }
 
 /* ---------- Capítulos, tomos y estado ----------
@@ -384,10 +404,19 @@ async function portadaDeBangumi(pedir, serie){
     return null;
 }
 
+/* ---------- Su cómic en MangaUpdates ----------
+   El de una novela que no tiene su manhwa o su manhua en el catálogo: ahí están los nombres en español con los que
+   más se conoce («El príncipe problemático»), que en la página de la novela casi nunca están */
+export function comicDe(serie){
+    const suyo = normal(serie && serie.title);
+    const r = lista(serie && serie.related_series).find(x => /^(spin-off|alternate version|adapt)/i.test(x.relation_type || '') && !/\(novel\)\s*$/i.test(x.related_series_name || '') && normal(x.related_series_name) === suyo);
+    return r && Number.isInteger(r.related_series_id) ? r.related_series_id : null;
+}
+
 /* ---------- Una novela completa ---------- */
 const RELACIONES = { 'Prequel': 'precuela', 'Sequel': 'secuela', 'Side Story': 'historia paralela', 'Main Story': 'historia principal' };
 const fechaBuena = f => /^\d{4}(-\d{2}(-\d{2})?)?$/.test(String(f || '')) ? String(f) : null;
-export function armarNovela(serie, { entrada, adaptacion = null, mal = null, portada = null, previa = null, fecha }){
+export function armarNovela(serie, { entrada, adaptacion = null, mal = null, portada = null, previa = null, delComic = [], fecha }){
     // (si no se sabe, se corrige poniendo "idioma" en su línea de catalogo.json)
     const idioma = idiomaDe(serie, { entrada, adaptacion }) || (previa && previa.idioma) || 'ko';
     const { principal, nativos, romanizados, otros } = nombresDe(serie);
@@ -400,7 +429,7 @@ export function armarNovela(serie, { entrada, adaptacion = null, mal = null, por
     const propios = new Set([titulo, romaji, nativo].filter(Boolean).map(t => t.toLowerCase()));
     // Si su adaptación se llama igual, también sirven sus nombres en español («Lector omnisciente»)
     const deLaAdaptacion = mismoNombre ? [...lista(adaptacion.sinonimos).filter(enEspanol), adaptacion.titulo] : [];
-    const sinonimos = [...new Set([...lista(entrada.nombres), principal, ...deLaAdaptacion, ...otros, ...romanizados, ...nativos])]
+    const sinonimos = [...new Set([...lista(entrada.nombres), ...delComic, ...otros.filter(enEspanol), principal, ...deLaAdaptacion, ...otros, ...romanizados, ...nativos])]
         .filter((t, i, todos) => t && !propios.has(t.toLowerCase()) && todos.findIndex(x => x.toLowerCase() === t.toLowerCase()) === i).slice(0, MAX_SINONIMOS);
     const { capitulos, tomos, estado } = leerEstado(serie);
     const anio = /^\d{4}/.test(String(serie.year || '')) ? String(serie.year).slice(0, 4) : null;
@@ -621,7 +650,9 @@ export async function traerNovelas({
                 // Si ya tenía una buena (la de Bangumi, por ejemplo) y hoy no apareció otra, se queda
                 if (previa && previa.portada && !previa.chica && !buena(portada)) portada = null;
             }
-            const novela = armarNovela(serie, { entrada, adaptacion, mal, portada, previa, fecha });
+            const comic = adaptacion ? null : comicDe(serie);
+            const delComic = comic ? await pedir(`${MANGAUPDATES}/series/${comic}`).then(nombresEnEspanol).catch(() => lista(previa && previa.sinonimos).filter(enEspanol)) : [];
+            const novela = armarNovela(serie, { entrada, adaptacion, mal, portada, previa, delComic, fecha });
             if (sinMAL && previa){
                 // Lo de MyAnimeList, como estaba
                 if (previa.ids.mal) novela.ids.mal = previa.ids.mal;

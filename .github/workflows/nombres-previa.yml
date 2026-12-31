@@ -1,0 +1,15 @@
+# Temporal: los otros nombres de cada obra en MangaUpdates, para buscar por el nombre en español. No guarda nada.
+name: Nombres (temporal)
+on:
+  push:
+    branches: [nombres-previa]
+permissions:
+  contents: read
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - run: node traer-nombres.mjs

@@ -20,31 +20,467 @@
     }
   },
   "headers": [
-    {"source":"/(favicon\\.svg|favicon-32\\.png|apple-touch-icon\\.png)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]},
-    {"source":"/apple-touch-icon.png","has":[{"type":"query","key":"v","value":{"eq":"e961565b"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/biblioteca.js","has":[{"type":"query","key":"v","value":{"eq":"6041a1ef"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/catalogo.js","has":[{"type":"query","key":"v","value":{"eq":"d4a0520c"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/cuenta.js","has":[{"type":"query","key":"v","value":{"eq":"cf93e20f"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/escribir.css","has":[{"type":"query","key":"v","value":{"eq":"84c8e6a2"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/escribir.js","has":[{"type":"query","key":"v","value":{"eq":"967509d3"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/favicon-32.png","has":[{"type":"query","key":"v","value":{"eq":"754b85c7"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/favicon.svg","has":[{"type":"query","key":"v","value":{"eq":"a08be513"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/importar.js","has":[{"type":"query","key":"v","value":{"eq":"19ad796a"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/letras/poppins-400-ext.woff2","has":[{"type":"query","key":"v","value":{"eq":"0b1fcab4"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/letras/poppins-400.woff2","has":[{"type":"query","key":"v","value":{"eq":"7d93459d"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/letras/poppins-500-ext.woff2","has":[{"type":"query","key":"v","value":{"eq":"af5fda16"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/letras/poppins-500.woff2","has":[{"type":"query","key":"v","value":{"eq":"cd36de20"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/letras/poppins-600-ext.woff2","has":[{"type":"query","key":"v","value":{"eq":"bb1f2d58"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/letras/poppins-600.woff2","has":[{"type":"query","key":"v","value":{"eq":"f4e80d9d"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/letras/space-grotesk-ext.woff2","has":[{"type":"query","key":"v","value":{"eq":"952dddb4"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/letras/space-grotesk.woff2","has":[{"type":"query","key":"v","value":{"eq":"06408904"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/listas.css","has":[{"type":"query","key":"v","value":{"eq":"344200a5"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/listas.js","has":[{"type":"query","key":"v","value":{"eq":"c1282c14"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/obra.js","has":[{"type":"query","key":"v","value":{"eq":"ba13221a"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/resenas.css","has":[{"type":"query","key":"v","value":{"eq":"f6453ee5"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/resenas.js","has":[{"type":"query","key":"v","value":{"eq":"364e209a"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/sitio.js","has":[{"type":"query","key":"v","value":{"eq":"eef17a7b"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/styles.css","has":[{"type":"query","key":"v","value":{"eq":"bc45815d"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/vendor/supabase.js","has":[{"type":"query","key":"v","value":{"eq":"8816af04"}}],"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}
-  ]
+    {
+      "source": "/(favicon\\.svg|favicon-32\\.png|apple-touch-icon\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "e961565b"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/biblioteca.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "6041a1ef"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/catalogo.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "47050563"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/cuenta.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "cf93e20f"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/escribir.css",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "84c8e6a2"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/escribir.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "967509d3"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/favicon-32.png",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "754b85c7"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/favicon.svg",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "a08be513"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/importar.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "19ad796a"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/letras/poppins-400-ext.woff2",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "0b1fcab4"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/letras/poppins-400.woff2",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "7d93459d"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/letras/poppins-500-ext.woff2",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "af5fda16"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/letras/poppins-500.woff2",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "cd36de20"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/letras/poppins-600-ext.woff2",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "bb1f2d58"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/letras/poppins-600.woff2",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "f4e80d9d"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/letras/space-grotesk-ext.woff2",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "952dddb4"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/letras/space-grotesk.woff2",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "06408904"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/listas.css",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "344200a5"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/listas.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "c1282c14"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/obra.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "ba13221a"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/resenas.css",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "f6453ee5"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/resenas.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "364e209a"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/sitio.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "eef17a7b"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/styles.css",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "bc45815d"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/vendor/supabase.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": {
+            "eq": "8816af04"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
 }

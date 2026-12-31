@@ -379,23 +379,27 @@
        llegar se completa lo que se esté viendo. */
     let otrosNombres = {};
     const otrosDe = o => otrosNombres[numeroDe(o)] || [];
-    let nombresEnCamino = null;
+    let nombresEnCamino = null, esperandoNombres = false;
     const alLlegarNombres = [];             // lo que se repinta entonces (el catálogo y el buscador de Listas)
     function pedirNombres(){
-        if (!nombresEnCamino) nombresEnCamino = fetch('datos/nombres.json', { cache: 'no-cache' })
+        if (nombresEnCamino) return nombresEnCamino;
+        esperandoNombres = true;
+        nombresEnCamino = fetch('datos/nombres.json', { cache: 'no-cache' })
             .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
             .then(datos => {
+                esperandoNombres = false;
                 otrosNombres = datos || {};
                 indiceBusqueda = null;
                 alLlegarNombres.forEach(hacer => hacer());
                 enUnRato(() => { if (obras.length && !indiceBusqueda) construirIndiceBusqueda(); });
             })
-            .catch(() => { nombresEnCamino = null; });          // se vuelve a intentar la próxima vez
+            .catch(() => { nombresEnCamino = null; esperandoNombres = false; });          // se vuelve a intentar la próxima vez
         return nombresEnCamino;
     }
 
     // Se arma en un rato libre después de abrir la página, o al buscar si es antes
     function construirIndiceBusqueda(){
+        vocabulario = null;
         indiceBusqueda = new Map(obras.map(o => {
             const t = o.titulos || {};
             const vistos = new Set();
@@ -434,6 +438,76 @@
         if (q) pedirNombres();
         if (q && !indiceBusqueda) construirIndiceBusqueda();
         coincidencias = q ? new Map(obras.map(o => [o.id, coincidencia(o, q)]).filter(([, c]) => c)) : null;
+    }
+
+    /* Cuando ninguna se llama como lo buscado: las que más se parecen. Mucha gente llega con un nombre a medias,
+       mal escrito o traducido de otra forma («omnicient reader», «la villana revierte el reloj de arena»). Tienen que
+       compartir al menos dos palabras (o la única que se escribió), y cada palabra vale más mientras menos obras la
+       tengan. */
+    const MAX_PARECIDAS = 6, PARECIDO_MINIMO = .45;
+    const PALABRAS_COMUNES = new Set(('a al an and are as at be con de del el en es for from has have how i in is it la las le les lo los me mi my no not of on or para por que se su '
+        + 'that the there this to tu un una was what when who with y yo you your').split(' '));
+    const palabrasClave = texto => texto.split(' ').filter(p => p.length > 2 && !PALABRAS_COMUNES.has(p));
+    let vocabulario = null;           // palabra -> las obras que la tienen en alguno de sus nombres
+    let cercanas = null;              // id -> el nombre que se parece a lo buscado, mientras se muestran
+
+    // La misma palabra con otro final («villana» y «villanas») o con una letra de más, de menos, cambiada o corrida
+    // (dos, en las palabras largas)
+    function casiIgual(a, b){
+        if (a === b) return true;
+        const larga = Math.max(a.length, b.length), corta = Math.min(a.length, b.length);
+        if (larga < 5) return false;
+        if (corta >= 4 && larga - corta <= 3 && (a.startsWith(b) || b.startsWith(a))) return true;
+        const tope = larga >= 9 ? 2 : 1;
+        if (larga - corta > tope) return false;
+        let anterior = null;
+        let fila = Array.from({ length: b.length + 1 }, (_, j) => j);
+        for (let i = 1; i <= a.length; i++){
+            const nueva = [i];
+            for (let j = 1; j <= b.length; j++){
+                nueva[j] = Math.min(fila[j] + 1, nueva[j - 1] + 1, fila[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+                if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) nueva[j] = Math.min(nueva[j], anterior[j - 2] + 1);
+            }
+            if (Math.min(...nueva) > tope) return false;
+            anterior = fila;
+            fila = nueva;
+        }
+        return fila[b.length] <= tope;
+    }
+
+    function masParecidas(texto){
+        if (!indiceBusqueda) construirIndiceBusqueda();
+        if (!vocabulario){
+            vocabulario = new Map();
+            indiceBusqueda.forEach((nombres, id) => nombres.forEach(n => palabrasClave(n.norm).forEach(p => {
+                if (!vocabulario.has(p)) vocabulario.set(p, new Set());
+                vocabulario.get(p).add(id);
+            })));
+        }
+        const buscadas = [...new Set(palabrasClave(normalizar(texto)))].slice(0, 10).map(p => {
+            const iguales = new Set([...vocabulario.keys()].filter(v => casiIgual(p, v)));
+            const ids = new Set([...iguales].flatMap(v => [...vocabulario.get(v)]));
+            return { iguales, ids, peso: Math.log(1 + obras.length / (1 + ids.size)) };
+        });
+        if (!buscadas.length) return [];
+        const sumar = lista => lista.reduce((suma, x) => suma + x.peso, 0);
+        const todo = sumar(buscadas), minimas = Math.min(2, buscadas.length);
+        const lista = [];
+        for (const id of new Set(buscadas.flatMap(x => [...x.ids]))){
+            let mejor = null;
+            for (const n of indiceBusqueda.get(id)){
+                const suyas = palabrasClave(n.norm);
+                const comunes = buscadas.filter(x => suyas.some(p => x.iguales.has(p)));
+                if (comunes.length < minimas) continue;
+                // Con las mismas palabras en común, gana el nombre que tiene menos de sobra
+                const parecido = sumar(comunes) / todo * (.8 + .2 * comunes.length / suyas.length);
+                if (parecido >= PARECIDO_MINIMO && (!mejor || parecido > mejor.parecido)) mejor = { parecido, nombre: n.texto };
+            }
+            if (mejor) lista.push({ o: porId.get(id), ...mejor });
+        }
+        // Las que se parecen bastante menos que la primera sobran
+        const minimo = lista.reduce((maximo, x) => Math.max(maximo, x.parecido), 0) * .7;
+        return lista.filter(x => x.parecido >= minimo).sort((a, b) => b.parecido - a.parecido || popularidad(b.o) - popularidad(a.o)).slice(0, MAX_PARECIDAS);
     }
 
     // ---------- Estado <-> dirección ----------
@@ -829,18 +903,23 @@
     function pintarRejilla(lista){
         const visibles = lista.slice(0, limite);
         pintarVerMas(visibles.length, lista.length);
-        if (!lista.length){
-            ordenPintado = '';
-            rejilla.replaceChildren(estadoVacio());
-            return;
-        }
-        visibles.forEach(o => {
+        // Si ninguna se llama así (tampoco sin los filtros), las que se parecen
+        const parecidas = coincidencias && !coincidencias.size && !esperandoNombres ? masParecidas(estado.q) : [];
+        cercanas = parecidas.length ? new Map(parecidas.map(x => [x.o.id, x.nombre])) : null;
+        const ponerAlDia = o => {
             const t = tarjetaDe(o);
             t.a.href = hashCatalogo(estado, o.id);
             pintarDatosTarjeta(t, o);
             pintarAlias(t.alias, o);
             pintarGuardar(t.guardar, o);
-        });
+            return t.li;
+        };
+        if (!lista.length){
+            ordenPintado = '';
+            rejilla.replaceChildren(estadoVacio(), ...parecidas.map(x => ponerAlDia(x.o)));
+            return;
+        }
+        visibles.forEach(ponerAlDia);
         // Solo se mueven las portadas si cambió la lista (así no se pierde el foco ni se recargan);
         // con «Ver más» las que ya estaban se quedan y las nuevas se agregan al final
         const ids = visibles.map(o => o.id).join('|');
@@ -894,7 +973,8 @@
 
     // Si la búsqueda coincidió con otro nombre (p. ej. "Shingeki no Kyojin" para Attack on Titan), se muestra bajo el título
     function pintarAlias(alias, o){
-        const c = coincidencias && coincidencias.get(o.id);
+        const parecido = cercanas && cercanas.get(o.id);
+        const c = parecido ? { nombre: parecido, principal: parecido === o.titulo } : coincidencias && coincidencias.get(o.id);
         const mostrar = Boolean(c && !c.principal);
         alias.hidden = !mostrar;
         if (!mostrar){
@@ -928,8 +1008,9 @@
                     $('tituloCatalogo').focus();
                 });
             } else {
-                li.append(crear('strong', null, `Ninguna obra se llama «${estado.q}».`),
-                    crear('span', null, 'Revisa cómo está escrito o prueba con otro de sus nombres: en inglés, en romaji o en su idioma original.'));
+                li.append(crear('strong', null, `Ninguna obra se llama «${estado.q}».`), crear('span', null, cercanas
+                    ? '¿Buscabas alguna de estas?'
+                    : 'Revisa cómo está escrito o prueba con otro de sus nombres: en inglés, en romaji o en su idioma original.'));
                 boton.addEventListener('click', borrarBusqueda);
             }
             li.append(document.createElement('br'), boton);
@@ -985,7 +1066,7 @@
 
     function pintarConteo(n){
         const texto = `${formatoNumero.format(n)} ${n === 1 ? 'obra' : 'obras'}`;
-        conteo.textContent = texto;
+        conteo.textContent = cercanas ? `0 obras con ese nombre, ${cercanas.size} ${cercanas.size === 1 ? 'parecida' : 'parecidas'}` : texto;
         $('verResultados').textContent = n ? `Ver ${texto}` : 'Ninguna obra con esos filtros';
         $('sorprendeme').disabled = $('sorprendemeFiltros').disabled = n === 0;
     }
