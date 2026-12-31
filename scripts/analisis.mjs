@@ -423,9 +423,13 @@ export function prepararRecomendaciones(nodos){
 }
 
 /* ---------- Encontrar la obra en MangaUpdates (que no tiene el ID de AniList) ---------- */
+// Sin tildes, mayúsculas ni signos. En un título en japonés, coreano o chino se quedan sus letras: sin ellas, dos
+// que no tienen nada que ver serían iguales por compartir un número («クラスで2番目に…» y «無職2…» quedaban en «2»)
 export function normalizarTitulo(titulo){
-    return String(titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-        .replace(/[’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const t = String(titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase().replace(/[’'`]/g, '');
+    const latinas = (t.match(/[a-z]/g) || []).length;
+    const deOtroAlfabeto = (t.match(/\p{L}/gu) || []).length - latinas > latinas;
+    return t.replace(deOtroAlfabeto ? /[^\p{L}\p{N}]+/gu : /[^a-z0-9]+/g, ' ').trim();
 }
 
 // Antologías, guías y extras comparten nombre con la obra, pero no son la obra

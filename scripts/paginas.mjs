@@ -70,6 +70,7 @@ const ICONO_COMPARTIR = trazo('<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" 
 
 const formatoNumero = new Intl.NumberFormat('es');
 const ICONO_AFUERA = trazo('<path d="M14 5h5v5M19 5l-8.5 8.5M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/>', 14);
+const ICONO_SIGUE = trazo('<path d="M9 5l7 7-7 7"/>', 12, 2.6);
 const ICONO_ATRAS = trazo('<path d="M15 18l-6-6 6-6"/>', 18, 2.2);
 const formatoLectores = new Intl.NumberFormat('es', { notation: 'compact' });
 const formatoPuntaje = new Intl.NumberFormat('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -170,7 +171,7 @@ export function descripcion(o, f, { maximo = Infinity } = {}){
 // Datos para Google (schema.org): qué obra es, de quién, desde cuándo y dónde más está
 export function datosEstructurados(o, f, texto){
     const t = o.titulos || {};
-    const otros = [...new Set([t.romaji, t.ingles, t.nativo].filter(x => x && x.toLowerCase() !== o.titulo.toLowerCase()))];
+    const otros = [...new Set([t.romaji, t.ingles, f && f.nativo].filter(x => x && x.toLowerCase() !== o.titulo.toLowerCase()))];
     const autores = (f && Array.isArray(f.autores) ? f.autores : []).filter(a => a && a.nombre);
     const ids = o.ids || {};
     const mismos = [
@@ -198,10 +199,10 @@ export function datosEstructurados(o, f, texto){
 }
 
 // ---------- Partes de la ficha (como en catalogo.js) ----------
-function otrosTitulos(o){
+function otrosTitulos(o, f){
     const igual = (a, b) => a.toLowerCase() === b.toLowerCase();
     const romaji = o.titulos && o.titulos.romaji;
-    const nativo = o.titulos && o.titulos.nativo;
+    const nativo = f && f.nativo;
     const partes = [];
     if (romaji && !igual(romaji, o.titulo)) partes.push(html`${romaji}`);
     if (nativo && !igual(nativo, o.titulo) && !(romaji && igual(nativo, romaji))) partes.push(html`<span lang="${IDIOMA_ORIGINAL[o.tipo]}">${nativo}</span>`);
@@ -297,11 +298,13 @@ export function barrasTemas(temas){
     return html`<div class="temas-resenas"><h3 class="temas-titulo">Qué elogian<span class="muestra-elogio"></span> y qué critican<span class="muestra-critica"></span></h3><ul class="temas-lista">${filas}</ul></div>`;
 }
 
-// El tipo, el estado, si está en español y los sellos, bajo el título
+// El tipo, el estado, si está en español, los sellos y el enlace a su novela (o a su manga), bajo el título
 function etiquetasDeLaObra(o, f, contexto){
     const estado = ESTADOS[o.estado];
+    const otra = (Array.isArray(o.ver) ? o.ver : []).map(n => contexto.porAniList.get(n)).filter(Boolean)
+        .sort((a, b) => contexto.puesto.get(a.id) - contexto.puesto.get(b.id))[0];
     return html`<div class="etiquetas">${etiquetaTipo(o.tipo)}${estado ? span('etiqueta-estado', estado) : ''}${o.es === 1 ? html`<span class="etiqueta-estado" title="Con edición o plataforma oficial en español">En español</span>` : ''}${sellosDe(o, (f && f.comunidad) || null, contexto).map(s =>
-        html`<span class="sello sello-${s.clave}" title="${s.ayuda}">${crudo(s.icono)}<span>${s.texto}</span><span class="solo-lectores">: ${s.ayuda}</span></span>`)}</div>`;
+        html`<span class="sello sello-${s.clave}" title="${s.ayuda}">${crudo(s.icono)}<span>${s.texto}</span><span class="solo-lectores">: ${s.ayuda}</span></span>`)}${otra ? html`<a class="etiqueta-estado etiqueta-version" href="${direccionObra(otra.id)}">También en ${TIPOS[otra.tipo].toLowerCase()}${crudo(ICONO_SIGUE)}</a>` : ''}</div>`;
 }
 
 // Puntaje, el de cada comunidad y el reparto de votos (sin los números que cambian cada día)
@@ -537,7 +540,7 @@ export function armarPagina(o, f, contexto){
                 <div class="ficha-cuerpo">
                     <div class="ficha-cabecera">
                         ${html`<h1 id="tituloObra">${o.titulo}</h1>`}
-                        ${otrosTitulos(o)}
+                        ${otrosTitulos(o, f)}
                         ${etiquetasDeLaObra(o, f, contexto)}
                     </div>
                     <div class="ficha-lado">
