@@ -1,0 +1,16 @@
+# Temporal: mira qué novelas coreanas y chinas trae la API oficial de MyAnimeList. No toca la página.
+name: Fuente de novelas (temporal)
+on:
+  push:
+    branches: [fuente-novelas]
+permissions:
+  contents: read
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: node mirar.mjs
+        env:
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
