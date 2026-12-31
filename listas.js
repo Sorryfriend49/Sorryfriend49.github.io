@@ -204,7 +204,7 @@
             descripcion: 'Las obras con más movimiento en AniList en los últimos 7 días. Cambia cada día.',
             elegir: obras => obras.sort(Catalogo.ORDENES.tendencia) },
         { id: 'frozen-joyas', titulo: 'Joyas que casi nadie ha leído', ver: '#catalogo?col=joyas',
-            descripcion: 'Muy bien valoradas y, aun así, entre el tercio menos leído del catálogo.',
+            descripcion: 'Muy bien valoradas y, aun así, entre el tercio menos leído del catálogo (las novelas, entre novelas).',
             elegir: obras => deMejorAPeor(obras.filter(o => Catalogo.cumpleColeccion(o, 'joyas'))) },
         { id: 'frozen-manga', titulo: 'Mangas para empezar', ver: '#catalogo?tipo=manga',
             descripcion: 'Los más leídos entre los que tienen 8 o más de puntaje.',

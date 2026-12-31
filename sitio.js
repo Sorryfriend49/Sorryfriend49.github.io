@@ -123,7 +123,7 @@
     function cargarListas(){
         if (!listas) listas = Promise.all([
             pedirParte('link', { rel: 'stylesheet', href: 'listas.css?v=e29fa625' }),
-            pedirParte('script', { src: 'listas.js?v=5cfe3da7' })
+            pedirParte('script', { src: 'listas.js?v=bbe681f4' })
         ]).then(() => window.FrozenListas.empezar()).catch(error => {
             listas = null;
             const aviso = document.querySelector('#cargandoListas li');

@@ -56,7 +56,7 @@
     // se calculan aquí. Una colección con menos de MIN_COLECCION obras no se muestra.
     const COLECCIONES = {
         'aclamadas': { nombre: 'Aclamadas en todas partes', ayuda: 'AniList, MyAnimeList, Kitsu y MangaUpdates le ponen 8,3 o más.' },
-        'joyas': { nombre: 'Joyas poco conocidas', ayuda: 'Muy bien valoradas (8,2 o más) y entre el tercio menos leído del catálogo.' },
+        'joyas': { nombre: 'Joyas poco conocidas', ayuda: 'Muy bien valoradas (8,2 o más) y entre el tercio menos leído del catálogo (las novelas, entre novelas y con menos de 5.000 lectores).' },
         'cortas': { nombre: 'Cortas y terminadas', ayuda: 'Ya terminaron y tienen menos de 60 capítulos (o un solo tomo, si es una novela): para leerlas de un tirón.' },
         'divisivas': { nombre: 'Dividen opiniones', ayuda: 'Al menos 1 de cada 10 lectores le pone 4 o menos.' },
         'mejorando': { nombre: 'Van mejorando', ayuda: 'Su puntaje subió en el último mes.' }
@@ -153,11 +153,15 @@
         return { antes: antes[0], dias: antes[1], sube };
     }
     // «Joya poco conocida» (sello de la ficha y colección): muy bien valorada, con confianza, y entre el
-    // tercio menos leído del catálogo
+    // tercio menos leído del catálogo. Las novelas se comparan entre ellas, porque en AniList siempre
+    // tienen menos lectores que los mangas, y además deben tener menos de 5.000: las primeras que
+    // entraron son las más leídas, y «Fate/Zero» no es poco conocida
+    const MAX_LECTORES_NOVELA_JOYA = 5000;
     const esJoya = o => {
         const p = puntaje(o);
         const confianza = op(o).confianza;
-        return p != null && p >= 82 && Boolean(confianza) && confianza !== 'baja' && puestoPopularidad.get(o.id) > obras.length * 2 / 3;
+        return p != null && p >= 82 && Boolean(confianza) && confianza !== 'baja' && pocoLeidas.has(o.id)
+            && (!esNovela(o) || popularidad(o) < MAX_LECTORES_NOVELA_JOYA);
     };
     const cumpleColeccion = (o, col) => {
         if (!col) return true;
@@ -231,6 +235,7 @@
     let porAniList = new Map();    // ID de AniList -> obra del catálogo (para las recomendaciones)
     let etiquetasConocidas = new Map();   // id -> { nombre, en }
     let puestoPopularidad = new Map();
+    let pocoLeidas = new Set();         // el tercio menos leído (para las joyas)
     let datosListos = false;
     let avisarListo = null;        // ya llegó el catálogo: lo espera listas.js
     let estado = { tipo: '', generos: [], orden: ORDEN_INICIAL, etiqueta: '', q: '', publicacion: '', anime: false, espanol: false, anio: '', largo: '', sin: [], col: '' };
@@ -2198,7 +2203,8 @@
          (cada una con al menos 50 votos). Lo marca scripts/lista.mjs en la lista (o.op.acl), así sale
          al instante y coincide con la colección «Aclamadas en todas partes».
        - «Joya poco conocida»: puntaje combinado de 8,2 o más, con confianza media o alta, y entre el
-         tercio menos leído del catálogo (por lectores de AniList). Ver esJoya. */
+         tercio menos leído del catálogo o, si es una novela, de las novelas (por lectores de AniList).
+         Ver esJoya. */
     const ICONO_JOYA = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M2.5 9h19M9 3.5L12 9l3-5.5M12 9v12" fill="none" stroke="rgba(3,10,19,.55)" stroke-width="1.2"/></svg>';
     function sellosDe(o){
         const sellos = [];
@@ -2208,7 +2214,7 @@
         }
         if (esJoya(o)){
             sellos.push({ clave: 'joya', icono: ICONO_JOYA, texto: 'Joya poco conocida',
-                ayuda: 'Muy bien valorada (8,2 o más) y entre el tercio menos leído del catálogo.' });
+                ayuda: `Muy bien valorada (8,2 o más) y entre el tercio menos leído ${esNovela(o) ? 'de las novelas' : 'del catálogo'}.` });
         }
         return sellos;
     }
@@ -3310,7 +3316,10 @@
             porId = new Map(obras.map(o => [o.id, o]));
             porAniList = new Map(obras.filter(o => o.ids && o.ids.anilist).map(o => [o.ids.anilist, o]));
             etiquetasConocidas = new Map(Object.entries(datos.etiquetas || {}).map(([id, e]) => [id, { nombre: (e && e.nombre) || id, en: Boolean(e && e.en) }]));
-            puestoPopularidad = new Map([...obras].sort(ORDENES.populares).map((o, i) => [o.id, i + 1]));
+            const porLectores = [...obras].sort(ORDENES.populares);
+            puestoPopularidad = new Map(porLectores.map((o, i) => [o.id, i + 1]));
+            pocoLeidas = new Set([porLectores.filter(esNovela), porLectores.filter(o => !esNovela(o))]
+                .flatMap(grupo => grupo.slice(Math.floor(grupo.length * 2 / 3))).map(o => o.id));
             tarjetas = new Map();
             ordenPintado = catalogoPintado = '';
             indiceBusqueda = null;

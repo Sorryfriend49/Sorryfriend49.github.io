@@ -272,7 +272,8 @@ function datosDeLaObra(o, f, contexto){
      (cada una con al menos 50 votos). Lo marca lista.mjs en la lista (o.op.acl, ver esAclamada), igual
      que la colección «Aclamadas en todas partes» del catálogo.
    - «Joya poco conocida»: puntaje combinado de 8,2 o más, con confianza media o alta, y entre el
-     tercio menos leído del catálogo (por lectores de AniList). */
+     tercio menos leído del catálogo o, si es una novela, de las novelas y con menos de
+     5.000 lectores (de AniList). */
 export function sellosDe(o, c, contexto){
     const sellos = [];
     if (op(o).acl === 1){
@@ -281,9 +282,9 @@ export function sellosDe(o, c, contexto){
     }
     const p = puntaje(o);
     const confianza = op(o).confianza;
-    if (p != null && p >= 82 && confianza && confianza !== 'baja' && contexto.puesto.get(o.id) > contexto.total * 2 / 3){
+    if (p != null && p >= 82 && confianza && confianza !== 'baja' && contexto.pocoLeidas.has(o.id) && (o.tipo !== 'novela' || op(o).lectores < 5000)){
         sellos.push({ clave: 'joya', icono: ICONO_JOYA, texto: 'Joya poco conocida',
-            ayuda: 'Muy bien valorada (8,2 o más) y entre el tercio menos leído del catálogo.' });
+            ayuda: `Muy bien valorada (8,2 o más) y entre el tercio menos leído ${o.tipo === 'novela' ? 'de las novelas' : 'del catálogo'}.` });
     }
     return sellos;
 }
@@ -607,12 +608,16 @@ export function obrasDeLaLista(lista){
 
 export function armarContexto(lista, obras, estilos = 'styles.css', hoy = new Date().toISOString().slice(0, 10)){
     const lectores = o => op(o).lectores || 0;
+    const porLectores = [...obras].sort((a, b) => lectores(b) - lectores(a));
+    const esNovela = o => o.tipo === 'novela';
     return {
         porId: new Map(obras.map(o => [o.id, o])),
         porAniList: new Map(obras.filter(o => o.ids && Number.isInteger(o.ids.anilist)).map(o => [o.ids.anilist, o])),
         etiquetas: new Map(Object.entries((lista && lista.etiquetas) || {}).map(([id, e]) => [id, { nombre: (e && e.nombre) || id, en: Boolean(e && e.en) }])),
-        puesto: new Map([...obras].sort((a, b) => lectores(b) - lectores(a)).map((o, i) => [o.id, i + 1])),
-        total: obras.length,
+        puesto: new Map(porLectores.map((o, i) => [o.id, i + 1])),
+        // El tercio menos leído, para las joyas: las novelas se comparan entre ellas (igual que catalogo.js)
+        pocoLeidas: new Set([porLectores.filter(esNovela), porLectores.filter(o => !esNovela(o))]
+            .flatMap(grupo => grupo.slice(Math.floor(grupo.length * 2 / 3))).map(o => o.id)),
         estilos,
         hoy
     };
