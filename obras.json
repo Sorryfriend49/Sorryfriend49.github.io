@@ -1,6 +1,6 @@
 {
   "esquema": 1,
-  "actualizado": "2026-12-30",
+  "actualizado": "2026-12-31",
   "fuente": "AniList (https://anilist.co): títulos, géneros, fechas, portadas, puntaje, popularidad, dónde leer, orden de lectura y anime. Este archivo se genera solo a partir de catalogo.json (scripts/catalogo.mjs): para agregar o quitar obras, edita catalogo.json.",
   "obras": [
     {
@@ -102,6 +102,18 @@
           "puntaje": 84,
           "popularidad": 341435
         }
+      },
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 138829,
+            "titulo": "Chainsaw Man: Buddy Stories",
+            "tipo": "novela",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx138829-NthKwJR53d9O.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
       },
       "anime": {
         "obras": [
@@ -264,6 +276,22 @@
           }
         ],
         "relacionadas": [
+          {
+            "anilist": 117042,
+            "titulo": "Jujutsu Kaisen: Summer of Ashes, Autumn of Dust",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx117042-tt5usueAlKQ0.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 117024,
+            "titulo": "Jujutsu Kaisen: Thorny Road at Dawn",
+            "tipo": "novela",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx117024-B5pfzB56ztF5.jpg",
+            "relacion": "historia paralela"
+          },
           {
             "anilist": 142781,
             "titulo": "Jujutsu Kaisen: Bonus Manga",
@@ -583,11 +611,11 @@
             "relacion": "historia paralela"
           },
           {
-            "anilist": 102533,
-            "titulo": "One Piece Party",
-            "tipo": "manga",
-            "anio": 2014,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx102533-YLT9eI1BH2a1.jpg",
+            "anilist": 104664,
+            "titulo": "One Piece: Ace's Story",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx104664-SzR4e85Xjrk9.jpg",
             "relacion": "spin-off"
           },
           {
@@ -607,7 +635,7 @@
             "relacion": "spin-off"
           }
         ],
-        "masRelacionadas": 10
+        "masRelacionadas": 19
       },
       "anime": {
         "obras": [
@@ -760,7 +788,25 @@
         }
       },
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 100232,
+            "titulo": "Attack on Titan: The Harsh Mistress of the City",
+            "tipo": "novela",
+            "anio": 2014,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx100232-CVuESAZNmF5s.jpg",
+            "relacion": "adaptación"
+          }
+        ],
         "relacionadas": [
+          {
+            "anilist": 73999,
+            "titulo": "Attack on Titan: Before the Fall",
+            "tipo": "novela",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx73999-YpiZ2B2lBqYL.jpg",
+            "relacion": "precuela"
+          },
           {
             "anilist": 85199,
             "titulo": "Attack on Titan: No Regrets",
@@ -778,22 +824,15 @@
             "relacion": "spin-off"
           },
           {
-            "anilist": 89879,
-            "titulo": "Spoof on Titan",
-            "tipo": "manga",
-            "anio": 2013,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx89879-IQcKMRW5tWwK.jpg",
-            "relacion": "spin-off"
-          },
-          {
-            "anilist": 106489,
-            "titulo": "Shingeki! Kyojin Chuugakkou: Seishun! Tonari no Marley Gakuen",
-            "tipo": "manga",
-            "anio": 2018,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx106489-FVSfl430bRTW.jpg",
+            "anilist": 93313,
+            "titulo": "Attack on Titan: Lost Girls",
+            "tipo": "novela",
+            "anio": 2014,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx93313-qkYHfA2ZeHMp.jpg",
             "relacion": "spin-off"
           }
-        ]
+        ],
+        "masRelacionadas": 2
       },
       "anime": {
         "obras": [
@@ -978,7 +1017,7 @@
             "relacion": "spin-off"
           }
         ],
-        "masRelacionadas": 2
+        "masRelacionadas": 5
       },
       "anime": {
         "obras": [
@@ -1134,11 +1173,35 @@
         ],
         "relacionadas": [
           {
+            "anilist": 87233,
+            "titulo": "Tokyo Ghoul: Days",
+            "tipo": "novela",
+            "anio": 2013,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87233-ato64nezwd0E.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 85522,
             "titulo": "Tokyo Ghoul: Jack",
             "tipo": "manga",
             "anio": 2013,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85522-v5vjyUSCTvvl.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 101894,
+            "titulo": "Tokyo Ghoul: Void",
+            "tipo": "novela",
+            "anio": 2014,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx101894-eVR4Vz3gXtz8.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 101893,
+            "titulo": "Tokyo Ghoul: Past",
+            "tipo": "novela",
+            "anio": 2014,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx101893-IJkI76GsOjp7.jpg",
             "relacion": "historia paralela"
           }
         ]
@@ -1347,6 +1410,14 @@
       "lectura": {
         "relacionadas": [
           {
+            "anilist": 97154,
+            "titulo": "My Hero Academia: School Briefs",
+            "tipo": "novela",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx97154-F7eF8hnjAPNI.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 86652,
             "titulo": "My Hero Academia Smash!!",
             "tipo": "manga",
@@ -1369,18 +1440,9 @@
             "anio": 2019,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx110981-rl7yTVL5IcMA.jpg",
             "relacion": "spin-off"
-          },
-          {
-            "anilist": 137509,
-            "titulo": "My Hero Academia: Endeavor's Mission",
-            "tipo": "manga",
-            "formato": "one-shot",
-            "anio": 2021,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx137509-yc3KGPILuexa.jpg",
-            "relacion": "spin-off"
           }
         ],
-        "masRelacionadas": 7
+        "masRelacionadas": 12
       },
       "anime": {
         "obras": [
@@ -1751,6 +1813,14 @@
             "anio": 2019,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx188785-KDLZEWTPearT.jpg",
             "relacion": "historia paralela"
+          },
+          {
+            "anilist": 134119,
+            "titulo": "Spy x Family: Family Portrait",
+            "tipo": "novela",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx134119-GTpNndLXDSfV.jpg",
+            "relacion": "historia paralela"
           }
         ]
       },
@@ -2084,6 +2154,14 @@
       "lectura": {
         "relacionadas": [
           {
+            "anilist": 106613,
+            "titulo": "Yakusoku no Neverland: Norman kara no Tegami",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx106613-9i8XsuYMDBVn.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 126408,
             "titulo": "The Promised Neverland: Special Side Story - The First Shot",
             "tipo": "manga",
@@ -2109,18 +2187,9 @@
             "anio": 2020,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx127267-WA4oyxRhyRxg.jpg",
             "relacion": "historia paralela"
-          },
-          {
-            "anilist": 128793,
-            "titulo": "The Promised Neverland Special Side Story: Dreams Come True",
-            "tipo": "manga",
-            "formato": "one-shot",
-            "anio": 2020,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx128793-cikyWgzukuCj.jpg",
-            "relacion": "historia paralela"
           }
         ],
-        "masRelacionadas": 3
+        "masRelacionadas": 7
       },
       "anime": {
         "obras": [
@@ -4728,6 +4797,16 @@
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx137620-iUpSBs33kQOY.jpg"
           }
         ],
+        "versiones": [
+          {
+            "anilist": 52744,
+            "titulo": "Bleach: Letters From the Other Side",
+            "tipo": "novela",
+            "anio": 2004,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx52744-BzCo6emJCA1E.jpg",
+            "relacion": "adaptación"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 53355,
@@ -4748,14 +4827,23 @@
             "relacion": "historia paralela"
           },
           {
-            "anilist": 60541,
-            "titulo": "Bleach 4-koma: Komaburi",
-            "tipo": "manga",
-            "anio": 2011,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx60541-O7qEYdHiDQb1.jpg",
-            "relacion": "spin-off"
+            "anilist": 73605,
+            "titulo": "Bleach: Spirits Are Forever With You",
+            "tipo": "novela",
+            "anio": 2012,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx73605-RbkvBQ2yKpBJ.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 112709,
+            "titulo": "Bleach: Can't Fear Your Own World",
+            "tipo": "novela",
+            "anio": 2017,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx112709-VmCRFXVQcneJ.jpg",
+            "relacion": "historia paralela"
           }
-        ]
+        ],
+        "masRelacionadas": 9
       },
       "anime": {
         "obras": [
@@ -4932,7 +5020,7 @@
             "relacion": "spin-off"
           }
         ],
-        "masRelacionadas": 1
+        "masRelacionadas": 3
       },
       "anime": {
         "obras": [
@@ -5666,6 +5754,22 @@
       "lectura": {
         "relacionadas": [
           {
+            "anilist": 100088,
+            "titulo": "Black Clover: Abareushi no Sho",
+            "tipo": "novela",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx100088-LlOMRaSEhLqC.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 117983,
+            "titulo": "Black Clover: Yuno no Sho",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx117983-FSYLYNOYQrdN.png",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 133876,
             "titulo": "Black Clover SD: Asta on the Road to the Wizard King",
             "tipo": "manga",
@@ -5681,7 +5785,8 @@
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx113474-p3PU1UEWVOX3.jpg",
             "relacion": "spin-off"
           }
-        ]
+        ],
+        "masRelacionadas": 1
       },
       "anime": {
         "obras": [
@@ -5774,6 +5879,18 @@
           "puntaje": 90,
           "popularidad": 110777
         }
+      },
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 40968,
+            "titulo": "Mou Hitotsu no MONSTER",
+            "tipo": "novela",
+            "anio": 2002,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx40968-Ws6llGhpmPf4.png",
+            "relacion": "historia paralela"
+          }
+        ]
       },
       "anime": {
         "obras": [
@@ -5888,6 +6005,22 @@
       },
       "lectura": {
         "relacionadas": [
+          {
+            "anilist": 170596,
+            "titulo": "[Oshi no Ko] Spica the First Star",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx170596-qnmbdCiv0ZGv.jpg",
+            "relacion": "precuela"
+          },
+          {
+            "anilist": 188598,
+            "titulo": "[Oshi No Ko] Étude for Two",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx188598-y5Ma4cm6mCnO.jpg",
+            "relacion": "secuela"
+          },
           {
             "anilist": 153520,
             "titulo": "[Oshi no Ko]: Tokubetsu-hen",
@@ -6165,6 +6298,14 @@
       },
       "lectura": {
         "relacionadas": [
+          {
+            "anilist": 160159,
+            "titulo": "Kaiju No. 8: Exclusive on the Third Division",
+            "tipo": "novela",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx160159-cZ24z3EuPMIV.jpg",
+            "relacion": "historia paralela"
+          },
           {
             "anilist": 172904,
             "titulo": "Kaiju No. 8: B-Side",
@@ -6604,7 +6745,7 @@
             "relacion": "spin-off"
           }
         ],
-        "masRelacionadas": 1
+        "masRelacionadas": 3
       },
       "anime": {
         "obras": [
@@ -6941,16 +7082,17 @@
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx168468-FEo5x1ZZyWj4.png"
           }
         ],
-        "relacionadas": [
+        "versiones": [
           {
-            "anilist": 87175,
-            "titulo": "Naruto: The Path Lit by the Full Moon",
-            "tipo": "manga",
-            "formato": "one-shot",
-            "anio": 2016,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/57175-SJKGLnsLLBr9.jpg",
-            "relacion": "secuela"
-          },
+            "anilist": 36028,
+            "titulo": "Naruto: Innocent Heart, Demonic Blood",
+            "tipo": "novela",
+            "anio": 2002,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx36028-4KkhxslpGKNb.jpg",
+            "relacion": "otra versión"
+          }
+        ],
+        "relacionadas": [
           {
             "anilist": 218145,
             "titulo": "NARUTO: SHADOW RISING",
@@ -6969,6 +7111,14 @@
             "relacion": "historia paralela"
           },
           {
+            "anilist": 87232,
+            "titulo": "NARUTO Shinden Series (2015)",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87232-zIn2X98NjuKi.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 165485,
             "titulo": "Naruto: The Whorl Within the Spiral",
             "tipo": "manga",
@@ -6978,7 +7128,7 @@
             "relacion": "historia paralela"
           }
         ],
-        "masRelacionadas": 7
+        "masRelacionadas": 23
       },
       "anime": {
         "obras": [
@@ -7136,6 +7286,14 @@
             "relacion": "historia paralela"
           },
           {
+            "anilist": 111643,
+            "titulo": "Jigokuraku: Utakata no Yume",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx111643-qOAV2myH48Kk.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 163556,
             "titulo": "Hell's Paradise: Jigokuraku Side Story: Forest of Misfortune",
             "tipo": "manga",
@@ -7143,17 +7301,9 @@
             "anio": 2023,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx163556-txss9hRRxtSc.png",
             "relacion": "historia paralela"
-          },
-          {
-            "anilist": 114822,
-            "titulo": "Jigokuraku: Saikyou no Nuke Shinobu Gaman no ga Mayu Maru",
-            "tipo": "manga",
-            "anio": 2020,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx114822-xfr4eYOrfrfm.jpg",
-            "relacion": "spin-off"
           }
         ],
-        "masRelacionadas": 1
+        "masRelacionadas": 3
       },
       "anime": {
         "obras": [
@@ -7417,6 +7567,22 @@
       "lectura": {
         "relacionadas": [
           {
+            "anilist": 162695,
+            "titulo": "Sakamoto Days: Assassin's Method",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx162695-fB9dVYqHltz2.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 185734,
+            "titulo": "Sakamoto Days: Assassin’s Blues",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx185734-mjtJbo9dCB45.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 177839,
             "titulo": "Sakamoto Holidays",
             "tipo": "manga",
@@ -7578,11 +7744,27 @@
         ],
         "relacionadas": [
           {
+            "anilist": 107307,
+            "titulo": "Dr. STONE: Hoshi no Yume, Chi no Uta",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b107307-FBoRHxfyes88.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 112673,
             "titulo": "Dr. STONE Reboot: Byakuya",
             "tipo": "manga",
             "anio": 2019,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx112673-ppxmIwBve158.jpg",
+            "relacion": "spin-off"
+          },
+          {
+            "anilist": 117634,
+            "titulo": "Dr. STONE: Koe wa Mirai e Mukete",
+            "tipo": "novela",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx117634-LHQzX401L3Nn.jpg",
             "relacion": "spin-off"
           }
         ]
@@ -7910,6 +8092,14 @@
       "lectura": {
         "relacionadas": [
           {
+            "anilist": 179850,
+            "titulo": "Frieren: Beyond Journey’s End ~Prelude~",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx179850-zraVuNgk4XCI.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 220518,
             "titulo": "Frieren: Beyond Journey's End—Prelude: The Manga",
             "tipo": "manga",
@@ -8205,6 +8395,14 @@
       },
       "lectura": {
         "relacionadas": [
+          {
+            "anilist": 34658,
+            "titulo": "Fullmetal Alchemist",
+            "tipo": "novela",
+            "anio": 2003,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b34658-JSKzr7Y4mQ3x.jpg",
+            "relacion": "historia paralela"
+          },
           {
             "anilist": 166142,
             "titulo": "Hagane no Renkinjutsushi 11.5: Tabidachi no Mae ni",
@@ -8917,12 +9115,20 @@
       "lectura": {
         "relacionadas": [
           {
-            "anilist": 152921,
-            "titulo": "Undou-bu Kareshi",
-            "tipo": "manga",
-            "anio": 2022,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx152921-rsFsy3Y47O2N.jpg",
-            "relacion": "historia paralela"
+            "anilist": 184564,
+            "titulo": "Ao no Hako Prologue",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx184564-QmtT0aisESCd.jpg",
+            "relacion": "precuela"
+          },
+          {
+            "anilist": 221719,
+            "titulo": "Ao no Hako Epilogue",
+            "tipo": "novela",
+            "anio": 2026,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx221719-AxYIDwRKMaDu.jpg",
+            "relacion": "secuela"
           },
           {
             "anilist": 184091,
@@ -8932,8 +9138,17 @@
             "anio": 2022,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx184091-EM9iHWflpKZ3.jpg",
             "relacion": "historia paralela"
+          },
+          {
+            "anilist": 202131,
+            "titulo": "Ao no Hako Interlude",
+            "tipo": "novela",
+            "anio": 2025,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx202131-9H9qMi0Uf2G5.jpg",
+            "relacion": "historia paralela"
           }
-        ]
+        ],
+        "masRelacionadas": 1
       },
       "anime": {
         "obras": [
@@ -12103,6 +12318,16 @@
           {
             "anilist": 85611
           }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 101896,
+            "titulo": "Tokyo Ghoul:re: quest",
+            "tipo": "novela",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx101896-K8E7gioPIYnH.png",
+            "relacion": "historia paralela"
+          }
         ]
       },
       "anime": {
@@ -12791,6 +13016,18 @@
           "popularidad": 63995
         }
       },
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 86355,
+            "titulo": "That Time I Got Reincarnated as a Slime",
+            "tipo": "novela",
+            "anio": 2014,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx86355-pGwmLqVTwwE4.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -12960,6 +13197,32 @@
             "formato": "one-shot",
             "anio": 2024,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx173299-G3kpKxEMXfk5.jpg"
+          }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 146533,
+            "titulo": "MASHLE: Mash Burnedead to Bouken no Sho",
+            "tipo": "novela",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx146533-jFfqb9378jgn.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 162141,
+            "titulo": "MASHLE: Mash Burnedead to Fukkatsu no Jumon",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx162141-i8fIYHFYBYeg.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 168732,
+            "titulo": "MASHLE: Mash Burnedead to Gangan Ikouze",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx168732-PhI0KMjLXjxk.jpg",
+            "relacion": "historia paralela"
           }
         ]
       },
@@ -13275,12 +13538,12 @@
             "relacion": "historia paralela"
           },
           {
-            "anilist": 85257,
-            "titulo": "Fairy Tail x The 7 Deadly Sins Christmas Special",
-            "tipo": "manga",
-            "anio": 2013,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85257-BOc5JtJEvvTN.jpg",
-            "relacion": "spin-off"
+            "anilist": 92603,
+            "titulo": "FAIRY TAIL",
+            "tipo": "novela",
+            "anio": 2012,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/92603-kNSnvE6m9A7X.jpg",
+            "relacion": "historia paralela"
           },
           {
             "anilist": 85434,
@@ -13299,7 +13562,7 @@
             "relacion": "spin-off"
           }
         ],
-        "masRelacionadas": 11
+        "masRelacionadas": 14
       },
       "anime": {
         "obras": [
@@ -13496,7 +13759,7 @@
             "relacion": "spin-off"
           }
         ],
-        "masRelacionadas": 7
+        "masRelacionadas": 10
       },
       "anime": {
         "obras": [
@@ -13746,6 +14009,18 @@
           "popularidad": 43818
         }
       },
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 39114,
+            "titulo": "D.Gray-man: Reverse",
+            "tipo": "novela",
+            "anio": 2005,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx39114-f0TKcO8YCNwp.jpg",
+            "relacion": "spin-off"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -13993,6 +14268,16 @@
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx101938-X3B3SG90WlJP.jpg"
           }
         ],
+        "versiones": [
+          {
+            "anilist": 34795,
+            "titulo": "Rurouni Kenshin: Voyage to the Moon World",
+            "tipo": "novela",
+            "anio": 1996,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b34795-NUQ2NyFG2bFo.jpg",
+            "relacion": "adaptación"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 39271,
@@ -14170,6 +14455,14 @@
       "lectura": {
         "relacionadas": [
           {
+            "anilist": 44022,
+            "titulo": "3-nen Z-gumi Ginpachi-sensei",
+            "tipo": "novela",
+            "anio": 2006,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx44022-QpGyYnjCsJqk.jpg",
+            "relacion": "spin-off"
+          },
+          {
             "anilist": 199621,
             "titulo": "Gintama: 3-nen Z-gumi Ginpachi-sensei Tuuuunnn!!",
             "tipo": "manga",
@@ -14316,6 +14609,34 @@
           "puntaje": 77,
           "popularidad": 30278
         }
+      },
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 158888,
+            "titulo": "Undead Unluck: Fuzoroi na Union no Nichijou",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx158888-z1NbH3LoUAyt.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 169610,
+            "titulo": "Undead Unluck: Romantic na Hiteisha no Kyuujitsu",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx169610-r76lI2aNPh40.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 205547,
+            "titulo": "Undead Unluck: Hiteishatachi no Aoharu na Koko Seikatsu",
+            "tipo": "novela",
+            "anio": 2025,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx205547-nVHENRfujWsh.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
       },
       "anime": {
         "obras": [
@@ -15043,6 +15364,14 @@
             "anio": 2018,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx104886-SF1hbhH6licW.jpg",
             "relacion": "historia paralela"
+          },
+          {
+            "anilist": 195212,
+            "titulo": "Golden Kamuy: Tsurumi Tokushirou no Shukugan",
+            "tipo": "novela",
+            "anio": 2025,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx195212-Eyeu2tPCpHWV.jpg",
+            "relacion": "historia paralela"
           }
         ]
       },
@@ -15759,6 +16088,18 @@
           "popularidad": 44584
         }
       },
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 190970,
+            "titulo": "The Summer Hikaru Died",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx190970-k3dpZS7OSQD7.jpg",
+            "relacion": "adaptación"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -15997,6 +16338,18 @@
           "popularidad": 49232
         }
       },
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 99026,
+            "titulo": "The Apothecary Diaries",
+            "tipo": "novela",
+            "anio": 2014,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx99026-5Eg650WAd9Rj.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -16104,6 +16457,16 @@
         }
       },
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 55594,
+            "titulo": "Neon Genesis Evangelion: ANIMA",
+            "tipo": "novela",
+            "anio": 2007,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx55594-d0muWcognBKS.jpg",
+            "relacion": "otra versión"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 55632,
@@ -18315,6 +18678,14 @@
             "relacion": "historia paralela"
           },
           {
+            "anilist": 180028,
+            "titulo": "The Dangers in My Heart",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx180028-dQxkhkH9WLr9.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 194079,
             "titulo": "The Dangers in My Heart: The Romantic Comedy Won’t Start",
             "tipo": "manga",
@@ -18489,6 +18860,16 @@
             "formato": "one-shot",
             "anio": 2022,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx148167-1JDDU9IDVe48.jpg"
+          }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 177214,
+            "titulo": "Go-toubun no Hanayome: Shunkashuutou",
+            "tipo": "novela",
+            "anio": 2025,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx177214-dUWWXpAcWT4Z.jpg",
+            "relacion": "historia paralela"
           }
         ]
       },
@@ -18751,6 +19132,18 @@
           "popularidad": 55778
         }
       },
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 87035,
+            "titulo": "Akatsuki no Yona: Tsuki no Shita de",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87035-vV2eYMfCiUEG.png",
+            "relacion": "historia paralela"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -18855,6 +19248,18 @@
           "puntaje": 86,
           "popularidad": 67935
         }
+      },
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 105388,
+            "titulo": "Bloom Into You: Regarding Saeki Sayaka",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx105388-uFrx5ADXp5EN.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
       },
       "anime": {
         "obras": [
@@ -19394,6 +19799,16 @@
             "anio": 2023,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx171078-uLOVVxocBZyF.jpg"
           }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 86700,
+            "titulo": "Chihayafuru: Chuugakusei-hen",
+            "tipo": "novela",
+            "anio": 2012,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx86700-YHHsHAPlRX29.jpg",
+            "relacion": "precuela"
+          }
         ]
       },
       "anime": {
@@ -19649,6 +20064,16 @@
             "tipo": "manga",
             "anio": 2014,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85604-vDJEseBgkJe9.png"
+          }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 72737,
+            "titulo": "Kuroko no Basket: Replace",
+            "tipo": "novela",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx72737-HimCrfYSAIb4.jpg",
+            "relacion": "historia paralela"
           }
         ]
       },
@@ -23617,7 +24042,19 @@
           "popularidad": 8027
         }
       },
-      "agregada": "2026-11-23"
+      "agregada": "2026-11-23",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 183600,
+            "titulo": "Jinsei Gyakuten: Uwakisare, Enzai wo Kiserareta Orega, Gakuenichi no Bishoujo ni Natsukareru",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx183600-EzERV0ue6ST0.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "my-blasted-reincarnated-life",
@@ -24146,7 +24583,19 @@
           "popularidad": 87349
         }
       },
-      "agregada": "2026-11-23"
+      "agregada": "2026-11-23",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 98361,
+            "titulo": "Three Days of Happiness",
+            "tipo": "novela",
+            "anio": 2013,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx98361-Zn6ICdUCq7pf.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "dont-toy-with-me-miss-nagatoro",
@@ -24901,6 +25350,14 @@
       "lectura": {
         "relacionadas": [
           {
+            "anilist": 44986,
+            "titulo": "GANTZ/MINUS",
+            "tipo": "novela",
+            "anio": 2009,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx44986-qvVcT8w6iK8a.jpg",
+            "relacion": "precuela"
+          },
+          {
             "anilist": 55824,
             "titulo": "Gantz/Nishi",
             "tipo": "manga",
@@ -24925,7 +25382,8 @@
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx114553-rtl3ljzF1LL1.jpg",
             "relacion": "spin-off"
           }
-        ]
+        ],
+        "masRelacionadas": 1
       },
       "anime": {
         "obras": [
@@ -25977,7 +26435,19 @@
           "popularidad": 11181
         }
       },
-      "agregada": "2026-11-24"
+      "agregada": "2026-11-24",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 129640,
+            "titulo": "Ryoushin no Shakkin wo Katagawari Shite Morau Jouken wa Nihonichi Kawaii Joshikousei to Issho ni Kurasu Koto Deshita.",
+            "tipo": "novela",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx129640-lHYTXtHgR06P.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "bouryoku-banzai",
@@ -26481,6 +26951,16 @@
       },
       "agregada": "2026-11-24",
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 63297,
+            "titulo": "Blue Spring Ride",
+            "tipo": "novela",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx63297-4UWuHue0AJD2.jpg",
+            "relacion": "adaptación"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 85755,
@@ -26703,6 +27183,14 @@
             "anio": 2009,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/24518.jpg",
             "relacion": "historia paralela"
+          },
+          {
+            "anilist": 57967,
+            "titulo": "PandoraHearts ~Caucus Race~",
+            "tipo": "novela",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx57967-dmzubnjN9oKQ.jpg",
+            "relacion": "historia paralela"
           }
         ]
       },
@@ -26816,6 +27304,14 @@
       "agregada": "2026-11-24",
       "lectura": {
         "relacionadas": [
+          {
+            "anilist": 90097,
+            "titulo": "Nisekoi: Urabana",
+            "tipo": "novela",
+            "anio": 2013,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/90097-tdBcBiMcm8iE.jpg",
+            "relacion": "historia paralela"
+          },
           {
             "anilist": 106790,
             "titulo": "Nisekoi Bangai-hen: Ticket",
@@ -27130,6 +27626,14 @@
             "formato": "one-shot",
             "anio": 2019,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx187256-2W4JWIZNuKYB.png",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 174945,
+            "titulo": "Mato Seihei no Slave: Maboutai Nisshi",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx174945-lmQzlCSqJBIm.jpg",
             "relacion": "historia paralela"
           }
         ]
@@ -27779,7 +28283,19 @@
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b152913-5EzfZeXchiSO.jpg",
-      "agregada": "2026-11-25"
+      "agregada": "2026-11-25",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 150687,
+            "titulo": "S-kyuu Gakuen no Jishou \"Futsuu\", Kawaisugiru Kanojotachi ni Guigui Kitararete Barebare desu.",
+            "tipo": "novela",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx150687-KECcjlGnXrob.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "became-the-lout-first-prince",
@@ -28242,6 +28758,16 @@
       },
       "agregada": "2026-11-25",
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 95578,
+            "titulo": "Deadman Wonderland",
+            "tipo": "novela",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx95578-kMsoWOmVmXEM.jpg",
+            "relacion": "otra versión"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 87066,
@@ -28657,15 +29183,40 @@
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx168468-FEo5x1ZZyWj4.png"
           }
         ],
+        "versiones": [
+          {
+            "anilist": 95781,
+            "titulo": "BORUTO: NARUTO THE MOVIE",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx95781-qlfiGbi0ubCa.jpg",
+            "relacion": "otra versión"
+          }
+        ],
         "relacionadas": [
           {
-            "anilist": 109797,
-            "titulo": "BORUTO: ROAD TO \"B\"",
-            "tipo": "manga",
-            "formato": "one-shot",
-            "anio": 2015,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx109797-LNNm88RVrCQQ.jpg",
-            "relacion": "precuela"
+            "anilist": 97219,
+            "titulo": "NARUTO: Konoha Shinden - Yukemuri Ninpouchou",
+            "tipo": "novela",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/97219-YE2xwLlH9Otl.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 121093,
+            "titulo": "BORUTO: NARUTO NEXT GENERATIONS NOVEL",
+            "tipo": "novela",
+            "anio": 2017,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx121093-2t8352J5G3vv.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 121116,
+            "titulo": "NARUTO Shinden Series (2018)",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b121116-0OU4Nmd43xQr.jpg",
+            "relacion": "historia paralela"
           },
           {
             "anilist": 87439,
@@ -28674,16 +29225,9 @@
             "anio": 2014,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87439-ndlZ9S5xuH8E.jpg",
             "relacion": "spin-off"
-          },
-          {
-            "anilist": 121173,
-            "titulo": "BORUTO: SAIKYO DASH GENERATIONS",
-            "tipo": "manga",
-            "anio": 2017,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b121173-cEnqzbkKpgDZ.png",
-            "relacion": "spin-off"
           }
-        ]
+        ],
+        "masRelacionadas": 2
       },
       "anime": {
         "obras": [
@@ -29097,6 +29641,16 @@
             "anio": 2023,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx138072-G9PrTnqb8CRI.jpg"
           }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 76604,
+            "titulo": "JORGE JOESTAR",
+            "tipo": "novela",
+            "anio": 2012,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx76604-ikwW1qOzcXbB.jpg",
+            "relacion": "spin-off"
+          }
         ]
       },
       "anime": {
@@ -29198,6 +29752,18 @@
         }
       },
       "agregada": "2026-11-25",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 108428,
+            "titulo": "The Eminence in Shadow",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx108428-wTg20rSpvkU9.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -29844,6 +30410,18 @@
         }
       },
       "agregada": "2026-11-26",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 145940,
+            "titulo": "Class de 2-banme ni Kawaii Onnanoko to Tomodachi ni Natta",
+            "tipo": "novela",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx145940-BDFQdPSXusam.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -30171,6 +30749,22 @@
         ],
         "relacionadas": [
           {
+            "anilist": 90653,
+            "titulo": "Shokugeki no Souma: à la carte",
+            "tipo": "novela",
+            "anio": 2014,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx90653-sk9iwMvcQBBu.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 96093,
+            "titulo": "Shokugeki no Souma: Fratelli Aldini",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx96093-kzUDMfjhqoLM.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 86160,
             "titulo": "Food Wars!: L'etoile",
             "tipo": "manga",
@@ -30308,6 +30902,16 @@
       },
       "agregada": "2026-11-26",
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 85470,
+            "titulo": "Mushoku Tensei: Jobless Reincarnation",
+            "tipo": "novela",
+            "anio": 2014,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx85470-jt6BF9tDWB2X.jpg",
+            "relacion": "original"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 142989,
@@ -30456,6 +31060,18 @@
         }
       },
       "agregada": "2026-11-26",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 48511,
+            "titulo": "All You Need is Kill",
+            "tipo": "novela",
+            "anio": 2004,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx48511-HJpsLXWtjHTz.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -30673,11 +31289,11 @@
       "lectura": {
         "relacionadas": [
           {
-            "anilist": 107519,
-            "titulo": "Bungo Stray Dogs: Another Story - Yukito Ayatsuji vs. Natsuhiko Kyougoku",
-            "tipo": "manga",
-            "anio": 2017,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx107519-8NtL9puBSp50.jpg",
+            "anilist": 97204,
+            "titulo": "Bungo Stray Dogs: Osamu Dazai's Entrance Exam",
+            "tipo": "novela",
+            "anio": 2014,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx97204-siqW5Q2bJ7yH.jpg",
             "relacion": "historia paralela"
           },
           {
@@ -30689,6 +31305,14 @@
             "relacion": "historia paralela"
           },
           {
+            "anilist": 130080,
+            "titulo": "Bungo Stray Dogs: Storm Bringer",
+            "tipo": "novela",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx130080-CNB42H8VTalT.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 87401,
             "titulo": "Bungo Stray Dogs: Wan!",
             "tipo": "manga",
@@ -30696,7 +31320,8 @@
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87401-4x8Sj5F18wtd.jpg",
             "relacion": "spin-off"
           }
-        ]
+        ],
+        "masRelacionadas": 7
       },
       "anime": {
         "obras": [
@@ -31049,6 +31674,34 @@
         }
       },
       "agregada": "2026-11-26",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 85568,
+            "titulo": "Seraph of the End: Guren Ichinose: Catastrophe at Sixteen",
+            "tipo": "novela",
+            "anio": 2013,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85568-jIFkfQyDett3.png",
+            "relacion": "precuela"
+          },
+          {
+            "anilist": 104298,
+            "titulo": "Seraph of the End: Guren Ichinose: Resurrection at Nineteen",
+            "tipo": "novela",
+            "anio": 2017,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx104298-lVxGOVdw2zD3.png",
+            "relacion": "precuela"
+          },
+          {
+            "anilist": 87172,
+            "titulo": "Owari no Seraph: Kyuuketsuki Mikaela no Monogatari",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87172-V1VZpzGJHg6J.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -31195,6 +31848,16 @@
             "anilist": 39711
           }
         ],
+        "versiones": [
+          {
+            "anilist": 95994,
+            "titulo": "Bakuman.",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/95994-1FbJgX47l7em.jpg",
+            "relacion": "adaptación"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 51274,
@@ -31204,6 +31867,14 @@
             "anio": 2010,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/21274.jpg",
             "relacion": "historia paralela"
+          },
+          {
+            "anilist": 133105,
+            "titulo": "PCP: Kanzen Hanzaitou - Kotou no Kodomotachi",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx133105-LjBpsrnJ0kNo.jpg",
+            "relacion": "spin-off"
           }
         ]
       },
@@ -32233,6 +32904,14 @@
       "agregada": "2026-11-27",
       "lectura": {
         "relacionadas": [
+          {
+            "anilist": 58103,
+            "titulo": "Ao no Exorcist: Weekend Hero",
+            "tipo": "novela",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx58103-Rurqp658YPJh.jpg",
+            "relacion": "spin-off"
+          },
           {
             "anilist": 85269,
             "titulo": "The Melancholy of Yukio Okumura, a Businessman Exorcist",
@@ -33503,7 +34182,19 @@
           "popularidad": 7580
         }
       },
-      "agregada": "2026-11-30"
+      "agregada": "2026-11-30",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 194225,
+            "titulo": "Imasara desu ga, Osananajimi wo Suki ni Natte Shimaimashita",
+            "tipo": "novela",
+            "anio": 2025,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx194225-KIEDhbDIN2Pi.jpg",
+            "relacion": "otra versión"
+          }
+        ]
+      }
     },
     {
       "id": "the-mortifying-ordeal-of-being-seen",
@@ -33718,7 +34409,19 @@
           "popularidad": 5641
         }
       },
-      "agregada": "2026-11-30"
+      "agregada": "2026-11-30",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 183546,
+            "titulo": "Danjohi 1:5 no Sekai demo Futsu ni Ikirareru to Omotta? Geki Juu Kanjou na Kanojotachi ga Mujikaku Danshi ni Honrousaretara",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx183546-6Vn3LmslaaWf.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "shikimoris-not-just-a-cutie",
@@ -34190,6 +34893,32 @@
             "anio": 2023,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx138072-G9PrTnqb8CRI.jpg"
           }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 65907,
+            "titulo": "Jojo no Kimyou na Bouken II: Golden Heart, Golden Ring",
+            "tipo": "novela",
+            "anio": 2001,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx65907-tmF2D0tN9bLi.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 71865,
+            "titulo": "JoJo's Bizarre Adventure: Purple Smoke Distortion",
+            "tipo": "novela",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/41865.jpg",
+            "relacion": "spin-off"
+          },
+          {
+            "anilist": 191280,
+            "titulo": "JoJo no Kimyou na Bouken: Akai Yuigon",
+            "tipo": "novela",
+            "anio": 2025,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx191280-UZRXa73Xwwn1.jpg",
+            "relacion": "spin-off"
+          }
         ]
       },
       "anime": {
@@ -34303,6 +35032,14 @@
       "agregada": "2026-11-30",
       "lectura": {
         "relacionadas": [
+          {
+            "anilist": 165899,
+            "titulo": "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You: Secret Love Story",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx165899-Z2tLLqGX4uLb.jpg",
+            "relacion": "historia paralela"
+          },
           {
             "anilist": 214387,
             "titulo": "Rentarou Family no Family no Nichijou",
@@ -34425,6 +35162,16 @@
       },
       "agregada": "2026-11-30",
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 96581,
+            "titulo": "Orange",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/96581-JZEfGifcZaEJ.jpg",
+            "relacion": "adaptación"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 142748,
@@ -35692,6 +36439,16 @@
       },
       "agregada": "2026-12-01",
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 53942,
+            "titulo": "Kimi ni Todoke",
+            "tipo": "novela",
+            "anio": 2007,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/23942.jpg",
+            "relacion": "adaptación"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 112741,
@@ -35936,6 +36693,24 @@
             "tipo": "manga",
             "anio": 2023,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx138072-G9PrTnqb8CRI.jpg"
+          }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 184613,
+            "titulo": "JoJo no Kimyou na Bouken - Mugen no Ou",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx184613-fwy6ANIHPljI.png",
+            "relacion": "secuela"
+          },
+          {
+            "anilist": 76604,
+            "titulo": "JORGE JOESTAR",
+            "tipo": "novela",
+            "anio": 2012,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx76604-ikwW1qOzcXbB.jpg",
+            "relacion": "spin-off"
           }
         ]
       },
@@ -36332,6 +37107,18 @@
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b30004-k0YUnO94IB4x.jpg",
       "agregada": "2026-12-01",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 188242,
+            "titulo": "Yokohama Kaidashi Kikou—Mite, Aruki, Yorokobumono",
+            "tipo": "novela",
+            "anio": 2008,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx188242-BV2FkpS5h2UZ.jpg",
+            "relacion": "adaptación"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -36488,21 +37275,20 @@
         ],
         "relacionadas": [
           {
+            "anilist": 62991,
+            "titulo": "The Book: JoJo's Bizarre Adventure 4th Another Day",
+            "tipo": "novela",
+            "anio": 2007,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx62991-P0mc78WkI8si.jpg",
+            "relacion": "secuela"
+          },
+          {
             "anilist": 138070,
             "titulo": "JoJo’s Bizarre Adventure: Shining Diamond’s Demonic Heartbreak",
             "tipo": "manga",
             "anio": 2021,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx138070-2m6Unixib5ZV.png",
             "relacion": "precuela"
-          },
-          {
-            "anilist": 185705,
-            "titulo": "Hazamada Toshikazu no Bimyou na Bouken",
-            "tipo": "manga",
-            "formato": "one-shot",
-            "anio": 2024,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx185705-UXUAP4vt4lBo.jpg",
-            "relacion": "historia paralela"
           },
           {
             "anilist": 49423,
@@ -36522,7 +37308,7 @@
             "relacion": "spin-off"
           }
         ],
-        "masRelacionadas": 1
+        "masRelacionadas": 2
       },
       "anime": {
         "obras": [
@@ -37627,6 +38413,22 @@
             "relacion": "secuela"
           },
           {
+            "anilist": 88339,
+            "titulo": "JoJo no Kimyou na Bouken",
+            "tipo": "novela",
+            "anio": 1993,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx88339-aGpw5a4g81Au.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 62347,
+            "titulo": "JoJo's Bizarre Adventure: Over Heaven",
+            "tipo": "novela",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx62347-qc3c6QlKFtS4.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 92224,
             "titulo": "Oingo to Boingo Kyoudai Daibouken",
             "tipo": "manga",
@@ -37635,7 +38437,8 @@
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx92224-Zh0GZHhuAoFo.jpg",
             "relacion": "spin-off"
           }
-        ]
+        ],
+        "masRelacionadas": 2
       },
       "anime": {
         "obras": [
@@ -37830,6 +38633,16 @@
       },
       "agregada": "2026-12-02",
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 85743,
+            "titulo": "The Rising of the Shield Hero",
+            "tipo": "novela",
+            "anio": 2013,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85743-CoWEORg0SS0B.png",
+            "relacion": "original"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 100477,
@@ -38002,6 +38815,14 @@
             "relacion": "historia paralela"
           },
           {
+            "anilist": 105260,
+            "titulo": "Dragon Ball Super: Broly",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx105260-BJ6uEkS46zcW.jpg",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 104311,
             "titulo": "Super Dragon Ball Heroes: Ankoku Makai Mission!",
             "tipo": "manga",
@@ -38016,17 +38837,9 @@
             "anio": 2018,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx105486-LkAeAWRyE2bL.jpg",
             "relacion": "spin-off"
-          },
-          {
-            "anilist": 126719,
-            "titulo": "Super Dragon Ball Heroes: Big Bang Mission!!!",
-            "tipo": "manga",
-            "anio": 2020,
-            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx126719-GpM10qGmUaKI.jpg",
-            "relacion": "spin-off"
           }
         ],
-        "masRelacionadas": 5
+        "masRelacionadas": 6
       },
       "anime": {
         "obras": [
@@ -38322,6 +39135,22 @@
             "anio": 2025,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx189616-AtiTVFFWd8cV.jpg",
             "relacion": "historia paralela"
+          },
+          {
+            "anilist": 120334,
+            "titulo": "Bokutachi wa Benkyou ga Dekinai: Hi Nichijou no Reidai-shuu",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx120334-bDhxCW5M7yCr.jpg",
+            "relacion": "spin-off"
+          },
+          {
+            "anilist": 120333,
+            "titulo": "Bokutachi wa Benkyou ga Dekinai: Mitaiken no Jikanwari",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx120333-KKxjpJxkBGVh.jpg",
+            "relacion": "spin-off"
           }
         ]
       },
@@ -39757,6 +40586,16 @@
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx163317-OGu09tvdFq1L.jpg"
           }
         ],
+        "versiones": [
+          {
+            "anilist": 86690,
+            "titulo": "Masamune-kun no Revenge",
+            "tipo": "novela",
+            "anio": 2013,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b86690-6V769rF0tMdA.jpg",
+            "relacion": "adaptación"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 122216,
@@ -40009,6 +40848,16 @@
             "tipo": "manga",
             "anio": 2019,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx109375-n0XUrcBCf9nC.png"
+          }
+        ],
+        "versiones": [
+          {
+            "anilist": 48997,
+            "titulo": "Blade of the Immortal: Legend of the Sword Demon",
+            "tipo": "novela",
+            "anio": 2008,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b48997-nmbWZQePDASF.jpg",
+            "relacion": "adaptación"
           }
         ]
       },
@@ -40735,7 +41584,19 @@
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182970-3sLzQWmIbbjz.jpg",
-      "agregada": "2026-12-04"
+      "agregada": "2026-12-04",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 182572,
+            "titulo": "Reborn as an Aristocratic Scoundrel, I Broke the Game and Mastered Magic Beyond Limits!",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx182572-Iu4gBC1Cf8qA.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "the-player-with-13-hidden-traits",
@@ -41317,6 +42178,16 @@
           },
           {
             "anilist": 87321
+          }
+        ],
+        "versiones": [
+          {
+            "anilist": 87320,
+            "titulo": "Goblin Slayer!",
+            "tipo": "novela",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87320-Q7A3KfMPykcm.jpg",
+            "relacion": "original"
           }
         ],
         "relacionadas": [
@@ -41994,6 +42865,18 @@
         }
       },
       "agregada": "2026-12-04",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 86406,
+            "titulo": "So I'm a Spider, So What?",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx86406-S22SQO8s6OOY.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -42084,6 +42967,14 @@
       "agregada": "2026-12-04",
       "lectura": {
         "relacionadas": [
+          {
+            "anilist": 50777,
+            "titulo": "Ouran Koukou Host Club: Tobikkiri!",
+            "tipo": "novela",
+            "anio": 2008,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/20777.jpg",
+            "relacion": "historia paralela"
+          },
           {
             "anilist": 54339,
             "titulo": "Ouran Koukou Host Club Short Special",
@@ -42409,7 +43300,19 @@
           "popularidad": 3398
         }
       },
-      "agregada": "2026-12-07"
+      "agregada": "2026-12-07",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 185667,
+            "titulo": "Ore ga Kokuhaku Sarete Kara, Ojou no Yousu ga Okashii.",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx185667-xqndWLiwYpzo.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "centuria",
@@ -42878,7 +43781,19 @@
           "popularidad": 9274
         }
       },
-      "agregada": "2026-12-07"
+      "agregada": "2026-12-07",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 182276,
+            "titulo": "Koukou Jidai ni Gouman Datta Joou-sama to no Dousei Seikatsu wa Igai to Ikigokochi ga Warukunai",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx182276-9oKtsDOUaix3.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "jojo-no-kimyou-na-bouken-the-jojolands",
@@ -43373,6 +44288,14 @@
       "lectura": {
         "relacionadas": [
           {
+            "anilist": 109266,
+            "titulo": "The Ancient Magus’ Bride: The Golden Yarn",
+            "tipo": "novela",
+            "anio": 2017,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx109266-TAVN7vWFTJ9a.png",
+            "relacion": "historia paralela"
+          },
+          {
             "anilist": 149841,
             "titulo": "The Ancient Magus' Bride: Collected Fragments",
             "tipo": "manga",
@@ -43749,6 +44672,14 @@
             "formato": "one-shot",
             "anio": 2005,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/91752-mxMYhbJuXHJu.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 47288,
+            "titulo": "Katekyo Hitman Reborn! Hidden Bullet",
+            "tipo": "novela",
+            "anio": 2007,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/17288.jpg",
             "relacion": "historia paralela"
           },
           {
@@ -44543,7 +45474,19 @@
           "popularidad": 7915
         }
       },
-      "agregada": "2026-12-08"
+      "agregada": "2026-12-08",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 125318,
+            "titulo": "Tou no no Kanri wo Shite Miyou",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx125318-t09t8RuLHw9q.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "magic-stone-gourmet-eating-magical-power-made-me-the-strongest",
@@ -44600,7 +45543,19 @@
           "popularidad": 7283
         }
       },
-      "agregada": "2026-12-08"
+      "agregada": "2026-12-08",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 122645,
+            "titulo": "Magic Stone Gourmet: Eating Magical Power Made Me The Strongest",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx122645-iuPue4UZAoi5.png",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "sweat-and-soap",
@@ -45130,6 +46085,18 @@
         }
       },
       "agregada": "2026-12-08",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 104193,
+            "titulo": "Shousetsu Kishuku Gakkou no Juliet",
+            "tipo": "novela",
+            "anio": 2017,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx104193-yMsvR6wn67UN.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -45580,6 +46547,18 @@
         }
       },
       "agregada": "2026-12-09",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 137514,
+            "titulo": "Backstabbed in a Backwater Dungeon: My Trusted Companions Tried to Kill Me, But Thanks to the Gift of an Unlimited Gacha I Got LVL 9999 Friends",
+            "tipo": "novela",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx137514-jvMLgaxV2lGW.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -45694,6 +46673,18 @@
         }
       },
       "agregada": "2026-12-09",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 179357,
+            "titulo": "Wistoria: Wand and Sword—GrimoActa",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx179357-LLOSDDfe2n3Z.jpg",
+            "relacion": "precuela"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -45801,6 +46792,18 @@
         }
       },
       "agregada": "2026-12-09",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 123265,
+            "titulo": "Tensei Shitara Dai Nana Ouji Datta node, Kimamani Majutsu wo Kiwamemasu",
+            "tipo": "novela",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx123265-T0EoJsmqzWf9.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -46163,7 +47166,19 @@
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b183574-sHCz781qUm65.jpg",
-      "agregada": "2026-12-09"
+      "agregada": "2026-12-09",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 182891,
+            "titulo": "Tsuihou Sareta Tensei Ouji, \"Jidou Seisaku\" Skill de Ryouchi wo Bakusoku de Kaitaku Shi Saikyou no Mura wo Tsukutte Shimau: Saikyou Craft Skill de Hajimeru, Rakuraku Ryouchi Kaitaku Slow Life",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx182891-IUGJcwdqGjiu.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "wolf-chan-wa-sumashitai",
@@ -46289,7 +47304,19 @@
           "popularidad": 7176
         }
       },
-      "agregada": "2026-12-09"
+      "agregada": "2026-12-09",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 147237,
+            "titulo": "Isekai Walking",
+            "tipo": "novela",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx147237-hmFvupFmJ8fP.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "the-girl-i-like-forgot-her-glasses",
@@ -47966,7 +48993,19 @@
           "popularidad": 9704
         }
       },
-      "agregada": "2026-12-10"
+      "agregada": "2026-12-10",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 119132,
+            "titulo": "Isekai de Tochi wo Katte Noujou wo Tsukurou",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx119132-sCezM6exfUJx.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "kami-nomi-zo-shiru-sekai",
@@ -48025,6 +49064,14 @@
       "agregada": "2026-12-10",
       "lectura": {
         "relacionadas": [
+          {
+            "anilist": 53032,
+            "titulo": "The World God Only Knows",
+            "tipo": "novela",
+            "anio": 2009,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/23032.jpg",
+            "relacion": "historia paralela"
+          },
           {
             "anilist": 79127,
             "titulo": "Magical☆Star Kanon 100%",
@@ -48771,8 +49818,17 @@
             "anio": 2017,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx104888-knC3Fc1wnTu8.jpg",
             "relacion": "spin-off"
+          },
+          {
+            "anilist": 132001,
+            "titulo": "Kakegurui Trip",
+            "tipo": "novela",
+            "anio": 2017,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx132001-14wtXOw7chpQ.png",
+            "relacion": "spin-off"
           }
-        ]
+        ],
+        "masRelacionadas": 1
       },
       "anime": {
         "obras": [
@@ -49315,7 +50371,19 @@
           "popularidad": 8937
         }
       },
-      "agregada": "2026-12-11"
+      "agregada": "2026-12-11",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 142143,
+            "titulo": "Villager A Wants to Save the Villainess No Matter What!",
+            "tipo": "novela",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx142143-RH0bcXICmuD4.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "eat-before-you-go",
@@ -49855,6 +50923,34 @@
         }
       },
       "agregada": "2026-12-11",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 72565,
+            "titulo": "Shousetsu-ban Medaka Box",
+            "tipo": "novela",
+            "anio": 2012,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx72565-bD7J4ZbHsJ43.jpg",
+            "relacion": "precuela"
+          },
+          {
+            "anilist": 91862,
+            "titulo": "Medaka Box: Juvenile - Shousetsu-ban",
+            "tipo": "novela",
+            "anio": 2013,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx91862-d9Vi4Rs3eBem.jpg",
+            "relacion": "precuela"
+          },
+          {
+            "anilist": 72569,
+            "titulo": "Medaka Box Gaiden: Good Loser Kumagawa",
+            "tipo": "novela",
+            "anio": 2012,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx72569-DYIajcYXSfRY.png",
+            "relacion": "historia paralela"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -50078,6 +51174,34 @@
         }
       },
       "agregada": "2026-12-11",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 165891,
+            "titulo": "Yozakura-san Chi no Daisakusen: Yozakura-ka Kansatsu Nikki",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx165891-AazobMiyQXUw.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 182668,
+            "titulo": "Yozakura-san Chi no Daisakusen: Orusuban Daisakusen-hen",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx182668-vjqoLkJcAVQz.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 187139,
+            "titulo": "Yozakura-san Chi no Daisakusen: Hifumi to Alpha no Seichoukiroku-hen",
+            "tipo": "novela",
+            "anio": 2025,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx187139-Gel1v1jemee3.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -50244,6 +51368,16 @@
       },
       "agregada": "2026-12-11",
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 104505,
+            "titulo": "Higehiro: After Getting Rejected, I Shaved and Took in a High School Runaway",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx104505-R5GadGxArOAe.jpg",
+            "relacion": "original"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 136444,
@@ -50470,6 +51604,22 @@
         ],
         "relacionadas": [
           {
+            "anilist": 40183,
+            "titulo": "xxxHOLiC: AnotherHOLiC",
+            "tipo": "novela",
+            "anio": 2006,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/10183.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 42127,
+            "titulo": "Soel to Larg: Mokona Modoki no Bouken",
+            "tipo": "novela",
+            "anio": 2004,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx42127-Qls9zPI7T1dY.png",
+            "relacion": "spin-off"
+          },
+          {
             "anilist": 44368,
             "titulo": "Horitsuba Private Academy",
             "tipo": "manga",
@@ -50595,6 +51745,14 @@
           }
         ],
         "relacionadas": [
+          {
+            "anilist": 94750,
+            "titulo": "Kamisama Hajimemashita: Kurama-yama Yawa",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b94750-nbc9fJDPJvlg.jpg",
+            "relacion": "historia paralela"
+          },
           {
             "anilist": 115147,
             "titulo": "Kamisama Hajimemashita",
@@ -51438,6 +52596,22 @@
       "lectura": {
         "relacionadas": [
           {
+            "anilist": 119262,
+            "titulo": "Sousei no Onmyouji: Tenen Jakko",
+            "tipo": "novela",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx119262-Qjw8JL37JK9n.jpg",
+            "relacion": "spin-off"
+          },
+          {
+            "anilist": 119260,
+            "titulo": "Sousei no Onmyouji: Shiga Kenbyaku",
+            "tipo": "novela",
+            "anio": 2017,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx119260-3HRt0koHgBCm.jpg",
+            "relacion": "spin-off"
+          },
+          {
             "anilist": 107288,
             "titulo": "Sousei no Onmyouji: Tenen Jakko - Nishoku Kokkeiga",
             "tipo": "manga",
@@ -51697,6 +52871,26 @@
         }
       },
       "agregada": "2026-12-14",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 129738,
+            "titulo": "Daichouhen Beelzebub",
+            "tipo": "novela",
+            "anio": 2011,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx129738-YIsx0qCBaS8p.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 129739,
+            "titulo": "Daitanpen Beelzebub: BeelBeel☆Kougai Rantou!! Ishiyama Yankee Retsuden",
+            "tipo": "novela",
+            "anio": 2012,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx129739-8jydYIxA3fRY.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -51987,6 +53181,16 @@
             "tipo": "manga",
             "anio": 2025,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx201244-hZUvmkERWKw9.jpg"
+          }
+        ],
+        "versiones": [
+          {
+            "anilist": 104504,
+            "titulo": "Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx104504-eXm3LbytV5F8.jpg",
+            "relacion": "original"
           }
         ],
         "relacionadas": [
@@ -52514,7 +53718,14 @@
         "anilist": 85978,
         "mal": 82427
       },
-      "enlaces": [],
+      "enlaces": [
+        {
+          "sitio": "One Peace Books",
+          "url": "https://www.onepeacebooks.com/jt/NewGate.html",
+          "idioma": "en",
+          "tipo": "tomos"
+        }
+      ],
       "comunidad": {
         "anilist": {
           "puntaje": 71,
@@ -52522,6 +53733,18 @@
         }
       },
       "agregada": "2026-12-15",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 85943,
+            "titulo": "THE NEW GATE",
+            "tipo": "novela",
+            "anio": 2013,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85943-upbV6HwmxoQS.png",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -52733,6 +53956,18 @@
         }
       },
       "agregada": "2026-12-15",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 96942,
+            "titulo": "The Wrong Way to Use Healing Magic",
+            "tipo": "novela",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx96942-QIyOmOcSRNAV.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -52847,6 +54082,18 @@
         }
       },
       "agregada": "2026-12-15",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 150194,
+            "titulo": "Tsuihou Sareta Tensei Juukishi wa Game Chishiki de Musou Suru",
+            "tipo": "novela",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx150194-PlunYzMoEUCH.jpg",
+            "relacion": "otra versión"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -53099,6 +54346,18 @@
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b152404-PeFLFZXXuVr2.jpg",
       "agregada": "2026-12-15",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 130687,
+            "titulo": "Alya Sometimes Hides Her Feelings in Russian",
+            "tipo": "novela",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx130687-yny5jDh62wbA.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -53200,6 +54459,18 @@
         }
       },
       "agregada": "2026-12-15",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 53332,
+            "titulo": "Psyren: Another Call",
+            "tipo": "novela",
+            "anio": 2010,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/23332.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -53487,6 +54758,16 @@
             "tipo": "manga",
             "anio": 2007,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx33403-3LuzOHj6nW3q.png"
+          }
+        ],
+        "versiones": [
+          {
+            "anilist": 95272,
+            "titulo": "Rosario to Vampire",
+            "tipo": "novela",
+            "anio": 2008,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/95272-54EKH3eNEVrM.jpg",
+            "relacion": "adaptación"
           }
         ]
       },
@@ -53844,6 +55125,16 @@
             "tipo": "manga",
             "anio": 2013,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/50205.jpg"
+          }
+        ],
+        "versiones": [
+          {
+            "anilist": 95441,
+            "titulo": "Mirai Nikki",
+            "tipo": "novela",
+            "anio": 2012,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b95441-Eb7hh0Pxr1ll.png",
+            "relacion": "adaptación"
           }
         ],
         "relacionadas": [
@@ -54413,6 +55704,18 @@
         }
       },
       "agregada": "2026-12-16",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 158374,
+            "titulo": "S-Rank Party Kara Kaikosareta [Jugushi]: \"Noroi no Item\" Shika Tsukuremasen ga, Sono Seinou wa Artifact-kyuu nari......!",
+            "tipo": "novela",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx158374-Ptjb2wiS1l0l.png",
+            "relacion": "otra versión"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -54506,6 +55809,18 @@
         }
       },
       "agregada": "2026-12-16",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 125198,
+            "titulo": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
+            "tipo": "novela",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx125198-K8VX8dX7IkPu.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -54659,7 +55974,19 @@
           "popularidad": 13972
         }
       },
-      "agregada": "2026-12-16"
+      "agregada": "2026-12-16",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 118760,
+            "titulo": "You Like Me, Not My Daughter?!",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx118760-lBc7UGiWeaZK.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "the-apocalypse-level-death-knight-returns",
@@ -54799,6 +56126,18 @@
         }
       },
       "agregada": "2026-12-16",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 87224,
+            "titulo": "Tsukimichi: Moonlit Fantasy",
+            "tipo": "novela",
+            "anio": 2013,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx87224-cXzygUtaRK8s.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -55200,6 +56539,18 @@
         }
       },
       "agregada": "2026-12-16",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 86274,
+            "titulo": "Arifureta: From Commonplace to World's Strongest",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx86274-nAItDrzi9fne.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -55884,6 +57235,18 @@
         }
       },
       "agregada": "2026-12-17",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 97752,
+            "titulo": "How a Realist Hero Rebuilt the Kingdom",
+            "tipo": "novela",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx97752-MrIVhqaiQkSb.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -56539,6 +57902,16 @@
           {
             "anilist": 67707
           }
+        ],
+        "relacionadas": [
+          {
+            "anilist": 93364,
+            "titulo": "Your Lie in April: A Six-Person Etude",
+            "tipo": "novela",
+            "anio": 2014,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx93364-vuQGO9xVnIwa.png",
+            "relacion": "historia paralela"
+          }
         ]
       },
       "anime": {
@@ -56869,6 +58242,30 @@
       "agregada": "2026-12-17",
       "lectura": {
         "relacionadas": [
+          {
+            "anilist": 136043,
+            "titulo": "Yuukoku no Moriarty: “Hiiro” no Kenkyuu",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx136043-oNT7atKLMbpz.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 120512,
+            "titulo": "Yuukoku no Moriarty: Kinjirareta Asobi",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx120512-Ls8axjpTd5Xx.jpg",
+            "relacion": "historia paralela"
+          },
+          {
+            "anilist": 136042,
+            "titulo": "Yuukoku no Moriarty: Niji wo Miru Shoujo",
+            "tipo": "novela",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx136042-FzyAAeIzqXUF.jpg",
+            "relacion": "historia paralela"
+          },
           {
             "anilist": 158679,
             "titulo": "Moriarty the Patriot: The Remains",
@@ -57530,6 +58927,16 @@
       },
       "agregada": "2026-12-18",
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 99605,
+            "titulo": "An Archdemon's Dilemma: How to Love Your Elf Bride",
+            "tipo": "novela",
+            "anio": 2017,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx99605-YR0SrpVasFGG.jpg",
+            "relacion": "original"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 143240,
@@ -58111,6 +59518,42 @@
         }
       },
       "agregada": "2026-12-18",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 44893,
+            "titulo": "Bakemonogatari: Monster Tale",
+            "tipo": "novela",
+            "anio": 2006,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx44893-aV0XRP0OfWf7.jpg",
+            "relacion": "original"
+          },
+          {
+            "anilist": 143701,
+            "titulo": "Kizumonogatari: Wound Tale",
+            "tipo": "novela",
+            "anio": 2008,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx143701-JltoJEa9GLAS.jpg",
+            "relacion": "original"
+          },
+          {
+            "anilist": 143703,
+            "titulo": "Nisemonogatari: Fake Tale",
+            "tipo": "novela",
+            "anio": 2008,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx143703-nOs1h4qBtt61.jpg",
+            "relacion": "original"
+          },
+          {
+            "anilist": 53751,
+            "titulo": "Nekomonogatari: Cat Tale (White)",
+            "tipo": "novela",
+            "anio": 2010,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx53751-1PHRYYsVP2cE.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -58317,6 +59760,18 @@
         }
       },
       "agregada": "2026-12-18",
+      "lectura": {
+        "relacionadas": [
+          {
+            "anilist": 169551,
+            "titulo": "Seihantai na Kimi to Boku: Sunny and Rainy",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx169551-UEKNQOEVKiYy.jpg",
+            "relacion": "historia paralela"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -58722,6 +60177,18 @@
         }
       },
       "agregada": "2026-12-18",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 85757,
+            "titulo": "Sankarea: All Night Rea Long",
+            "tipo": "novela",
+            "anio": 2013,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/55757-uE5OdTTKQFbv.jpg",
+            "relacion": "adaptación"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -58884,6 +60351,18 @@
         }
       },
       "agregada": "2026-12-18",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 107121,
+            "titulo": "Chillin’ in Another World with Level 2 Super Cheat Powers",
+            "tipo": "novela",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx107121-FGSBJTKR1qnX.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -59726,6 +61205,18 @@
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b174233-VVAJkWx1XwCh.jpg",
       "agregada": "2026-12-21",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 174232,
+            "titulo": "Witch and Mercenary",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx174232-4iS4CWrfHb5w.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -59958,6 +61449,14 @@
             "tipo": "manga",
             "anio": 2015,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx96617-2YK8JkmsxgfB.jpg",
+            "relacion": "spin-off"
+          },
+          {
+            "anilist": 126692,
+            "titulo": "Monster Musume - Monster Girls on the Job!",
+            "tipo": "novela",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx126692-SRwuoZLrgbQq.jpg",
             "relacion": "spin-off"
           }
         ]
@@ -60320,6 +61819,14 @@
       "agregada": "2026-12-21",
       "lectura": {
         "relacionadas": [
+          {
+            "anilist": 114737,
+            "titulo": "Shosetsu-ban Darwin's Game: Flag Game",
+            "tipo": "novela",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx114737-LZer34hvENRr.jpg",
+            "relacion": "spin-off"
+          },
           {
             "anilist": 218388,
             "titulo": "Darwin's Game: Flag Game",
@@ -60803,6 +62310,18 @@
         }
       },
       "agregada": "2026-12-22",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 116552,
+            "titulo": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx116552-JbPItoiWK3cS.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -61580,6 +63099,18 @@
         }
       },
       "agregada": "2026-12-22",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 85494,
+            "titulo": "Re:Monster",
+            "tipo": "novela",
+            "anio": 2012,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx85494-yDzxO2JZhXiE.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -61674,7 +63205,25 @@
       },
       "agregada": "2026-12-22",
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 52699,
+            "titulo": "Black Lagoon: Shaitane Badi",
+            "tipo": "novela",
+            "anio": 2008,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b52699-oJi7VSKZNwIA.jpg",
+            "relacion": "adaptación"
+          }
+        ],
         "relacionadas": [
+          {
+            "anilist": 171856,
+            "titulo": "Black Lagoon 2: Majutsushi no Aika",
+            "tipo": "novela",
+            "anio": 2008,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b171856-XMc5U0VYfCSi.jpg",
+            "relacion": "spin-off"
+          },
           {
             "anilist": 130604,
             "titulo": "BLACK LAGOON: Soujiya Sawyer Kaitai! Gore Gore Musume",
@@ -62616,6 +64165,18 @@
         }
       },
       "agregada": "2026-12-23",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 107541,
+            "titulo": "Loner Life in Another World",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx107541-rDxqLMxDxZXs.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -62770,7 +64331,19 @@
           "popularidad": 10432
         }
       },
-      "agregada": "2026-12-23"
+      "agregada": "2026-12-23",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 157156,
+            "titulo": "My Yandere Girlfriend Hiding in the Dungeon Kills Me Over and Over Again",
+            "tipo": "novela",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx157156-zS1txvTf3nW6.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "game-chishiki-de-saikyou-ni-natta-mob-heishi-wa-shin-no-jitsuryoku-wo-kakushitai",
@@ -62824,7 +64397,19 @@
           "popularidad": 3471
         }
       },
-      "agregada": "2026-12-23"
+      "agregada": "2026-12-23",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 182715,
+            "titulo": "Game Chishiki de Saikyou ni Natta Mob Heishi wa, Shin no Jitsuryoku wo Kakushitai",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx182715-Q1yUnWGgKQtG.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "on-your-knees-your-highness",
@@ -62964,6 +64549,18 @@
         }
       },
       "agregada": "2026-12-23",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 101225,
+            "titulo": "My Instant Death Ability is So Overpowered, No One in This Other World Stands a Chance Against Me!",
+            "tipo": "novela",
+            "anio": 2016,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx101225-PeBkhdesxU1P.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -63180,6 +64777,18 @@
         }
       },
       "agregada": "2026-12-23",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 100687,
+            "titulo": "Berserk of Gluttony",
+            "tipo": "novela",
+            "anio": 2017,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/nx100687-P42ISaAwGVw7.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -65743,7 +67352,19 @@
           "popularidad": 7644
         }
       },
-      "agregada": "2026-12-25"
+      "agregada": "2026-12-25",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 161382,
+            "titulo": "Tanbo de Hirotta Onna Kishi, Inaka de Ore no Yome da to Omowarete Iru",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx161382-SnKrDvblCnwB.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "arelyn-is-sick-and-tired",
@@ -67267,6 +68888,18 @@
         }
       },
       "agregada": "2026-12-28",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 119829,
+            "titulo": "S-Rank Boukensha de Aru Ore no Musumetachi wa Juudo no Father-con deshita",
+            "tipo": "novela",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx119829-hPD61SY88TjC.png",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -67346,6 +68979,16 @@
       },
       "agregada": "2026-12-28",
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 113533,
+            "titulo": "The Angel Next Door Spoils Me Rotten",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx113533-u3D4i0jHzt2z.jpg",
+            "relacion": "original"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 176688,
@@ -67674,7 +69317,19 @@
           "popularidad": 3843
         }
       },
-      "agregada": "2026-12-28"
+      "agregada": "2026-12-28",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 182226,
+            "titulo": "Yuusha Party wo Kubi ni Natta node Kokyou ni Kaettara, Member Zenin ga Tsuite Kitan da ga",
+            "tipo": "novela",
+            "anio": 2023,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx182226-rN90T2nKccLm.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "reincarnation-of-the-hero-partys-grand-mage",
@@ -67804,7 +69459,19 @@
           "popularidad": 5498
         }
       },
-      "agregada": "2026-12-28"
+      "agregada": "2026-12-28",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 151757,
+            "titulo": "Virgin Knight: I Became the Frontier Lord in a World Ruled by Women",
+            "tipo": "novela",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx151757-obliAg1URpnk.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "my-in-laws-are-obsessed-with-me",
@@ -68055,6 +69722,18 @@
         }
       },
       "agregada": "2026-12-28",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 35249,
+            "titulo": "Welcome to the N.H.K.",
+            "tipo": "novela",
+            "anio": 2002,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx35249-OT11Qb5h1Si4.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -68757,6 +70436,16 @@
       },
       "agregada": "2026-12-28",
       "lectura": {
+        "versiones": [
+          {
+            "anilist": 120255,
+            "titulo": "Gangsta:Death of Anosmic Stray Dogs",
+            "tipo": "novela",
+            "anio": 2015,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx120255-FenzbucVpemX.jpg",
+            "relacion": "otra versión"
+          }
+        ],
         "relacionadas": [
           {
             "anilist": 90929,
@@ -68851,7 +70540,19 @@
           "popularidad": 7595
         }
       },
-      "agregada": "2026-12-29"
+      "agregada": "2026-12-29",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 150276,
+            "titulo": "Ushiro no Seki no Gal ni Sukarete Shimatta. Mou Ore wa Damekamoshirenai",
+            "tipo": "novela",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx150276-rTfy4rnYNK8T.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "i-kidnapped-the-poison-kings-daughter",
@@ -68982,7 +70683,19 @@
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b141343-SBwQrE6AdPBP.png",
-      "agregada": "2026-12-29"
+      "agregada": "2026-12-29",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 141342,
+            "titulo": "The Amazing Village Creator: Slow Living with the Village Building Cheat Skill",
+            "tipo": "novela",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx141342-wd6Ju2PAIibh.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "kunon-the-sorcerer-can-see",
@@ -69057,6 +70770,18 @@
         }
       },
       "agregada": "2026-12-29",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 172696,
+            "titulo": "Kunon the Sorcerer Can See",
+            "tipo": "novela",
+            "anio": 2022,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/b172696-PAalGL17eJWw.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -69214,7 +70939,19 @@
           "popularidad": 5084
         }
       },
-      "agregada": "2026-12-29"
+      "agregada": "2026-12-29",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 182365,
+            "titulo": "Kaji Daikou no Arubaito wo Hajimetara Gakuen Ichi no Bishoujo no Kazoku ni Kiinirare Chaimashita.",
+            "tipo": "novela",
+            "anio": 2024,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx182365-exTnOC8CSc4m.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "afterlife-diner",
@@ -69596,7 +71333,7 @@
             "relacion": "spin-off"
           }
         ],
-        "masRelacionadas": 11
+        "masRelacionadas": 12
       },
       "anime": {
         "obras": [
@@ -69819,6 +71556,14 @@
             "anio": 2019,
             "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx109315-O7mBJbwhFqrT.jpg",
             "relacion": "historia paralela"
+          },
+          {
+            "anilist": 86685,
+            "titulo": "To LOVE-Ru: Abunai Girls Talk",
+            "tipo": "novela",
+            "anio": 2009,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx86685-sRbe0N7oQG2a.jpg",
+            "relacion": "spin-off"
           }
         ]
       },
@@ -70731,6 +72476,18 @@
         }
       },
       "agregada": "2026-12-30",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 137941,
+            "titulo": "Easygoing Territory Defense by the Optimistic Lord: Production Magic Turns a Nameless Village into the Strongest Fortified City",
+            "tipo": "novela",
+            "anio": 2021,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx137941-zPbfqi1Gu0QJ.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -71077,6 +72834,18 @@
         }
       },
       "agregada": "2026-12-30",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 117640,
+            "titulo": "Yuusha Party wo Tsuihou Sareta Beast Tamer, Saikyoushu no Nekomimi Shoujo to Deau",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx117640-arXhWX3vePU6.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -71160,7 +72929,19 @@
         }
       },
       "portadaGrande": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b123089-3CxogCCueb79.png",
-      "agregada": "2026-12-30"
+      "agregada": "2026-12-30",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 123091,
+            "titulo": "Rettou Hito no Maken Tsukai Sukiruboudo o Kushi Shite Saikyou ni Itaru",
+            "tipo": "novela",
+            "anio": 2020,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx123091-A4mgxsqqW5NK.jpg",
+            "relacion": "original"
+          }
+        ]
+      }
     },
     {
       "id": "goblins-ascent-from-loser-to-winner",
@@ -71415,6 +73196,18 @@
         }
       },
       "agregada": "2026-12-30",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 109206,
+            "titulo": "I’m in Love with the Villainess",
+            "tipo": "novela",
+            "anio": 2019,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx109206-cWwRKCPzJaCf.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -71815,6 +73608,18 @@
         }
       },
       "agregada": "2026-12-30",
+      "lectura": {
+        "versiones": [
+          {
+            "anilist": 110986,
+            "titulo": "Failure Frame: I Became the Strongest and Annihilated Everything With Low-Level Spells",
+            "tipo": "novela",
+            "anio": 2018,
+            "portada": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/small/bx110986-xowMZC4CDHkP.jpg",
+            "relacion": "original"
+          }
+        ]
+      },
       "anime": {
         "obras": [
           {
@@ -71979,6 +73784,12 @@
         "mal": 120367
       },
       "enlaces": [
+        {
+          "sitio": "One Peace Books",
+          "url": "https://www.onepeacebooks.com/jt/Futasore.html",
+          "idioma": "en",
+          "tipo": "tomos"
+        },
         {
           "sitio": "Kurage Bunch",
           "url": "https://kuragebunch.com/episode/10834108156655033464",
