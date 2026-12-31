@@ -83,6 +83,12 @@ pub fn fecha(iso: &str) -> String {
     }
 }
 
+/// "2012-07-30" -> "30 jul"
+pub fn dia_y_mes(iso: &str) -> String {
+    let f = fecha(iso);
+    f.rsplit_once(' ').map(|(d, _)| d.to_string()).unwrap_or(f)
+}
+
 pub fn enumerar(lista: &[String]) -> String {
     match lista {
         [] => String::new(),
@@ -123,6 +129,7 @@ mod pruebas {
         assert_eq!(corto(153_000.0), "153 mil");
         assert_eq!(corto(6900.0), "6,9 mil");
         assert_eq!(fecha("2012-07-30"), "30 jul 2012");
+        assert_eq!(dia_y_mes("2012-07-30"), "30 jul");
         assert_eq!(enumerar(&["A".into(), "B".into(), "C".into()]), "A, B y C");
     }
 

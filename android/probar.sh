@@ -24,8 +24,9 @@ adb shell cmd connectivity airplane-mode disable
 for i in $(seq 1 30); do adb shell ping -c 1 -W 2 frozen-project.vercel.app > /dev/null 2>&1 && break; sleep 2; done; echo "internet a los $((i * 2)) s"
 sleep 25; foto 2-catalogo; viva "catálogo"
 
-desliza 700 200 250; sleep 0.4; foto 3-bajando; sleep 4; foto 4-mas-abajo; viva "bajar"
-for i in 1 2 3 4 5; do desliza 250 750 200; done; sleep 2
+# Despacio: el celular simulado dibuja sin tarjeta gráfica, y con un toque rápido casi no alcanza a moverse
+desliza 700 300 1500; sleep 1; foto 3-bajando; desliza 700 300 1500; desliza 700 300 600; sleep 3; foto 4-mas-abajo; viva "bajar"
+for i in 1 2 3 4; do desliza 320 760 1000; done; sleep 2
 
 toque 100 420; sleep 5; foto 5-ficha; viva "ficha"
 desliza 700 300 300; sleep 2; foto 6-ficha-abajo

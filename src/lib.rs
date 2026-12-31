@@ -278,7 +278,7 @@ fn llego(que: Llegada) {
                 Ok(l) => l,
                 Err(e) => return avisar(&format!("La lista no se pudo leer: {e}")),
             };
-            let dia = nueva.actualizado.as_deref().map(textos::fecha).unwrap_or_default();
+            let dia = nueva.actualizado.as_deref().map(textos::dia_y_mes).unwrap_or_default();
             let repetida = con(|a| a.firma == datos.len()).unwrap_or(false);
             if !repetida {
                 let prefijo = nueva.portadas;
