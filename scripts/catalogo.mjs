@@ -5,8 +5,9 @@
    portadas, los lugares oficiales para leer, el orden de lectura y el anime (relaciones.mjs), y
    escribe obras.json (de ahí salen la lista y las fichas que lee la página, ver lista.mjs).
    Para agregar una obra basta con sumar su número de AniList a catalogo.json (además, cada
-   día hábil entran solas hasta 20: ver nuevas.mjs). Cada obra nueva queda con "agregada",
-   el día en que llegó.
+   día hábil entran solas hasta 30 mangas, manhwas y manhuas y hasta 10 novelas: ver nuevas.mjs).
+   Cada obra nueva queda con "agregada", el día en que llegó. Las novelas llevan «-novela» al final
+   de su nombre en la dirección (obra/overlord-novela/), porque casi siempre hay un manga que se llama igual.
    Si AniList no responde, obras.json se queda como estaba.
    Para probarlo en tu PC: node scripts/catalogo.mjs
 =================================== */
@@ -14,7 +15,7 @@ import { writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { crearCliente, leerJSON, escribirJSON, dormir } from './comunidad.mjs';
-import { slug, TIPO_POR_PAIS } from './analisis.mjs';
+import { slug, tipoDe } from './analisis.mjs';
 import { traerRelaciones, armarLectura, armarAnime } from './relaciones.mjs';
 
 const ANILIST = 'https://graphql.anilist.co';
@@ -28,7 +29,7 @@ const GENEROS = {
 };
 const ESTADOS = { FINISHED: 'terminado', RELEASING: 'en-publicacion', HIATUS: 'pausado', CANCELLED: 'cancelado', NOT_YET_RELEASED: 'proximamente' };
 const IDIOMAS = { Spanish: 'es', English: 'en', Japanese: 'ja', Korean: 'ko', Chinese: 'zh' };
-const IDIOMA_ORIGINAL = { manga: 'ja', manhwa: 'ko', manhua: 'zh' };
+const IDIOMA_ORIGINAL = { manga: 'ja', manhwa: 'ko', manhua: 'zh', novela: 'ja' };
 
 // Editoriales oficiales (sus páginas venden los tomos impresos o digitales)
 export const EDITORIALES = {
@@ -39,11 +40,12 @@ export const EDITORIALES = {
     'distritomanga.com.mx': 'Distrito Manga', 'ovnipress.net': 'Ovni Press', 'arechimanga.com': 'Arechi Manga',
     'kodansha.us': 'Kodansha USA', 'yenpress.com': 'Yen Press', 'sevenseasentertainment.com': 'Seven Seas',
     'squareenixmangaandbooks.square-enix-games.com': 'Square Enix Manga', 'darkhorse.com': 'Dark Horse',
-    'shogakukanasia.com': 'Shogakukan Asia', 'viz.com': 'VIZ', 'inklore.com': 'Inklore', 'ize-press.com': 'Ize Press'
+    'shogakukanasia.com': 'Shogakukan Asia', 'viz.com': 'VIZ', 'inklore.com': 'Inklore', 'ize-press.com': 'Ize Press',
+    'sekaieditorial.com': 'Sekai Editorial', 'hanashi.media': 'Hanashi Media', 'onepeacebooks.com': 'One Peace Books'
 };
 
 const CONSULTA = `query ($ids: [Int], $p: Int) { Page(page: $p, perPage: ${POR_PAGINA}) { pageInfo { hasNextPage }
-    media(id_in: $ids, type: MANGA) { id idMal isAdult countryOfOrigin status chapters volumes genres synonyms
+    media(id_in: $ids, type: MANGA) { id idMal format isAdult countryOfOrigin status chapters volumes genres synonyms
         title { romaji english native } startDate { year month day } endDate { year month day }
         coverImage { extraLarge large color } meanScore popularity
         staff(sort: [RELEVANCE, ROLE], perPage: 8) { edges { role node { name { full native } } } }
@@ -96,7 +98,7 @@ export function prepararEnlaces(links, tipoObra){
    o la obra original), después quien la escribió y la dibujó; como mucho 4 personas. AniList manda
    hasta 8 nombres porque a veces el autor original viene después (Solo Leveling: Chugong es el 5.º). */
 const ROLES = [
-    [/^story\s*(&|and)\s*art/i, ['historia', 'arte']],
+    [/^story\s*(&|and)\s*(art|illustration)/i, ['historia', 'arte']],
     [/^original\s*(creator|work)/i, ['creación original']],
     [/^original\s*story/i, ['historia original']],
     [/^story/i, ['historia']],
@@ -104,7 +106,9 @@ const ROLES = [
 ];
 const ORDEN_ROLES = { 'creación original': 0, 'historia original': 0, historia: 1, arte: 2 };
 const OTROS_TRABAJOS = /assist|touch|letter|translat|edit|colou?r|design|supervis|cooperat|compos|cover/i;
-export function prepararAutores(edges){
+// En una novela, quien dibuja hace las ilustraciones
+const EN_NOVELA = { arte: 'ilustraciones', 'historia y arte': 'historia e ilustraciones' };
+export function prepararAutores(edges, tipo = 'manga'){
     const porNombre = new Map();
     for (const e of edges || []){
         const nombres = (e && e.node && e.node.name) || {};
@@ -126,6 +130,7 @@ export function prepararAutores(edges){
             // Quien escribió la novela y también la adaptó queda como «historia original» (no «historia y historia original»)
             let roles = a.roles.some(r => ORDEN_ROLES[r] === 0) ? a.roles.filter(r => r !== 'historia') : a.roles;
             if (roles.includes('historia') && roles.includes('arte')) roles = ['historia y arte', ...roles.filter(r => r !== 'historia' && r !== 'arte')];
+            if (tipo === 'novela') roles = roles.map(r => EN_NOVELA[r] || r);
             const autor = { nombre: a.nombre, rol: roles.join(' y ') };
             if (a.nativo && a.nativo !== a.nombre) autor.nativo = a.nativo;
             return autor;
@@ -133,7 +138,7 @@ export function prepararAutores(edges){
 }
 
 export function prepararObra(m, entrada){
-    const tipo = TIPO_POR_PAIS[m.countryOfOrigin] || 'manga';
+    const tipo = tipoDe(m);
     const titulo = entrada.titulo || (m.title && (m.title.english || m.title.romaji)) || String(m.id);
     const titulos = { romaji: m.title.romaji || null, ingles: m.title.english || null, nativo: m.title.native || null };
     const propios = new Set([titulo, titulos.romaji, titulos.ingles, titulos.nativo].filter(Boolean).map(t => t.toLowerCase()));
@@ -149,7 +154,7 @@ export function prepararObra(m, entrada){
         fin: fechaISO(m.endDate),
         capitulos: m.chapters || null,
         tomos: m.volumes || null,
-        autores: prepararAutores(m.staff && m.staff.edges),
+        autores: prepararAutores(m.staff && m.staff.edges, tipo),
         generos: [...new Set((m.genres || []).map(g => GENEROS[g]).filter(Boolean))],
         portada: m.coverImage && m.coverImage.large,
         color: (m.coverImage && m.coverImage.color) || null,
@@ -228,6 +233,7 @@ export async function armarCatalogo({
         if (!entrada.titulo) entrada.titulo = (m.title.english || m.title.romaji || String(m.id)).trim();
         if (!entrada.id){
             let base = slug(entrada.titulo) || `obra-${m.id}`;
+            if (tipoDe(m) === 'novela' && !/(^|-)novela$/.test(base)) base += '-novela';
             let id = base;
             for (let n = 2; usados.has(id); n++) id = `${base}-${n}`;
             entrada.id = id;
