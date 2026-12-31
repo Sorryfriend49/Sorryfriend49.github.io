@@ -11,8 +11,10 @@
    encuentra cada obra por cualquiera de sus nombres: en español, inglés, romaji,
    su idioma original o sus otros títulos (de datos/nombres.json, que se baja al ir a
    buscar), sin importar tildes ni mayúsculas.
-   Las novelas se cuentan por tomos y lo demás por capítulos: en una novela, o.cap son sus
-   tomos y «el capítulo por el que vas» es el tomo.
+   Las novelas japonesas se cuentan por tomos y lo demás por capítulos: en ellas, o.cap son sus
+   tomos y «el capítulo por el que vas» es el tomo. Las coreanas y casi todas las chinas salieron
+   en internet y van por capítulos (o.caps). Estas no están en AniList: vienen de MangaUpdates
+   (scripts/novelas.mjs), con su idioma en o.idioma y su número en o.ids.mu.
    También pinta el Inicio, "Mi biblioteca" (#biblioteca?ver=leyendo) y los botones de la
    ficha para guardar cada obra con su etiqueta; los datos los guarda biblioteca.js.
 =================================== */
@@ -26,8 +28,15 @@
     };
     const TIPOS = { manga: 'Manga', manhwa: 'Manhwa', manhua: 'Manhua', novela: 'Novela' };
     const esNovela = o => Boolean(o) && o.tipo === 'novela';
-    // Cómo se cuenta cada obra: «el tomo 3» de una novela, «el capítulo 3» de lo demás
-    const parte = (o, n = 1) => esNovela(o) ? (n === 1 ? 'tomo' : 'tomos') : (n === 1 ? 'capítulo' : 'capítulos');
+    // Las novelas que no son japonesas dicen de dónde son
+    const DE_DONDE = { ko: 'Novela coreana', zh: 'Novela china', en: 'Novela en inglés' };
+    const nombreTipo = o => (esNovela(o) && DE_DONDE[o.idioma]) || TIPOS[o.tipo];
+    // El número de una obra: el de AniList o, si no está ahí, el de MangaUpdates en negativo (como en scripts/analisis.mjs)
+    const numeroDe = o => { const ids = (o && o.ids) || {}; return ids.anilist || (ids.mu ? -ids.mu : null); };
+    const enAniList = o => Boolean(o && o.ids && o.ids.anilist);
+    // Cómo se cuenta cada obra: «el tomo 3» de una novela japonesa, «el capítulo 3» de lo demás
+    const porTomos = o => esNovela(o) && o.caps !== 1;
+    const parte = (o, n = 1) => porTomos(o) ? (n === 1 ? 'tomo' : 'tomos') : (n === 1 ? 'capítulo' : 'capítulos');
     const ESTADOS = {
         'terminado': 'Terminada', 'en-publicacion': 'En publicación', 'pausado': 'En pausa',
         'cancelado': 'Cancelada', 'proximamente': 'Por estrenar'
@@ -38,28 +47,33 @@
     // Filtro «Salió» (?anio=…): desde ese año, o antes de 2000
     const ANIOS = { '': 'Año', '2024': 'Desde 2024', '2020': 'Desde 2020', '2015': 'Desde 2015', '2010': 'Desde 2010', '2000': 'Desde 2000', 'antes-2000': 'Antes de 2000' };
     // Filtro «Extensión» (?largo=…): por capítulos (los de AniList si ya terminó; si sigue saliendo, los publicados
-    // hasta ahora) y, en las novelas, por tomos
+    // hasta ahora) y, en las novelas, por tomos (en las que van por capítulos, 25 cuentan como un tomo: es lo que
+    // trae uno, más o menos, en las que también salieron impresas)
+    const CAPITULOS_POR_TOMO = 25;
     const LARGOS = { '': 'Extensión', 'cortas': 'Cortas: menos de 60 cap.', 'medianas': 'Medianas: de 60 a 150 cap.', 'largas': 'Largas: más de 150 cap.' };
     const anioCorto = a => !a ? ANIOS[''] : a === 'antes-2000' ? 'Antes 2000' : ANIOS[a];
     const largoCorto = l => !l ? LARGOS[''] : LARGOS[l].split(':')[0];
     const LARGOS_CORTOS = { 'cortas': 'Menos de 60 cap.', 'medianas': 'De 60 a 150 cap.', 'largas': 'Más de 150 cap.' };
-    const LARGOS_NOVELA = { '': 'Extensión', 'cortas': 'Cortas: un solo tomo', 'medianas': 'Medianas: de 2 a 9 tomos', 'largas': 'Largas: 10 tomos o más' };
+    const LARGOS_NOVELA = { '': 'Extensión', 'cortas': 'Cortas: un tomo o 25 cap.', 'medianas': 'Medianas: de 2 a 9 tomos', 'largas': 'Largas: 10 tomos o más' };
     const LARGOS_CORTOS_NOVELA = { 'cortas': 'Un solo tomo', 'medianas': 'De 2 a 9 tomos', 'largas': '10 tomos o más' };
     const largoDe = o => {
         const n = o.cap;
         if (!Number.isFinite(n) || n <= 0) return '';         // sin un número confiable no entra en ninguna
-        if (esNovela(o)) return n === 1 ? 'cortas' : n < 10 ? 'medianas' : 'largas';
-        return n < 60 ? 'cortas' : n <= 150 ? 'medianas' : 'largas';
+        if (!esNovela(o)) return n < 60 ? 'cortas' : n <= 150 ? 'medianas' : 'largas';
+        const tomos = porTomos(o) ? n : Math.ceil(n / CAPITULOS_POR_TOMO);
+        return tomos === 1 ? 'cortas' : tomos < 10 ? 'medianas' : 'largas';
     };
     // Colecciones temáticas (?col=…): un atajo a un grupo de obras con algo en común. Las aclamadas y
     // las que dividen opiniones las marca scripts/lista.mjs (necesitan datos de la ficha); las demás
     // se calculan aquí. Una colección con menos de MIN_COLECCION obras no se muestra.
     const COLECCIONES = {
         'aclamadas': { nombre: 'Aclamadas en todas partes', ayuda: 'AniList, MyAnimeList, Kitsu y MangaUpdates le ponen 8,3 o más.' },
-        'joyas': { nombre: 'Joyas poco conocidas', ayuda: 'Muy bien valoradas (8,2 o más) y entre el tercio menos leído del catálogo (las novelas, entre novelas y con menos de 5.000 lectores).' },
+        'joyas': { nombre: 'Joyas poco conocidas', ayuda: 'Muy bien valoradas (8,2 o más) y entre el tercio menos leído del catálogo (las novelas, entre las japonesas y con menos de 5.000 lectores).' },
         'cortas': { nombre: 'Cortas y terminadas', ayuda: 'Ya terminaron y tienen menos de 60 capítulos (o un solo tomo, si es una novela): para leerlas de un tirón.' },
         'divisivas': { nombre: 'Dividen opiniones', ayuda: 'Al menos 1 de cada 10 lectores le pone 4 o menos.' },
-        'mejorando': { nombre: 'Van mejorando', ayuda: 'Su puntaje subió en el último mes.' }
+        'mejorando': { nombre: 'Van mejorando', ayuda: 'Su puntaje subió en el último mes.' },
+        'novelas-coreanas': { nombre: 'Novelas coreanas', ayuda: 'De aquí salen muchos manhwas: casi todas se publicaron primero en internet, por capítulos.' },
+        'novelas-chinas': { nombre: 'Novelas chinas', ayuda: 'De cultivo, de época, danmei… Casi todas se publicaron primero en internet, por capítulos.' }
     };
     const MIN_COLECCION = 3;
     // Dónde leer, por grupos: primero en español, luego en inglés, los tomos y al final el idioma original
@@ -70,6 +84,7 @@
         { titulo: 'En su idioma original', cumple: e => e.tipo === 'original', conIdioma: true }
     ];
     const IDIOMA_ORIGINAL = { manga: 'ja', manhwa: 'ko', manhua: 'zh', novela: 'ja' };
+    const idiomaOriginal = o => o.idioma || IDIOMA_ORIGINAL[o.tipo];
     const NOMBRES_FUENTES = { anilist: 'AniList', kitsu: 'Kitsu', mangaupdates: 'MangaUpdates', myanimelist: 'MyAnimeList' };
     const NOMBRES_TEMAS = {
         arte: 'el arte', historia: 'la historia', personajes: 'los personajes', ritmo: 'el ritmo', final: 'el final',
@@ -155,12 +170,13 @@
     // «Joya poco conocida» (sello de la ficha y colección): muy bien valorada, con confianza, y entre el
     // tercio menos leído del catálogo. Las novelas se comparan entre ellas, porque en AniList siempre
     // tienen menos lectores que los mangas, y además deben tener menos de 5.000: las primeras que
-    // entraron son las más leídas, y «Fate/Zero» no es poco conocida
+    // entraron son las más leídas, y «Fate/Zero» no es poco conocida. Las que no están en AniList no
+    // cuentan: de esas no se sabe cuántos lectores tienen en el mismo sitio que las demás
     const MAX_LECTORES_NOVELA_JOYA = 5000;
     const esJoya = o => {
         const p = puntaje(o);
         const confianza = op(o).confianza;
-        return p != null && p >= 82 && Boolean(confianza) && confianza !== 'baja' && pocoLeidas.has(o.id)
+        return enAniList(o) && p != null && p >= 82 && Boolean(confianza) && confianza !== 'baja' && pocoLeidas.has(o.id)
             && (!esNovela(o) || popularidad(o) < MAX_LECTORES_NOVELA_JOYA);
     };
     const cumpleColeccion = (o, col) => {
@@ -170,6 +186,8 @@
         if (col === 'cortas') return o.estado === 'terminado' && largoDe(o) === 'cortas';
         if (col === 'divisivas') return op(o).div === 1;
         if (col === 'mejorando'){ const c = cambioPuntaje(o); return Boolean(c && c.sube > 0); }
+        if (col === 'novelas-coreanas') return esNovela(o) && o.idioma === 'ko';
+        if (col === 'novelas-chinas') return esNovela(o) && o.idioma === 'zh';
         return false;
     };
 
@@ -192,7 +210,7 @@
     const NOTAS = { 10: 'Obra maestra', 9: 'Excelente', 8: 'Muy buena', 7: 'Buena', 6: 'Pasable', 5: 'Regular', 4: 'Mala', 3: 'Muy mala', 2: 'Horrible', 1: 'Pésima' };
     // Capítulos publicados después del tuyo, si la estás leyendo o la pausaste (o.cap: los de AniList
     // si ya terminó; si sigue saliendo, los publicados hasta ahora según MangaUpdates, Kitsu o MangaDex).
-    // En una novela, los tomos
+    // En una novela japonesa, los tomos
     const capitulosSinLeer = (o, e) => e && e.capitulo && (e.estado === 'leyendo' || e.estado === 'en-pausa')
         && Number.isFinite(o.cap) && o.cap > e.capitulo ? o.cap - e.capitulo : 0;
     const ORDENES_BIB = {
@@ -232,7 +250,7 @@
 
     let obras = [];
     let porId = new Map();
-    let porAniList = new Map();    // ID de AniList -> obra del catálogo (para las recomendaciones)
+    let porNumero = new Map();     // su número (ver numeroDe) -> obra del catálogo (para las recomendaciones)
     let etiquetasConocidas = new Map();   // id -> { nombre, en }
     let puestoPopularidad = new Map();
     let pocoLeidas = new Set();         // el tercio menos leído (para las joyas)
@@ -325,7 +343,8 @@
     }
     function imagenPortada(o, tamanos){
         const img = document.createElement('img');
-        img.className = 'descongelar';
+        // Una portada más chica que su lugar va enmarcada, a su tamaño: estirada se vería borrosa
+        img.className = o.chica ? 'descongelar chica' : 'descongelar';
         img.alt = '';
         img.width = 230;
         img.height = 345;
@@ -354,12 +373,12 @@
     const normalizar = t => String(t || '').normalize('NFKC').normalize('NFD').replace(/\p{M}/gu, '')
         .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-    /* Los otros nombres de cada obra (número de AniList -> [el original, los demás…]) vienen aparte, porque
+    /* Los otros nombres de cada obra (su número -> [el original, los demás…]) vienen aparte, porque
        son el 40 % del peso del catálogo y solo sirven para buscar. Se bajan al ir a hacerlo: al tocar un
        buscador, o al llegar con una búsqueda en la dirección. Mientras llegan se busca en los títulos, y al
        llegar se completa lo que se esté viendo. */
     let otrosNombres = {};
-    const otrosDe = o => otrosNombres[o.ids && o.ids.anilist] || [];
+    const otrosDe = o => otrosNombres[numeroDe(o)] || [];
     let nombresEnCamino = null;
     const alLlegarNombres = [];             // lo que se repinta entonces (el catálogo y el buscador de Listas)
     function pedirNombres(){
@@ -1105,9 +1124,9 @@
         };
         for (const s of semillas){
             const rel = s.o.rel || {};
-            (rel.h || []).forEach(id => sumar(porAniList.get(id), s, s.peso * 3, 'historia'));
-            (rel.a || []).forEach(id => sumar(porAniList.get(id), s, s.peso * 1.5, 'autor'));
-            (rel.r || []).forEach((id, i) => sumar(porAniList.get(id), s, s.peso * Math.max(1, 2 - i * 0.2), 'lectores'));
+            (rel.h || []).forEach(id => sumar(porNumero.get(id), s, s.peso * 3, 'historia'));
+            (rel.a || []).forEach(id => sumar(porNumero.get(id), s, s.peso * 1.5, 'autor'));
+            (rel.r || []).forEach((id, i) => sumar(porNumero.get(id), s, s.peso * Math.max(1, 2 - i * 0.2), 'lectores'));
             const etiquetas = new Set(op(s.o).etiquetas || []);
             const generos = new Set(s.o.generos);
             for (const o of obras){
@@ -1422,13 +1441,54 @@
         $('listaParaTi').replaceChildren(...lista.map(filaParaTi));
     }
 
+    // ---------- Inicio: lo último que opinan los lectores ----------
+    // Las reseñas más nuevas de Frozen Project, una por persona y sin spoilers. Se piden una vez, al acercarte al
+    // final de Inicio, y la fila sale desde tres (de a tres: así no quedan huecos). Lo que escribió la gente va como texto
+    const DE_A_TRES = 3, MAX_OPINIONES = 6;
+    const haceDias = iso => {
+        const dias = Math.floor((Date.now() - Date.parse(iso)) / 86400000);
+        return dias < 1 ? 'hoy' : dias < 7 ? new Intl.RelativeTimeFormat('es', { numeric: 'auto' }).format(-dias, 'day') : textoFecha(iso.slice(0, 10));
+    };
+    function filaOpinion({ o, r }){
+        const li = document.createElement('li');
+        const a = crear('a', 'opinion-lector');
+        a.href = `${hashInicio(o.id)}&resena=todas`;
+        a.dataset.obra = o.id;
+        const portada = crear('span', 'para-ti-portada');
+        colorDePlaca(portada, o);
+        portada.append(imagenPortada(o, '58px'));
+        const texto = crear('span', 'opinion-lector-texto');
+        const quien = crear('span', 'para-ti-datos');
+        quien.append(crear('strong', null, r.autor), ` · ${haceDias(r.creada)}`);
+        texto.append(crear('span', 'para-ti-titulo', o.titulo), quien, crear('span', 'opinion-lector-cita', r.texto));
+        a.append(portada, texto);
+        if (NOTAS[r.nota]){
+            const nota = crear('span', 'opinion-lector-nota');
+            nota.append(crear('span', 'solo-lectores', 'Su nota: '), crear('strong', null, String(r.nota)), '/10');
+            a.append(nota);
+        }
+        li.append(a);
+        return li;
+    }
+    const cercaDeOpiniones = new IntersectionObserver(async entradas => {
+        if (!entradas.some(e => e.isIntersecting) || !window.FrozenCuenta) return;
+        cercaDeOpiniones.disconnect();
+        try {
+            const nuevas = await window.FrozenCuenta.pedir('resenas_recientes', { limite: MAX_OPINIONES }, { anonimo: true });
+            const conObra = (Array.isArray(nuevas) ? nuevas : []).map(r => ({ r, o: porId.get(r.obra) })).filter(x => x.o);
+            const caben = conObra.slice(0, Math.floor(conObra.length / DE_A_TRES) * DE_A_TRES);
+            $('listaOpiniones').replaceChildren(...caben.map(filaOpinion));
+            $('inicioOpiniones').hidden = !caben.length;
+        } catch (error){ /* sin conexión: Inicio se queda sin esa fila */ }
+    }, { rootMargin: '300px 0px' });
+
     function pintarInicio(){
         if (paraTiViejo) pintarParaTi();
         pintarVistas();
     }
 
     function pintarFechaDatos(fecha){
-        let texto = fecha ? `Catálogo con datos de AniList del ${textoFecha(fecha)}.` : 'Catálogo con datos de AniList.';
+        let texto = `Catálogo con datos de AniList${fecha ? ` del ${textoFecha(fecha)}` : ''}${obras.some(o => !enAniList(o)) ? '; las novelas coreanas y chinas, con los de MangaUpdates' : ''}.`;
         if (comunidad && comunidad.generado){
             const nombres = Object.entries(comunidad.fuentes || {}).filter(([, f]) => f).map(([n]) => NOMBRES_FUENTES[n]).filter(Boolean);
             texto += ` Opinión de la comunidad (${enumerar(nombres)}) actualizada el ${textoFecha(comunidad.generado.slice(0, 10))}; se renueva por partes de lunes a viernes.`;
@@ -1752,9 +1812,9 @@
         $('etiquetaCapitulo').textContent = `Vas en el ${parte(o)}`;
         $('capituloMenos').setAttribute('aria-label', `Un ${parte(o)} menos`);
         $('capituloMas').setAttribute('aria-label', `Un ${parte(o)} más`);
-        // En una novela se dice que son tomos: «de 14 tomos publicados»
+        // En una novela por tomos se dice que son tomos: «de 14 tomos publicados»
         const total = textoTotalCapitulos(o, capitulo);
-        $('totalCapitulos').textContent = !esNovela(o) ? total : total ? total.replace(/^de [\d.]+/, `$& ${parte(o, o.cap)}`) : 'tomos';
+        $('totalCapitulos').textContent = !porTomos(o) ? total : total ? total.replace(/^de [\d.]+/, `$& ${parte(o, o.cap)}`) : 'tomos';
         ponerNotaFicha(e.nota);
     }
 
@@ -2099,8 +2159,8 @@
         if (leidas) cifra(formatoNumero.format(leidas), leidas === 1 ? 'leída' : 'leídas');
         if (leyendo) cifra(formatoNumero.format(leyendo), 'leyendo');
         const leidosDe = lista => lista.reduce((suma, { o, e }) => suma + capituloDe(o, e), 0);
-        const capitulos = leidosDe(entradas.filter(x => !esNovela(x.o)));
-        const tomos = leidosDe(entradas.filter(x => esNovela(x.o)));
+        const capitulos = leidosDe(entradas.filter(x => !porTomos(x.o)));
+        const tomos = leidosDe(entradas.filter(x => porTomos(x.o)));
         if (capitulos) cifra(`unos ${formatoNumero.format(capitulos)}`, capitulos === 1 ? 'capítulo leído' : 'capítulos leídos');
         if (tomos) cifra(formatoNumero.format(tomos), tomos === 1 ? 'tomo de novela' : 'tomos de novela');
         contenido.push(cifras);
@@ -2118,9 +2178,9 @@
         const porTipo = Object.keys(TIPOS).map(t => [t, entradas.filter(x => x.o.tipo === t).length]).filter(([, n]) => n > 0)
             .sort((a, b) => b[1] - a[1]);
         const pct = porcentajes(porTipo.map(([, n]) => n));
-        const nombreTipo = t => TIPOS[t].toLowerCase();
-        const fraseTipos = porTipo.length === 1 ? `Solo ${nombreTipo(porTipo[0][0])}.`
-            : `${pct[0] > 50 ? 'Sobre todo ' + nombreTipo(porTipo[0][0]) + ': ' : ''}${enumerar(porTipo.map(([t], i) => `${pct[i]} % ${nombreTipo(t)}`))}.`;
+        const enMinuscula = t => TIPOS[t].toLowerCase();
+        const fraseTipos = porTipo.length === 1 ? `Solo ${enMinuscula(porTipo[0][0])}.`
+            : `${pct[0] > 50 ? 'Sobre todo ' + enMinuscula(porTipo[0][0]) + ': ' : ''}${enumerar(porTipo.map(([t], i) => `${pct[i]} % ${enMinuscula(t)}`))}.`;
         const tipos = crear('div', 'perfil-tipos');
         const barra = crear('div', 'perfil-barra');
         barra.setAttribute('aria-hidden', 'true');
@@ -2203,7 +2263,8 @@
          (cada una con al menos 50 votos). Lo marca scripts/lista.mjs en la lista (o.op.acl), así sale
          al instante y coincide con la colección «Aclamadas en todas partes».
        - «Joya poco conocida»: puntaje combinado de 8,2 o más, con confianza media o alta, y entre el
-         tercio menos leído del catálogo o, si es una novela, de las novelas (por lectores de AniList).
+         tercio menos leído del catálogo o, si es una novela, de las novelas (por lectores de AniList: las
+         que no están ahí no lo llevan).
          Ver esJoya. */
     const ICONO_JOYA = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M2.5 9h19M9 3.5L12 9l3-5.5M12 9v12" fill="none" stroke="rgba(3,10,19,.55)" stroke-width="1.2"/></svg>';
     function sellosDe(o){
@@ -2220,11 +2281,11 @@
     }
 
     // La novela de un manga, o el manga de una novela, si está en el catálogo (o.ver); si hay varias, la más leída
-    const enOtroFormato = o => (o.ver || []).map(n => porAniList.get(n)).filter(Boolean).sort(ORDENES.populares)[0] || null;
+    const enOtroFormato = o => (o.ver || []).map(n => porNumero.get(n)).filter(Boolean).sort(ORDENES.populares)[0] || null;
 
     // Junto al título: el tipo, el estado, si está en español, los sellos y el enlace a su novela o a su manga
     function pintarEtiquetas(o){
-        const nodos = [etiquetaTipo(o.tipo)];
+        const nodos = [crear('span', 'tipo tipo-' + o.tipo, nombreTipo(o))];
         if (ESTADOS[o.estado]) nodos.push(crear('span', 'etiqueta-estado', ESTADOS[o.estado]));
         if (o.es === 1){
             const es = crear('span', 'etiqueta-estado', 'En español');
@@ -2265,10 +2326,14 @@
             numero.title = deDonde.length ? `Combinado de ${enumerar(deDonde)}` : 'Promedio de los lectores de AniList';
             grande.append(numero);
         }
-        const puesto = `n.º ${puestoPopularidad.get(o.id)} en popularidad`;
-        const votos = crear('p', 'opinion-votos', p == null ? `Todavía no tiene puntaje · ${puesto}`
-            : op(o).votos ? `${formatoLectores.format(op(o).votos)} votos · ${puesto}` : puesto);
-        votos.title = `${formatoNumero.format(popularidad(o))} personas la tienen en su lista de AniList: es la ${puestoPopularidad.get(o.id)} de ${obras.length}`;
+        // Cuánta gente la tiene en su lista: en AniList, su puesto en el catálogo; las novelas que no están ahí se
+        // ordenan entre ellas, y se dice en cuántas listas están y de qué sitio
+        const [puesto, deCuantas] = puestoPopularidad.get(o.id) || [0, 0];
+        const [enListas, sitio] = enAniList(o) || !Array.isArray(op(o).listas) ? [popularidad(o), 'AniList'] : [op(o).listas[0], NOMBRES_FUENTES[op(o).listas[1]]];
+        const popular = enAniList(o) ? `n.º ${puesto} en popularidad` : `${textoLectores(enListas)} en ${sitio}`;
+        const votos = crear('p', 'opinion-votos', p == null ? `Todavía no tiene puntaje · ${popular}`
+            : op(o).votos ? `${formatoLectores.format(op(o).votos)} votos · ${popular}` : popular);
+        votos.title = `${formatoNumero.format(enListas)} personas la tienen en su lista de ${sitio}: es la ${puesto} de ${deCuantas}${enAniList(o) ? '' : ' novelas coreanas y chinas'}`;
         grande.append(votos);
         cifras.append(grande);
 
@@ -2282,12 +2347,13 @@
                 crear('span', 'votos', `${formatoLectores.format(d.votos)} votos`));
             return li;
         }));
-        else if (f) lista.append(crear('li', 'sin-enlaces', deDonde.length > 1 ? `Combinado de ${enumerar(deDonde)}.` : 'Solo con el promedio de AniList, por ahora.'));
+        else if (f) lista.append(crear('li', 'sin-enlaces', deDonde.length > 1 ? `Combinado de ${enumerar(deDonde)}.`
+            : enAniList(o) ? 'Solo con el promedio de AniList, por ahora.' : 'Muy poca gente le ha puesto nota todavía. ¿La leíste? Cuenta qué te pareció aquí abajo.'));
         cifras.append(lista);
 
         // Reparto de votos: cuántos le pusieron cada nota, del 1 al 10
-        // (mientras llega la ficha, sin barras, para que nada salte)
-        const d = f ? c && c.distribucion : { barras: Array(10).fill(0) };
+        // (mientras llega la ficha, sin barras, para que nada salte; solo lo tienen las de AniList)
+        const d = f ? c && c.distribucion : enAniList(o) ? { barras: Array(10).fill(0) } : null;
         if (d && Array.isArray(d.barras)){
             const maximo = Math.max(...d.barras, 1);
             const grafico = crear('div', 'reparto');
@@ -2352,6 +2418,8 @@
     // qué temas elogian y critican
     function pintarResenas(o, f){
         const caja = $('fichaResenas');
+        caja.closest('.caja').hidden = !enAniList(o);        // las reseñas son de AniList: las novelas que no están ahí no tienen
+        if (!enAniList(o)) return;
         const c = f && !f.fallo ? f.comunidad : null;
         const resumen = c && c.resumen && c.resumen.texto ? c.resumen : null;
         const r = (c && c.resenas) || { n: 0 };
@@ -2430,7 +2498,7 @@
 
     // ---------- Portadas chicas de la ficha: recomendadas, del mismo autor y orden de lectura ----------
     // Las del catálogo abren su ficha; las demás, su página de AniList (y lo dicen).
-    // x: { anilist, titulo, portada } de una obra que puede no estar en el catálogo; datos: lo que va bajo el título
+    // x: { anilist (su número: ver numeroDe), titulo, portada } de una obra que puede no estar en el catálogo; datos: lo que va bajo el título
     function miniObra({ propia = null, x = null, datos = [], paso = 0, aqui = false }){
         const li = document.createElement('li');
         const el = crear(aqui ? 'div' : 'a', aqui ? 'mini-obra aqui' : 'mini-obra');
@@ -2559,30 +2627,30 @@
     // ---------- Orden de lectura: precuelas y secuelas en orden, su novela o su manga, e historias relacionadas ----------
     // La obra que estás viendo va en su lugar, marcada con «Estás aquí».
     // El tipo se dice si no hay otra cosa que decir, o si una es novela y la otra no (se suelen llamar igual).
-    const tipoDe = n => { const propia = porAniList.get(n.anilist); const t = propia ? propia.tipo : n.tipo; return TIPOS[t] ? t : 'manga'; };
-    const anioDeNodo = n => { const propia = porAniList.get(n.anilist); return propia ? (propia.inicio || '').slice(0, 4) : (n.anio ? String(n.anio) : ''); };
+    const tipoDe = n => { const propia = porNumero.get(n.anilist); const t = propia ? propia.tipo : n.tipo; return TIPOS[t] ? t : 'manga'; };
+    const anioDeNodo = n => { const propia = porNumero.get(n.anilist); return propia ? (propia.inicio || '').slice(0, 4) : (n.anio ? String(n.anio) : ''); };
     function miniRelacionada(o, n, { aqui = false, paso = 0, relacion = '' } = {}){
         const tipo = TIPOS[tipoDe(n)];
         const cruza = (tipoDe(n) === 'novela') !== esNovela(o);
-        return miniObra({ propia: porAniList.get(n.anilist) || null, x: n, paso, aqui,
+        return miniObra({ propia: porNumero.get(n.anilist) || null, x: n, paso, aqui,
             datos: aqui ? [] : [relacion, n.formato === 'one-shot' ? 'one-shot' : !relacion ? tipo : cruza ? tipo.toLowerCase() : '', anioDeNodo(n)] });
     }
     // Una versión: «novela original», «adaptación» u «otra versión» (el título de la sección ya dice en qué formato está)
-    const miniVersion = n => miniObra({ propia: porAniList.get(n.anilist) || null, x: n,
+    const miniVersion = n => miniObra({ propia: porNumero.get(n.anilist) || null, x: n,
         datos: [n.relacion === 'original' ? `${TIPOS[tipoDe(n)].toLowerCase()} original` : n.relacion, anioDeNodo(n)] });
 
     function pintarLectura(o, f){
         const bloque = $('bloqueLectura');
         const l = (f && !f.fallo && f.lectura) || null;
-        const valida = n => n && Number.isInteger(n.anilist) && (porAniList.has(n.anilist) || n.titulo);
+        const valida = n => n && Number.isInteger(n.anilist) && (porNumero.has(n.anilist) || n.titulo);
         const orden = l && Array.isArray(l.orden) ? l.orden.filter(valida) : [];
         const versiones = l && Array.isArray(l.versiones) ? l.versiones.filter(valida) : [];
         const relacionadas = l && Array.isArray(l.relacionadas) ? l.relacionadas.filter(valida) : [];
         const partes = [];
-        if (orden.length >= 2 && orden.some(n => n.anilist === o.ids.anilist)){
+        if (orden.length >= 2 && orden.some(n => n.anilist === numeroDe(o))){
             const lista = crear('ol', 'recomendadas orden-lectura');
             lista.setAttribute('role', 'list');      // Safari no la anuncia como lista sin viñetas
-            lista.append(...orden.map((n, i) => miniRelacionada(o, n, { aqui: n.anilist === o.ids.anilist, paso: i + 1 })));
+            lista.append(...orden.map((n, i) => miniRelacionada(o, n, { aqui: n.anilist === numeroDe(o), paso: i + 1 })));
             partes.push(crear('h2', null, 'Orden de lectura'), lista);
         }
         if (versiones.length){
@@ -2677,13 +2745,15 @@
         inputBuscar.select();
     });
 
-    // «Si te gustó…»: las que recomiendan los lectores de AniList
+    // «Si te gustó…»: las que recomiendan los lectores de AniList (de las novelas que no están ahí, las que
+    // MangaUpdates relaciona con ellas y están en el catálogo)
     function pintarRecomendadas(o, f){
         const c = f && !f.fallo ? f.comunidad : null;
-        const recs = (c && Array.isArray(c.recomendaciones)) ? c.recomendaciones.filter(r => r && r.anilist) : [];
+        const recs = (c && Array.isArray(c.recomendaciones)) ? c.recomendaciones.filter(r => r && r.anilist && (porNumero.has(r.anilist) || r.titulo)) : [];
         $('bloqueRecomendadas').hidden = recs.length === 0;
+        $('tituloRecomendadas').textContent = enAniList(o) ? 'Si te gustó, los lectores recomiendan' : 'Si te gustó, prueba con estas';
         $('fichaRecomendadas').replaceChildren(...recs.map(r => {
-            const item = miniObra({ propia: porAniList.get(r.anilist) || null, x: r, datos: tipoDe(r) === 'novela' ? [TIPOS.novela] : [] });
+            const item = miniObra({ propia: porNumero.get(r.anilist) || null, x: r, datos: tipoDe(r) === 'novela' ? [TIPOS.novela] : [] });
             if (r.votos) item.firstElementChild.title = `${formatoNumero.format(r.votos)} ${r.votos === 1 ? 'voto' : 'votos'} de lectores de AniList`;
             return item;
         }));
@@ -2798,12 +2868,13 @@
     // En el celular cada caja va en el orden en que se decide si leerla (también para los lectores de
     // pantalla, por eso se mueven de verdad y no solo a la vista); en el PC, en dos columnas
     function acomodarFicha(){
-        const [biblioteca, leer, datos, anime] = ['fichaBiblioteca', 'cajaLeer', 'cajaDatos', 'bloqueAnime'].map($);
+        const [biblioteca, leer, datos, lectores, anime] = ['fichaBiblioteca', 'cajaLeer', 'cajaDatos', 'cajaLectores', 'bloqueAnime'].map($);
         if (esCelular.matches){
             datos.before(biblioteca);
-            datos.after(leer, anime);
+            datos.after(leer, lectores, anime);
         } else {
             $('fichaLado').append(biblioteca, leer);
+            datos.before(lectores);
             document.querySelector('#fichaPrincipal > .ficha-fuente').before(anime);
         }
     }
@@ -2825,6 +2896,44 @@
         if (cambio === 'ficha-cierra') return llega ? portadaRegreso : $('fichaPortada');
         return llega ? $('fichaPortada') : portadaTocada;
     };
+
+    // ---------- Reseñas de los lectores ----------
+    // Su código se baja, y se le piden a la base, cuando te acercas a su caja: quien no llega hasta ahí no gasta
+    // nada. Desde la página propia de la obra se llega con &resena=nueva (el campo abierto) o &resena=todas (a leerlas)
+    const cajaLectores = $('cajaLectores');
+    const cercaDeLectores = new IntersectionObserver(entradas => {
+        if (entradas.some(e => e.isIntersecting)) cargarLectores();
+    }, { rootMargin: '700px 0px' });
+    function esperarLectores(){
+        if (window.FrozenResenas) window.FrozenResenas.desmontar();
+        $('notaLectores').textContent = '';
+        $('fichaLectores').replaceChildren(crear('p', 'lectores-espera', 'Cargando las reseñas…'));
+        cercaDeLectores.unobserve(cajaLectores);
+        cercaDeLectores.observe(cajaLectores);
+        if (Frozen.ruta().params.has('resena') || ibaAPublicarResena()) cargarLectores();
+    }
+    // Entró a su cuenta para publicar (con Discord la página se vuelve a cargar): resenas.js sigue donde iba
+    const ibaAPublicarResena = () => {
+        try { return (sessionStorage.getItem('frozen-project:resenas:seguir') || '').split(' ')[0] === fichaAbierta; } catch (error){ return false; }
+    };
+    async function cargarLectores(){
+        cercaDeLectores.unobserve(cajaLectores);
+        const id = fichaAbierta;
+        try {
+            const Resenas = await Frozen.cargarResenas();
+            if (fichaAbierta !== id) return;
+            const pide = Frozen.ruta().params.get('resena');
+            Resenas.montar({ lugar: $('fichaLectores'), nota: $('notaLectores'), obra: porId.get(id), escribir: pide === 'nueva', leer: pide === 'todas' });
+        } catch (error){
+            if (fichaAbierta !== id) return;
+            const aviso = crear('p', 'lectores-espera', 'No se pudieron cargar las reseñas. ');
+            const boton = crear('button', 'enlace-seccion', 'Reintentar');
+            boton.type = 'button';
+            boton.addEventListener('click', cargarLectores);
+            aviso.append(boton);
+            $('fichaLectores').replaceChildren(aviso);
+        }
+    }
 
     // altura: por dónde ibas en el apartado
     function abrirFicha(id, seccion, { enfocar = true, altura = 0 } = {}){
@@ -2856,7 +2965,7 @@
         if (previa){
             previa.loading = 'eager';
             previa.decoding = 'sync';
-            previa.className = 'portada-previa';
+            previa.className = o.chica ? 'portada-previa chica' : 'portada-previa';
         }
         portada.replaceChildren(...[previa, img].filter(Boolean));
 
@@ -2864,7 +2973,7 @@
         $('fichaTitulo').textContent = o.titulo;
         pintarEtiquetas(o);
         pintarBotonesFicha(id);
-        $('fichaAniList').href = `https://anilist.co/manga/${o.ids.anilist}`;
+        pintarFuente(o);
         // Lo que trae la lista se ve al instante; lo demás llega con la ficha de la obra (casi siempre ya
         // bajó: ver «Fichas», y entonces se pinta todo de una vez). Mientras tanto las cajas de abajo guardan
         // silencio, para que aparezcan una sola vez y completas en vez de saltar; si tarda más de medio
@@ -2882,7 +2991,22 @@
         window.scrollTo(0, 0);
         if (enfocar) $('fichaTitulo').focus({ preventScroll: true });
         Frozen.cambiarTitulo(o.titulo);
+        esperarLectores();
         if (!yaLlego) completarFicha(o);
+    }
+
+    // De dónde salen los datos y la portada, con el enlace a su página en ese sitio
+    const SITIO_PORTADA = [[/myanimelist\.net/, 'MyAnimeList'], [/bgm\.tv/, 'Bangumi']];
+    function pintarFuente(o){
+        const linea = $('fichaFuente');
+        if (enAniList(o)){
+            linea.replaceChildren('Datos y portada de ', enlaceAfuera('esta obra en AniList', `https://anilist.co/manga/${o.ids.anilist}`), '.');
+            return;
+        }
+        const otra = SITIO_PORTADA.find(([re]) => re.test(o.portada));
+        const datos = enlaceAfuera('esta novela en MangaUpdates', `https://www.mangaupdates.com/series/${o.ids.mu.toString(36)}`);
+        if (!otra) linea.replaceChildren('Datos y portada de ', datos, '.');
+        else linea.replaceChildren('Datos de ', datos, '; portada de ', otra[1] === 'MyAnimeList' && o.ids.mal ? enlaceAfuera('MyAnimeList', `https://myanimelist.net/manga/${o.ids.mal}`) : otra[1], '.');
     }
 
     // Otros títulos: el romanizado y el original (este llega con la ficha, marcado con su idioma para los
@@ -2895,7 +3019,7 @@
         if (romaji && !igual(romaji, o.titulo)) partes.push(document.createTextNode(romaji));
         if (nativo && !igual(nativo, o.titulo) && !(romaji && igual(nativo, romaji))){
             const original = crear('span', null, nativo);
-            original.lang = IDIOMA_ORIGINAL[o.tipo];
+            original.lang = idiomaOriginal(o);
             partes.push(original);
         }
         const linea = $('fichaOtrosTitulos');
@@ -2955,12 +3079,16 @@
 
     // Tiempo de lectura, aproximado: en el manga, unos 45 minutos por tomo (así no importa si sus
     // capítulos son largos o de una página); en manhwa y manhua, que se leen por capítulos, unos 5
-    // minutos por capítulo; en las novelas, unas 4 horas por tomo (cerca de 55.000 palabras).
+    // minutos por capítulo; en las novelas, unas 4 horas por tomo (cerca de 55.000 palabras) o, en las que van
+    // por capítulos, unos 10 minutos por capítulo. En las chinas que solo se cuentan por tomos no se calcula: cada
+    // «tomo» es una parte de la historia, con cientos de capítulos.
     // "unas 30 horas" (de 10 horas para arriba, de 5 en 5)
     const MINUTOS_POR_TOMO = { manga: 45, novela: 240 };
-    const MINUTOS_POR_CAPITULO = 5;
-    function textoLectura(tipo, tomos, capitulos){
-        const minutos = MINUTOS_POR_TOMO[tipo] && tomos > 0 ? tomos * MINUTOS_POR_TOMO[tipo]
+    const MINUTOS_POR_CAPITULO = 5, MINUTOS_POR_CAPITULO_NOVELA = 10;
+    function textoLectura(o, tomos, capitulos){
+        const deInternet = esNovela(o) && Boolean(o.idioma);
+        const minutos = deInternet ? (capitulos || 0) * MINUTOS_POR_CAPITULO_NOVELA
+            : MINUTOS_POR_TOMO[o.tipo] && tomos > 0 ? tomos * MINUTOS_POR_TOMO[o.tipo]
             : capitulos > 0 ? capitulos * MINUTOS_POR_CAPITULO : 0;
         if (!minutos) return '';
         if (minutos < 60) return 'menos de una hora';
@@ -3001,9 +3129,9 @@
         else if (Array.isArray(f.autores) && f.autores.length) ponerDato(dl, 'Creado por', ...textoAutores(f.autores));
         fila(dl, 'Salió', textoFechaMedia(o.inicio));
         if (!f){
-            if (!esNovela(o)) filaCargando(dl, 'Capítulos');
-            if (o.tipo === 'manga' || esNovela(o)) filaCargando(dl, 'Tomos');
-            filaCargando(dl, 'Para leerla');
+            if (!porTomos(o)) filaCargando(dl, 'Capítulos');
+            if (o.tipo === 'manga' || porTomos(o)) filaCargando(dl, 'Tomos');
+            if (!porTomos(o) || !o.idioma) filaCargando(dl, 'Para leerla');
         }
         // Si ya tiene fecha para su final (Seraph of the End: 4 de diciembre de 2026), «Termina»
         if (f && f.fin) fila(dl, String(f.fin) > new Date().toISOString().slice(0, 10) ? 'Termina' : 'Terminó', textoFechaMedia(f.fin));
@@ -3019,7 +3147,7 @@
             else if (publicados.ultimo) fila(dl, 'Capítulos', conHasta(formatoNumero.format(publicados.ultimo)));
             if (f.tomos) fila(dl, 'Tomos', formatoNumero.format(f.tomos));
             else if (publicados.tomos) fila(dl, 'Tomos', conHasta(formatoNumero.format(publicados.tomos)));
-            const lectura = textoLectura(o.tipo, f.tomos || publicados.tomos, f.capitulos || publicados.ultimo);
+            const lectura = textoLectura(o, f.tomos || publicados.tomos, f.capitulos || publicados.ultimo);
             if (lectura) fila(dl, 'Para leerla', conHasta(lectura));
         }
         const generos = o.generos.map(g => GENEROS[g]).filter(Boolean).join(', ');
@@ -3097,6 +3225,7 @@
         fichaAbierta = null;
         ficha.hidden = true;
         document.body.classList.remove('ficha-abierta');
+        if (window.FrozenResenas) window.FrozenResenas.desmontar();
         if (seccion === seccionFicha) window.scrollTo(0, alturaAntes);
     }
 
@@ -3314,11 +3443,13 @@
                 .map(o => (o && typeof o.portada === 'string' && !/^https?:\/\//.test(o.portada)) ? { ...o, portada: prefijo + o.portada } : o)
                 .filter(o => o && o.id && o.titulo && o.portada && TIPOS[o.tipo] && Array.isArray(o.generos));
             porId = new Map(obras.map(o => [o.id, o]));
-            porAniList = new Map(obras.filter(o => o.ids && o.ids.anilist).map(o => [o.ids.anilist, o]));
+            porNumero = new Map(obras.filter(numeroDe).map(o => [numeroDe(o), o]));
             etiquetasConocidas = new Map(Object.entries(datos.etiquetas || {}).map(([id, e]) => [id, { nombre: (e && e.nombre) || id, en: Boolean(e && e.en) }]));
+            // Cada una, entre las que tienen los lectores contados en el mismo sitio: [su puesto, de cuántas]
             const porLectores = [...obras].sort(ORDENES.populares);
-            puestoPopularidad = new Map(porLectores.map((o, i) => [o.id, i + 1]));
-            pocoLeidas = new Set([porLectores.filter(esNovela), porLectores.filter(o => !esNovela(o))]
+            const deAniList = porLectores.filter(enAniList);
+            puestoPopularidad = new Map([deAniList, porLectores.filter(o => !enAniList(o))].flatMap(grupo => grupo.map((o, i) => [o.id, [i + 1, grupo.length]])));
+            pocoLeidas = new Set([deAniList.filter(esNovela), deAniList.filter(o => !esNovela(o))]
                 .flatMap(grupo => grupo.slice(Math.floor(grupo.length * 2 / 3))).map(o => o.id));
             tarjetas = new Map();
             ordenPintado = catalogoPintado = '';
@@ -3341,6 +3472,7 @@
             $('sorprendemeInicio').disabled = false;
             // Los enlaces de Inicio y del menú quedan listos aunque llegues a otro apartado
             pintarInicio();
+            cercaDeOpiniones.observe($('cercaDeOpiniones'));
             Frozen.alCompas($('listaPopulares'), $('inicioParaTi'), $('vistasRecientes'));
             aplicarRuta(Frozen.ruta(), { inicial: true });
             if (abriendoAqui() && seccionPintada === 'biblioteca') entrarEnFila([...rejillaBib.children]);
@@ -3356,7 +3488,7 @@
         }
     }
 
-    // ---------- Lo que usa listas.js ----------
+    // ---------- Lo que usan listas.js y resenas.js ----------
     // Las obras que mejor coinciden con un texto: primero por el nombre, después por lo populares que son
     function buscarObras(texto, maximo){
         const q = normalizar(texto);
@@ -3380,7 +3512,7 @@
         obra: id => porId.get(id),
         crear, trazo, imagenPortada, colorDePlaca, botonGuardar, buscarObras, normalizar,
         pedirNombres, alLlegarNombres: hacer => { alLlegarNombres.push(hacer); },
-        TIPOS, ETIQUETAS_BIB, ORDENES, cumpleColeccion, dosGeneros, puntaje, textoPuntaje,
+        TIPOS, ETIQUETAS_BIB, NOTAS, ORDENES, cumpleColeccion, dosGeneros, puntaje, textoPuntaje,
         popularidad, actividad, avisar: avisarFlotante
     };
 

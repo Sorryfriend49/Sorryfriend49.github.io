@@ -1,0 +1,144 @@
+/* ===================================
+   FROZEN PROJECT: estilos de los campos, tu nombre público y las ventanas donde escribe la gente
+   Los comparten las listas (listas.css) y las reseñas de los lectores (resenas.css). Se bajan con escribir.js.
+=================================== */
+
+/* ---------- Campos ---------- */
+.campo{
+    display: grid;
+    gap: 6px;
+}
+
+.campo label{
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+.campo label span{
+    font-weight: 400;
+    color: var(--texto-tenue);
+}
+
+.campo input, .campo textarea, .fila-editar textarea{
+    width: 100%;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r);
+    background: var(--campo);
+    color: var(--texto);
+    font: inherit;
+    font-size: var(--control);
+    transition: border-color var(--suave);
+}
+
+.campo textarea, .fila-editar textarea{
+    display: block;
+    resize: none;
+    line-height: 1.45;
+    field-sizing: content;
+    max-height: 220px;
+}
+
+.campo input::placeholder, .campo textarea::placeholder, .fila-editar textarea::placeholder{
+    color: var(--texto-tenue);
+    opacity: 1;
+}
+
+@media (hover: hover){
+    .campo input:hover, .campo textarea:hover, .fila-editar textarea:hover{
+        border-color: var(--borde-fuerte);
+    }
+}
+
+[aria-invalid="true"]{
+    border-color: #fca5a5 !important;
+}
+
+.campo-falta{
+    font-size: 13px;
+    font-weight: 500;
+    color: #fca5a5;
+}
+
+.campo-falta:empty{
+    display: none;
+}
+
+.campo-ayuda{
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+/* ---------- Tu nombre público ---------- */
+.firma{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 14px;
+}
+
+.firma .campo{
+    flex: 1;
+}
+
+.firma-dice strong{
+    color: var(--hielo);
+}
+
+.fila-campo{
+    display: flex;
+    gap: 8px;
+    max-width: 440px;
+}
+
+.fila-campo input{
+    height: 44px;
+}
+
+/* ---------- Ventanas ---------- */
+.ventana-botones{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.reportar fieldset{
+    display: grid;
+    margin-top: 10px;
+}
+
+.elegir{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 4px 8px;
+    margin-inline: -8px;
+    border-radius: var(--r-chico);
+    font-size: 14px;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.elegir input{
+    flex: none;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--acero);
+}
+
+@media (hover: hover){
+    .elegir:hover{
+        background: var(--cristal-suave);
+    }
+}
+
+@media (max-width: 768px){
+    .ventana-botones > *{
+        flex: 1 1 auto;
+    }
+}

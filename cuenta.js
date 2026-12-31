@@ -1,5 +1,5 @@
 /* ===================================
-   FROZEN PROJECT: tu cuenta (opcional), la biblioteca en la nube y lo que listas.js le pide a la base
+   FROZEN PROJECT: tu cuenta (opcional), la biblioteca en la nube y lo que listas.js y resenas.js le piden a la base
    Sin cuenta, la biblioteca vive solo en este navegador (biblioteca.js). Si entras con
    Google o Discord, también se guarda en Supabase (una base de datos gratuita) y se
    sincroniza entre tus dispositivos: al entrar, al volver a la pestaña y después de cada
@@ -21,7 +21,7 @@
     const CLAVE_SESION = 'frozen-project:sesion';              // ahí la guarda supabase-js
     const CLAVE_VINCULO = 'frozen-project:biblioteca:cuenta';  // cuenta con la que está sincronizada esta biblioteca
     const CLAVE_VOLVER = 'frozen-project:cuenta:volver';       // apartado al que se vuelve tras entrar con Discord
-    const CLAVE_BORRADORES = 'frozen-project:listas';          // las listas que dejaste a medias (listas.js)
+    const CLAVES_BORRADORES = ['frozen-project:listas', 'frozen-project:resenas'];      // lo que dejaste a medias (listas.js y resenas.js)
     const TABLA = 'biblioteca';
     const COLUMNAS = 'obra,estado,favorito,capitulo,nota,borrada,agregada,cambiada';
     const POR_PAGINA = 1000;          // Supabase devuelve como mucho 1000 filas por consulta
@@ -56,7 +56,6 @@
     function guardarLocal(clave, valor){
         try { if (valor === null) localStorage.removeItem(clave); else localStorage.setItem(clave, valor); } catch (e){}
     }
-    function leerSesionNav(clave){ try { return sessionStorage.getItem(clave); } catch (e){ return null; } }
     function guardarSesionNav(clave, valor){
         try { if (valor === null) sessionStorage.removeItem(clave); else sessionStorage.setItem(clave, valor); } catch (e){}
     }
@@ -319,7 +318,14 @@
         pintar();
         avisarSabida();
         if ((usuario ? usuario.id : null) !== antes) oyentes.forEach(fn => { try { fn(usuario); } catch (error){ console.error(error); } });
-        if (usuario && usuario.id !== antes) sincronizar();
+        if (!usuario || usuario.id === antes) return;
+        sincronizar();
+        // Entró para algo más (responder, reportar…): se cierra la ventana y sigue con eso
+        const { alEntrar } = motivo;
+        motivo = POR_LA_BIBLIOTECA;
+        if (!alEntrar || !dialogo.open) return;
+        dialogo.close();
+        alEntrar();
     }
 
     let saliendo = false;
@@ -444,7 +450,7 @@
         clearTimeout(temporizador);
         pendientes.clear();
         guardarLocal(CLAVE_VINCULO, null);
-        guardarLocal(CLAVE_BORRADORES, null);
+        CLAVES_BORRADORES.forEach(clave => guardarLocal(clave, null));
         Biblioteca.vaciar();
         cambiarUsuario(null);
     }
@@ -497,7 +503,7 @@
         botonBorrar.disabled = false;
         $('zonaBorrar').open = false;
         terminarSesionLocal();
-        avisarDialogo('Tu cuenta, con tu biblioteca y tus listas, se borró para siempre.');
+        avisarDialogo('Tu cuenta, con tu biblioteca, tus listas y tus reseñas, se borró para siempre.');
     }
 
     // ---------- Diálogo ----------
@@ -558,7 +564,7 @@
         else if (!hay && usuario) cambiarUsuario(null);
     });
 
-    // ---------- Lo que usa listas.js ----------
+    // ---------- Lo que usan listas.js y resenas.js ----------
     // Llama a una función de la base: con tu sesión si la hay; si no (o si da igual quién eres), como cualquier
     // visitante, sin bajar la librería
     async function pedir(funcion, datos = {}, { anonimo = false } = {}){
@@ -583,7 +589,7 @@
         sabida,
         cliente: cargarCliente,
         pedir,
-        entrar: abrirDialogo,             // { titulo, texto }: para qué hace falta la cuenta
+        entrar: abrirDialogo,             // { titulo, texto, alEntrar }: para qué hace falta la cuenta, y con qué seguir (con Google)
         cerrar: () => dialogo.close(),
         alCambiar: fn => { oyentes.add(fn); }        // fn(usuario o null), cuando entras o sales
     };

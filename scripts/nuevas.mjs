@@ -31,8 +31,8 @@ export const MIN_PUNTAJE = 60;
 export const MIN_PUNTAJE_PROMETEDORA = 75;
 /* Los dos grupos que entran cada día, cada uno con su cupo.
    Con datos reales (30-12-2026): de manga, manhwa y manhua hay unas 5.200 con 2.500 lectores o más; de
-   novelas, 304 con 1.500 o más (con 2.500 quedaría la mitad). Las de AniList son todas japonesas: si algún
-   día trae de otro país, hay que anotarles su idioma antes de dejarlas entrar (la página las marca en japonés). */
+   novelas, 304 con 1.500 o más (con 2.500 quedaría la mitad). Las de AniList son todas japonesas: las coreanas
+   y las chinas vienen de MangaUpdates (ver novelas.mjs). */
 export const GRUPOS = {
     dibujo: { porDia: 30, minLectores: 2500, formatos: ['MANGA', 'ONE_SHOT'], paises: ['JP', 'KR', 'CN', 'TW', 'HK'],
         paginas: { tendencia: 3, estrenos: 2, populares: 20, prometedoras: 2 } },
@@ -172,7 +172,8 @@ export async function buscarNuevas({
         ...(lista.excluidas || []).map(x => Number(x && typeof x === 'object' ? x.anilist : x)).filter(Number.isInteger),
         ...Object.keys(historial.obras || {}).map(Number).filter(id => !enCatalogo.has(id))
     ]);
-    const deHoy = Object.values(historial.obras || {}).filter(x => x && x.fecha === fecha);
+    // (las novelas coreanas y chinas tienen su propio cupo: ver novelas.mjs)
+    const deHoy = Object.values(historial.obras || {}).filter(x => x && x.fecha === fecha && !/^novela/.test(x.origen || ''));
 
     const pedir = crearCliente({ fetch, esperar, registro });
     const elegidas = [];

@@ -1,5 +1,5 @@
 -- =====================================================================
--- FROZEN PROJECT: base de datos de Supabase (biblioteca en la nube y listas para compartir)
+-- FROZEN PROJECT: base de datos de Supabase (biblioteca en la nube, listas para compartir y reseñas de los lectores)
 -- Se pega en Supabase → SQL Editor → Run. Ya está aplicado en el proyecto
 -- "frozen-project" (jbujqndemyxxnxznhvqe); este archivo es la copia de referencia.
 --
@@ -431,3 +431,417 @@ revoke execute on function public.texto_sano(text, integer, integer, boolean), p
 grant execute on function public.texto_sano(text, integer, integer, boolean), public.obras_de_lista_validas(jsonb), public.codigo_de_lista() to authenticated;
 grant execute on function public.listas_publicas(text, text, text, text, integer, integer), public.ver_lista(text) to anon, authenticated;
 grant execute on function public.listas_que_me_gustan(), public.gustar_lista(text, boolean), public.reportar_lista(text, text), public.cambiar_enlace_lista(text) to authenticated;
+
+-- =====================================================================
+-- RESEÑAS DE LOS LECTORES
+-- Lo que opina la gente de Frozen Project de cada obra: una reseña por persona y obra (con su nota,
+-- si quiere ponerla) y respuestas a las de los demás. Las lee cualquiera; para escribir hay que entrar,
+-- y se firman con el mismo nombre público de las listas. Sirve igual para la página y para la app.
+-- (migración "resenas")
+--
+-- PARA REVISARLAS: en Supabase → Table Editor → resenas, ordenar por «reportes».
+--   · oculta = true    la quita para todos menos para quien la escribió
+--   · revisada = true  está bien: vuelve a salir y los reportes ya no la esconden
+-- Y en perfiles, bloqueado = true no deja que esa persona publique nada más (ni reseñas ni listas).
+-- =====================================================================
+
+-- El texto de una reseña: algo que se vea, sin caracteres invisibles, sin enlaces y con un renglón en blanco
+-- seguido como mucho. Es más permisivo que texto_sano con los puntos: «muy buena.me encantó» no es un enlace,
+-- pero «t.co/abc» sí. (resenas_revisar lo deja antes con saltos de línea normales y las tildes juntas a su letra)
+create function public.texto_de_resena(texto text, maximo integer) returns boolean
+language sql immutable
+set search_path = ''
+as $$
+    select texto is not null
+        and char_length(texto) between 2 and least(maximo, 3000)
+        and texto = btrim(texto, E' \t\n\r')
+        and texto !~ '[\u0001-\u0009\u000B-\u001F\u007F-\u00A0\u00AD\u034F\u115F\u1160\u2800\u3164\uFFA0]'
+        and texto !~ '[\u2000-\u200C\u200E\u200F\u2028-\u202F\u205F-\u2069\u3000\uFEFF]'
+        and texto !~ '[\u0300-\u036F]{4}'
+        and texto !~ '\n[ ]*\n[ ]*\n'
+        and replace(texto, U&'\200D', '') !~* '([a-z]{2,}://|www\.|[[:alnum:]_.+-]+@[[:alnum:]-]+\.[[:alpha:]]{2,}|\m[[:alnum:]-]{2,}\.(com|net|org|info|io|gg|tv|xyz|link|shop|store|ru|cc|ly|app|site|online|club)\M|\m(t|wa|discord|telegram|linktr|paypal)\.(me|ee)\M|\m[[:alnum:]-]+\.[a-z]{2,}/[[:alnum:]])'
+$$;
+
+-- Insultos de odio, invitaciones a hacerse daño y abuso de menores: eso no se publica (tampoco en un nombre).
+-- Lo demás que esté fuera de lugar lo reportan los lectores
+create function public.texto_amable(texto text) returns boolean
+language sql immutable
+set search_path = ''
+as $$
+    select public.sin_tildes(replace(left(texto, 3000), U&'\200D', '')) !~ '\m(maricon(es|a|as|azo)?|sudacas?|travelos?|sidos[oa]s?|retrasad[oa]s? mental(es)?|n[i1]gg(er|a)s?|fagg?ots?|kys|kill yourself|matate|suicidate|ahorcate|cortate las venas|ojala te mueras|porno infantil|child porn)\M'
+$$;
+
+alter table public.perfiles add column bloqueado boolean not null default false;
+alter table public.perfiles drop constraint perfiles_apodo_libre;
+alter table public.perfiles add constraint perfiles_apodo_libre check (public.sin_tildes(apodo) !~ '(frozen|admin|moderador|soporte|oficial)');
+alter table public.perfiles add constraint perfiles_apodo_amable check (public.texto_amable(apodo));
+
+create table public.resenas (
+    id          bigint      primary key generated always as identity,
+    obra        text        not null check (char_length(obra) between 1 and 200 and obra ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+    responde_a  bigint      references public.resenas (id) on delete cascade,      -- vacío: es una reseña; si no, a cuál responde
+    usuario     uuid        not null default auth.uid() references auth.users (id) on delete cascade,
+    autor       text        not null,                       -- copia de su nombre público (la pone resenas_revisar)
+    nota        smallint    check (nota between 1 and 10),  -- opcional
+    texto       text        not null,
+    spoiler     boolean     not null default false,         -- cuenta partes de la historia
+    utiles      integer     not null default 0,
+    reportes    integer     not null default 0,
+    revisada    boolean     not null default false,         -- Sorry la vio y está bien: los reportes no la esconden
+    oculta      boolean     not null default false,         -- Sorry la quitó: solo la ve quien la escribió
+    creada      timestamptz not null default now(),
+    editada     timestamptz,                                -- la última vez que cambió el texto
+    constraint resenas_texto check (public.texto_de_resena(texto, case when responde_a is null then 3000 else 600 end)),
+    constraint resenas_amable check (public.texto_amable(texto)),
+    constraint resenas_respuesta_sin_nota check (responde_a is null or nota is null)
+);
+comment on table public.resenas is 'Reseñas de las obras que escriben los lectores de Frozen Project, y las respuestas (responde_a).';
+create unique index resenas_una_por_obra on public.resenas (obra, usuario) where responde_a is null;
+create index resenas_hilo on public.resenas (responde_a, creada) where responde_a is not null;
+create index resenas_de_usuario on public.resenas (usuario, creada desc);
+create index resenas_nuevas on public.resenas (creada desc) where responde_a is null and not oculta;
+
+create table public.resenas_utiles (
+    resena  bigint      not null references public.resenas (id) on delete cascade,
+    usuario uuid        not null default auth.uid() references auth.users (id) on delete cascade,
+    cuando  timestamptz not null default now(),
+    primary key (resena, usuario)
+);
+create index resenas_utiles_de_usuario on public.resenas_utiles (usuario);
+
+create table public.resenas_reportes (
+    resena  bigint      not null references public.resenas (id) on delete cascade,
+    usuario uuid        not null default auth.uid() references auth.users (id) on delete cascade,
+    motivo  text        not null check (motivo in ('ofensiva', 'spoiler', 'spam', 'mas18', 'otra')),
+    cuando  timestamptz not null default now(),
+    primary key (resena, usuario)
+);
+create index resenas_reportes_de_usuario on public.resenas_reportes (usuario, cuando desc);
+
+-- Quien borró una reseña que ya no salía (la quitó Sorry o la reportaron) no puede reseñar otra vez esa obra:
+-- si no, bastaría con borrarla y volver a escribir lo mismo
+create table public.resenas_vetos (
+    usuario uuid not null references auth.users (id) on delete cascade,
+    obra    text not null,
+    primary key (usuario, obra)
+);
+
+-- Seguridad: cada quien ve y cambia lo suyo. Lo de los demás solo sale por las funciones de abajo
+alter table public.resenas enable row level security;
+alter table public.resenas_utiles enable row level security;
+alter table public.resenas_reportes enable row level security;
+alter table public.resenas_vetos enable row level security;
+revoke all on table public.resenas, public.resenas_utiles, public.resenas_reportes, public.resenas_vetos from anon, authenticated;
+
+grant select (id, obra, responde_a, autor, nota, texto, spoiler, utiles, oculta, creada, editada),
+      insert (obra, responde_a, nota, texto, spoiler),
+      update (nota, texto, spoiler),
+      delete on table public.resenas to authenticated;
+create policy "ver mis reseñas" on public.resenas for select to authenticated using ((select auth.uid()) = usuario);
+create policy "escribir reseñas" on public.resenas for insert to authenticated with check ((select auth.uid()) = usuario);
+create policy "cambiar mis reseñas" on public.resenas for update to authenticated
+    using ((select auth.uid()) = usuario) with check ((select auth.uid()) = usuario);
+create policy "borrar mis reseñas" on public.resenas for delete to authenticated using ((select auth.uid()) = usuario);
+
+-- Antes de guardar: el texto en orden, la firma, a qué se responde y los topes contra el spam
+create function public.resenas_revisar() returns trigger
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+    padre public.resenas%rowtype;
+    firma public.perfiles%rowtype;
+begin
+    new.texto := btrim(normalize(regexp_replace(new.texto, E'\r\n?', E'\n', 'g'), NFC), E' \t\n\r');
+    if tg_op = 'UPDATE' then
+        new.usuario := old.usuario;
+        new.obra := old.obra;
+        new.responde_a := old.responde_a;
+        new.creada := old.creada;
+        -- solo cambió un contador, la firma o la revisión: la reseña sigue como estaba
+        if (new.nota, new.texto, new.spoiler) is not distinct from (old.nota, old.texto, old.spoiler) then
+            return new;
+        end if;
+    end if;
+
+    if tg_op = 'INSERT' then
+        -- (con su nombre reservado hasta terminar: dos envíos a la vez no se saltan los topes)
+        select * into firma from public.perfiles where usuario = new.usuario for update;
+    else
+        select * into firma from public.perfiles where usuario = new.usuario;
+    end if;
+    if firma.bloqueado and new.usuario = auth.uid() then
+        raise exception 'Tu cuenta no puede publicar' using errcode = 'P0001';
+    end if;
+
+    if tg_op = 'UPDATE' then
+        if new.texto is distinct from old.texto then
+            new.editada := now();
+            new.revisada := false;          -- es otro texto: los reportes vuelven a contar
+        end if;
+        -- si dos lectores avisaron que tiene spoilers, quien la escribió no puede quitar el aviso
+        if not new.spoiler and new.usuario = auth.uid() and (select count(*) from public.resenas_reportes where resena = new.id and motivo = 'spoiler') >= 2 then
+            new.spoiler := true;
+        end if;
+        return new;
+    end if;
+
+    if firma.apodo is null then
+        raise exception 'Falta tu nombre público' using errcode = 'P0001';
+    end if;
+    new.autor := firma.apodo;
+
+    if new.responde_a is not null then
+        select * into padre from public.resenas where id = new.responde_a;
+        if not found or padre.oculta or (padre.reportes >= 3 and not padre.revisada) then
+            raise exception 'Esa reseña ya no está' using errcode = 'P0001';
+        end if;
+        if padre.responde_a is not null then
+            raise exception 'Solo se puede responder a una reseña' using errcode = 'P0001';
+        end if;
+        new.obra := padre.obra;
+        if (select count(*) from public.resenas where usuario = new.usuario and responde_a is not null and creada > now() - interval '1 hour') >= 30 then
+            raise exception 'Escribiste muchas respuestas en poco tiempo: espera un rato' using errcode = 'P0001';
+        end if;
+    elsif exists (select 1 from public.resenas_vetos where usuario = new.usuario and obra = new.obra) then
+        raise exception 'Ya no puedes reseñar esta obra: la que tenías se quitó por los reportes de otros lectores' using errcode = 'P0001';
+    elsif (select count(*) from public.resenas where usuario = new.usuario and responde_a is null and creada > now() - interval '1 hour') >= 20 then
+        raise exception 'Escribiste muchas reseñas en poco tiempo: espera un rato' using errcode = 'P0001';
+    end if;
+    if (select count(*) from public.resenas where usuario = new.usuario) >= 3000 then
+        raise exception 'Llegaste al máximo de reseñas' using errcode = 'P0001';
+    end if;
+    return new;
+end;
+$$;
+create trigger resenas_revisar before insert or update on public.resenas
+    for each row execute function public.resenas_revisar();
+
+create function public.resenas_vetar() returns trigger
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+    -- (si se está borrando la cuenta entera, no queda nada que anotar)
+    if old.responde_a is null and (old.oculta or (old.reportes >= 3 and not old.revisada))
+       and exists (select 1 from auth.users where id = old.usuario) then
+        insert into public.resenas_vetos (usuario, obra) values (old.usuario, old.obra) on conflict do nothing;
+    end if;
+    return null;
+end;
+$$;
+create trigger resenas_vetar after delete on public.resenas
+    for each row execute function public.resenas_vetar();
+
+create function public.resenas_contar_utiles() returns trigger
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+    -- primero se reserva la reseña: así dos votos a la vez se cuentan uno detrás del otro y no se pierde ninguno
+    perform 1 from public.resenas where id = coalesce(new.resena, old.resena) for no key update;
+    update public.resenas r set utiles = (select count(*) from public.resenas_utiles u where u.resena = r.id)
+    where r.id = coalesce(new.resena, old.resena);
+    return null;
+end;
+$$;
+create trigger resenas_contar_utiles after insert or delete on public.resenas_utiles
+    for each row execute function public.resenas_contar_utiles();
+
+-- Si cambias tu nombre, cambia la firma de tus listas y de tus reseñas
+create or replace function public.perfiles_firmar() returns trigger
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+    new.cambiado := now();
+    if new.apodo is distinct from old.apodo then
+        if old.bloqueado and new.usuario = auth.uid() then
+            raise exception 'Tu cuenta no puede cambiar de nombre' using errcode = 'P0001';
+        end if;
+        update public.listas set autor = new.apodo where usuario = new.usuario;
+        update public.resenas set autor = new.apodo where usuario = new.usuario;
+    end if;
+    return new;
+end;
+$$;
+
+-- Quien está bloqueado tampoco publica listas
+create or replace function public.listas_revisar() returns trigger
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+    firma public.perfiles%rowtype;
+begin
+    if tg_op = 'UPDATE' then
+        new.usuario := old.usuario;
+        new.creada := old.creada;
+        -- solo cambió un contador, la firma o el enlace: la lista sigue como estaba
+        if (new.titulo, new.descripcion, new.publica, new.numerada, new.obras)
+           is not distinct from (old.titulo, old.descripcion, old.publica, old.numerada, old.obras) then
+            return new;
+        end if;
+    elsif (select count(*) from public.listas where usuario = new.usuario) >= 50 then
+        raise exception 'Llegaste al máximo de 50 listas' using errcode = 'P0001';
+    elsif (select count(*) from public.listas where usuario = new.usuario and creada > now() - interval '1 hour') >= 15 then
+        raise exception 'Hiciste muchas listas en poco tiempo: espera un rato' using errcode = 'P0001';
+    end if;
+
+    select * into firma from public.perfiles where usuario = new.usuario;
+    if firma.apodo is null then
+        raise exception 'Falta tu nombre público' using errcode = 'P0001';
+    end if;
+    if firma.bloqueado and new.publica and new.usuario = auth.uid() then
+        raise exception 'Tu cuenta no puede publicar' using errcode = 'P0001';
+    end if;
+    new.autor := firma.apodo;
+    if new.publica and new.publicada is null then
+        new.publicada := now();
+    end if;
+    new.cambiada := now();
+    return new;
+end;
+$$;
+
+-- ---------- Lo que se puede pedir desde la página y desde la app ----------
+-- Las reseñas de una obra: cuántas hay, el promedio de sus notas, la tuya y una tanda de las demás («utiles» o
+-- «recientes»). Con 3 reportes de personas distintas, una reseña deja de salir hasta que Sorry la revise
+create function public.resenas_de(de_obra text, orden text default 'utiles', desde integer default 0, limite integer default 5)
+returns jsonb
+language sql stable security definer
+set search_path = ''
+as $$
+    with yo as (select auth.uid() as id),
+    escogidas as (
+        (select r.*, true as mia, (not r.oculta and (r.revisada or r.reportes < 3)) as sale
+         from public.resenas r, yo where r.obra = de_obra and r.responde_a is null and r.usuario = yo.id)
+        union all
+        (select r.*, false as mia, true as sale
+         from public.resenas r, yo
+         where r.obra = de_obra and r.responde_a is null and not r.oculta and (r.revisada or r.reportes < 3) and r.usuario is distinct from yo.id
+         order by case when orden = 'recientes' then 0 else r.utiles end desc, r.creada desc, r.id desc
+         offset least(greatest(coalesce(desde, 0), 0), 5000) limit least(greatest(coalesce(limite, 5), 1), 50))
+    ),
+    listas as (
+        select e.mia, e.utiles, e.creada, e.id, jsonb_build_object(
+            'id', e.id, 'autor', e.autor, 'nota', e.nota, 'texto', e.texto, 'spoiler', e.spoiler, 'utiles', e.utiles,
+            'creada', e.creada, 'editada', e.editada, 'sale', e.sale,
+            'util', exists (select 1 from public.resenas_utiles u where u.resena = e.id and u.usuario = yo.id),
+            'respuestas', (select count(*) from public.resenas h
+                where h.responde_a = e.id and ((not h.oculta and (h.revisada or h.reportes < 3)) or h.usuario = yo.id))
+        ) as dato
+        from escogidas e, yo
+    )
+    select jsonb_build_object('total', c.total, 'notas', c.notas, 'promedio', c.promedio,
+        'mia', (select dato from listas where mia),
+        'resenas', coalesce((select jsonb_agg(dato order by case when orden = 'recientes' then 0 else utiles end desc, creada desc, id desc) from listas where not mia), '[]'::jsonb))
+    from (select count(*) as total, count(nota) as notas, round(avg(nota), 1) as promedio
+          from public.resenas where obra = de_obra and responde_a is null and not oculta and (revisada or reportes < 3)) c
+$$;
+
+-- Las respuestas a una reseña, de la primera a la última (hasta 200)
+create function public.respuestas_de(de_resena bigint) returns jsonb
+language sql stable security definer
+set search_path = ''
+as $$
+    select coalesce(jsonb_agg(jsonb_build_object('id', h.id, 'autor', h.autor, 'texto', h.texto, 'spoiler', h.spoiler,
+        'creada', h.creada, 'editada', h.editada, 'mia', h.mia, 'sale', h.sale) order by h.creada, h.id), '[]'::jsonb)
+    from (
+        select r.*, (not r.oculta and (r.revisada or r.reportes < 3)) as sale, coalesce(r.usuario = yo.id, false) as mia
+        from (select auth.uid() as id) yo, public.resenas r join public.resenas p on p.id = r.responde_a
+        where r.responde_a = de_resena
+          and ((not p.oculta and (p.revisada or p.reportes < 3)) or p.usuario = yo.id)
+          and ((not r.oculta and (r.revisada or r.reportes < 3)) or r.usuario = yo.id)
+        order by r.creada, r.id limit 200
+    ) h
+$$;
+
+-- Lo último que escribió la gente, una por persona y sin spoilers (para Inicio). Mira hasta 500, de la más nueva
+-- hacia atrás: así nadie llena Inicio por escribir muchas seguidas
+create function public.resenas_recientes(limite integer default 6) returns jsonb
+language plpgsql stable security definer
+set search_path = ''
+as $$
+declare
+    tope integer := least(greatest(coalesce(limite, 6), 1), 12);
+    vistos uuid[] := '{}';
+    salida jsonb := '[]'::jsonb;
+    r record;
+begin
+    for r in
+        select x.id, x.obra, x.usuario, x.autor, x.nota, x.texto, x.creada from public.resenas x
+        where x.responde_a is null and not x.oculta and (x.revisada or x.reportes < 3) and not x.spoiler and char_length(x.texto) >= 40
+        order by x.creada desc, x.id desc limit 500
+    loop
+        continue when r.usuario = any (vistos);
+        vistos := vistos || r.usuario;
+        salida := salida || jsonb_build_object('id', r.id, 'obra', r.obra, 'autor', r.autor, 'nota', r.nota, 'texto', left(r.texto, 260), 'creada', r.creada);
+        exit when cardinality(vistos) >= tope;
+    end loop;
+    return salida;
+end;
+$$;
+
+-- Si a esa persona la bloqueó Sorry (no publica, no marca y no reporta)
+create function public.esta_bloqueado(quien uuid) returns boolean
+language sql stable security definer
+set search_path = ''
+as $$ select coalesce((select p.bloqueado from public.perfiles p where p.usuario = quien), false) $$;
+
+-- Marcar una reseña como útil (o quitar la marca). Devuelve cuántas marcas tiene, o nada si ya no sale
+create function public.marcar_util(cual bigint, util boolean) returns integer
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+    yo uuid := auth.uid();
+begin
+    if yo is null then raise exception 'Necesitas iniciar sesión' using errcode = '42501'; end if;
+    if util and not public.esta_bloqueado(yo) then
+        insert into public.resenas_utiles (resena, usuario)
+        select r.id, yo from public.resenas r
+        where r.id = cual and r.responde_a is null and not r.oculta and (r.revisada or r.reportes < 3) and r.usuario <> yo
+        on conflict do nothing;
+    elsif not util then
+        delete from public.resenas_utiles where resena = cual and usuario = yo;
+    end if;
+    return (select r.utiles from public.resenas r where r.id = cual and r.responde_a is null and not r.oculta and (r.revisada or r.reportes < 3));
+end;
+$$;
+
+-- Reportar: con dos avisos de «spoiler» queda marcada como spoiler; con tres de lo demás, deja de salir. Si Sorry
+-- ya la revisó, los reportes se anotan pero no le cambian nada
+create function public.reportar_resena(cual bigint, motivo text) returns void
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+    yo uuid := auth.uid();
+begin
+    if yo is null then raise exception 'Necesitas iniciar sesión' using errcode = '42501'; end if;
+    if public.esta_bloqueado(yo) then return; end if;
+    if (select count(*) from public.resenas_reportes x where x.usuario = yo and x.cuando > now() - interval '1 hour') >= 20 then
+        raise exception 'Reportaste muchas en poco tiempo: espera un rato' using errcode = 'P0001';
+    end if;
+    perform 1 from public.resenas where id = cual for no key update;      -- dos reportes a la vez se cuentan uno detrás del otro
+    insert into public.resenas_reportes (resena, usuario, motivo)
+    select r.id, yo, reportar_resena.motivo from public.resenas r where r.id = cual and not r.oculta and r.usuario <> yo
+    on conflict do nothing;
+    if not found then return; end if;
+    update public.resenas r set
+        reportes = (select count(*) from public.resenas_reportes x where x.resena = r.id and x.motivo <> 'spoiler'),
+        spoiler = r.spoiler or (not r.revisada and (select count(*) from public.resenas_reportes x where x.resena = r.id and x.motivo = 'spoiler') >= 2)
+    where r.id = cual;
+end;
+$$;
+
+revoke execute on function public.texto_de_resena(text, integer), public.texto_amable(text), public.resenas_revisar(), public.resenas_vetar(),
+    public.resenas_contar_utiles(), public.esta_bloqueado(uuid),
+    public.resenas_de(text, text, integer, integer), public.respuestas_de(bigint), public.resenas_recientes(integer),
+    public.marcar_util(bigint, boolean), public.reportar_resena(bigint, text)
+    from public, anon, authenticated;
+-- las comprobaciones de la tabla corren con los permisos de quien guarda
+grant execute on function public.texto_de_resena(text, integer), public.texto_amable(text), public.sin_tildes(text) to authenticated;
+grant execute on function public.resenas_de(text, text, integer, integer), public.respuestas_de(bigint), public.resenas_recientes(integer) to anon, authenticated;
+grant execute on function public.marcar_util(bigint, boolean), public.reportar_resena(bigint, text) to authenticated;

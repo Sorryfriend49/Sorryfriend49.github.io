@@ -72,7 +72,7 @@
     </script>
 
     <title>Frozen Project | Reseñas de manga, manhwa, manhua y novelas</title>
-    <meta name="description" content="Reseñas y recomendaciones de manga, manhwa, manhua y novelas ligeras en español. Filtra por género y ordena por popularidad o fecha, con lo que opina la comunidad.">
+    <meta name="description" content="Reseñas y recomendaciones de manga, manhwa, manhua y novelas ligeras, coreanas y chinas en español. Filtra por género y mira lo que opina la comunidad.">
 
     <!-- ICONO DE LA PESTAÑA -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=a08be513">
@@ -105,7 +105,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Frozen Project">
     <meta property="og:title" content="Frozen Project">
-    <meta property="og:description" content="Reseñas y recomendaciones de manga, manhwa, manhua y novelas ligeras en español, con lo que opina la comunidad.">
+    <meta property="og:description" content="Reseñas y recomendaciones de manga, manhwa, manhua y novelas ligeras, coreanas y chinas en español, con lo que opina la comunidad.">
     <meta property="og:url" content="https://frozen-project.vercel.app/">
     <meta property="og:locale" content="es_CO">
     <meta property="og:image" content="https://frozen-project.vercel.app/vista-previa.jpg">
@@ -124,7 +124,7 @@
         "alternateName": "Frozen Project de Sorry",
         "url": "https://frozen-project.vercel.app/",
         "inLanguage": "es",
-        "description": "Reseñas y recomendaciones de manga, manhwa, manhua y novelas ligeras en español, con lo que opina la comunidad."
+        "description": "Reseñas y recomendaciones de manga, manhwa, manhua y novelas ligeras, coreanas y chinas en español, con lo que opina la comunidad."
     }
     </script>
 
@@ -133,7 +133,7 @@
          archivo se corre node scripts/versiones.mjs, y si se olvida, GitHub lo corrige al subirlo.
          Las páginas de cada obra (obra/<id>/) se ponen al día solas con la tarea de lunes a viernes, o al
          momento con node scripts/paginas.mjs. -->
-    <link rel="stylesheet" href="styles.css?v=fbc35cd8" onload="adelantarDatos()">
+    <link rel="stylesheet" href="styles.css?v=bc45815d" onload="adelantarDatos()">
 </head>
 
 <body>
@@ -230,6 +230,13 @@
                         <button class="enlace-seccion" id="borrarVistas" type="button">Borrar</button>
                     </div>
                     <ul class="vistas-lista" id="listaVistas"></ul>
+                </section>
+
+                <!-- Lo último que opinan los lectores. Se pide al acercarse a este punto, y sale desde tres reseñas -->
+                <div id="cercaDeOpiniones"></div>
+                <section class="inicio-opiniones" id="inicioOpiniones" aria-labelledby="tituloOpiniones" hidden>
+                    <div class="fila-titulo"><h3 id="tituloOpiniones">Lo último que opinan los lectores</h3></div>
+                    <ul class="lista-opiniones" id="listaOpiniones"></ul>
                 </section>
             </div>
         </section>
@@ -454,18 +461,19 @@
             <div class="ancho">
             <div class="sobre-texto">
                 <h2 id="tituloSobre" tabindex="-1">Sobre el sitio</h2>
-                <p>Frozen Project es un catálogo para encontrar qué leer en manga (Japón), manhwa (Corea), manhua (China) y novelas ligeras. No se basa en una sola opinión: cada obra muestra lo que piensa la comunidad de lectores.</p>
+                <p>Frozen Project es un catálogo para encontrar qué leer en manga (Japón), manhwa (Corea), manhua (China) y novelas de los tres países. No se basa en una sola opinión: cada obra muestra lo que piensa la comunidad de lectores.</p>
 
                 <h3>De dónde salen los datos</h3>
                 <ul>
-                    <li>Los títulos, autores, géneros, fechas y portadas vienen de <a href="https://anilist.co" target="_blank" rel="noopener noreferrer">AniList</a> y se actualizan de lunes a viernes. Si la obra sigue saliendo, los capítulos y tomos publicados hasta ahora vienen de <a href="https://www.mangaupdates.com" target="_blank" rel="noopener noreferrer">MangaUpdates</a> y de <a href="https://kitsu.app" target="_blank" rel="noopener noreferrer">Kitsu</a>. Si allí solo se cuentan por tomos (pasa con varios manga con licencia, como Zom 100 o Medalist, que en inglés salen por tomos) o la obra no está en MangaUpdates, los capítulos vienen de <a href="https://mangadex.org" target="_blank" rel="noopener noreferrer">MangaDex</a> (el último que tiene, que puede ir un poco atrás del de Japón). Si un número no cuadra (por ejemplo, menos capítulos que tomos), no se muestra. Las novelas se cuentan por tomos.</li>
-                    <li>De lunes a viernes entran solas obras nuevas: hasta 30 mangas, manhwas y manhuas y hasta 10 novelas al día, la mitad porque están en tendencia o acaban de salir y la mitad porque son de las más leídas que faltaban. Se piden 2.500 lectores o más en AniList (1.500 si es una novela) y un puntaje de 60 de 100 o más, y nunca entran obras para adultos. Las novelas son ligeras japonesas, que son las que tiene AniList.</li>
+                    <li>Los títulos, autores, géneros, fechas y portadas vienen de <a href="https://anilist.co" target="_blank" rel="noopener noreferrer">AniList</a> y se actualizan de lunes a viernes. Si la obra sigue saliendo, los capítulos y tomos publicados hasta ahora vienen de <a href="https://www.mangaupdates.com" target="_blank" rel="noopener noreferrer">MangaUpdates</a> y de <a href="https://kitsu.app" target="_blank" rel="noopener noreferrer">Kitsu</a>. Si allí solo se cuentan por tomos (pasa con varios manga con licencia, como Zom 100 o Medalist, que en inglés salen por tomos) o la obra no está en MangaUpdates, los capítulos vienen de <a href="https://mangadex.org" target="_blank" rel="noopener noreferrer">MangaDex</a> (el último que tiene, que puede ir un poco atrás del de Japón). Si un número no cuadra (por ejemplo, menos capítulos que tomos), no se muestra. Las novelas japonesas se cuentan por tomos; las coreanas y chinas, que casi siempre salen en internet, por capítulos.</li>
+                    <li>De lunes a viernes entran solas obras nuevas: hasta 30 mangas, manhwas y manhuas y hasta 10 novelas al día, la mitad porque están en tendencia o acaban de salir y la mitad porque son de las más leídas que faltaban. Se piden 2.500 lectores o más en AniList (1.500 si es una novela) y un puntaje de 60 de 100 o más, y nunca entran obras para adultos.</li>
+                    <li>AniList no tiene novelas coreanas ni chinas, así que esas vienen de <a href="https://www.mangaupdates.com" target="_blank" rel="noopener noreferrer">MangaUpdates</a>: sus nombres, autores, capítulos, etiquetas y dónde leerlas. El puntaje y la portada son de MyAnimeList cuando están ahí; si no, la portada es de MangaUpdates o de <a href="https://bangumi.tv" target="_blank" rel="noopener noreferrer">Bangumi</a>, y la de algunas es chica. Las primeras se escogieron a mano: las más leídas y las que dieron origen a un manhwa o manhua del catálogo. De lunes a viernes entran solas hasta 5 más. Muchas tienen pocos votos: el puntaje sale desde 30.</li>
                     <li>Lo que opina la comunidad junta a cuatro comunidades de lectores: <a href="https://anilist.co" target="_blank" rel="noopener noreferrer">AniList</a>, <a href="https://myanimelist.net" target="_blank" rel="noopener noreferrer">MyAnimeList</a>, <a href="https://kitsu.app" target="_blank" rel="noopener noreferrer">Kitsu</a> y <a href="https://www.mangaupdates.com" target="_blank" rel="noopener noreferrer">MangaUpdates</a>.</li>
-                    <li>La popularidad es cuántas personas tienen la obra en su lista de AniList. Se actualiza dos veces al día.</li>
-                    <li>«Dónde leer» lleva solo a lugares oficiales: plataformas para leer en español o en inglés, editoriales que publican los tomos y, si no hay edición en esos idiomas, las plataformas oficiales en su idioma original. La lista sale de los enlaces oficiales que la comunidad registra en AniList. El filtro «En español» del catálogo muestra las obras con al menos una plataforma o editorial oficial en español en esa lista; si AniList todavía no tiene registrada una edición, la obra no aparece ahí.</li>
+                    <li>La popularidad es cuántas personas tienen la obra en su lista de AniList. Se actualiza dos veces al día. La de las novelas coreanas y chinas se calcula con las listas de MyAnimeList y MangaUpdates, para poder ordenarlas junto a las demás; la ficha dice cuántas personas son de verdad.</li>
+                    <li>«Dónde leer» lleva solo a lugares oficiales: plataformas para leer en español o en inglés, editoriales que publican los tomos y, si no hay edición en esos idiomas, las plataformas oficiales en su idioma original. La lista sale de los enlaces oficiales que la comunidad registra en AniList (en las novelas coreanas y chinas, en MangaUpdates, con algunas ediciones agregadas a mano). El filtro «En español» del catálogo muestra las obras con al menos una plataforma o editorial oficial en español en esa lista; si AniList todavía no tiene registrada una edición, la obra no aparece ahí.</li>
                     <li>El orden de lectura (precuelas y secuelas, en orden, y las historias paralelas y spin-offs), la novela de un manga o el manga de una novela, y el anime de cada obra también salen de AniList. «Dónde verlo» muestra los servicios oficiales que llegan a Latinoamérica y España (Crunchyroll, Netflix, Prime Video, Disney+, HBO Max y HIDIVE); lo que tiene cada uno cambia según el país. El filtro «Con anime» muestra las obras con al menos una adaptación animada ya estrenada.</li>
-                    <li>El filtro «Extensión» cuenta capítulos: los de AniList si la obra ya terminó y, si sigue saliendo, los publicados hasta ahora según MangaUpdates, Kitsu o MangaDex (así, una que sigue saliendo puede pasar de corta a mediana). En las novelas cuenta tomos: cortas si es uno solo, medianas de 2 a 9 y largas desde 10. Las que no tienen un número confiable no entran en este filtro.</li>
-                    <li>El tiempo «Para leerla» de la ficha es un cálculo aproximado: unos 45 minutos por tomo en el manga, unos 5 minutos por capítulo en el manhwa y el manhua, que se leen por capítulos, y unas 4 horas por tomo en las novelas. Cada quien lee a su ritmo, así que tómalo como una idea de cuánto dura.</li>
+                    <li>El filtro «Extensión» cuenta capítulos: los de AniList si la obra ya terminó y, si sigue saliendo, los publicados hasta ahora según MangaUpdates, Kitsu o MangaDex (así, una que sigue saliendo puede pasar de corta a mediana). En las novelas cuenta tomos: cortas si es uno solo, medianas de 2 a 9 y largas desde 10 (en las que van por capítulos, cada 25 valen por un tomo). Las que no tienen un número confiable no entran en este filtro.</li>
+                    <li>El tiempo «Para leerla» de la ficha es un cálculo aproximado: unos 45 minutos por tomo en el manga, unos 5 minutos por capítulo en el manhwa y el manhua, que se leen por capítulos, y en las novelas unas 4 horas por tomo o unos 10 minutos por capítulo. Cada quien lee a su ritmo, así que tómalo como una idea de cuánto dura.</li>
                 </ul>
 
                 <h3>Cómo se calcula lo que opina la comunidad</h3>
@@ -477,18 +485,22 @@
                     <li>De las reseñas de AniList (hasta 50, las que sus lectores marcaron como más útiles) se cuenta cuántas son positivas. Para saber qué temas se elogian o critican, un modelo de lenguaje gratuito que entiende español e inglés lee cada frase que habla de un tema (el arte, la historia, el ritmo…) y dice si lo elogia o lo critica. Un tema solo aparece si varias reseñas coinciden, y con menos de 8 reseñas no se sacan temas. En la ficha, «Qué elogian y qué critican» muestra cuántas reseñas elogian y cuántas critican cada tema (cada reseña cuenta una vez por tema). No se guarda el texto de las reseñas ni quién las escribió.</li>
                     <li>Si la obra tiene 5 reseñas o más, Gemma 4 (el modelo abierto de Google) lee las 8 más útiles y escribe un resumen corto de lo que opinan. De cada reseña lee sus frases clave: las que opinan de un tema y que el modelo de sentimiento marca como elogio o crítica, sin las partes marcadas como spoiler. Corre dentro de la misma tarea de GitHub, así que las reseñas no se mandan a ningún otro servicio. El resumen se rehace cuando llegan reseñas nuevas, y en la ficha siempre se avisa que lo hizo una IA.</li>
                     <li>La tendencia usa el registro diario de AniList: cuántos lectores sumó la obra en los últimos 7 días, cuántos la están leyendo y cuánta actividad tuvo (gente que la agrega o avanza capítulos). «En tendencia», en el catálogo, ordena por esa actividad de los últimos 7 días, y «Lo más popular» de Inicio muestra las obras con más actividad en el último día, los últimos 7 días y los últimos 30, con cuántos lectores sumaron en ese tiempo. Estos números se actualizan dos veces al día.</li>
-                    <li>Las etiquetas y las recomendaciones («si te gustó…») también las votan los lectores de AniList. El porcentaje de cada etiqueta es qué tan de acuerdo están con ella. No se muestran etiquetas que cuentan la historia, ni recomendaciones de obras para adultos.</li>
-                    <li>Los sellos de la ficha: «Aclamada en las 4 comunidades» si AniList, MyAnimeList, Kitsu y MangaUpdates le ponen 8,3 o más (cada una con al menos 50 votos), y «Joya poco conocida» si su puntaje combinado es de 8,2 o más, con confianza media o alta, y está entre el tercio menos leído del catálogo (las novelas se comparan solo con novelas y deben tener menos de 5.000 lectores). Las cinco portadas de Inicio son obras aclamadas en las 4 comunidades y cambian cada lunes.</li>
+                    <li>Las etiquetas y las recomendaciones («si te gustó…») también las votan los lectores de AniList. El porcentaje de cada etiqueta es qué tan de acuerdo están con ella. No se muestran etiquetas que cuentan la historia, ni recomendaciones de obras para adultos. Las etiquetas de las novelas coreanas y chinas las votan los lectores de MangaUpdates (si son pocas, se suman las de su manhwa o manhua), y «Si te gustó, prueba con estas» junta las que recomiendan ellos, las de su manhwa o manhua y las que más se le parecen por temas y géneros.</li>
+                    <li>Los sellos de la ficha: «Aclamada en las 4 comunidades» si AniList, MyAnimeList, Kitsu y MangaUpdates le ponen 8,3 o más (cada una con al menos 50 votos), y «Joya poco conocida» si su puntaje combinado es de 8,2 o más, con confianza media o alta, y está entre el tercio menos leído del catálogo (las novelas se comparan solo con novelas y deben tener menos de 5.000 lectores; las coreanas y chinas no entran, porque no están en AniList). Las cinco portadas de Inicio son obras aclamadas en las 4 comunidades y cambian cada lunes.</li>
                     <li>«Va mejorando» o «Va empeorando», bajo el puntaje de la ficha, compara el puntaje de hoy con el de hace unas 4 semanas (la tarea guarda uno por semana). Cuenta si se movió al menos medio punto de 100 y cambia el número que se ve; si no, dice «Estable».</li>
-                    <li>Las colecciones del catálogo son atajos: «Aclamadas en todas partes» (las del sello), «Joyas poco conocidas» (las del otro sello), «Cortas y terminadas» (ya terminaron y tienen menos de 60 capítulos o, si son novelas, un solo tomo), «Dividen opiniones» (al menos 1 de cada 10 lectores de AniList les pone 4 o menos, con 500 votos o más) y «Van mejorando» (aparece cuando hay 3 o más).</li>
+                    <li>Las colecciones del catálogo son atajos: «Aclamadas en todas partes» (las del sello), «Joyas poco conocidas» (las del otro sello), «Cortas y terminadas» (ya terminaron y tienen menos de 60 capítulos o, si son novelas, un solo tomo), «Dividen opiniones» (al menos 1 de cada 10 lectores de AniList les pone 4 o menos, con 500 votos o más), «Van mejorando» (aparece cuando hay 3 o más), «Novelas coreanas» y «Novelas chinas».</li>
                 </ol>
                 <p class="nota-datos" id="fechaDatos"></p>
 
                 <h3>Tu biblioteca y tu cuenta</h3>
-                <p>«Mi biblioteca» funciona sin cuenta: se guarda en tu navegador y nadie más la ve. Si quieres tenerla en todos tus dispositivos, entra con Google o Discord (botón «Entrar», arriba): se guarda también en tu cuenta y se sincroniza sola. Entrar es opcional y gratis; solo se guarda tu nombre, tu correo, tu foto de perfil, tu biblioteca y tus listas, y puedes borrar tu cuenta cuando quieras. Más detalles en la <a href="privacidad.html">política de privacidad</a> y los <a href="terminos.html">términos</a>.</p>
-                <p>En «Mi biblioteca», o en la ficha de cada obra, puedes anotar por qué capítulo vas (con − y +; en la ficha también puedes escribir el número; en las novelas, por qué tomo) y tu nota del 1 al 10. Si la estás leyendo o la pausaste y ya salieron capítulos después del tuyo, su portada en «Mi biblioteca» muestra cuántos (+3), y puedes ordenarla por «Con más sin leer». Los capítulos publicados de las obras que siguen saliendo se revisan en MangaUpdates (o en MangaDex, si MangaUpdates solo las cuenta por tomos) cada mañana de lunes a viernes, así que el aviso llega al día hábil siguiente. Al traer tu lista de AniList o MyAnimeList también llegan tu capítulo y tu nota.</p>
+                <p>«Mi biblioteca» funciona sin cuenta: se guarda en tu navegador y nadie más la ve. Si quieres tenerla en todos tus dispositivos, entra con Google o Discord (botón «Entrar», arriba): se guarda también en tu cuenta y se sincroniza sola. Entrar es opcional y gratis; solo se guarda tu nombre, tu correo, tu foto de perfil, tu biblioteca y lo que publiques (listas y reseñas), y puedes borrar tu cuenta cuando quieras. Más detalles en la <a href="privacidad.html">política de privacidad</a> y los <a href="terminos.html">términos</a>.</p>
+                <p>En «Mi biblioteca», o en la ficha de cada obra, puedes anotar por qué capítulo vas (con − y +; en la ficha también puedes escribir el número; en las novelas japonesas, por qué tomo) y tu nota del 1 al 10. Si la estás leyendo o la pausaste y ya salieron capítulos después del tuyo, su portada en «Mi biblioteca» muestra cuántos (+3), y puedes ordenarla por «Con más sin leer». Los capítulos publicados de las obras que siguen saliendo se revisan en MangaUpdates (o en MangaDex, si MangaUpdates solo las cuenta por tomos) cada mañana de lunes a viernes, así que el aviso llega al día hábil siguiente. Al traer tu lista de AniList o MyAnimeList también llegan tu capítulo y tu nota.</p>
                 <p>Con el «+» de cada portada, la obra queda en «Por leer» sin abrir su ficha; al tocarlo otra vez se quita (abajo aparece «Deshacer», por si fue sin querer). Desde 5 obras, «Mi biblioteca» tiene «Tu perfil lector», que se abre al tocarlo: cuántas leíste y vas leyendo, unos cuantos capítulos, tus géneros, qué tipo lees más y tu nota media contra la de la comunidad. «Vistas hace poco», en Inicio, muestra las últimas fichas que abriste para volver a una; se guarda solo en este navegador y «Borrar» la vacía. En los géneros del catálogo, un toque los incluye, otro los excluye y el tercero los quita. El menú te devuelve al catálogo con los filtros que tenías; si ya estás en él, tocar «Catálogo» otra vez quita la búsqueda y los filtros (el orden se queda), y «Deshacer» o Atrás los devuelven.</p>
                 <p>Si tienes favoritas u obras leídas o que estás leyendo, en Inicio aparece «Para ti»: obras de la misma historia, del mismo autor, las que recomiendan los lectores de AniList y las parecidas por etiquetas y géneros, primero las mejor valoradas. Se calcula en tu navegador con lo que ya tienes guardado, y nunca te recomienda una obra que ya está en tu biblioteca.</p>
+
+                <h3>Reseñas de lectores</h3>
+                <p>En la ficha de cada obra puedes contar qué te pareció: una reseña por obra, con tu nota del 1 al 10 si quieres. Si cuenta partes de la historia, marca «Tiene spoilers» y los demás la abren solo si quieren. A las de otros les puedes responder o darles «Útil»: las más útiles salen primero. Para leerlas no hace falta cuenta; para escribir hay que entrar y escoger un nombre público, el mismo de las listas. Si empiezas una y te vas, lo que llevas queda guardado en tu navegador. Las notas de estas reseñas tienen su propio promedio y no cambian el puntaje de la comunidad.</p>
+                <p>Las escriben los lectores, no Frozen Project. Si ves una ofensiva, con spam o que cuenta la historia sin avisar, tócale «Reportar»: con tres reportes deja de salir hasta que se revise, y con dos avisos de spoiler queda marcada.</p>
 
                 <h3>Listas</h3>
                 <p>En «Listas» están los tops y las recomendaciones que arma la gente. Para hacer la tuya escoge las obras (búscalas o tómalas de tu biblioteca), ordénalas arrastrando y, si quieres, cuenta por qué está cada una. Puede ser pública, y entonces sale en «Explorar», o privada: no sale en ninguna parte y solo la abre quien tenga su enlace. La puedes armar sin cuenta; para guardarla y compartirla hay que entrar y escoger un nombre público, que es lo único tuyo que ven los demás. Desde la ficha de una obra, «Agregar a una lista» la suma a las que ya tienes. Para mandarla, «Compartir» da un enlace corto, e «Imagen para historias» la dibuja con sus portadas para un estado de WhatsApp o una historia de Instagram.</p>
@@ -498,7 +510,7 @@
                 <p>Cada obra tiene su propia página, y el botón «Compartir» de su ficha da ese enlace: al mandarlo por WhatsApp o Discord se ven su portada y su título, y Google la puede encontrar. Muestra lo mismo que la ficha, salvo los números que cambian cada día, y «Guardar en mi biblioteca» abre su ficha aquí.</p>
 
                 <h3>Créditos</h3>
-                <p>Datos: AniList, MyAnimeList, Kitsu, MangaUpdates y MangaDex. Portadas: AniList. Modelo de sentimiento: BERT multilingüe de NLP Town (licencia MIT). Resúmenes: Gemma 4 de Google (licencia Apache 2.0).</p>
+                <p>Datos: AniList, MyAnimeList, Kitsu, MangaUpdates y MangaDex. Portadas: AniList y, en las novelas coreanas y chinas, MyAnimeList, MangaUpdates y Bangumi. Modelo de sentimiento: BERT multilingüe de NLP Town (licencia MIT). Resúmenes: Gemma 4 de Google (licencia Apache 2.0).</p>
             </div>
             </div>
         </section>
@@ -562,13 +574,18 @@
                             <div class="caja-titulo"><h2>Resumen de reseñas</h2><span class="caja-nota" id="notaResumen"></span></div>
                             <div class="resenas" id="fichaResenas"></div>
                         </div>
+                        <!-- Lo que escriben los lectores: resenas.js, que se baja al acercarse a esta caja -->
+                        <div class="caja caja-lectores" id="cajaLectores">
+                            <div class="caja-titulo"><h2>Reseñas de lectores</h2><span class="caja-nota" id="notaLectores"></span></div>
+                            <div class="lectores" id="fichaLectores"></div>
+                        </div>
                         <div class="caja caja-datos" id="cajaDatos">
                             <h2>Datos y etiquetas</h2>
                             <dl class="datos" id="fichaDatos"></dl>
                         </div>
 
                         <div class="caja caja-recomendadas" id="bloqueRecomendadas" hidden>
-                            <h2>Si te gustó, los lectores recomiendan</h2>
+                            <h2 id="tituloRecomendadas">Si te gustó, los lectores recomiendan</h2>
                             <ul class="recomendadas" id="fichaRecomendadas"></ul>
                         </div>
                         <!-- Orden de lectura e historias relacionadas (scripts/relaciones.mjs); «Más de …»: otras obras
@@ -577,7 +594,7 @@
                         <div class="caja caja-autor" id="bloqueMismoAutor" hidden></div>
                         <div class="caja caja-anime" id="bloqueAnime" hidden></div>
 
-                        <p class="ficha-fuente">Datos y portada de <a id="fichaAniList" href="https://anilist.co" target="_blank" rel="noopener noreferrer">esta obra en AniList</a>.</p>
+                        <p class="ficha-fuente" id="fichaFuente"></p>
                     </div>
                 </div>
             </div>
@@ -656,7 +673,7 @@
                 <button class="boton-proveedor boton-discord" id="entrarDiscord" type="button">Continuar con Discord</button>
             </div>
             <p class="cuenta-alterno" id="googleAlterno" hidden>¿No aparece el botón de Google? <button class="enlace" id="entrarGoogleRedireccion" type="button">Entra con Google por aquí</button>.</p>
-            <p class="cuenta-letra-chica">Solo guardamos tu nombre, tu correo, tu foto de perfil, tu biblioteca y tus listas. Al entrar aceptas los <a href="terminos.html">términos</a> y la <a href="privacidad.html">política de privacidad</a>.</p>
+            <p class="cuenta-letra-chica">Solo guardamos tu nombre, tu correo, tu foto de perfil, tu biblioteca y lo que publiques (listas y reseñas). Al entrar aceptas los <a href="terminos.html">términos</a> y la <a href="privacidad.html">política de privacidad</a>.</p>
         </div>
 
         <!-- Con sesión -->
@@ -678,7 +695,7 @@
             <p class="cuenta-letra-chica">Al cerrar sesión, tu biblioteca se borra de este navegador, pero sigue guardada en tu cuenta.</p>
             <details class="cuenta-borrar" id="zonaBorrar">
                 <summary>Borrar mi cuenta</summary>
-                <p>Se borran para siempre tu cuenta, tu biblioteca y tus listas. Si quieres conservar la biblioteca, antes guarda una copia desde «Mi biblioteca».</p>
+                <p>Se borran para siempre tu cuenta, tu biblioteca, tus listas y tus reseñas. Si quieres conservar la biblioteca, antes guarda una copia desde «Mi biblioteca».</p>
                 <button class="boton-peligro" id="borrarCuenta" type="button">Sí, borrar mi cuenta</button>
             </details>
         </div>
@@ -689,11 +706,11 @@
     <!-- Avisos cortos (por ejemplo, al terminar de entrar a tu cuenta) -->
     <div class="aviso-global" id="avisoGlobal" role="status" aria-live="polite" hidden></div>
 
-    <script src="sitio.js?v=15b61149" defer></script>
+    <script src="sitio.js?v=8e91aea1" defer></script>
     <script src="biblioteca.js?v=6041a1ef" defer></script>
-    <script src="catalogo.js?v=9f849897" defer></script>
-    <script src="cuenta.js?v=1bccb90d" defer></script>
-    <script src="importar.js?v=e1586a9f" defer></script>
+    <script src="catalogo.js?v=d4a0520c" defer></script>
+    <script src="cuenta.js?v=cf93e20f" defer></script>
+    <script src="importar.js?v=19ad796a" defer></script>
 
 </body>
 

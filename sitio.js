@@ -106,25 +106,40 @@
         else cambiar();
     }
 
-    // ===== LISTAS =====
-    // Sus estilos y su código solo se bajan si vas a ese apartado; empiezan apenas pasas el mouse por su enlace o
-    // lo tocas, así casi siempre ya están cuando llegas
+    // ===== LISTAS Y RESEÑAS DE LOS LECTORES =====
+    // Sus estilos y su código solo se bajan cuando hacen falta. Las listas, si vas a ese apartado: empiezan apenas
+    // pasas el mouse por su enlace o lo tocas, así casi siempre ya están cuando llegas. Las reseñas, al acercarte a
+    // ellas en la ficha de una obra (catalogo.js). Las dos usan escribir.js, que va primero
     let listas = null;
-    const partes = {};
-    function pedirParte(etiqueta, datos){
-        partes[etiqueta] = partes[etiqueta] || new Promise((listo, fallo) => {
-            const el = Object.assign(document.createElement(etiqueta), datos);
+    let resenas = null;
+    const partes = {};           // archivo -> promesa
+    function pedirParte(archivo){
+        partes[archivo] = partes[archivo] || new Promise((listo, fallo) => {
+            const estilos = /\.css\b/.test(archivo);
+            const el = Object.assign(document.createElement(estilos ? 'link' : 'script'), estilos ? { rel: 'stylesheet', href: archivo } : { src: archivo });
             el.onload = listo;
-            el.onerror = () => { el.remove(); delete partes[etiqueta]; fallo(new Error('No se pudo bajar el apartado')); };
+            el.onerror = () => { el.remove(); delete partes[archivo]; fallo(new Error('No se pudo bajar ' + archivo)); };
             document.head.append(el);
         });
-        return partes[etiqueta];
+        return partes[archivo];
+    }
+    function pedirApartado(estilos, codigo){
+        // El suyo se va bajando mientras llega el que comparten
+        if (!partes[codigo]) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'script', href: codigo }));
+        return Promise.all([
+            pedirParte('escribir.css?v=84c8e6a2'), pedirParte(estilos),
+            pedirParte('escribir.js?v=967509d3').then(() => pedirParte(codigo))
+        ]);
+    }
+    function cargarResenas(){
+        if (!resenas) resenas = pedirApartado('resenas.css?v=f6453ee5', 'resenas.js?v=364e209a').then(() => window.FrozenResenas).catch(error => {
+            resenas = null;
+            throw error;
+        });
+        return resenas;
     }
     function cargarListas(){
-        if (!listas) listas = Promise.all([
-            pedirParte('link', { rel: 'stylesheet', href: 'listas.css?v=e29fa625' }),
-            pedirParte('script', { src: 'listas.js?v=bbe681f4' })
-        ]).then(() => window.FrozenListas.empezar()).catch(error => {
+        if (!listas) listas = pedirApartado('listas.css?v=344200a5', 'listas.js?v=3c57bbcc').then(() => window.FrozenListas.empezar()).catch(error => {
             listas = null;
             const aviso = document.querySelector('#cargandoListas li');
             if (aviso){
@@ -357,6 +372,7 @@
         // (momento: 'antes' o 'despues', cambio) => elemento
         viajeras: {},
         cargarListas,
+        cargarResenas,
         preparando: () => preparando,
         deslizarMarca,
         // Lo que falta para que se separe el hielo (negativo si ya se abrió), o null si no hay

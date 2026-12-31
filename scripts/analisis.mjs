@@ -30,6 +30,13 @@ export const redondear = (n, decimales = 0) => {
     return Math.round(n * f) / f;
 };
 
+/* El número con el que se nombra una obra en datos/ y en la página: el de AniList o, en las novelas coreanas y
+   chinas, que no están ahí, el de MangaUpdates en negativo (así nunca se confunden) */
+export const claveDe = o => {
+    const ids = (o && o.ids) || {};
+    return Number.isInteger(ids.anilist) ? ids.anilist : Number.isInteger(ids.mu) ? -ids.mu : null;
+};
+
 /* ---------- Puntaje combinado ----------
    fuentes: { anilist: { puntaje: 0-100, votos }, kitsu: {...}, ... } */
 export function combinarPuntajes(fuentes, mediaCatalogo){
@@ -510,7 +517,13 @@ export function capitulosPlausibles(c){
     return ultimo || tomos ? { ultimo, tomos } : null;
 }
 
-// Una novela se cuenta por tomos: sus «capítulos» son los de adentro de cada tomo (o los de su versión en internet)
+// La novela de la que se adaptó un manhwa o un manhua: MangaUpdates la enlaza como «Adapted From … (Novel)» (ver novelas.mjs)
+export function novelaOriginal(serie){
+    const r = ((serie && serie.related_series) || []).find(x => x && x.relation_type === 'Adapted From' && /\(novel\)\s*$/i.test(x.related_series_name || ''));
+    return r && Number.isInteger(r.related_series_id) ? r.related_series_id : null;
+}
+
+// Una novela japonesa se cuenta por tomos: sus «capítulos» son los de adentro de cada tomo (o los de su versión en internet)
 export const soloTomos = c => (c && c.tomos) ? { ultimo: null, tomos: c.tomos } : null;
 
 // Capítulos y tomos de varias fuentes (MangaUpdates, Kitsu y MangaDex): el mayor número creíble de cada uno

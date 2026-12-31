@@ -71,7 +71,7 @@
             if (!o || !o.id || !o.ids) return;
             if (o.ids.anilist) anilist.set(Number(o.ids.anilist), o.id);
             if (o.ids.mal) mal.set(Number(o.ids.mal), o.id);
-            if (o.tipo === 'novela') novelas.add(o.id);
+            if (o.tipo === 'novela' && o.caps !== 1) novelas.add(o.id);        // las que se cuentan por tomos
         });
         indice = { anilist, mal, novelas };
         return indice;

@@ -706,6 +706,27 @@ option, optgroup{
     background-color: var(--color-placa, var(--fondo-hondo));
 }
 
+/* Una portada más chica que su lugar (pasa con algunas novelas) va a su tamaño, enmarcada sobre el color de la
+   obra: estirada se vería borrosa. En las muy chiquitas de la biblioteca y las listas sí alcanza */
+:is(.obra-portada, .mini-portada, .ficha-portada):has(> .chica){
+    background-image: linear-gradient(var(--color-placa, transparent), transparent 78%), linear-gradient(var(--color-placa, transparent), var(--color-placa, transparent));
+}
+
+:is(.obra-portada, .mini-portada, .ficha-portada) > .chica{
+    position: absolute;
+    inset: 0;
+    width: 64%;
+    height: auto;
+    margin: auto;
+    border-radius: 4px;
+    outline: 1px solid rgba(214, 230, 250, .26);
+    outline-offset: 6px;
+}
+
+.mini-portada > .chica{
+    outline-offset: 4px;
+}
+
 /* ===================================
    INICIO
 =================================== */
@@ -898,7 +919,7 @@ option, optgroup{
     pointer-events: auto;
 }
 
-.inicio-populares, .inicio-para-ti, .vistas-recientes{
+.inicio-populares, .inicio-para-ti, .vistas-recientes, .inicio-opiniones{
     position: relative;
     z-index: 1;
 }
@@ -1013,7 +1034,7 @@ option, optgroup{
     gap: 14px;
 }
 
-.inicio-para-ti, .vistas-recientes{
+.inicio-para-ti, .vistas-recientes, .inicio-opiniones{
     margin-top: 24px;
 }
 
@@ -1098,6 +1119,69 @@ option, optgroup{
     font-weight: 700;
     color: var(--hielo);
     font-variant-numeric: tabular-nums;
+}
+
+/* Lo último que opinan los lectores: la portada, quién, qué dijo (tres renglones) y su nota */
+.lista-opiniones{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+}
+
+.opinion-lector{
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    height: 100%;
+    padding: 10px 14px 12px 10px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r);
+    background: var(--superficie);
+    transition: border-color var(--suave), background var(--suave);
+}
+
+@media (hover: hover){
+    .opinion-lector:hover{
+        border-color: var(--borde-fuerte);
+        background: var(--elevado);
+    }
+}
+
+.opinion-lector-texto{
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.opinion-lector-texto .para-ti-datos strong{
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.opinion-lector-cita{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin-top: 3px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto);
+    overflow-wrap: anywhere;
+}
+
+.opinion-lector-nota{
+    font-family: var(--titulos);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto-suave);
+}
+
+.opinion-lector-nota strong{
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--hielo);
 }
 
 .vistas-lista{
@@ -2036,6 +2120,42 @@ body.ficha-abierta main > .seccion{
 .sin-enlaces{
     font-size: 13.5px;
     color: var(--texto-suave);
+}
+
+/* Se puede llegar directo a esta caja: que no quede debajo de la barra */
+.caja-lectores{
+    scroll-margin-top: 72px;
+}
+
+/* Mientras llegan las reseñas de los lectores (lo demás de esa caja está en resenas.css) */
+.lectores-espera{
+    min-height: 46px;
+    color: var(--texto-suave);
+}
+
+/* La invitación a escribir una: también en la página propia de cada obra */
+.lectores-invita{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    color: var(--texto-suave);
+}
+
+.lectores-invita p{
+    flex: 1 1 260px;
+}
+
+.lectores-invita strong{
+    font-weight: 600;
+    color: var(--hielo);
+}
+
+@media (max-width: 768px){
+    .lectores-invita .boton-principal, .lectores-invita .boton-secundario{
+        flex: 1 1 auto;
+    }
 }
 
 .sin-enlaces + .grupo-lectura{
@@ -3664,7 +3784,7 @@ body.ficha-abierta main > .seccion{
         font-size: 13.5px;
     }
 
-    .inicio-para-ti, .vistas-recientes{
+    .inicio-para-ti, .vistas-recientes, .inicio-opiniones{
         margin-top: 18px;
     }
 
@@ -3919,11 +4039,12 @@ body.ficha-abierta main > .seccion{
     .caja-biblioteca, .ficha-acciones{ order: 3; }
     .caja-datos{ order: 4; }
     .caja-leer{ order: 5; }
-    .caja-anime{ order: 6; }
-    .caja-recomendadas{ order: 7; }
-    .caja-lectura{ order: 8; }
-    .caja-autor{ order: 9; }
-    .ficha-fuente{ order: 10; }
+    .caja-lectores{ order: 6; }
+    .caja-anime{ order: 7; }
+    .caja-recomendadas{ order: 8; }
+    .caja-lectura{ order: 9; }
+    .caja-autor{ order: 10; }
+    .ficha-fuente{ order: 11; }
 
     .caja{
         padding: 14px;
@@ -3964,6 +4085,11 @@ body.ficha-abierta main > .seccion{
     /* Con tres comunidades, la tercera va en la segunda columna (la primera es angosta: AniList) */
     .por-fuente li:nth-child(3):last-child{
         grid-column: 2;
+    }
+
+    /* Con dos, una debajo de la otra: MyAnimeList y MangaUpdates no caben juntas */
+    .por-fuente li:first-child:nth-last-child(2), .por-fuente li:nth-child(2):last-child{
+        grid-column: 1 / -1;
     }
 
     .por-fuente li{
@@ -4486,7 +4612,7 @@ body.ficha-abierta main > .seccion{
 
 /* ----- Lo que tocas se hunde un poco: ahí sobra el destello (en el menú, además, viajaría con la marca) ----- */
 .nav-link, .boton-principal, .boton-secundario, .boton-icono, .boton-cuenta, .chip, .opcion, .boton-etiqueta,
-.periodos-populares button, .guardar-rapido, .obra, .para-ti, .vista-obra, .mini-obra, .carta-enlace{
+.periodos-populares button, .guardar-rapido, .obra, .para-ti, .opinion-lector, .vista-obra, .mini-obra, .carta-enlace{
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -4496,7 +4622,7 @@ body.ficha-abierta main > .seccion{
     transition-duration: 70ms;
 }
 
-.tarjeta:has(.obra:active), .para-ti:active, .vista-obra:active, a.mini-obra:active{
+.tarjeta:has(.obra:active), .para-ti:active, .opinion-lector:active, .vista-obra:active, a.mini-obra:active{
     transform: scale(.98);
     transition-duration: 70ms;
 }

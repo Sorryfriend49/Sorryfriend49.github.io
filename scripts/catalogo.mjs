@@ -175,11 +175,15 @@ export function prepararObra(m, entrada){
     return obra;
 }
 
-// catalogo.json con una obra por línea, para que sea fácil de editar a mano
+// catalogo.json con una obra por línea, para que sea fácil de editar a mano. "novelas" son las coreanas y chinas,
+// que no están en AniList (ver novelas.mjs)
+const CAMPOS = ['anilist', 'id', 'titulo', 'agregada', 'portadaGrande', 'mangaupdates'];
+const CAMPOS_NOVELA = ['mangaupdates', 'id', 'titulo', 'agregada', 'idioma', 'inicio', 'fin', 'mal', 'portada', 'nombres', 'enlaces'];
 export async function escribirCatalogo(ruta, lista, entradas){
-    const campos = e => Object.fromEntries(['anilist', 'id', 'titulo', 'agregada', 'portadaGrande', 'mangaupdates'].filter(k => e[k] != null).map(k => [k, e[k]]));
-    const otros = Object.entries(lista).filter(([k]) => k !== 'obras').map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)},`);
-    const texto = ['{', ...otros, '  "obras": [', entradas.map(e => '    ' + JSON.stringify(campos(e))).join(',\n'), '  ]', '}', ''].join('\n');
+    const porLinea = (nombre, filas, campos) => [`  "${nombre}": [`, filas.map(e => '    ' + JSON.stringify(Object.fromEntries(campos.filter(k => e[k] != null).map(k => [k, e[k]])))).join(',\n'), '  ]'];
+    const otros = Object.entries(lista).filter(([k]) => k !== 'obras' && k !== 'novelas').map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)},`);
+    const novelas = Array.isArray(lista.novelas) && lista.novelas.length ? porLinea('novelas', lista.novelas, CAMPOS_NOVELA) : null;
+    const texto = ['{', ...otros, ...porLinea('obras', entradas, CAMPOS).map((l, i, t) => novelas && i === t.length - 1 ? l + ',' : l), ...(novelas || []), '}', ''].join('\n');
     await writeFile(ruta, texto);
 }
 
