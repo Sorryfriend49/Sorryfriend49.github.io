@@ -408,6 +408,13 @@
       "buscado": "2026-12-29",
       "emparejador": 2
     },
+    "30676": {
+      "kitsu": "1531",
+      "mangaupdates": 69539459798,
+      "mangaupdatesTitulo": "InuYasha",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "30698": {
       "kitsu": "1563",
       "mangaupdates": 42358856015,
@@ -417,6 +424,13 @@
       "espanol": [
         "Neogénesis Evangelion"
       ]
+    },
+    "30703": {
+      "kitsu": "1572",
+      "mangaupdates": 18243290751,
+      "mangaupdatesTitulo": "Trigun",
+      "buscado": "2027-01-01",
+      "emparejador": 2
     },
     "30731": {
       "kitsu": "1613",
@@ -458,6 +472,13 @@
       "mangaupdates": 45312653016,
       "mangaupdatesTitulo": "Gunnm",
       "buscado": "2026-12-04",
+      "emparejador": 2
+    },
+    "30838": {
+      "kitsu": "1837",
+      "mangaupdates": 62516267514,
+      "mangaupdatesTitulo": "Angel Densetsu",
+      "buscado": "2027-01-01",
       "emparejador": 2
     },
     "30872": {
@@ -833,6 +854,17 @@
       "buscado": "2026-12-31",
       "emparejador": 2
     },
+    "39699": {
+      "kitsu": "19202",
+      "mangaupdates": 30441336043,
+      "mangaupdatesTitulo": "Doukyuusei (NAKAMURA Asumiko)",
+      "espanol": [
+        "Compañeros",
+        "En la misma clase"
+      ],
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "39711": {
       "kitsu": "19217",
       "mangaupdates": 34780720357,
@@ -1029,11 +1061,23 @@
       "buscado": "2026-12-31",
       "emparejador": 2
     },
+    "54098": {
+      "kitsu": "16161",
+      "mangaupdates": 2832724483,
+      "mangaupdatesTitulo": "Another",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "54294": {
       "kitsu": "16550",
       "mangaupdates": 1496781683,
       "mangaupdatesTitulo": "Ao Haru Ride",
       "buscado": "2026-11-24",
+      "emparejador": 2
+    },
+    "54464": {
+      "kitsu": "16827",
+      "buscado": "2027-01-01",
       "emparejador": 2
     },
     "54692": {
@@ -1319,11 +1363,32 @@
       "buscado": "2026-11-16",
       "emparejador": 2
     },
+    "73393": {
+      "kitsu": "23430",
+      "mangaupdates": 24807618819,
+      "mangaupdatesTitulo": "Madan no Ou to Vanadis (Novel)",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "73661": {
       "kitsu": "23702",
       "mangaupdates": 60210408032,
       "mangaupdatesTitulo": "Owari no Seraph",
       "buscado": "2026-11-26",
+      "emparejador": 2
+    },
+    "73921": {
+      "kitsu": "23928",
+      "mangaupdates": 69040988986,
+      "mangaupdatesTitulo": "Sword Art Online - Progressive (Novel)",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
+    "74227": {
+      "kitsu": "24073",
+      "mangaupdates": 47157165230,
+      "mangaupdatesTitulo": "Monogatari (Novel)",
+      "buscado": "2027-01-01",
       "emparejador": 2
     },
     "74347": {
@@ -2169,6 +2234,13 @@
         "Mi experiencia lesbiana con la soledad"
       ]
     },
+    "87468": {
+      "kitsu": "38060",
+      "mangaupdates": 57711119730,
+      "mangaupdatesTitulo": "Kusumi-kun, Kuuki Yometemasu ka?",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "91170": {
       "kitsu": "26774",
       "mangaupdates": 42068849333,
@@ -2239,6 +2311,13 @@
       "buscado": "2026-11-23",
       "emparejador": 2
     },
+    "97701": {
+      "kitsu": "25846",
+      "mangaupdates": 63510544658,
+      "mangaupdatesTitulo": "Machida-kun no Sekai",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "97812": {
       "kitsu": "38467",
       "mangaupdates": 38597767923,
@@ -2272,6 +2351,16 @@
       "espanol": [
         "Komi-san no puede comunicarse"
       ]
+    },
+    "98014": {
+      "kitsu": "39113",
+      "mangaupdates": 51894964357,
+      "mangaupdatesTitulo": "Tensei Shitara Ken deshita",
+      "espanol": [
+        "Reencarné como una espada"
+      ],
+      "buscado": "2027-01-01",
+      "emparejador": 2
     },
     "98112": {
       "kitsu": "39107",
@@ -2494,6 +2583,13 @@
         "Somos quintillizas"
       ]
     },
+    "100293": {
+      "kitsu": "40195",
+      "mangaupdates": 4249990226,
+      "mangaupdatesTitulo": "Shinigami Bocchan to Kuro Maid",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "100456": {
       "kitsu": "40268",
       "mangaupdates": 32875585333,
@@ -2567,6 +2663,17 @@
       "mangaupdates": 61508275290,
       "mangaupdatesTitulo": "Jigokuraku (KAKU Yuuji)",
       "buscado": "2026-11-16",
+      "emparejador": 2
+    },
+    "101120": {
+      "kitsu": "40792",
+      "mangadex": "12f92897-ad75-4c54-baed-b2834a9d8082",
+      "mangaupdates": 41332020261,
+      "mangaupdatesTitulo": "Watashi no Yuri wa Oshigoto desu!",
+      "espanol": [
+        "Café Liebe. Yuri is my job!"
+      ],
+      "buscado": "2027-01-01",
       "emparejador": 2
     },
     "101177": {
@@ -2694,6 +2801,13 @@
       "buscado": "2026-11-17",
       "emparejador": 2
     },
+    "102751": {
+      "kitsu": "59781",
+      "mangaupdates": 30908139703,
+      "mangaupdatesTitulo": "Shin High School DxD (Novel)",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "102988": {
       "kitsu": "40278",
       "mangaupdates": 22666849312,
@@ -2781,6 +2895,13 @@
       "buscado": "2026-12-14",
       "emparejador": 2
     },
+    "104505": {
+      "kitsu": "54192",
+      "mangaupdates": 50853032919,
+      "mangaupdatesTitulo": "Hige o Soru. Soshite Joshikousei o Hirou. (Novel)",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "104617": {
       "kitsu": "54444",
       "mangaupdates": 47923162793,
@@ -2798,6 +2919,13 @@
       "buscado": "2026-11-17",
       "emparejador": 2,
       "mangadex": "efd02206-1cd8-4823-b497-02bb8b8d09ca"
+    },
+    "104780": {
+      "kitsu": "49238",
+      "mangaupdates": 76410307339,
+      "mangaupdatesTitulo": "Koko wa Ima kara Rinri desu.",
+      "buscado": "2027-01-01",
+      "emparejador": 2
     },
     "104973": {
       "kitsu": "54519",
@@ -2835,6 +2963,13 @@
       "mangaupdates": 52840794953,
       "mangaupdatesTitulo": "Ase to Sekken",
       "buscado": "2026-12-08",
+      "emparejador": 2
+    },
+    "105388": {
+      "kitsu": "58642",
+      "mangaupdates": 14488976400,
+      "mangaupdatesTitulo": "Yagate Kimi ni Naru: Saeki Sayaka ni Tsuite (Novel)",
+      "buscado": "2027-01-01",
       "emparejador": 2
     },
     "105393": {
@@ -3109,6 +3244,13 @@
       "buscado": "2026-11-16",
       "emparejador": 2
     },
+    "108768": {
+      "kitsu": "54782",
+      "mangaupdates": 71686955175,
+      "mangaupdatesTitulo": "Ponkotsu Fuuki Iin to Skirt-take ga Futekisetsu na JK no Hanashi",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "108952": {
       "kitsu": "56170",
       "mangaupdates": 75712583833,
@@ -3267,6 +3409,13 @@
       "espanol": [
         "La misión de la familia Yozakura"
       ]
+    },
+    "111168": {
+      "kitsu": "56758",
+      "mangaupdates": 65422827373,
+      "mangaupdatesTitulo": "Handsome Girl and Sheltered Girl",
+      "buscado": "2027-01-01",
+      "emparejador": 2
     },
     "111189": {
       "kitsu": "56016",
@@ -3645,6 +3794,13 @@
         "Un amor de tinta y espuma"
       ]
     },
+    "118267": {
+      "mangaupdates": 70945433017,
+      "mangaupdatesTitulo": "God of Blackfield",
+      "novela": 58137930311,
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "118269": {
       "kitsu": "58500",
       "mangaupdates": 11760633805,
@@ -3702,6 +3858,15 @@
         "Me enamoré de la villana",
         "Mi Oshi Es Una Villa Noble"
       ]
+    },
+    "118730": {
+      "mangaupdates": 29736756418,
+      "mangaupdatesTitulo": "Brutal: Satsujin Kansatsukan no Kokuhaku",
+      "espanol": [
+        "¡Brutal! Confesiones de un detective de homicidios"
+      ],
+      "buscado": "2027-01-01",
+      "emparejador": 2
     },
     "119174": {
       "kitsu": "57103",
@@ -3973,6 +4138,13 @@
       "emparejador": 2,
       "novela": 19054820
     },
+    "125704": {
+      "kitsu": "58488",
+      "mangaupdates": 52586723417,
+      "mangaupdatesTitulo": "Shin no Jitsuryoku wa Girigiri made Kakushiteiyou to Omou",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "125828": {
       "kitsu": "58159",
       "mangaupdates": 55469435605,
@@ -3992,6 +4164,13 @@
       "mangaupdates": 35977488072,
       "mangaupdatesTitulo": "Bibliomania",
       "buscado": "2026-12-14",
+      "emparejador": 2
+    },
+    "126268": {
+      "kitsu": "59933",
+      "mangaupdates": 60601575549,
+      "mangaupdatesTitulo": "Gimai Seikatsu (Novel)",
+      "buscado": "2027-01-01",
       "emparejador": 2
     },
     "126297": {
@@ -4059,6 +4238,13 @@
       "espanol": [
         "Jugo de la jungla"
       ]
+    },
+    "128896": {
+      "kitsu": "58718",
+      "mangaupdates": 22998966106,
+      "mangaupdatesTitulo": "Witch Watch",
+      "buscado": "2027-01-01",
+      "emparejador": 2
     },
     "129210": {
       "kitsu": "58844",
@@ -4146,6 +4332,16 @@
       "mangaupdates": 40394089112,
       "mangaupdatesTitulo": "Tokidoki Bosotto Rossiya-go de Dereru Tonari no Alya-san (Novel)",
       "buscado": "2026-12-31",
+      "emparejador": 2
+    },
+    "130837": {
+      "kitsu": "60504",
+      "mangaupdates": 61141350807,
+      "mangaupdatesTitulo": "Gimai Seikatsu",
+      "espanol": [
+        "Viviendo con mi Hermanastra"
+      ],
+      "buscado": "2027-01-01",
       "emparejador": 2
     },
     "130870": {
@@ -4417,6 +4613,24 @@
       "buscado": "2026-12-31",
       "emparejador": 2
     },
+    "139572": {
+      "kitsu": "61303",
+      "mangaupdates": 33408692186,
+      "mangaupdatesTitulo": "The Lone Necromancer",
+      "novela": 63534327962,
+      "espanol": [
+        "Nigromante en solitario"
+      ],
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
+    "139699": {
+      "kitsu": "59774",
+      "mangaupdates": 35397126096,
+      "mangaupdatesTitulo": "Ore wa Seikan Kokka no Akutoku Ryoushu!",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "139741": {
       "kitsu": "61302",
       "mangaupdates": 9803421694,
@@ -4614,6 +4828,12 @@
       "buscado": "2026-12-23",
       "emparejador": 2
     },
+    "143701": {
+      "mangaupdates": 47157165230,
+      "mangaupdatesTitulo": "Monogatari (Novel)",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "143719": {
       "kitsu": "64157",
       "mangaupdates": 27616781136,
@@ -4656,6 +4876,19 @@
         "El mundo después del fin",
         "El mundo después del final"
       ]
+    },
+    "145162": {
+      "mangaupdates": 42068849333,
+      "mangaupdatesTitulo": "Seishun Buta Yarou Series (Novel)",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
+    "146111": {
+      "kitsu": "65131",
+      "mangaupdates": 4348075189,
+      "mangaupdatesTitulo": "Class no Bocchi Gyaru o Omochikaeri Shite Seisokei Bijin ni Shiteyatta Hanashi",
+      "buscado": "2027-01-01",
+      "emparejador": 2
     },
     "146139": {
       "kitsu": "62858",
@@ -4725,6 +4958,13 @@
       "espanol": [
         "Tu y yo somos polos opuestos"
       ]
+    },
+    "148025": {
+      "kitsu": "66501",
+      "mangaupdates": 47475319249,
+      "mangaupdatesTitulo": "Filter-Goshi no Kanojo",
+      "buscado": "2027-01-01",
+      "emparejador": 2
     },
     "148082": {
       "kitsu": "63973",
@@ -5034,6 +5274,16 @@
         "El hijo menor de un conglomerado"
       ]
     },
+    "158954": {
+      "kitsu": "67590",
+      "mangaupdates": 13552961046,
+      "mangaupdatesTitulo": "Monogatari no Kuromaku ni Tensei Shite",
+      "espanol": [
+        "Reencarné como la mente maestra de esta historia"
+      ],
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "159142": {
       "kitsu": "66631",
       "mangaupdates": 22166653248,
@@ -5132,6 +5382,12 @@
       "espanol": [
         "Iniciando sesión en 10.000 años en el futuro"
       ]
+    },
+    "161120": {
+      "mangaupdates": 73658454443,
+      "mangaupdatesTitulo": "Tokimori-san ga Muboubi desu!!",
+      "buscado": "2027-01-01",
+      "emparejador": 2
     },
     "161433": {
       "kitsu": "66841",
@@ -5314,6 +5570,13 @@
       "mangaupdates": 60720883720,
       "mangaupdatesTitulo": "Afterlife Diner",
       "buscado": "2026-12-29",
+      "emparejador": 2
+    },
+    "168152": {
+      "kitsu": "68932",
+      "mangaupdates": 52510869545,
+      "mangaupdatesTitulo": "A Superstar From Birth",
+      "buscado": "2027-01-01",
       "emparejador": 2
     },
     "168346": {
@@ -5775,6 +6038,13 @@
       "buscado": "2026-11-17",
       "emparejador": 2
     },
+    "180981": {
+      "kitsu": "72586",
+      "mangaupdates": 9659737141,
+      "mangaupdatesTitulo": "Harapeko Oyako to Motokare Yanushi",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "181296": {
       "kitsu": "72462",
       "mangaupdates": 76121091282,
@@ -5953,6 +6223,12 @@
       "buscado": "2026-12-28",
       "emparejador": 2
     },
+    "184834": {
+      "kitsu": "75180",
+      "mangadex": "a2f26a6c-2ebc-4aec-a5ef-e9968c9f85fb",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "185452": {
       "mangaupdates": 28528306452,
       "mangaupdatesTitulo": "The Sichuan Tang Clan's Entomologist",
@@ -6120,6 +6396,13 @@
       "emparejador": 2,
       "novela": 32206577085
     },
+    "188160": {
+      "kitsu": "73845",
+      "mangaupdates": 4229188190,
+      "mangaupdatesTitulo": "I'm Not a Soccer Genius!",
+      "buscado": "2027-01-01",
+      "emparejador": 2
+    },
     "188260": {
       "kitsu": "74508",
       "mangaupdates": 8321788645,
@@ -6214,6 +6497,12 @@
       "espanol": [
         "Perfect Life System: ¡Gastos que Multiplican!"
       ]
+    },
+    "189993": {
+      "mangaupdates": 43868100779,
+      "mangaupdatesTitulo": "Kurotsuki no Yaergnacht",
+      "buscado": "2027-01-01",
+      "emparejador": 2
     },
     "191203": {
       "kitsu": "75159",
@@ -6384,6 +6673,17 @@
       "mangaupdates": 50454677549,
       "mangaupdatesTitulo": "Mia Is Back",
       "buscado": "2026-12-30",
+      "emparejador": 2
+    },
+    "197840": {
+      "kitsu": "77546",
+      "mangaupdates": 41245886536,
+      "mangaupdatesTitulo": "Why the Villainess Wields the Sword",
+      "espanol": [
+        "La razón por la que la villana tomó la espada",
+        "Por eso la villana tomó la espada"
+      ],
+      "buscado": "2027-01-01",
       "emparejador": 2
     },
     "197889": {

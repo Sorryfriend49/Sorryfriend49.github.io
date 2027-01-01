@@ -137,6 +137,16 @@
       "origen": "popular",
       "titulo": "To Love Ru"
     },
+    "30676": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "InuYasha"
+    },
+    "30703": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Trigun"
+    },
     "30731": {
       "fecha": "2026-12-14",
       "origen": "popular",
@@ -156,6 +166,11 @@
       "fecha": "2026-12-04",
       "origen": "popular",
       "titulo": "Battle Angel Alita"
+    },
+    "30838": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Angel Densetsu"
     },
     "30872": {
       "fecha": "2026-12-02",
@@ -357,6 +372,11 @@
       "titulo": "Spice & Wolf",
       "tipo": "novela"
     },
+    "39699": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Classmates"
+    },
     "39711": {
       "fecha": "2026-11-26",
       "origen": "popular",
@@ -473,10 +493,21 @@
       "titulo": "Nekomonogatari: Cat Tale (White)",
       "tipo": "novela"
     },
+    "54098": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Another"
+    },
     "54294": {
       "fecha": "2026-11-24",
       "origen": "popular",
       "titulo": "Ao Haru Ride"
+    },
+    "54464": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Kyoukaisenjou no Horizon",
+      "tipo": "novela"
     },
     "54705": {
       "fecha": "2026-11-23",
@@ -619,10 +650,28 @@
       "titulo": "JoJo's Bizarre Adventure: Purple Smoke Distortion",
       "tipo": "novela"
     },
+    "73393": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Madan no Ou to Vanadis",
+      "tipo": "novela"
+    },
     "73661": {
       "fecha": "2026-11-26",
       "origen": "popular",
       "titulo": "Seraph of the End: Vampire Reign"
+    },
+    "73921": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Sword Art Online Progressive",
+      "tipo": "novela"
+    },
+    "74227": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Tsukimonogatari: Possession Tale",
+      "tipo": "novela"
     },
     "74929": {
       "fecha": "2026-12-10",
@@ -1025,6 +1074,11 @@
       "origen": "popular",
       "titulo": "My Lesbian Experience With Loneliness"
     },
+    "87468": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Kuzumi-kun, Can't You Read the Room?"
+    },
     "91170": {
       "fecha": "2026-12-31",
       "origen": "popular",
@@ -1080,6 +1134,11 @@
       "origen": "popular",
       "titulo": "Three Days of Happiness"
     },
+    "97701": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Machida-kun no Sekai"
+    },
     "97812": {
       "fecha": "2026-12-25",
       "origen": "popular",
@@ -1089,6 +1148,11 @@
       "fecha": "2026-12-18",
       "origen": "popular",
       "titulo": "My Hero Academia: Vigilantes"
+    },
+    "98014": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Reincarnated as a Sword"
     },
     "98112": {
       "fecha": "2026-12-24",
@@ -1204,6 +1268,11 @@
       "origen": "tendencia",
       "titulo": "The Great Jahy Will Not Be Defeated!"
     },
+    "100293": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "The Duke of Death and His Maid"
+    },
     "100456": {
       "fecha": "2026-12-31",
       "origen": "popular",
@@ -1228,6 +1297,11 @@
       "fecha": "2026-12-08",
       "origen": "popular",
       "titulo": "ACT-AGE"
+    },
+    "101120": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Yuri Is My Job!"
     },
     "101177": {
       "fecha": "2026-11-27",
@@ -1279,6 +1353,12 @@
       "origen": "popular",
       "titulo": "EDENS ZERO"
     },
+    "102751": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Shin High School DxD",
+      "tipo": "novela"
+    },
     "102989": {
       "fecha": "2026-12-14",
       "origen": "popular",
@@ -1324,10 +1404,21 @@
       "origen": "popular",
       "titulo": "Trapped in a Dating Sim: The World of Otome Games is Tough for Mobs"
     },
+    "104505": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Higehiro: After Getting Rejected, I Shaved and Took in a High School Runaway",
+      "tipo": "novela"
+    },
     "104617": {
       "fecha": "2026-12-24",
       "origen": "tendencia",
       "titulo": "Uncle from Another World"
+    },
+    "104780": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Welcome to Ethics Class"
     },
     "105011": {
       "fecha": "2026-12-01",
@@ -1348,6 +1439,12 @@
       "fecha": "2026-12-08",
       "origen": "popular",
       "titulo": "Sweat and Soap"
+    },
+    "105388": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Bloom Into You: Regarding Saeki Sayaka",
+      "tipo": "novela"
     },
     "105469": {
       "fecha": "2026-11-23",
@@ -1460,6 +1557,11 @@
       "titulo": "The Eminence in Shadow",
       "tipo": "novela"
     },
+    "108768": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "The Klutzy Class Monitor and the Girl with the Short Skirt"
+    },
     "109017": {
       "fecha": "2026-12-31",
       "origen": "popular",
@@ -1531,6 +1633,11 @@
       "fecha": "2026-12-11",
       "origen": "popular",
       "titulo": "Mission: Yozakura Family"
+    },
+    "111168": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Handsome Girl and Sheltered Girl"
     },
     "111258": {
       "fecha": "2026-12-22",
@@ -1669,10 +1776,20 @@
       "origen": "popular",
       "titulo": "The Summer You Were There"
     },
+    "118267": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "God of Blackfield"
+    },
     "118695": {
       "fecha": "2026-12-30",
       "origen": "popular",
       "titulo": "I’m in Love with the Villainess"
+    },
+    "118730": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Brutal"
     },
     "119276": {
       "fecha": "2026-12-10",
@@ -1774,6 +1891,11 @@
       "origen": "tendencia",
       "titulo": "The Max Level Hero Strikes Back!"
     },
+    "125704": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Shin no Jitsuryoku wa Girigiri Made Kakushite Iyou to Omou"
+    },
     "125854": {
       "fecha": "2026-12-22",
       "origen": "tendencia",
@@ -1783,6 +1905,12 @@
       "fecha": "2026-12-14",
       "origen": "popular",
       "titulo": "Bibliomania"
+    },
+    "126268": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "Days with My Stepsister",
+      "tipo": "novela"
     },
     "126559": {
       "fecha": "2026-12-01",
@@ -1814,6 +1942,11 @@
       "origen": "popular",
       "titulo": "Jungle Juice"
     },
+    "128896": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "WITCH WATCH"
+    },
     "129632": {
       "fecha": "2026-12-01",
       "origen": "tendencia",
@@ -1839,6 +1972,11 @@
       "origen": "popular",
       "titulo": "Alya Sometimes Hides Her Feelings in Russian",
       "tipo": "novela"
+    },
+    "130837": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Days with My Stepsister"
     },
     "130870": {
       "fecha": "2026-12-08",
@@ -1936,6 +2074,16 @@
       "titulo": "Chainsaw Man: Buddy Stories",
       "tipo": "novela"
     },
+    "139572": {
+      "fecha": "2027-01-01",
+      "origen": "popular",
+      "titulo": "The Lone Necromancer"
+    },
+    "139699": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "I’m the Evil Lord of an Intergalactic Empire!"
+    },
     "141007": {
       "fecha": "2026-12-10",
       "origen": "tendencia",
@@ -2011,6 +2159,12 @@
       "origen": "tendencia",
       "titulo": "Make the Exorcist Fall in Love"
     },
+    "143701": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Kizumonogatari: Wound Tale",
+      "tipo": "novela"
+    },
     "143719": {
       "fecha": "2026-11-25",
       "origen": "tendencia",
@@ -2025,6 +2179,17 @@
       "fecha": "2026-12-07",
       "origen": "tendencia",
       "titulo": "Akane-banashi"
+    },
+    "145162": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Rascal Does Not Dream of a Sister Home Alone",
+      "tipo": "novela"
+    },
+    "146111": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Class no Bocchi Gyaru wo Omochikaeri Shite Seisokei Bijin ni Shiteyatta Hanashi"
     },
     "146712": {
       "fecha": "2026-12-21",
@@ -2050,6 +2215,11 @@
       "fecha": "2026-12-18",
       "origen": "popular",
       "titulo": "You and I Are Polar Opposites"
+    },
+    "148025": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "The Girl Past the Filters"
     },
     "148082": {
       "fecha": "2026-11-26",
@@ -2216,6 +2386,11 @@
       "origen": "tendencia",
       "titulo": "Reborn Rich"
     },
+    "158954": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Monogatari no Kuromaku ni Tensei Shite"
+    },
     "159142": {
       "fecha": "2026-12-17",
       "origen": "popular",
@@ -2255,6 +2430,11 @@
       "fecha": "2026-11-24",
       "origen": "tendencia",
       "titulo": "Cheonhwa Archive's Young Master"
+    },
+    "161120": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Tokimori-san ga Muboubi desu!!"
     },
     "161433": {
       "fecha": "2026-11-30",
@@ -2340,6 +2520,11 @@
       "fecha": "2026-12-29",
       "origen": "tendencia",
       "titulo": "Afterlife Diner"
+    },
+    "168152": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "A Superstar From Birth"
     },
     "168346": {
       "fecha": "2026-12-25",
@@ -2561,6 +2746,11 @@
       "origen": "tendencia",
       "titulo": "Shadow of the Supreme"
     },
+    "180981": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Harapeko Oyako to Motokare Yanushi"
+    },
     "181296": {
       "fecha": "2026-12-16",
       "origen": "tendencia",
@@ -2655,6 +2845,11 @@
       "fecha": "2026-12-28",
       "origen": "tendencia",
       "titulo": "Senki Survival Saga: Isekai no Unmei wo Kaketa Mujintou Fujun Iseikouyuu"
+    },
+    "184834": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Douyara Ore wa Imadoki Gal na Toshiue Osananajimi kara Gekiomo Kanjou wo Mukerareteirurashii"
     },
     "185452": {
       "fecha": "2026-12-03",
@@ -2756,6 +2951,11 @@
       "origen": "tendencia",
       "titulo": "On Your Knees, Your Highness!"
     },
+    "188160": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "I’m Not a Soccer Genius!"
+    },
     "188260": {
       "fecha": "2026-12-24",
       "origen": "tendencia",
@@ -2810,6 +3010,11 @@
       "fecha": "2026-12-23",
       "origen": "tendencia",
       "titulo": "Perfect Life System: Double Cash for Her Favor"
+    },
+    "189993": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Kurotsuki no Yaergnacht"
     },
     "191203": {
       "fecha": "2026-12-08",
@@ -2920,6 +3125,11 @@
       "fecha": "2026-12-30",
       "origen": "tendencia",
       "titulo": "Mia is Back"
+    },
+    "197840": {
+      "fecha": "2027-01-01",
+      "origen": "tendencia",
+      "titulo": "Why the Villainess Wields the Sword"
     },
     "197889": {
       "fecha": "2026-12-31",
@@ -3297,6 +3507,36 @@
       "fecha": "2026-12-31",
       "origen": "novela popular",
       "titulo": "General and I",
+      "tipo": "novela"
+    },
+    "mu63534327962": {
+      "fecha": "2027-01-01",
+      "origen": "novela original",
+      "titulo": "Only I Am a Necromancer",
+      "tipo": "novela"
+    },
+    "mu69243437308": {
+      "fecha": "2027-01-01",
+      "origen": "novela popular",
+      "titulo": "The Legendary Master's Wife",
+      "tipo": "novela"
+    },
+    "mu30488701374": {
+      "fecha": "2027-01-01",
+      "origen": "novela popular",
+      "titulo": "Spirit King Elqueeness",
+      "tipo": "novela"
+    },
+    "mu65612000986": {
+      "fecha": "2027-01-01",
+      "origen": "novela popular",
+      "titulo": "Daughter of the Emperor",
+      "tipo": "novela"
+    },
+    "mu29430738122": {
+      "fecha": "2027-01-01",
+      "origen": "novela popular",
+      "titulo": "Spirit Sword Sovereign",
       "tipo": "novela"
     }
   }
