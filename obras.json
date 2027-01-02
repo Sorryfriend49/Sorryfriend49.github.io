@@ -1,6 +1,6 @@
 {
   "esquema": 1,
-  "actualizado": "2027-01-01",
+  "actualizado": "2027-01-02",
   "fuente": "AniList (https://anilist.co): títulos, géneros, fechas, portadas, puntaje, popularidad, dónde leer, orden de lectura y anime. Este archivo se genera solo a partir de catalogo.json (scripts/catalogo.mjs): para agregar o quitar obras, edita catalogo.json.",
   "obras": [
     {
@@ -11940,10 +11940,10 @@
         "Dou Po Cang Qiong"
       ],
       "tipo": "manhua",
-      "estado": "en-publicacion",
+      "estado": "terminado",
       "inicio": "2012-06",
-      "fin": null,
-      "capitulos": null,
+      "fin": "2026-12",
+      "capitulos": 529,
       "tomos": null,
       "autores": [
         {
