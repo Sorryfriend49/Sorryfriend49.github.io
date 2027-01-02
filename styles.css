@@ -438,17 +438,34 @@ h1, h2, h3, h4{
     content: attr(data-inicial);
 }
 
-/* La inicial de quien firma una reseña: es lo que ven los demás */
+/* Quien publicó algo: su inicial y, encima, su foto si escogió mostrarla (cara, en cuenta.js) */
 .cara{
+    position: relative;
     flex: none;
     display: grid;
     place-items: center;
     width: 38px;
     height: 38px;
     border-radius: 50%;
+    overflow: hidden;
     font-family: var(--titulos);
     font-size: 16px;
     font-weight: 700;
+    line-height: 1;
+}
+
+.cara.chica{
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+}
+
+.cara img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 /* Cada nombre público tiene siempre el mismo color (tonoDe, en cuenta.js) */
@@ -1179,7 +1196,19 @@ option, optgroup{
     min-width: 0;
 }
 
-.opinion-lector-texto .para-ti-datos strong{
+.opinion-lector-quien{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.opinion-lector-quien > span:last-child{
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.opinion-lector-quien strong{
     font-weight: 600;
     color: var(--texto);
 }

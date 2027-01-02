@@ -35,9 +35,14 @@
     margin-bottom: 6px;
 }
 
-/* Si no se pudo abrir la foto, eso va en lugar de la explicación */
-.perfil-foto .campo-falta:not(:empty) + .campo-ayuda{
+/* Si no se pudo con la foto, eso va en lugar de la explicación */
+.perfil-foto .campo-falta:not(:empty) + .campo-ayuda, .perfil-foto .campo-ayuda:empty{
     display: none;
+}
+
+/* El interruptor es de la foto: va pegado a ella */
+.perfil .interruptor{
+    margin-top: -6px;
 }
 
 /* ---------- Así te ven los demás ---------- */

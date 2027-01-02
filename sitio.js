@@ -129,26 +129,26 @@
         // El suyo se va bajando mientras llega el que comparten
         if (!partes[codigo]) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'script', href: codigo }));
         return Promise.all([
-            pedirParte('escribir.css?v=f9c0baa9'), pedirParte(estilos),
-            pedirParte('escribir.js?v=4e1db395').then(() => pedirParte(codigo))
+            pedirParte('escribir.css?v=110915d1'), pedirParte(estilos),
+            pedirParte('escribir.js?v=318e17ee').then(() => pedirParte(codigo))
         ]);
     }
     function cargarResenas(){
-        if (!resenas) resenas = pedirApartado('resenas.css?v=bf5a42a8', 'resenas.js?v=5c30b18c').then(() => window.FrozenResenas).catch(error => {
+        if (!resenas) resenas = pedirApartado('resenas.css?v=bf5a42a8', 'resenas.js?v=23f2d66c').then(() => window.FrozenResenas).catch(error => {
             resenas = null;
             throw error;
         });
         return resenas;
     }
     function cargarPerfil(){
-        if (!perfil) perfil = pedirApartado('perfil.css?v=b7d1e2e6', 'perfil.js?v=8c07a906').then(() => window.FrozenPerfil).catch(error => {
+        if (!perfil) perfil = pedirApartado('perfil.css?v=e554ed13', 'perfil.js?v=64cfd7df').then(() => window.FrozenPerfil).catch(error => {
             perfil = null;
             throw error;
         });
         return perfil;
     }
     function cargarListas(){
-        if (!listas) listas = pedirApartado('listas.css?v=344200a5', 'listas.js?v=afcdecb8').then(() => window.FrozenListas.empezar()).catch(error => {
+        if (!listas) listas = pedirApartado('listas.css?v=893f5c08', 'listas.js?v=49adb546').then(() => window.FrozenListas.empezar()).catch(error => {
             listas = null;
             const aviso = document.querySelector('#cargandoListas li');
             if (aviso){

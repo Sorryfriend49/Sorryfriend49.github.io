@@ -545,7 +545,7 @@ export function armarPagina(o, f, contexto){
     <link rel="preload" href="/letras/poppins-500.woff2?v=cd36de20" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/letras/poppins-600.woff2?v=f4e80d9d" as="font" type="font/woff2" crossorigin>
     ${html`<link rel="stylesheet" href="/${contexto.estilos}">`}
-    <script src="/obra.js?v=3a7f0b99" defer></script>
+    <script src="/obra.js?v=006c688e" defer></script>
 </head>
 
 <body class="pagina-obra">

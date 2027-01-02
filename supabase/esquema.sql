@@ -1,5 +1,5 @@
 -- =====================================================================
--- FROZEN PROJECT: base de datos de Supabase (biblioteca en la nube, listas para compartir y reseñas de los lectores)
+-- FROZEN PROJECT: base de datos de Supabase (biblioteca en la nube, perfil, listas para compartir y reseñas de los lectores)
 -- Se pega en Supabase → SQL Editor → Run. Ya está aplicado en el proyecto
 -- "frozen-project" (jbujqndemyxxnxznhvqe); este archivo es la copia de referencia.
 --
@@ -183,18 +183,296 @@ language sql immutable
 set search_path = ''
 as $$ select translate(lower(texto), 'áàäâãéèëêíìïîóòöôõúùüûñç', 'aaaaaeeeeiiiiooooouuuunc') $$;
 
--- El nombre con el que cada quien firma sus listas
+-- El nombre con el que cada quien firma sus listas y sus reseñas
 create table public.perfiles (
     usuario  uuid        primary key default auth.uid() references auth.users (id) on delete cascade,
     apodo    text        not null,
     creado   timestamptz not null default now(),
     cambiado timestamptz not null default now(),
+    bloqueado boolean    not null default false,         -- (migración "resenas") no puede publicar nada más
     constraint perfiles_apodo_valido check (public.texto_sano(apodo, 2, 24) and apodo !~ '[@#/\\<>"]' and apodo ~ '[[:alnum:]]'),
     constraint perfiles_apodo_libre check (apodo !~* '(frozen|admin|moderador|soporte|oficial)')
 );
 create unique index perfiles_apodo_unico on public.perfiles (lower(apodo));
 comment on table public.perfiles is 'Nombre público de cada usuario de Frozen Project (con él firma sus listas).';
 
+-- =====================================================================
+-- LA FOTO DEL PERFIL
+-- Quien quiere que los demás vean su foto deja aquí una copia chiquita (hasta 256 × 256 y 20 KB). Sale junto a su
+-- nombre público en lo que publica, y se pide por su código: /foto/<código> (api/foto.mjs la pide con ver_foto y la
+-- vuelve a dibujar, así que nadie recibe el archivo tal como lo subió otro). Cada foto tiene un código nuevo y al azar;
+-- la de antes se borra en ese momento, y todo se va con la cuenta.
+-- (migración "fotos")
+--
+-- PARA REVISARLAS: en Supabase → SQL Editor:
+--   select p.apodo, f.reportes, f.oculta, f.revisada, 'data:' || f.tipo || ';base64,' || encode(f.datos, 'base64') as ver
+--   from public.fotos f join public.perfiles p using (usuario) where f.reportes > 0 or f.oculta order by f.reportes desc;
+--   Lo de «ver» se pega en la barra del navegador y muestra la foto. Luego, en Table Editor → fotos:
+--   · oculta = true    la quita para todos
+--   · revisada = true  está bien: vuelve a salir y los reportes ya no la esconden
+-- =====================================================================
+create table public.fotos (
+    usuario  uuid        primary key references public.perfiles (usuario) on delete cascade,
+    codigo   text        unique,                         -- vacío: la quitó (la fila se queda por las cuentas de abajo)
+    tipo     text        check (tipo in ('image/webp', 'image/jpeg')),
+    datos    bytea,
+    puesta   timestamptz not null default now(),
+    dia      timestamptz not null default now(),         -- desde cuándo se cuentan las del último día…
+    puestas  smallint    not null default 1,             -- …y cuántas puso
+    faltas   smallint    not null default 0,             -- cuántas dejaron de salir por los reportes o porque Sorry las quitó…
+    falta    timestamptz,                                -- …y cuándo fue la última (fotos_contar_faltas)
+    reportes integer     not null default 0,
+    revisada boolean     not null default false,         -- Sorry la vio y está bien: los reportes no la esconden
+    oculta   boolean     not null default false,         -- Sorry la quitó: no la ve nadie
+    constraint fotos_entera check ((codigo is null) = (datos is null) and (datos is null) = (tipo is null))
+);
+comment on table public.fotos is 'La foto de perfil que cada usuario de Frozen Project escogió mostrar a los demás.';
+
+-- Quién reportó cada foto. «codigo» es la que reportó: si su dueño la cambia, la nueva empieza de cero
+create table public.fotos_reportes (
+    codigo text        not null,
+    de     uuid        not null references public.fotos (usuario) on delete cascade,
+    quien  uuid        not null references auth.users (id) on delete cascade,
+    cuando timestamptz not null default now(),
+    primary key (codigo, quien)
+);
+create index fotos_reportes_de_quien on public.fotos_reportes (quien, cuando desc);
+create index fotos_reportes_de_dueno on public.fotos_reportes (de);
+
+-- Nadie lee ni escribe estas tablas: todo pasa por las funciones de aquí
+alter table public.fotos enable row level security;
+alter table public.fotos_reportes enable row level security;
+revoke all on table public.fotos, public.fotos_reportes from anon, authenticated;
+
+-- De qué tipo es una imagen, mirando sus bytes; nada, si no es un WebP quieto o un JPEG cuadrado de 64 a 256 px.
+-- El tamaño importa: un archivo de pocos KB puede decir que mide 16.000 × 16.000 y ahogar a quien lo abra. Ante la
+-- duda dice que no: lo que genera un navegador al achicar una foto es un archivo simple, completo y sin nada de más
+create function public.tipo_de_foto(imagen bytea) returns text
+language plpgsql immutable
+set search_path = ''
+as $$
+declare
+    largo integer := octet_length(imagen);
+    i integer;
+    trozo text;
+    marca integer;
+    cuanto bigint;
+    ancho integer;
+    alto integer;
+    lienzo integer;
+    entera boolean := false;
+begin
+    if largo is null or largo < 64 or largo > 20000 then
+        return null;
+    end if;
+
+    -- WebP: RIFF, lo que pesa, WEBP y los trozos. VP8X (si está) va primero y dice lo que mide el lienzo
+    if substring(imagen from 1 for 4) = '\x52494646'::bytea and substring(imagen from 9 for 4) = '\x57454250'::bytea then
+        cuanto := get_byte(imagen, 4) + get_byte(imagen, 5) * 256::bigint + get_byte(imagen, 6) * 65536::bigint + get_byte(imagen, 7) * 16777216::bigint;
+        if cuanto + 8 <> largo then
+            return null;
+        end if;
+        i := 12;
+        for vuelta in 1..8 loop
+            exit when i + 18 > largo;
+            trozo := encode(substring(imagen from i + 1 for 4), 'hex');
+            cuanto := get_byte(imagen, i + 4) + get_byte(imagen, i + 5) * 256::bigint + get_byte(imagen, i + 6) * 65536::bigint + get_byte(imagen, i + 7) * 16777216::bigint;
+            exit when i + 8 + cuanto > largo;
+            entera := i + 8 + cuanto + (cuanto & 1) = largo and cuanto >= 10;      -- la imagen va de última
+            if trozo = '56503858' then                                         -- VP8X, sin animación
+                if vuelta > 1 or cuanto <> 10 or get_byte(imagen, i + 8) & 2 <> 0 then
+                    return null;
+                end if;
+                lienzo := 1 + get_byte(imagen, i + 12) + get_byte(imagen, i + 13) * 256 + get_byte(imagen, i + 14) * 65536;
+                if lienzo <> 1 + get_byte(imagen, i + 15) + get_byte(imagen, i + 16) * 256 + get_byte(imagen, i + 17) * 65536 then
+                    return null;
+                end if;
+            elsif trozo = '56503820' then                                      -- VP8: con pérdida
+                if get_byte(imagen, i + 8) & 1 <> 0 or substring(imagen from i + 12 for 3) is distinct from '\x9d012a'::bytea then
+                    return null;
+                end if;
+                ancho := (get_byte(imagen, i + 14) + get_byte(imagen, i + 15) * 256) & 16383;
+                alto := (get_byte(imagen, i + 16) + get_byte(imagen, i + 17) * 256) & 16383;
+                exit;
+            elsif trozo = '5650384c' then                                      -- VP8L: sin pérdida
+                if get_byte(imagen, i + 8) <> 47 or get_byte(imagen, i + 12) >> 5 <> 0 then
+                    return null;
+                end if;
+                ancho := 1 + get_byte(imagen, i + 9) + (get_byte(imagen, i + 10) & 63) * 256;
+                alto := 1 + (get_byte(imagen, i + 10) >> 6) + get_byte(imagen, i + 11) * 4 + (get_byte(imagen, i + 12) & 15) * 1024;
+                exit;
+            elsif lienzo is null or trozo not in ('49434350', '414c5048') then -- antes de la imagen solo va el color (ICCP) o la transparencia (ALPH)
+                return null;
+            end if;
+            i := i + 8 + cuanto::integer + (cuanto::integer & 1);
+        end loop;
+        return case when entera and ancho between 64 and 256 and alto = ancho and coalesce(lienzo, ancho) = ancho then 'image/webp' end;
+    end if;
+
+    -- JPEG: entero (termina en FFD9), y antes de la imagen solo los trozos de siempre, con el que dice cuánto mide
+    if substring(imagen from 1 for 2) = '\xffd8'::bytea and substring(imagen from largo - 1 for 2) = '\xffd9'::bytea then
+        i := 2;
+        for vuelta in 1..40 loop
+            exit when i + 10 > largo or get_byte(imagen, i) <> 255;
+            marca := get_byte(imagen, i + 1);
+            cuanto := get_byte(imagen, i + 2) * 256 + get_byte(imagen, i + 3);
+            entera := marca = 218;                                             -- SOS: de aquí en adelante está la imagen
+            exit when entera or cuanto < 2;
+            if marca in (192, 193, 194) and ancho is null and get_byte(imagen, i + 4) = 8                    -- SOF: una sola, de 8 bits…
+                and get_byte(imagen, i + 9) in (1, 3) and cuanto = 8 + 3 * get_byte(imagen, i + 9) then      -- …en grises o en color
+                alto := get_byte(imagen, i + 5) * 256 + get_byte(imagen, i + 6);
+                ancho := get_byte(imagen, i + 7) * 256 + get_byte(imagen, i + 8);
+            elsif marca not in (196, 219, 221, 254) and marca not between 224 and 239 then                   -- DHT, DQT, DRI, COM y APPn
+                exit;
+            end if;
+            i := i + 2 + cuanto::integer;
+        end loop;
+        return case when entera and ancho between 64 and 256 and alto = ancho then 'image/jpeg' end;
+    end if;
+    return null;
+end;
+$$;
+
+-- Cuando una foto deja de salir se anota como falta, y si Sorry después la aprueba, se le quita. Las de hace más de un
+-- mes ya no cuentan
+create function public.fotos_contar_faltas() returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+    salia boolean := not old.oculta and (old.revisada or old.reportes < 2);
+    sale boolean := not new.oculta and (new.revisada or new.reportes < 2);
+begin
+    if old.codigo is null or new.codigo is distinct from old.codigo then return new; end if;       -- es otra: empieza de cero
+    if salia and not sale then
+        new.faltas := case when old.falta > now() - interval '30 days' then old.faltas else 0 end + 1;
+        new.falta := now();
+    elsif sale and not salia then
+        new.faltas := greatest(old.faltas - 1, 0);
+    end if;
+    return new;
+end;
+$$;
+create trigger fotos_contar_faltas before update on public.fotos
+    for each row execute function public.fotos_contar_faltas();
+
+-- El código de la foto de alguien, si los demás la pueden ver. Con 2 reportes de personas distintas deja de salir
+-- hasta que Sorry la revise, y la de quien está bloqueado no sale
+create function public.foto_de(persona uuid) returns text
+language sql stable security definer
+set search_path = ''
+as $$
+    select f.codigo from public.fotos f join public.perfiles p on p.usuario = f.usuario
+    where f.usuario = persona and not f.oculta and (f.revisada or f.reportes < 2) and not p.bloqueado
+$$;
+
+-- Una foto, por su código: { tipo, datos } (la pide api/foto.mjs)
+create function public.ver_foto(cual text) returns jsonb
+language sql stable security definer
+set search_path = ''
+as $$
+    select jsonb_build_object('tipo', f.tipo, 'datos', translate(encode(f.datos, 'base64'), E'\n', ''))
+    from public.fotos f where f.codigo = cual and public.foto_de(f.usuario) = cual
+$$;
+
+-- Tu perfil: tu nombre público, el código de la foto que muestras y si los demás la ven (sale)
+create function public.mi_perfil() returns jsonb
+language sql stable security definer
+set search_path = ''
+as $$
+    select jsonb_build_object('apodo', p.apodo, 'foto', f.codigo, 'sale', f.codigo is not null and public.foto_de(p.usuario) is not null)
+    from public.perfiles p left join public.fotos f on f.usuario = p.usuario
+    where p.usuario = (select auth.uid())
+$$;
+
+-- Mostrar una foto (en base64), en lugar de la que había. Devuelve su código. Si en un mes dejaron de salir dos, toca
+-- esperar: así nadie pone una tras otra, y dos malas cuentas tampoco dejan a alguien sin foto para siempre
+create function public.poner_foto(imagen text) returns text
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+    yo uuid := auth.uid();
+    firma public.perfiles%rowtype;
+    antes public.fotos%rowtype;
+    bytes bytea;
+    clase text;
+    nuevo text;
+begin
+    if yo is null then raise exception 'Necesitas iniciar sesión' using errcode = '42501'; end if;
+    -- (con su nombre y su foto reservados hasta terminar: ni dos envíos ni un reporte a la vez se saltan las cuentas)
+    select * into firma from public.perfiles where usuario = yo for update;
+    if not found then raise exception 'Falta tu nombre público' using errcode = 'P0001'; end if;
+    if firma.bloqueado then raise exception 'Tu cuenta no puede publicar' using errcode = 'P0001'; end if;
+    select * into antes from public.fotos where usuario = yo for update;
+    if antes.faltas >= 2 and antes.falta > now() - interval '30 days' then
+        raise exception 'Por ahora no puedes mostrar fotos: otros lectores reportaron las de antes' using errcode = 'P0001';
+    end if;
+    if antes.puestas >= 10 and antes.dia > now() - interval '1 day' then
+        raise exception 'Cambiaste tu foto muchas veces hoy: espera hasta mañana' using errcode = 'P0001';
+    end if;
+
+    if char_length(imagen) <= 27000 then
+        begin
+            bytes := decode(imagen, 'base64');
+        exception when others then
+            bytes := null;
+        end;
+    end if;
+    clase := public.tipo_de_foto(bytes);
+    if clase is null then raise exception 'Esa foto no se puede usar: prueba con otra' using errcode = 'P0001'; end if;
+
+    nuevo := public.codigo_de_lista();
+    insert into public.fotos as f (usuario, codigo, tipo, datos) values (yo, nuevo, clase, bytes)
+    on conflict (usuario) do update set
+        codigo = nuevo, tipo = clase, datos = bytes, puesta = now(),
+        puestas = case when f.dia > now() - interval '1 day' then f.puestas + 1 else 1 end,
+        dia = case when f.dia > now() - interval '1 day' then f.dia else now() end,
+        reportes = 0, revisada = false, oculta = false;
+    return nuevo;
+end;
+$$;
+
+-- Dejar de mostrarla: se borra en ese momento
+create function public.quitar_foto() returns void
+language sql security definer
+set search_path = ''
+as $$
+    update public.fotos set codigo = null, tipo = null, datos = null, reportes = 0, revisada = false, oculta = false
+    where usuario = (select auth.uid()) and codigo is not null
+$$;
+
+create function public.reportar_foto(cual text) returns void
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+    yo uuid := auth.uid();
+    dueno uuid;
+begin
+    if yo is null then raise exception 'Necesitas iniciar sesión' using errcode = '42501'; end if;
+    if public.esta_bloqueado(yo) then return; end if;
+    perform pg_advisory_xact_lock(hashtextextended('reportar_foto ' || yo, 0));        -- de a uno: muchos a la vez no se saltan el tope
+    if (select count(*) from public.fotos_reportes r where r.quien = yo and r.cuando > now() - interval '1 hour') >= 20 then
+        raise exception 'Reportaste muchas en poco tiempo: espera un rato' using errcode = 'P0001';
+    end if;
+    select f.usuario into dueno from public.fotos f where f.codigo = cual and not f.oculta for no key update;      -- dos reportes a la vez se cuentan uno detrás del otro
+    if dueno is null or dueno = yo then return; end if;
+    insert into public.fotos_reportes (codigo, de, quien) values (cual, dueno, yo) on conflict do nothing;
+    if not found then return; end if;
+    update public.fotos set reportes = (select count(*) from public.fotos_reportes r where r.codigo = cual) where usuario = dueno;
+    -- De paso, se van los de fotos que ya no existen (los de la última hora no: cuentan para el tope de arriba)
+    delete from public.fotos_reportes r where r.cuando < now() - interval '1 hour' and not exists (select 1 from public.fotos f where f.codigo = r.codigo);
+end;
+$$;
+
+revoke execute on function public.tipo_de_foto(bytea), public.fotos_contar_faltas(), public.foto_de(uuid), public.ver_foto(text), public.mi_perfil(),
+    public.poner_foto(text), public.quitar_foto(), public.reportar_foto(text)
+    from public, anon, authenticated;
+grant execute on function public.ver_foto(text) to anon, authenticated;
+grant execute on function public.mi_perfil(), public.poner_foto(text), public.quitar_foto(), public.reportar_foto(text) to authenticated;
+
+-- ---------- Las listas ----------
 create table public.listas (
     id          text        primary key default public.codigo_de_lista() check (id ~ '^[A-Za-z0-9]{12}$'),
     usuario     uuid        not null default auth.uid() references auth.users (id) on delete cascade,
@@ -327,12 +605,12 @@ create trigger listas_contar_gustos after insert or delete on public.listas_gust
 -- Las públicas: «gustadas» o «recientes», buscando por título o autor, las de un autor o las que traen una obra.
 -- Con 3 reportes de personas distintas deja de salir hasta que Sorry la revise
 create function public.listas_publicas(orden text default 'gustadas', buscar text default '', de text default null, con text default null, desde integer default 0, limite integer default 24)
-returns table (id text, titulo text, descripcion text, autor text, numerada boolean, cuantas integer, primeras jsonb, gustos integer, publicada timestamptz)
+returns table (id text, titulo text, descripcion text, autor text, foto text, numerada boolean, cuantas integer, primeras jsonb, gustos integer, publicada timestamptz)
 language sql stable security definer
 set search_path = ''
 as $$
     with q as (select '%' || replace(replace(replace(public.sin_tildes(left(btrim(coalesce(buscar, '')), 60)), '\', '\\'), '%', '\%'), '_', '\_') || '%' as patron)
-    select l.id, l.titulo, left(l.descripcion, 180), l.autor, l.numerada, l.cuantas,
+    select l.id, l.titulo, left(l.descripcion, 180), l.autor, public.foto_de(l.usuario), l.numerada, l.cuantas,
            (select jsonb_agg(x.o -> 'obra' order by x.i) from jsonb_array_elements(l.obras) with ordinality as x(o, i) where x.i <= 5),
            l.gustos, l.publicada
     from public.listas l, q
@@ -346,11 +624,11 @@ $$;
 
 -- Las que te gustaron (solo mientras sigan siendo públicas)
 create function public.listas_que_me_gustan()
-returns table (id text, titulo text, descripcion text, autor text, numerada boolean, cuantas integer, primeras jsonb, gustos integer, publicada timestamptz)
+returns table (id text, titulo text, descripcion text, autor text, foto text, numerada boolean, cuantas integer, primeras jsonb, gustos integer, publicada timestamptz)
 language sql stable security definer
 set search_path = ''
 as $$
-    select l.id, l.titulo, left(l.descripcion, 180), l.autor, l.numerada, l.cuantas,
+    select l.id, l.titulo, left(l.descripcion, 180), l.autor, public.foto_de(l.usuario), l.numerada, l.cuantas,
            (select jsonb_agg(x.o -> 'obra' order by x.i) from jsonb_array_elements(l.obras) with ordinality as x(o, i) where x.i <= 5),
            l.gustos, l.publicada
     from public.listas_gustos g join public.listas l on l.id = g.lista
@@ -364,7 +642,7 @@ language sql stable security definer
 set search_path = ''
 as $$
     select jsonb_build_object(
-        'id', l.id, 'titulo', l.titulo, 'descripcion', l.descripcion, 'autor', l.autor, 'publica', l.publica,
+        'id', l.id, 'titulo', l.titulo, 'descripcion', l.descripcion, 'autor', l.autor, 'foto', public.foto_de(l.usuario), 'publica', l.publica,
         'numerada', l.numerada, 'obras', l.obras, 'gustos', l.gustos, 'creada', l.creada, 'cambiada', l.cambiada,
         'oculta', l.oculta, 'mia', coalesce(l.usuario = (select auth.uid()), false),
         'megusta', exists (select 1 from public.listas_gustos g where g.lista = l.id and g.usuario = (select auth.uid())))
@@ -471,7 +749,6 @@ as $$
     select public.sin_tildes(replace(left(texto, 3000), U&'\200D', '')) !~ '\m(maricon(es|a|as|azo)?|sudacas?|travelos?|sidos[oa]s?|retrasad[oa]s? mental(es)?|n[i1]gg(er|a)s?|fagg?ots?|kys|kill yourself|matate|suicidate|ahorcate|cortate las venas|ojala te mueras|porno infantil|child porn)\M'
 $$;
 
-alter table public.perfiles add column bloqueado boolean not null default false;
 alter table public.perfiles drop constraint perfiles_apodo_libre;
 alter table public.perfiles add constraint perfiles_apodo_libre check (public.sin_tildes(apodo) !~ '(frozen|admin|moderador|soporte|oficial)');
 alter table public.perfiles add constraint perfiles_apodo_amable check (public.texto_amable(apodo));
@@ -725,7 +1002,7 @@ as $$
     ),
     listas as (
         select e.mia, e.utiles, e.creada, e.id, jsonb_build_object(
-            'id', e.id, 'autor', e.autor, 'nota', e.nota, 'texto', e.texto, 'spoiler', e.spoiler, 'utiles', e.utiles,
+            'id', e.id, 'autor', e.autor, 'foto', public.foto_de(e.usuario), 'nota', e.nota, 'texto', e.texto, 'spoiler', e.spoiler, 'utiles', e.utiles,
             'creada', e.creada, 'editada', e.editada, 'sale', e.sale,
             'util', exists (select 1 from public.resenas_utiles u where u.resena = e.id and u.usuario = yo.id),
             'respuestas', (select count(*) from public.resenas h
@@ -745,7 +1022,7 @@ create function public.respuestas_de(de_resena bigint) returns jsonb
 language sql stable security definer
 set search_path = ''
 as $$
-    select coalesce(jsonb_agg(jsonb_build_object('id', h.id, 'autor', h.autor, 'texto', h.texto, 'spoiler', h.spoiler,
+    select coalesce(jsonb_agg(jsonb_build_object('id', h.id, 'autor', h.autor, 'foto', public.foto_de(h.usuario), 'texto', h.texto, 'spoiler', h.spoiler,
         'creada', h.creada, 'editada', h.editada, 'mia', h.mia, 'sale', h.sale) order by h.creada, h.id), '[]'::jsonb)
     from (
         select r.*, (not r.oculta and (r.revisada or r.reportes < 3)) as sale, coalesce(r.usuario = yo.id, false) as mia
@@ -776,7 +1053,7 @@ begin
     loop
         continue when r.usuario = any (vistos);
         vistos := vistos || r.usuario;
-        salida := salida || jsonb_build_object('id', r.id, 'obra', r.obra, 'autor', r.autor, 'nota', r.nota, 'texto', left(r.texto, 260), 'creada', r.creada);
+        salida := salida || jsonb_build_object('id', r.id, 'obra', r.obra, 'autor', r.autor, 'foto', public.foto_de(r.usuario), 'nota', r.nota, 'texto', left(r.texto, 260), 'creada', r.creada);
         exit when cardinality(vistos) >= tope;
     end loop;
     return salida;
@@ -821,6 +1098,7 @@ declare
 begin
     if yo is null then raise exception 'Necesitas iniciar sesión' using errcode = '42501'; end if;
     if public.esta_bloqueado(yo) then return; end if;
+    perform pg_advisory_xact_lock(hashtextextended('reportar_resena ' || yo, 0));        -- (migración "fotos") de a uno: muchos a la vez no se saltan el tope
     if (select count(*) from public.resenas_reportes x where x.usuario = yo and x.cuando > now() - interval '1 hour') >= 20 then
         raise exception 'Reportaste muchas en poco tiempo: espera un rato' using errcode = 'P0001';
     end if;

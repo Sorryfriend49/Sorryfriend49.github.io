@@ -1,10 +1,8 @@
 /* Lo que comparten el enlace corto de una lista (lista.mjs) y su imagen (imagen-lista.mjs) */
 import { readFile } from 'node:fs/promises';
+import { pedir } from './_base.mjs';
 
-// La dirección y la clave pública de la base: las mismas de cuenta.js, hechas para estar a la vista
-const SUPABASE_URL = 'https://jbujqndemyxxnxznhvqe.supabase.co';
-const SUPABASE_CLAVE = 'sb_publishable_e7wYrt7DYwAc8c7dN6A_iA_xwmqNJ-4';
-export const SITIO = 'https://frozen-project.vercel.app';
+export { SITIO } from './_base.mjs';
 
 // El código va en la dirección: /l/<código>, y así llega también si Vercel lo pasa como ?codigo=
 export const codigoDe = url => (/(?:\/l\/|[?&]codigo=)([A-Za-z0-9]{12})(?![A-Za-z0-9])/.exec(url) || [])[1] || null;
@@ -13,16 +11,7 @@ export const codigoDe = url => (/(?:\/l\/|[?&]codigo=)([A-Za-z0-9]{12})(?![A-Za-
 export const versionDe = lista => Date.parse(lista.cambiada).toString(36);
 
 // La lista, como la vería cualquiera con el enlace; null si no existe
-export async function pedirLista(codigo){
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/ver_lista`, {
-        method: 'POST',
-        headers: { apikey: SUPABASE_CLAVE, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ codigo }),
-        signal: AbortSignal.timeout(6000)
-    });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-}
+export const pedirLista = codigo => pedir('ver_lista', { codigo });
 
 // Títulos, colores y portadas de las obras: del mismo archivo que usa la página
 let catalogo = null;

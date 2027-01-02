@@ -7,8 +7,8 @@
    Para no hacer más pesada la página, la librería de Supabase (vendor/supabase.js) y el
    botón de Google solo se descargan cuando hacen falta: al abrir "Entrar" o si ya hay una
    sesión iniciada en este navegador.
-   Tu perfil es tu nombre público, con el que firmas las reseñas y las listas (se escoge al crear la cuenta y se
-   guarda en la base), y tu foto, que se queda en este navegador. Su ventana la trae perfil.js cuando hace falta.
+   Tu perfil es tu nombre público, con el que firmas las reseñas y las listas (se escoge al crear la cuenta), y tu
+   foto, que puede salir junto a tu firma o ser solo para ti. Su ventana la trae perfil.js cuando hace falta.
    Las claves de aquí son públicas a propósito (están hechas para ir en la página): los datos
    los protegen las reglas de la base, donde cada usuario solo ve y cambia lo suyo
    (ver supabase/esquema.sql).
@@ -26,8 +26,8 @@
     const CLAVES_BORRADORES = ['frozen-project:listas', 'frozen-project:resenas'];      // lo que dejaste a medias (listas.js y resenas.js)
     const CLAVES_SEGUIR = ['frozen-project:listas:seguir', 'frozen-project:resenas:seguir'];   // ibas a publicar y faltaba entrar: «qué cuándo»
     const DURA_SEGUIR = 10 * 60 * 1000;
-    const CLAVE_PERFIL = 'frozen-project:perfil';              // { de, apodo }: tu nombre público, para pintarlo apenas abre la página
-    const CLAVE_FOTO = 'frozen-project:foto:';                 // + tu id: la foto que pusiste
+    const CLAVE_PERFIL = 'frozen-project:perfil';              // { de, apodo, foto, sale }: lo último que se supo, para pintarlo apenas abre la página
+    const CLAVE_FOTO = 'frozen-project:foto:';                 // + tu id: la foto que pusiste en este navegador (ver fotoLocal)
     const TABLA = 'biblioteca';
     const COLUMNAS = 'obra,estado,favorito,capitulo,nota,borrada,agregada,cambiada';
     const POR_PAGINA = 1000;          // Supabase devuelve como mucho 1000 filas por consulta
@@ -103,14 +103,14 @@
 
     // ---------- Quién eres ----------
     // Tu nombre público y la foto que pusiste; si falta alguno, los de Google o Discord (esos solo los ves tú)
-    function datosUsuario(u){
+    function datosUsuario(u, tuya = u ? fotoDe(u.id) : ''){
         const m = (u && u.user_metadata) || {};
         const correo = (u && u.email) || m.email || '';
         const nombre = m.full_name || m.name || (m.custom_claims && m.custom_claims.global_name) || m.user_name || correo.split('@')[0] || 'Tu cuenta';
         const proveedor = (u && u.app_metadata && u.app_metadata.provider) || '';
         const foto = typeof m.avatar_url === 'string' ? m.avatar_url : (typeof m.picture === 'string' ? m.picture : '');
-        const apodo = (u && apodoDe(u.id)) || '';
-        return { nombre: apodo || String(nombre).slice(0, 60), apodo, correo, proveedor: PROVEEDORES[proveedor] || proveedor, foto: (u && fotoDe(u.id)) || (/^https:\/\//.test(foto) ? foto : '') };
+        const apodo = (u && perfilDe(u.id).apodo) || '';
+        return { nombre: apodo || String(nombre).slice(0, 60), apodo, correo, proveedor: PROVEEDORES[proveedor] || proveedor, foto: tuya || (/^https:\/\//.test(foto) ? foto : '') };
     }
     // Mientras se confirma tu sesión, quien la tenía abierta: así la página ya sale con tu foto y tu nombre
     function quienVuelve(){
@@ -130,76 +130,122 @@
         inicial.className = `avatar-inicial ${apodo ? tonoDe(apodo) : ''}`.trim();
         inicial.dataset.inicial = letraDe(nombre);
         contenedor.replaceChildren(inicial);
-        if (foto){
-            const img = document.createElement('img');
-            img.alt = '';
-            img.referrerPolicy = 'no-referrer';
-            img.decoding = foto.startsWith('data:') ? 'sync' : 'async';
-            img.src = foto;
-            img.addEventListener('error', () => img.remove());
-            contenedor.append(img);
+        if (foto) contenedor.append(imagenDe(foto));
+    }
+    // Una foto va encima de la inicial: si no llega, queda la inicial
+    function imagenDe(direccion, cuando = 'eager'){
+        const img = document.createElement('img');
+        img.alt = '';
+        img.loading = cuando;
+        img.referrerPolicy = 'no-referrer';
+        img.decoding = direccion.startsWith('data:') ? 'sync' : 'async';
+        img.addEventListener('error', () => img.remove());
+        img.src = direccion;
+        return img;
+    }
+    // El redondel de quien publicó algo: la foto que escogió mostrar (por su código, ver api/foto.mjs) o su inicial
+    const direccionFoto = foto => /^[A-Za-z0-9]{12}$/.test(foto) ? `/foto/${foto}` : foto;
+    const reportadas = new Set();          // las que reportaste: aquí ya no las ves más
+    function cara(nombre, foto, clase = ''){
+        const c = document.createElement('span');
+        c.className = `cara ${nombre ? tonoDe(nombre) : ''} ${clase}`.replace(/ +/g, ' ').trim();
+        c.setAttribute('aria-hidden', 'true');
+        c.textContent = letraDe(nombre);
+        if (foto && !reportadas.has(foto)){
+            const direccion = direccionFoto(foto);
+            const img = imagenDe(direccion, 'lazy');
+            if (direccion !== foto) img.dataset.foto = foto;
+            c.append(img);
         }
+        return c;
+    }
+    async function reportarFoto(codigo){
+        await pedir('reportar_foto', { cual: codigo });
+        reportadas.add(codigo);
+        document.querySelectorAll(`[data-foto="${codigo}"]`).forEach(img => img.remove());
     }
 
     // ---------- Tu perfil ----------
-    // El nombre público vive en la base: con él se firman las reseñas y las listas. La foto no sale de este navegador,
-    // así que solo la ves tú
-    const perfil = { de: null, apodo: null, pedido: null };        // de: la cuenta de la que ya se sabe
-    const oyentesApodo = new Set();
+    // Tu nombre público y, si escogiste mostrarla, el código de tu foto (sale: los demás la ven; si la reportaron, no).
+    // Viven en la base
+    const SIN_PERFIL = { apodo: null, foto: null, sale: false };
+    const perfil = { de: null, datos: SIN_PERFIL, pedido: null, vez: 0 };        // de: la cuenta de la que ya se sabe; vez: cuántas veces se anotó
+    const oyentesPerfil = new Set();
     let fotoSuelta = null;        // { de, foto }: si el navegador no deja guardarla, mientras la página está abierta
 
-    function apodoDe(id){
-        if (perfil.de === id) return perfil.apodo;
-        const guardado = leerObjeto(CLAVE_PERFIL);
-        return guardado.de === id && typeof guardado.apodo === 'string' ? guardado.apodo : null;
+    function perfilDe(id){
+        if (perfil.de === id) return perfil.datos;
+        const { de, apodo, foto, sale } = leerObjeto(CLAVE_PERFIL);
+        return de === id && typeof apodo === 'string' ? { apodo, foto: foto || null, sale: Boolean(sale) } : SIN_PERFIL;
     }
-    function fotoDe(id){
-        const foto = fotoSuelta && fotoSuelta.de === id ? fotoSuelta.foto : leerLocal(CLAVE_FOTO + id);
-        return /^data:image\/(webp|jpeg|png);base64,/.test(foto || '') ? foto : '';
-    }
-    function anotarApodo(apodo){
-        const antes = apodoDe(usuario.id);
-        Object.assign(perfil, { de: usuario.id, apodo });
-        guardarLocal(CLAVE_PERFIL, apodo ? JSON.stringify({ de: usuario.id, apodo }) : null);
-        if (apodo === antes) return;
+    function anotarPerfil(cambios){
+        const antes = perfilDe(usuario.id);
+        const ahora = { ...antes, ...cambios };
+        Object.assign(perfil, { de: usuario.id, datos: ahora, vez: perfil.vez + 1 });
+        guardarLocal(CLAVE_PERFIL, ahora.apodo ? JSON.stringify({ de: usuario.id, ...ahora }) : null);
+        if (Object.keys(ahora).every(k => ahora[k] === antes[k])) return;
         pintar();
-        oyentesApodo.forEach(fn => { try { fn(apodo); } catch (error){ console.error(error); } });
+        oyentesPerfil.forEach(fn => { try { fn(ahora); } catch (error){ console.error(error); } });
     }
-    // Tu nombre público, o null si todavía no tienes. fresco: vuelve a preguntarlo (pudo cambiar en otro dispositivo)
-    function saberApodo({ fresco = false } = {}){
+    // Tu perfil, como está en la base. fresco: vuelve a preguntarlo (pudo cambiar en otro dispositivo)
+    function saberPerfil({ fresco = false } = {}){
         const yo = usuario;
-        if (!yo) return Promise.resolve(null);
-        if (perfil.de === yo.id && !fresco) return Promise.resolve(perfil.apodo);
+        if (!yo) return Promise.resolve(SIN_PERFIL);
+        if (perfil.de === yo.id && !fresco) return Promise.resolve(perfil.datos);
         if (!perfil.pedido){
+            const { vez } = perfil;
             const pedido = perfil.pedido = (async () => {
                 const sb = await cargarCliente();
-                const { data, error } = await sb.from('perfiles').select('apodo').maybeSingle();
+                const { data, error } = await sb.rpc('mi_perfil');
                 if (error) throw error;
                 if (!usuario || usuario.id !== yo.id) throw new Error('Cambió la cuenta');
-                anotarApodo(data ? data.apodo : null);
-                return perfil.apodo;
+                if (perfil.vez !== vez) return perfil.datos;            // lo cambiaste mientras llegaba: eso es más nuevo
+                const { apodo, foto, sale } = data || SIN_PERFIL;
+                const { codigo } = fotoLocal(yo.id);
+                if (codigo && codigo !== foto) guardarLocal(CLAVE_FOTO + yo.id, null);      // la cambiaste o la quitaste en otro dispositivo
+                anotarPerfil({ apodo, foto, sale });
+                return perfil.datos;
             })().finally(() => { if (perfil.pedido === pedido) perfil.pedido = null; });
         }
         return perfil.pedido;
     }
+    // Tu nombre público, o null si todavía no tienes
+    const saberApodo = async como => (await saberPerfil(como)).apodo;
     // Lo deja en la base. Si no se puede, falla con el error que dio (que ya existe, que está reservado…)
     async function guardarApodo(apodo){
+        const yo = usuario.id;
         const antes = await saberApodo();
         if (apodo === antes) return;
-        const yo = usuario.id;
         const sb = await cargarCliente();
         let { error } = antes ? { error: null } : await sb.from('perfiles').insert({ apodo });
         // Ya tenías (también si lo acabas de poner en otro dispositivo): se cambia
         if (antes || (error && error.code === '23505' && /perfiles_pkey/.test(error.message))) ({ error } = await sb.from('perfiles').update({ apodo }).eq('usuario', yo));
         if (error) throw error;
-        if (usuario && usuario.id === yo) anotarApodo(apodo);
+        if (usuario && usuario.id === yo) anotarPerfil({ apodo });
     }
-    // Guarda la foto (o la quita, con null). Devuelve si quedó guardada para la próxima vez
-    function guardarFoto(foto){
+
+    // Tu foto en este navegador. Si la muestras a los demás lleva delante el código de la copia chiquita que ellos ven:
+    // así se sabe si sigue siendo la misma (pudiste cambiarla en otro dispositivo). Sin código, es solo para ti
+    function fotoLocal(id){
+        const guardada = fotoSuelta && fotoSuelta.de === id ? fotoSuelta.foto : leerLocal(CLAVE_FOTO + id);
+        const [, codigo = null, datos = ''] = /^(?:([A-Za-z0-9]{12}) )?(data:image\/(?:webp|jpeg|png);base64,.+)$/.exec(guardada || '') || [];
+        return { codigo, datos };
+    }
+    // La que se ve en tu cuenta: la que muestras (la de aquí, que se ve mejor, o la copia) o la que es solo para ti
+    function fotoDe(id){
+        const { codigo, datos } = fotoLocal(id);
+        const { foto } = perfilDe(id);
+        return codigo === foto ? datos : foto ? direccionFoto(foto) : '';
+    }
+    // La deja en este navegador (o la quita, con null). codigo: el de la copia que ven los demás, si la mostraste.
+    // Devuelve si quedó guardada para la próxima vez
+    function dejarFoto(datos, codigo = null){
+        const foto = datos && (codigo ? `${codigo} ${datos}` : datos);
         const clave = CLAVE_FOTO + usuario.id;
         guardarLocal(clave, foto);
         const quedo = (leerLocal(clave) || null) === foto;
         fotoSuelta = quedo ? null : { de: usuario.id, foto };
+        anotarPerfil({ foto: codigo, sale: Boolean(codigo) });
         pintar();
         return quedo;
     }
@@ -211,7 +257,7 @@
     function abrirPerfil(textos){
         armando = armando || (async () => {
             let Perfil;
-            try { Perfil = await window.Frozen.cargarPerfil(); }
+            try { [Perfil] = await Promise.all([window.Frozen.cargarPerfil(), saberPerfil()]); }
             catch (error){
                 console.warn('Frozen Project: no se pudo abrir el perfil', error);
                 (dialogo.open && vista === 'cuenta' ? avisarDialogo : avisarPagina)('No se pudo abrir tu perfil. Revisa tu conexión e inténtalo otra vez.', true);
@@ -220,7 +266,7 @@
             if (!usuario) return false;
             return Perfil.abrir({
                 dialogo, lugar: $('cuentaPerfil'), titulo: $('tituloCuenta'), textos,
-                mostrar(){
+                alMostrar(){
                     vista = 'perfil';
                     avisarDialogo('');
                     pintar();
@@ -285,7 +331,7 @@
             $('nombrePerfil').textContent = datos.nombre;
             $('detallePerfil').textContent = [datos.proveedor && `Entraste con ${datos.proveedor}`, datos.correo].filter(Boolean).join(' · ');
             $('editarPerfil').textContent = datos.apodo ? 'Editar perfil' : 'Crear mi perfil';
-            $('quedaFoto').hidden = !fotoDe(quien.id);
+            $('quedaFoto').hidden = !fotoDe(quien.id) || Boolean(perfilDe(quien.id).foto);      // la que muestras está en tu cuenta
         } else $('introCuenta').textContent = motivo.texto;
         // El título del perfil lo pone perfil.js; mientras se mira si ya tienes, todo sigue como estaba
         if (vista === 'cuenta') $('tituloCuenta').textContent = datos ? 'Tu cuenta' : motivo.titulo;
@@ -453,7 +499,7 @@
             estado = 'nada';
             resumen = '';
             pendientes.clear();
-            Object.assign(perfil, { de: null, apodo: null, pedido: null });
+            Object.assign(perfil, { de: null, datos: SIN_PERFIL, pedido: null });
             guardarLocal(CLAVE_PERFIL, null);
             if (vista !== 'cuenta') dialogo.close();        // la cerraste en otra pestaña a mitad del perfil
         } else if (entraste && dialogo.open && !volvias) vista = 'entrando';
@@ -674,6 +720,7 @@
         botonBorrar.disabled = false;
         $('zonaBorrar').open = false;
         guardarLocal(fotoTuya, null);
+        fotoSuelta = null;
         terminarSesionLocal();
         avisarDialogo('Tu cuenta, con tu biblioteca, tus listas y tus reseñas, se borró para siempre.');
     }
@@ -746,8 +793,8 @@
     window.addEventListener('storage', e => {
         if (usuario && e.key === CLAVE_FOTO + usuario.id) pintar();
         if (usuario && e.key === CLAVE_PERFIL){
-            const { de, apodo } = leerObjeto(CLAVE_PERFIL);
-            if (de === usuario.id && typeof apodo === 'string') anotarApodo(apodo);
+            const { de, apodo, foto, sale } = leerObjeto(CLAVE_PERFIL);
+            if (de === usuario.id && typeof apodo === 'string') anotarPerfil({ apodo, foto, sale });
         }
         if (e.key !== CLAVE_SESION && e.key !== null) return;
         const hay = Boolean(leerLocal(CLAVE_SESION));
@@ -783,17 +830,22 @@
         entrar: abrirDialogo,
         alCambiar: fn => { oyentes.add(fn); },       // fn(usuario o null), cuando entras o sales
         // Tu perfil
-        apodo: () => usuario && apodoDe(usuario.id),
+        perfil: () => usuario ? perfilDe(usuario.id) : SIN_PERFIL,       // { apodo, foto, sale }
+        apodo: () => usuario && perfilDe(usuario.id).apodo,
         saberApodo,
         asegurarNombre,
         editarPerfil,
-        alCambiarApodo: fn => { oyentesApodo.add(fn); },     // fn(nombre), cuando se sabe o lo cambias
+        alCambiarPerfil: fn => { oyentesPerfil.add(fn); },    // fn({ apodo, foto, sale }), cuando se sabe o lo cambias
         guardarApodo,
-        guardarFoto,
-        tieneFoto: () => Boolean(usuario && fotoDe(usuario.id)),
-        pintarFoto: contenedor => pintarAvatar(contenedor, datosUsuario(usuario)),
-        tonoDe,
-        letraDe
+        miFoto: () => fotoDe(usuario.id),
+        dejarFoto,
+        pintarFoto(contenedor, tuya){                         // la tuya o, sin una, la de Google o Discord. Devuelve lo que pintó
+            const datos = datosUsuario(usuario, tuya);
+            pintarAvatar(contenedor, datos);
+            return datos;
+        },
+        cara,                                                 // la de cualquiera: cara(nombre, código de su foto, clase)
+        reportarFoto
     };
 
     // ---------- Al cargar la página ----------

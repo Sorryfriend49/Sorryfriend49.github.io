@@ -16,7 +16,7 @@
     const { Frozen, FrozenCatalogo: Catalogo, FrozenCuenta: Cuenta, FrozenBiblioteca: Biblioteca, FrozenEscribir: Escribir } = window;
     const zona = document.getElementById('zonaListas');
     const { crear, imagenPortada, colorDePlaca, avisar, puntaje, textoPuntaje } = Catalogo;
-    const { icono, plantilla, boton, enlace, leerNav, guardarNav, estirar, abrirVentana, preguntar, explicar, revisarTexto } = Escribir;
+    const { icono, plantilla, boton, enlace, leerNav, guardarNav, estirar, abrirVentana, preguntar, explicar, revisarTexto, miFirma } = Escribir;
 
     const MAX_OBRAS = 100;            // por lista. Estos topes también los revisa la base
     const MIN_PUBLICA = 3;            // obras que necesita para ser pública
@@ -123,6 +123,7 @@
     function anotar(l){
         const antes = conocidas.get(l.id);
         const lista = { ...antes, ...l };
+        if (lista.mia && Cuenta.apodo()) Object.assign(lista, miFirma());
         if (l.obras) Object.assign(lista, { cuando: Date.now(), cuantas: l.obras.length, primeras: l.obras.slice(0, 5).map(x => x.obra) });
         conocidas.set(l.id, lista);
         return lista;
@@ -203,12 +204,18 @@
     }
 
     // ---------- La tarjeta de una lista: sus portadas salen de un bolsillo, como un mazo ----------
+    // Quién la hizo: su foto o su inicial, y su nombre. Las del sitio llevan su marca
+    function autorDe(el, l, clase){
+        const sello = l.frozen ? crear('span', 'sello-frozen') : Cuenta.cara(l.autor, l.foto, clase);
+        if (l.frozen) sello.innerHTML = icono('copo', 12);
+        const nombre = crear('span', null, l.autor);
+        nombre.prepend(crear('span', 'solo-lectores', 'De '));
+        el.replaceChildren(sello, nombre);
+        return el;
+    }
     function firma(l){
         const el = crear('span', 'lista-firma');
-        const autor = crear('span', 'lista-autor');
-        if (l.frozen) autor.innerHTML = `<span class="sello-frozen">${icono('copo', 12)}</span>`;
-        autor.append(crear('span', null, l.frozen ? 'Frozen Project' : `por ${l.autor}`));
-        el.append(autor, crear('span', 'lista-cuantas', cuantasObras(l.cuantas)));
+        el.append(autorDe(crear('span', 'lista-autor'), l, 'chica'), crear('span', 'lista-cuantas', cuantasObras(l.cuantas)));
         if (l.gustos){
             const gustos = crear('span', 'lista-gustos');
             gustos.innerHTML = icono('corazon', 14);
@@ -679,12 +686,8 @@
             ponerMazo(p.mazo, primeras, { numerada: l.numerada, tamanos: TAMANOS_MAZO_GRANDE });
             // Quién la hizo: lleva a sus otras listas públicas
             const de = $('.lista-de');
-            const autor = crear(l.frozen ? 'span' : 'a', 'lista-autor');
+            const autor = autorDe(crear(l.frozen ? 'span' : 'a', 'lista-autor'), l);
             if (!l.frozen) autor.href = hashExplorar({ de: l.autor });
-            const sello = crear('span', l.frozen ? 'sello-frozen' : 'avatar-inicial');
-            if (l.frozen) sello.innerHTML = icono('copo', 13);
-            else sello.dataset.inicial = ([...l.autor][0] || '?').toUpperCase();
-            autor.append(sello, crear('span', null, l.autor));
             de.replaceChildren(autor, crear('span', null, cuantasObras(l.cuantas)));
             if (l.oculta) de.append(selloDePrivacidad(false, 'Oculta por revisión: solo la ves tú'));
             else if (l.publica === false) de.append(selloDePrivacidad(false));
@@ -909,6 +912,7 @@
         titulo: 'Reportar esta lista',
         porque: 'Pedimos la cuenta para que nadie reporte dos veces la misma lista. Quien la hizo no sabrá que fuiste tú.',
         motivos: [['ofensiva', 'Es ofensiva o acosa a alguien'], ['spam', 'Es spam o publicidad'], ['mas18', 'Tiene contenido sexual'], ['otra', 'Otra cosa']],
+        foto: l.foto,
         enviar: motivo => Cuenta.pedir('reportar_lista', { codigo: l.id, motivo })
     });
 
@@ -1084,7 +1088,7 @@
             const [titulo, abajo] = e.bolsillo.children;
             titulo.textContent = e.datos.titulo.trim() || 'Sin título todavía';
             titulo.classList.toggle('falta', !e.datos.titulo.trim());
-            abajo.replaceChildren(...(Cuenta.apodo() ? [crear('span', null, `por ${Cuenta.apodo()}`)] : []), crear('span', null, cuantasObras(e.datos.obras.length)));
+            abajo.replaceChildren(...(Cuenta.apodo() ? [autorDe(crear('span', 'lista-autor'), miFirma(), 'chica')] : []), crear('span', null, cuantasObras(e.datos.obras.length)));
         };
         // Algo cambió: se ve en el mazo y en los botones, y queda en este navegador
         e.cambio = () => {
@@ -1757,10 +1761,12 @@
         if (editor && editor.datos && editor.agregar.buscar.value.trim()) editor.agregar.pintar();
         else if (vista && vista.tipo === 'explorar' && portal.el && vista.q) pintarActivos();
     });
-    // Cambió la firma de tus listas
-    Cuenta.alCambiarApodo(() => {
+    // Cambiaste tu nombre o tu foto: cambia la firma de tus listas
+    Cuenta.alCambiarPerfil(({ apodo }) => {
         mias.cuando = publicas.cuando = 0;
+        if (apodo) conocidas.forEach(l => { if (l.mia) Object.assign(l, miFirma()); });
         if (editor && editor.datos) editor.pintarBolsillo();
+        if (apodo && pagina && pagina.lista && pagina.lista.mia) autorDe(pagina.el.querySelector('.lista-de .lista-autor'), pagina.lista);
     });
     // Entraste o saliste: lo tuyo es otro
     Cuenta.alCambiar(usuario => {
