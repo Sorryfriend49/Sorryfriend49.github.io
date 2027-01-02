@@ -54,16 +54,16 @@ Cada cálculo se explica con detalle en [Sobre el sitio](https://frozen-project.
 | `biblioteca.js`, `importar.js`, `cuenta.js` | Mi biblioteca, importar listas y la cuenta |
 | `listas.js`, `listas.css` | El apartado Listas; se bajan solo al entrar a él |
 | `resenas.js`, `resenas.css` | Las reseñas de los lectores; se bajan al acercarse a ellas en la ficha |
-| `perfil.js`, `perfil.css` | Tu perfil: el nombre público y la foto, que se recorta y se guarda en el navegador; se bajan al crear la cuenta o al abrirla |
+| `perfil.js`, `perfil.css` | Tu perfil: el nombre público y la foto, que se recorta en el navegador y cada quien decide si la muestra; se bajan al crear la cuenta o al abrirla |
 | `escribir.js`, `escribir.css` | Lo que comparten las listas, las reseñas y el perfil: ventanas, campos y la revisión de lo que se escribe |
-| `api/`, `package.json` | El enlace corto de cada lista (`/l/<código>`), la imagen de su vista previa y la que es para historias, que se hacen con satori y sharp |
+| `api/`, `package.json` | El enlace corto de cada lista (`/l/<código>`), la imagen de su vista previa y la que es para historias, que se hacen con satori y sharp, y la foto de cada lector (`/foto/<código>`) |
 | `catalogo.json` | La lista de obras y la de novelas coreanas y chinas; se pueden editar a mano (ver abajo) |
 | `obras.json`, `datos/` | Lo que generan las tareas; no se editan a mano |
 | `scripts/` | Las tareas que corren en GitHub Actions |
 | `supabase/` | El esquema de la base de datos y una prueba de sus reglas |
 | `pruebas-k6/` | La prueba de humo con k6 que corre después de cada cambio de código (ver su README); no se publica |
-| `vendor/` | La librería de Supabase (supabase-js) |
-| `vercel.json` | Cuánto guarda el navegador cada archivo (lo escribe `scripts/versiones.mjs`, ver «Editar la página») y a dónde van los enlaces cortos de las listas |
+| `vendor/` | La librería de Supabase (supabase-js) y el revisor de fotos: mira en el navegador si una foto de perfil parece contenido para adultos antes de mostrarla (el modelo es el de NSFW JS) |
+| `vercel.json` | Cuánto guarda el navegador cada archivo (lo escribe `scripts/versiones.mjs`, ver «Editar la página») y a dónde van los enlaces cortos de las listas y las fotos |
 | `letras/` | Las tipografías, con su licencia |
 | `googleb0036672334535d5.html` | La verificación de Google Search Console (no borrar) |
 
@@ -97,14 +97,18 @@ También se puede hacer a mano en `catalogo.json`:
 
 La tarea de GitHub completa el resto (título, autores, géneros, portada, capítulos y dónde leer) y publica la página.
 
-## Revisar las reseñas y las listas
+## Revisar las reseñas, las listas y las fotos
 
 Cualquiera con cuenta puede reportar una reseña, una respuesta o una lista. Con tres reportes de personas distintas deja de salir sola. Para revisarlas, en Supabase → Table Editor → `resenas` (o `listas`), ordena por `reportes`:
 
 - **Quitarla:** pon `oculta` en `true`. Solo la sigue viendo quien la escribió, con el aviso de que está oculta.
 - **Está bien:** pon `revisada` en `true`. Vuelve a salir, y los reportes ya no la esconden.
 
-El motivo de cada reporte está en `resenas_reportes` y en `listas_reportes`. Si alguien insiste, pon `bloqueado` en `true` en su fila de `perfiles`: no puede publicar nada más.
+El motivo de cada reporte está en `resenas_reportes` y en `listas_reportes`.
+
+Las fotos de perfil también se pueden reportar, y con dos reportes dejan de salir. Para verlas hay una consulta lista en `supabase/esquema.sql`, en «La foto del perfil»; `oculta` y `revisada` funcionan igual, en la tabla `fotos`. A quien le quiten dos en un mes, la base no le deja poner otra hasta que pase.
+
+Si alguien insiste, pon `bloqueado` en `true` en su fila de `perfiles`: no puede publicar nada más.
 
 ## Probarlo en tu computador
 

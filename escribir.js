@@ -96,12 +96,14 @@
             d.addEventListener('close', () => resolver(elegida));
         });
     }
-    // Reportar algo que escribió otra persona. motivos: [[clave, texto]…]; enviar(motivo) devuelve una promesa
-    function reportar({ titulo, porque, motivos, enviar }){
+    // Reportar algo que escribió otra persona. motivos: [[clave, texto]…]; enviar(motivo) devuelve una promesa.
+    // foto: el código de la suya: si se está viendo, también se puede reportar, y deja de salir aquí mismo
+    function reportar({ titulo, porque, motivos, foto, enviar }){
         if (!Cuenta.usuario()){
-            Cuenta.entrar({ titulo: 'Entra para reportar', texto: porque, alEntrar: () => reportar({ titulo, porque, motivos, enviar }) });
+            Cuenta.entrar({ titulo: 'Entra para reportar', texto: porque, alEntrar: () => reportar({ titulo, porque, motivos, foto, enviar }) });
             return;
         }
+        if (foto && document.querySelector(`[data-foto="${foto}"]`)) motivos = [...motivos.slice(0, -1), ['foto', 'Su foto de perfil'], ...motivos.slice(-1)];
         const formulario = plantilla(`
             <form class="reportar">
                 <p>Quien la hizo no sabrá que fuiste tú.</p>
@@ -119,12 +121,13 @@
             e.preventDefault();
             formulario.querySelector('button').disabled = true;
             try {
-                await enviar(new FormData(formulario).get('motivo'));
+                const motivo = new FormData(formulario).get('motivo');
+                await (motivo === 'foto' ? Cuenta.reportarFoto(foto) : enviar(motivo));
                 d.close();
                 avisar('Gracias: la vamos a revisar.');
             } catch (error){
                 d.close();
-                avisar('No se pudo enviar el reporte. Inténtalo otra vez.');
+                avisar(error && error.code === 'P0001' ? explicar(error) : 'No se pudo enviar el reporte. Inténtalo otra vez.');
             }
         });
     }
@@ -167,8 +170,8 @@
     }
 
     // ---------- Tu firma ----------
-    // El renglón «Firmas como … Cambiar», en cualquier <div class="firma" hidden>. Sin nombre público no dice nada: se
-    // escoge en tu perfil, al crear la cuenta o al publicar por primera vez (Cuenta.asegurarNombre)
+    // El renglón «Firmas como … Cambiar», en cualquier <div class="firma" hidden>, con la foto que ven los demás. Sin
+    // nombre público no dice nada: se escoge en tu perfil, al crear la cuenta o al publicar por primera vez (Cuenta.asegurarNombre)
     async function pintarFirma(lugar){
         let apodo = null;
         try { apodo = await Cuenta.saberApodo(); } catch (error){ /* se vuelve a preguntar al publicar */ }
@@ -177,16 +180,23 @@
         if (!lugar.firstElementChild){
             const p = crear('p', 'firma-dice', 'Firmas como ');
             p.append(crear('strong'));
-            lugar.append(p, boton('enlace-seccion', 'Cambiar', () => Cuenta.editarPerfil()));
+            lugar.append(crear('span', 'cara'), p, boton('enlace-seccion', 'Cambiar', () => Cuenta.editarPerfil()));
         }
+        lugar.querySelector('.cara').replaceWith(miCara('chica'));
         lugar.querySelector('strong').textContent = apodo;
     }
+    // Cómo te ven los demás: con tu foto, si la muestras y no la reportaron
+    const miFirma = () => {
+        const { apodo, foto, sale } = Cuenta.perfil();
+        return { autor: apodo, foto: sale ? foto : null };
+    };
+    const miCara = clase => Cuenta.cara(miFirma().autor, miFirma().foto, clase);
     const pintarFirmas = () => document.querySelectorAll('.firma').forEach(pintarFirma);
     Cuenta.alCambiar(pintarFirmas);
-    Cuenta.alCambiarApodo(pintarFirmas);
+    Cuenta.alCambiarPerfil(pintarFirmas);
 
     window.FrozenEscribir = {
         icono, plantilla, boton, enlace, leerNav, guardarNav, estirar, llevarA,
-        abrirVentana, preguntar, reportar, explicar, revisarTexto, pintarFirma
+        abrirVentana, preguntar, reportar, explicar, revisarTexto, pintarFirma, miFirma, miCara
     };
 })();

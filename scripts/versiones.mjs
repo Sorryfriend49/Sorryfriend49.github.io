@@ -25,7 +25,7 @@ const UN_ANIO = 'public, max-age=31536000, immutable';
 // Además de lo que hay en la raíz, la plantilla de las páginas de las obras (pide obra.js)
 const TAMBIEN_PIDEN = ['scripts/paginas.mjs'];
 // "archivo.ext?v=versión", propio (no de otro sitio) y con o sin «/» al principio
-const PEDIDO = /(?<=["'(`\s])(\/?)((?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)*\.(?:css|js|mp4|webm|webp|avif|jpg|png|svg|woff2))\?v=([0-9A-Za-z][\w.-]*)/g;
+const PEDIDO = /(?<=["'(`\s])(\/?)((?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)*\.(?:css|js|mp4|webm|webp|avif|jpg|png|svg|woff2|bin))\?v=([0-9A-Za-z][\w.-]*)/g;
 
 const sinRetornos = texto => texto.replace(/\r\n/g, '\n');
 

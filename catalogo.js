@@ -1540,8 +1540,10 @@
         colorDePlaca(portada, o);
         portada.append(imagenPortada(o, '58px'));
         const texto = crear('span', 'opinion-lector-texto');
-        const quien = crear('span', 'para-ti-datos');
-        quien.append(crear('strong', null, r.autor), ` · ${haceDias(r.creada)}`);
+        const quien = crear('span', 'para-ti-datos opinion-lector-quien');
+        const dice = crear('span');
+        dice.append(crear('strong', null, r.autor), ` · ${haceDias(r.creada)}`);
+        quien.append(window.FrozenCuenta.cara(r.autor, r.foto, 'chica'), dice);
         texto.append(crear('span', 'para-ti-titulo', o.titulo), quien, crear('span', 'opinion-lector-cita', r.texto));
         a.append(portada, texto);
         if (NOTAS[r.nota]){

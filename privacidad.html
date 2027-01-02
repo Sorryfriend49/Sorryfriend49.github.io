@@ -20,7 +20,7 @@
     <meta name="theme-color" content="#030a13">
     <link rel="preload" href="letras/space-grotesk.woff2?v=06408904" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="letras/poppins-400.woff2?v=7d93459d" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=2aab0c33">
+    <link rel="stylesheet" href="styles.css?v=6554c9a5">
 </head>
 
 <body class="pagina-legal">
@@ -43,7 +43,7 @@
         <div class="ancho">
             <article class="sobre-texto">
                 <h2>Política de privacidad</h2>
-                <p class="nota-datos">Última actualización: 31 de diciembre de 2026 (llegaron las reseñas de los lectores y tu perfil: aquí dice qué se guarda de cada uno y qué ven los demás)</p>
+                <p class="nota-datos">Última actualización: 1 de enero de 2027 (ahora puedes mostrarles a los demás la foto de tu perfil: aquí dice dónde se guarda y quién la ve)</p>
 
                 <p>Frozen Project es un proyecto personal, gratuito y sin fines comerciales para encontrar qué leer en manga, manhwa, manhua y novelas. Aquí se explica qué datos se guardan cuando usas el sitio y qué puedes hacer con ellos.</p>
 
@@ -63,19 +63,24 @@
                     <li>Tu biblioteca: qué obras guardaste, con qué etiqueta, si son favoritas, por qué capítulo vas, la nota que les pusiste y cuándo las cambiaste. También se recuerda qué obras quitaste (sin su capítulo ni su nota), para que tus otros dispositivos las quiten.</li>
                     <li>Tus reseñas y respuestas: lo que escribes, la nota que pones, si avisas que tienen spoilers y cuándo las publicaste o cambiaste. Si borras una que se había quitado por los reportes, queda anotado de qué obra era, para que no se vuelva a publicar.</li>
                     <li>Tus listas: su título, su descripción, sus obras y las notas que les escribas, si son públicas o privadas y cuándo las cambiaste.</li>
-                    <li>El nombre público que escogiste en tu perfil para firmar tus reseñas, respuestas y listas.</li>
+                    <li>El nombre público que escogiste en tu perfil para firmar tus reseñas, respuestas y listas y, si decides mostrarla, una copia chiquita de la foto que pusiste ahí.</li>
                     <li>Qué listas te gustaron, qué reseñas marcaste como útiles y qué reportaste, con el motivo. Quien las escribió ve cuántas marcas tiene, no de quién son, y no sabe quién reportó.</li>
                     <li>Datos técnicos de la sesión que guarda el sistema de cuentas (por ejemplo, cuándo entraste por última vez y desde qué dirección IP), para que la sesión funcione y sea segura.</li>
                 </ul>
                 <p>Estos datos solo se usan para que puedas entrar, sincronizar tu biblioteca y publicar tus reseñas y listas. No se venden, no se comparten para publicidad y no se usan para mandarte correos.</p>
                 <p>Se guardan en <a href="https://supabase.com" target="_blank" rel="noopener noreferrer">Supabase</a>, un servicio de bases de datos, en servidores de Estados Unidos. Las reglas de la base hacen que cada usuario solo pueda ver su propia biblioteca y cambiar lo que es suyo. En tu navegador también queda tu sesión (para no pedirte entrar cada vez) y una copia de tu biblioteca.</p>
-                <p>La <strong>foto que pones en tu perfil</strong> es distinta: se recorta y se guarda solo en ese navegador, sin subirse a ninguna parte, así que solo la ves tú. Se queda ahí aunque cierres sesión, para cuando vuelvas; se borra con «Quitar», en tu perfil, o si borras tu cuenta desde ahí.</p>
+                <p>La <strong>foto que pones en tu perfil</strong> se recorta en tu navegador, y tú decides quién la ve:</p>
+                <ul>
+                    <li>Con «Mostrarla a los demás», una copia chiquita (192 × 192) se guarda en la base y sale junto a tu nombre público. Antes, tu propio navegador revisa si parece contenido para adultos, sin mandarla a ninguna parte.</li>
+                    <li>Si no la muestras, queda solo en ese navegador, sin subirse a ninguna parte. Ahí sigue aunque cierres sesión, para cuando vuelvas.</li>
+                    <li>Si dejas de mostrarla, la cambias o la quitas, la copia se borra de la base en ese momento. En Vercel, que la sirve, y en el navegador de quien ya la vio puede durar hasta una hora más.</li>
+                </ul>
                 <p>Intervienen estos servicios, cada uno con su propia política de privacidad: Google o Discord (para entrar; al abrir «Entrar» se carga el botón oficial de Google), Supabase (las cuentas y la base de datos) y Vercel (donde está alojada la página).</p>
 
                 <h3>Lo que ven los demás</h3>
                 <ul>
-                    <li>Tus <strong>reseñas y respuestas</strong> son públicas: cualquiera, también sin cuenta, ve lo que escribiste, tu nota, la fecha, a cuántos les sirvió y tu nombre público. Nadie ve tu correo, tu foto ni tu nombre de Google o Discord.</li>
-                    <li>De una lista <strong>pública</strong>, cualquiera ve su título, su descripción, sus obras con tus notas, cuántos «Me gusta» tiene y tu nombre público.</li>
+                    <li>Tus <strong>reseñas y respuestas</strong> son públicas: cualquiera, también sin cuenta, ve lo que escribiste, tu nota, la fecha, a cuántos les sirvió y tu nombre público, con la foto de tu perfil si escogiste mostrarla. Nadie ve tu correo, ni el nombre y la foto que tienes en Google o Discord.</li>
+                    <li>De una lista <strong>pública</strong>, cualquiera ve su título, su descripción, sus obras con tus notas, cuántos «Me gusta» tiene y tu nombre público, también con tu foto si la muestras.</li>
                     <li>Una lista <strong>privada</strong> no sale en ninguna parte: solo la abre quien tenga su enlace. Quien lo reciba puede pasárselo a alguien más; con «Cambiar enlace», el de antes deja de servir.</li>
                     <li>Al mandar el enlace por WhatsApp, Discord u otra aplicación, esa aplicación pide el título y la imagen de la lista para mostrar la vista previa, y puede guardarlos por su cuenta. La imagen también queda guardada unos días en Vercel.</li>
                 </ul>
@@ -90,16 +95,16 @@
                 <h3>Lo que puedes hacer</h3>
                 <ul>
                     <li><strong>Llevarte tus datos:</strong> en «Mi biblioteca», «Guardar una copia» descarga tu biblioteca en un archivo.</li>
-                    <li><strong>Cambiar tu perfil:</strong> en «Tu cuenta», «Editar perfil». Si cambias tu nombre público, cambia también en lo que ya publicaste.</li>
+                    <li><strong>Cambiar tu perfil:</strong> en «Tu cuenta», «Editar perfil». Si cambias tu nombre público o tu foto, cambian también en lo que ya publicaste. Ahí mismo dejas de mostrar la foto o la quitas.</li>
                     <li><strong>Cambiar o borrar una reseña:</strong> en la ficha de su obra, con «Editar» o «Borrar». Al borrarla se van también las respuestas que tenga.</li>
                     <li><strong>Cambiar o borrar una lista:</strong> ábrela desde «Mis listas» y toca «Editar». Ahí también la puedes volver privada.</li>
                     <li><strong>Cerrar sesión:</strong> tu biblioteca se borra de ese navegador, pero sigue guardada en tu cuenta, igual que tus reseñas y tus listas.</li>
-                    <li><strong>Borrar tu cuenta:</strong> en «Entrar», «Borrar mi cuenta». Tu cuenta, tu biblioteca, tu nombre público, tus reseñas (con las respuestas que tengan), tus listas y tus marcas se borran de la base de datos en ese momento, para siempre.</li>
+                    <li><strong>Borrar tu cuenta:</strong> en «Entrar», «Borrar mi cuenta». Tu cuenta, tu biblioteca, tu nombre público, tu foto, tus reseñas (con las respuestas que tengan), tus listas y tus marcas se borran de la base de datos en ese momento, para siempre.</li>
                     <li><strong>Quitar el permiso:</strong> también puedes desconectar Frozen Project desde la configuración de tu cuenta de Google o de Discord, en la lista de aplicaciones conectadas.</li>
                 </ul>
 
                 <h3>Menores de edad</h3>
-                <p>Para entrar con Google o Discord necesitas tener la edad mínima que esos servicios piden en tu país. Si eres menor de edad, pídele permiso a tus padres o a quien te cuide antes de crear una cuenta. Sin cuenta puedes usar todo el sitio.</p>
+                <p>Para entrar con Google o Discord necesitas tener la edad mínima que esos servicios piden en tu país. Si eres menor de edad, pídele permiso a tus padres o a quien te cuide antes de crear una cuenta, y en tu perfil usa un apodo y un dibujo, no tu nombre ni una foto tuya. Sin cuenta puedes usar todo el sitio.</p>
 
                 <h3>Cambios y preguntas</h3>
                 <p>Si esta política cambia, se actualiza esta página con su nueva fecha. Si tienes una pregunta, escribe en <a href="https://github.com/Sorryfriend49/Sorryfriend49.github.io/issues" target="_blank" rel="noopener noreferrer">GitHub</a> (lo que escribas allí es público: no pongas datos personales).</p>

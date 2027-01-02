@@ -30,6 +30,13 @@
         const cabeza = crear('div', 'resena-cabeza');
         const cara = crear('span', `cara tono-${[...r.autor.toLowerCase()].reduce((h, letra) => (h * 31 + letra.codePointAt(0)) >>> 0, 7) % 6}`, [...r.autor][0].toUpperCase());
         cara.setAttribute('aria-hidden', 'true');
+        if (r.foto){
+            const foto = new Image();                    // la que escogió mostrar (api/foto.mjs); si no llega, queda su inicial
+            foto.addEventListener('error', () => foto.remove());
+            foto.alt = '';
+            foto.src = `/foto/${r.foto}`;
+            cara.append(foto);
+        }
         const quien = crear('p', 'resena-quien');
         quien.append(crear('strong', null, r.autor), crear('span', 'resena-fecha', formatoFecha.format(new Date(r.creada))));
         cabeza.append(cara, quien);

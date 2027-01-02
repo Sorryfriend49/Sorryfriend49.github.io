@@ -72,12 +72,102 @@
     color: var(--texto-suave);
 }
 
+/* Sí o no, con su explicación al lado */
+.interruptor{
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.interruptor input{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.interruptor > span:last-child{
+    display: grid;
+    gap: 1px;
+}
+
+.interruptor strong{
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--hielo);
+}
+
+.interruptor small{
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--texto-suave);
+}
+
+.interruptor-riel{
+    flex: none;
+    width: 46px;
+    height: 26px;
+    padding: 3px;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: var(--r-pildora);
+    background: var(--campo);
+    transition: background var(--suave), border-color var(--suave);
+}
+
+.interruptor-riel::before{
+    content: "";
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--texto-suave);
+    transition: transform var(--suave), background var(--suave);
+}
+
+.interruptor input:checked + .interruptor-riel{
+    border-color: var(--cristal);
+    background: var(--profundo);
+}
+
+.interruptor input:checked + .interruptor-riel::before{
+    background: var(--hielo);
+    transform: translateX(20px);
+}
+
+.interruptor input:focus-visible + .interruptor-riel{
+    outline: 2px solid var(--acero);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active){
+    .interruptor input:checked + .interruptor-riel{
+        forced-color-adjust: none;
+        background: Highlight;
+    }
+}
+
 /* ---------- Tu firma: «Firmas como … Cambiar» ---------- */
 .firma{
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0 12px;
+    gap: 12px;
+}
+
+.firma .cara{
+    margin-right: -4px;
+}
+
+.firma-dice{
+    min-width: 0;
+}
+
+.firma .enlace-seccion{
+    flex: none;
 }
 
 .firma-dice strong{

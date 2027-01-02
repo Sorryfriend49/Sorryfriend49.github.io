@@ -2,15 +2,19 @@
    FROZEN PROJECT: tu perfil
    Donde escoges tu nombre público y tu foto: al crear la cuenta, desde «Tu cuenta» y, si todavía no tienes nombre,
    al publicar por primera vez. Va dentro de la ventana de la cuenta, y la abre cuenta.js (abrirPerfil).
-   El nombre se guarda en la base y es lo único que ven los demás. La foto no se sube a ninguna parte: se recorta y
-   se achica aquí mismo y queda en este navegador, así que solo la ves tú.
+   Eso es lo único tuyo que ven los demás. La foto se recorta y se achica aquí mismo: si escoges mostrarla, a la base
+   va una copia chiquita; si no, no sale de este navegador. Nada se guarda hasta que le das a Guardar.
 =================================== */
 (() => {
     const { FrozenCatalogo: Catalogo, FrozenCuenta: Cuenta, FrozenEscribir: Escribir } = window;
-    const { trazo } = Catalogo;
+    const { trazo, avisar } = Catalogo;
     const { plantilla, boton, explicar, revisarTexto } = Escribir;
 
-    const LADO = 320;               // px de la foto que se guarda
+    const LADO = 320;               // px de la foto que queda en este navegador
+    const LADO_DEMAS = 192;         // px de la que ven los demás
+    const MAX_DEMAS = 20000;        // bytes: el tope también lo revisa la base
+    const LADO_REVISOR = 224;       // px que mira el revisor de fotos
+    const MAX_ADULTOS = .85;        // desde aquí no se muestra (en 2.255 recortes de portadas se equivocó con 9)
     const LADO_TRABAJO = 1600;      // las fotos grandes se achican a esto antes de acomodarlas
     const MAX_CERCA = 4;            // hasta cuántas veces se acerca
     const FOTO = '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.6-4.2 3.2 2.8 3.4-3.6 5 5"/>';
@@ -34,14 +38,18 @@
         c.height = Math.max(1, Math.round(alto));
         return c;
     }
+    async function abrirImagen(direccion){
+        const img = new Image();
+        img.src = direccion;
+        await img.decode();
+        if (!img.naturalWidth || !img.naturalHeight) throw new Error('La imagen no tiene tamaño');
+        return img;
+    }
     async function leerFoto(archivo){
         const url = URL.createObjectURL(archivo);
         try {
-            const img = new Image();
-            img.src = url;
-            await img.decode();
+            const img = await abrirImagen(url);
             const { naturalWidth: ancho, naturalHeight: alto } = img;
-            if (!ancho || !alto) throw new Error('La imagen no tiene tamaño');
             const k = Math.min(1, LADO_TRABAJO / Math.max(ancho, alto));
             const c = lienzoDe(ancho * k, alto * k);
             const ctx = c.getContext('2d');
@@ -52,21 +60,63 @@
             return c;
         } finally { URL.revokeObjectURL(url); }
     }
-    // El cuadro escogido, en LADO × LADO y como texto para guardarlo. Se achica de a mitades: de una sola vez, algunos
-    // navegadores dejan los bordes dentados
-    function recortar(foto, x, y, lado){
+    // El cuadro escogido, en lado × lado. Se achica de a mitades: de una sola vez, algunos navegadores dejan los bordes dentados
+    function recortar(foto, x, y, cuadro, lado){
         let de = foto;
-        while (lado / 2 > LADO){
-            const mitad = lienzoDe(lado / 2, lado / 2);
-            mitad.getContext('2d').drawImage(de, x, y, lado, lado, 0, 0, mitad.width, mitad.height);
-            [de, x, y, lado] = [mitad, 0, 0, mitad.width];
+        while (cuadro / 2 > lado){
+            const mitad = lienzoDe(cuadro / 2, cuadro / 2);
+            mitad.getContext('2d').drawImage(de, x, y, cuadro, cuadro, 0, 0, mitad.width, mitad.height);
+            [de, x, y, cuadro] = [mitad, 0, 0, mitad.width];
         }
-        const c = lienzoDe(LADO, LADO);
+        const c = lienzoDe(lado, lado);
         const ctx = c.getContext('2d');
         ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(de, x, y, lado, lado, 0, 0, LADO, LADO);
-        const webp = c.toDataURL('image/webp', .86);
-        return webp.startsWith('data:image/webp') ? webp : c.toDataURL('image/jpeg', .9);       // Safari no guarda en WebP
+        ctx.drawImage(de, x, y, cuadro, cuadro, 0, 0, lado, lado);
+        return c;
+    }
+    // Como texto, para guardarla
+    function enTexto(lienzo, calidad = .86){
+        const webp = lienzo.toDataURL('image/webp', calidad);
+        return webp.startsWith('data:image/webp') ? webp : lienzo.toDataURL('image/jpeg', calidad + .04);       // Safari no guarda en WebP
+    }
+    // La copia que ven los demás, en base64. Casi siempre pesa menos de 10 KB; si no cabe, con menos calidad
+    function copiaChica(img){
+        const c = recortar(img, 0, 0, img.naturalWidth, LADO_DEMAS);
+        const calidades = [.82, .7, .55, .4, .25];
+        let datos;
+        do datos = enTexto(c, calidades.shift()).split(',')[1];
+        while (datos.length * 3 / 4 > MAX_DEMAS && calidades.length);
+        return datos;
+    }
+
+    // Antes de mostrársela a los demás se mira, aquí mismo, si tiene contenido para adultos (vendor/revisor-fotos.js).
+    // Si el revisor no llega o el navegador no puede con él, la foto pasa: para eso también están los reportes
+    let revisada = { foto: '', respuesta: null, dejar(){} };
+    function paraAdultos(foto){
+        if (revisada.foto === foto) return revisada.respuesta;
+        revisada.dejar();               // si todavía miraba la de antes, ya no hace falta
+        const esta = revisada = { foto };
+        let revisor = null, reloj = 0;
+        esta.respuesta = new Promise((resolver, rechazar) => {
+            esta.dejar = () => resolver(false);
+            reloj = setTimeout(() => rechazar(new Error('Tardó mucho')), 20000);
+            abrirImagen(foto).then(img => {
+                if (revisada !== esta) return;
+                const c = recortar(img, 0, 0, img.naturalWidth, LADO_REVISOR);
+                const { data: pixeles } = c.getContext('2d').getImageData(0, 0, c.width, c.height);
+                revisor = new Worker('vendor/revisor-fotos.js?v=0534d081');
+                revisor.onmessage = ({ data }) => data.error ? rechazar(new Error(data.error)) : resolver(data.adultos > MAX_ADULTOS);
+                revisor.onerror = () => rechazar(new Error('No cargó'));
+                revisor.postMessage({ pesos: new URL('vendor/revisor-fotos.bin?v=6b6e6806', document.baseURI).href, pixeles }, [pixeles.buffer]);
+            }).catch(rechazar);
+        }).catch(error => {
+            console.warn('Frozen Project: no se pudo revisar la foto', error);
+            return false;
+        }).finally(() => {
+            clearTimeout(reloj);
+            if (revisor) revisor.terminate();
+        });
+        return esta.respuesta;
     }
 
     // La foto se mueve y se acerca debajo de un círculo fijo, y siempre lo llena.
@@ -157,7 +207,10 @@
         barra.addEventListener('input', () => acercar(MAX_CERCA ** (barra.value / 100)));
 
         el.querySelector('.ventana-botones').append(
-            boton('boton-principal', 'Usar esta foto', () => { const lado = corto / cerca; alUsar(recortar(foto, cx - lado / 2, cy - lado / 2, lado)); }),
+            boton('boton-principal', 'Usar esta foto', () => {
+                const cuadro = corto / cerca;
+                alUsar(enTexto(recortar(foto, cx - cuadro / 2, cy - cuadro / 2, cuadro, LADO)));
+            }),
             boton('boton-secundario', 'Cancelar', alVolver)
         );
         // Se mide al ponerlo, y otra vez si cambia de tamaño (al girar el celular)
@@ -177,11 +230,11 @@
     }
 
     // ---------- La ventana ----------
-    // textos: { texto, guardar, salir }. mostrar(): cuenta.js deja a la vista este apartado de su ventana.
+    const OTRA_CUENTA = new Error('Cambió la cuenta');
+    // textos: { texto, guardar, salir }. alMostrar(): cuenta.js deja a la vista este apartado de su ventana.
     // Devuelve una promesa: true si quedó guardado tu nombre, false si lo dejaste para después
-    const SOLO_TU = 'Solo la ves tú: se guarda en este navegador, sin subirse a internet.';
-    function abrir({ dialogo, lugar, titulo, mostrar, textos: { texto = '', guardar = 'Guardar', salir = 'Ahora no' } }){
-        const apodo = Cuenta.apodo();
+    function abrir({ dialogo, lugar, titulo, alMostrar, textos: { texto = '', guardar = 'Guardar', salir = 'Ahora no' } }){
+        const { apodo, foto: publicada, sale } = Cuenta.perfil();
         const suTitulo = apodo ? 'Tu perfil' : 'Crea tu perfil';
         const f = plantilla(`
             <form class="perfil" novalidate>
@@ -191,23 +244,25 @@
                     <div>
                         <div class="perfil-foto-botones"></div>
                         <p class="campo-falta" role="alert"></p>
-                        <p class="campo-ayuda" role="status">${SOLO_TU}</p>
+                        <p class="campo-ayuda" role="status"></p>
                     </div>
                     <input type="file" accept="image/*" hidden>
                 </div>
+                <label class="interruptor"><input type="checkbox" role="switch"><span class="interruptor-riel"></span><span><strong>Mostrarla a los demás</strong><small></small></span></label>
                 <div class="campo">
                     <label for="apodoPerfil">Tu nombre público</label>
                     <input type="text" id="apodoPerfil" maxlength="24" placeholder="Puede ser un apodo" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-describedby="faltaApodo ayudaApodo">
                     <p class="campo-falta" id="faltaApodo" role="alert"></p>
                     <p class="campo-ayuda" id="ayudaApodo">Con él firmas tus reseñas y tus listas${apodo ? ': si lo cambias, cambia en todas' : ''}. Nunca mostramos tu correo ni tu nombre de Google o Discord.</p>
                 </div>
-                <div class="perfil-muestra"><span class="cara" aria-hidden="true"></span><p><small>Así te ven los demás</small><strong></strong></p></div>
+                <div class="perfil-muestra"><span class="cara"></span><p><small>Así te ven los demás</small><strong></strong></p></div>
                 <div class="ventana-botones"><button class="boton-principal" type="submit"></button></div>
             </form>`);
         const $ = s => f.querySelector(s);
-        const foto = $('.cuenta-foto');
+        const circulo = $('.cuenta-foto');
         const archivo = $('[type="file"]');
         const [faltaFoto, diceFoto] = f.querySelectorAll('.perfil-foto p');
+        const mostrarla = $('.interruptor input');
         const entrada = $('#apodoPerfil');
         const falta = $('#faltaApodo');
         const muestra = $('.perfil-muestra');
@@ -217,36 +272,58 @@
         enviar.textContent = guardar;
 
         return new Promise(resolver => {
-            let paso = null;                // mientras acomodas la foto
-            const cerrada = () => {
+            let paso = null;                     // mientras acomodas la foto
+            let foto = Cuenta.miFoto();          // la que se ve aquí: como texto o, si solo está en tu cuenta, su dirección
+            let otra = false;                    // la cambiaste o la quitaste, y falta guardarla
+            let cerrada = false;                 // cerraste la ventana: si estabas guardando, termina y avisa afuera
+            // Si la que tenías era solo para ti, sigue así, también si pones otra, hasta que tú digas que la muestre
+            mostrarla.checked = !foto || Boolean(publicada);
+
+            const alCerrar = () => {
                 terminar(false);
                 setTimeout(() => { if (!dialogo.open) lugar.replaceChildren(); }, 400);
             };
             // Atrás o Esc, mientras acomodas la foto, vuelve a tu perfil en vez de cerrar todo
             const atras = e => { if (paso){ e.preventDefault(); volver(); } };
             function terminar(quedo){
+                cerrada = true;
                 if (paso) paso.soltar();
-                dialogo.removeEventListener('close', cerrada);
+                dialogo.removeEventListener('close', alCerrar);
                 dialogo.removeEventListener('cancel', atras);
                 resolver(quedo);
             }
-            dialogo.addEventListener('close', cerrada);
+            dialogo.addEventListener('close', alCerrar);
             dialogo.addEventListener('cancel', atras);
 
             // ----- La foto -----
             const escoger = boton('boton-secundario', 'Escoger foto', () => archivo.click());
             const quitar = boton('enlace-seccion', 'Quitar', () => {
-                Cuenta.guardarFoto(null);
+                [foto, otra] = ['', true];
                 pintarFoto();
-                diceFoto.textContent = SOLO_TU;
                 escoger.focus({ preventScroll: true });
             });
             $('.perfil-foto-botones').append(escoger, quitar);
-            foto.addEventListener('click', () => { if (!escoger.disabled) archivo.click(); });
+            circulo.addEventListener('click', () => { if (!escoger.disabled) archivo.click(); });
+            mostrarla.addEventListener('change', () => pintarFoto());
+            const hayQueRevisar = () => Boolean(foto) && mostrarla.checked && (otra || !publicada);
+
             function pintarFoto(){
-                Cuenta.pintarFoto(foto);
-                escoger.firstElementChild.textContent = foto.querySelector('img') ? 'Cambiar foto' : 'Escoger foto';
-                quitar.hidden = !Cuenta.tieneFoto();
+                const { proveedor } = Cuenta.pintarFoto(circulo, foto);
+                const reportada = Boolean(publicada) && !sale && !otra && mostrarla.checked;
+                faltaFoto.textContent = '';
+                diceFoto.textContent = reportada ? 'Varios lectores la reportaron, así que por ahora solo la ves tú. Si la revisamos y está bien, vuelve a salir.'
+                    : foto ? ''
+                    : circulo.querySelector('img') ? `Esa es la de ${proveedor}, y solo la ves tú. Escoge una si quieres que salga junto a tu nombre.`
+                    : 'Sale junto a tu nombre. Puede ser un dibujo: no hace falta que sea tu cara.';
+                escoger.firstElementChild.textContent = foto ? 'Cambiar foto' : 'Escoger foto';
+                quitar.hidden = mostrarla.parentElement.hidden = !foto;
+                mostrarla.parentElement.querySelector('small').textContent = mostrarla.checked ? 'Sale junto a tu nombre en tus reseñas y tus listas.' : 'Solo la ves tú, en este navegador.';
+                muestra.querySelector('.cara').replaceWith(Cuenta.cara(suNombre(), mostrarla.checked && !reportada ? foto : ''));
+            }
+            function avisarFoto(porque){
+                if (cerrada) return avisar(porque);
+                faltaFoto.textContent = porque;
+                faltaFoto.scrollIntoView({ block: 'center' });
             }
             archivo.addEventListener('change', async () => {
                 const [elegida] = archivo.files;
@@ -277,22 +354,43 @@
                 escoger.focus({ preventScroll: true });
             }
             function usar(datos){
-                const quedo = Cuenta.guardarFoto(datos);
+                [foto, otra] = [datos, true];
                 pintarFoto();
-                diceFoto.textContent = quedo ? 'Quedó guardada en este navegador. Solo la ves tú.' : 'Tu navegador no deja guardarla: se va a ver hasta que cierres la página.';
                 volver();
+                if (hayQueRevisar()) paraAdultos(foto);          // mientras terminas: así, al guardar, ya está
+            }
+            // Deja la foto como la escogiste: la copia que ven los demás, en la base; la tuya, en este navegador
+            async function guardarFoto(confirmar){
+                const mostrar = Boolean(foto) && mostrarla.checked;
+                if (!otra && mostrar === Boolean(publicada)) return;
+                let codigo = null;
+                if (mostrar){
+                    const imagen = copiaChica(await abrirImagen(foto));
+                    confirmar();
+                    codigo = await Cuenta.pedir('poner_foto', { imagen });
+                } else if (publicada){
+                    // Si aquí solo estaba la copia, queda esa (y si la reportaron y ya no llega, ninguna)
+                    if (foto && !foto.startsWith('data:')) foto = await abrirImagen(foto).then(img => enTexto(recortar(img, 0, 0, img.naturalWidth, img.naturalWidth)), () => '');
+                    confirmar();
+                    await Cuenta.pedir('quitar_foto');
+                }
+                confirmar();
+                const quedo = Cuenta.dejarFoto(foto || null, codigo);
+                if (!quedo && !codigo) avisar('Tu navegador no deja guardar la foto: se va a ver hasta que cierres la página.');
             }
 
             // ----- El nombre -----
-            const pintarMuestra = () => {
-                const nombre = revisarTexto(entrada.value, { max: 24 }).texto;
-                const [cara, dice] = [muestra.firstElementChild, muestra.querySelector('strong')];
-                cara.className = `cara ${nombre ? Cuenta.tonoDe(nombre) : ''}`.trim();
-                cara.textContent = Cuenta.letraDe(nombre);
-                dice.textContent = nombre || 'Tu nombre';
+            const suNombre = () => revisarTexto(entrada.value, { max: 24 }).texto;
+            function pintarNombre(){
+                const nombre = suNombre();
+                const [cara, conEse] = [muestra.querySelector('.cara'), Cuenta.cara(nombre)];
+                cara.className = conEse.className;
+                cara.firstChild.data = conEse.textContent;          // la foto, si hay, sigue encima
+                muestra.querySelector('strong').textContent = nombre || 'Tu nombre';
                 muestra.classList.toggle('vacia', !nombre);
-            };
+            }
             const negar = porque => {
+                if (cerrada) return avisar(porque);
                 falta.textContent = porque;
                 entrada.setAttribute('aria-invalid', 'true');
                 entrada.focus();
@@ -301,9 +399,10 @@
             entrada.addEventListener('input', () => {
                 falta.textContent = '';
                 entrada.setAttribute('aria-invalid', 'false');
-                pintarMuestra();
+                pintarNombre();
             });
-            $('.ventana-botones').append(boton('boton-secundario', salir, () => terminar(false)));
+            const despues = boton('boton-secundario', salir, () => terminar(Boolean(despues.dataset.sinFoto)));
+            $('.ventana-botones').append(despues);
             f.addEventListener('submit', async e => {
                 e.preventDefault();
                 if (enviar.disabled) return;
@@ -311,19 +410,34 @@
                 if (!limpio.texto) return negar('Escoge el nombre con el que vas a firmar.');
                 if (limpio.falta) return negar(limpio.falta);
                 if (/[@#/\\<>"]/.test(limpio.texto)) return negar('Usa solo letras, números y espacios.');
-                enviar.disabled = true;
-                enviar.textContent = 'Guardando…';
+                const botones = [enviar, despues, escoger, quitar, mostrarla];
+                botones.forEach(b => { b.disabled = true; });
+                enviar.textContent = hayQueRevisar() ? 'Revisando la foto…' : 'Guardando…';
+                const { id } = Cuenta.usuario();
+                const confirmar = () => { if ((Cuenta.usuario() || {}).id !== id) throw OTRA_CUENTA; };        // saliste o entró otra mientras tanto
+                let conNombre = false;
                 try {
+                    if (hayQueRevisar() && await paraAdultos(foto)) return avisarFoto('Parece tener contenido para adultos, así que no la podemos mostrar. Prueba con otra, con otro recorte, o déjala solo para ti.');
+                    confirmar();
+                    enviar.textContent = 'Guardando…';
                     await Cuenta.guardarApodo(limpio.texto);
-                    terminar(true);
+                    conNombre = true;
+                    await guardarFoto(confirmar);
+                    if (cerrada) avisar('Tu perfil quedó guardado.');
+                    else terminar(true);
                 } catch (error){
-                    if (error && /^23|^P0001/.test(error.code)) negar(explicar(error));        // la base dijo por qué: ya lo usa alguien, está reservado…
+                    if (error === OTRA_CUENTA) return;
+                    const razon = error && /^23|^P0001/.test(error.code) ? explicar(error) : '';        // la base dijo por qué: ya lo usa alguien, está reservado…
+                    if (!razon) console.warn('Frozen Project: no se pudo guardar tu perfil', error);
+                    if (!conNombre) negar(razon || 'No se pudo guardar. Revisa tu conexión e inténtalo otra vez.');
                     else {
-                        console.warn('Frozen Project: no se pudo guardar el nombre', error);
-                        negar('No se pudo guardar. Revisa tu conexión e inténtalo otra vez.');
+                        // El nombre ya quedó: se puede seguir sin la foto
+                        avisarFoto(razon || 'Tu nombre quedó guardado, pero la foto no. Revisa tu conexión e inténtalo otra vez.');
+                        despues.firstElementChild.textContent = publicada ? 'Dejar la de antes' : 'Seguir sin la foto';
+                        despues.dataset.sinFoto = '1';
                     }
                 } finally {
-                    enviar.disabled = false;
+                    botones.forEach(b => { b.disabled = false; });
                     enviar.textContent = guardar;
                 }
             });
@@ -332,8 +446,8 @@
                 titulo.textContent = suTitulo;
                 lugar.replaceChildren(f);
                 pintarFoto();
-                pintarMuestra();
-                mostrar();
+                pintarNombre();
+                alMostrar();
             });
             // En el celular el teclado taparía la mitad: ahí sale al tocar el campo
             if (conMouse.matches) entrada.focus({ preventScroll: true });

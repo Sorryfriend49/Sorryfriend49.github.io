@@ -9,7 +9,7 @@
 (() => {
     const { FrozenCatalogo: Catalogo, FrozenCuenta: Cuenta, FrozenBiblioteca: Biblioteca, FrozenEscribir: Escribir } = window;
     const { crear, avisar, NOTAS } = Catalogo;
-    const { icono, plantilla, boton, leerNav, guardarNav, estirar, llevarA, preguntar, explicar, revisarTexto, pintarFirma } = Escribir;
+    const { icono, plantilla, boton, leerNav, guardarNav, estirar, llevarA, preguntar, explicar, revisarTexto, pintarFirma, miFirma, miCara } = Escribir;
 
     const POR_TANDA = 5;
     const AL_DIA = 60 * 1000;          // lo que se pidió hace menos de un minuto no se vuelve a pedir
@@ -40,12 +40,6 @@
         if (minutos < 24 * 60) return formatoHace.format(-Math.floor(minutos / 60), 'hour');
         const dias = Math.floor(minutos / (24 * 60));
         return dias < 7 ? formatoHace.format(-dias, 'day') : formatoFecha.format(new Date(iso));
-    }
-    // La foto de cada quien se queda en su navegador (perfil.js): aquí todos salen con su inicial
-    function cara(nombre){
-        const c = crear('span', `cara ${Cuenta.tonoDe(nombre)}`, Cuenta.letraDe(nombre));
-        c.setAttribute('aria-hidden', 'true');
-        return c;
     }
     function fecha(r){
         const t = crear('time', null, haceCuanto(r.creada));
@@ -225,7 +219,7 @@
         const cabeza = crear('div', 'resena-cabeza');
         const quien = crear('p', 'resena-quien');
         quien.append(crear('strong', null, r.autor), mia ? crear('span', 'resena-tuya', 'Tu reseña') : '', fecha(r));
-        cabeza.append(cara(r.autor), quien, r.nota ? placaNota(r.nota) : '');
+        cabeza.append(Cuenta.cara(r.autor, r.foto), quien, r.nota ? placaNota(r.nota) : '');
         el.append(cabeza);
         if (mia && r.sale === false) el.append(crear('p', 'resena-aviso', 'Varios lectores la reportaron, así que por ahora solo la ves tú. Si la revisamos y está bien, vuelve a salir.'));
 
@@ -294,6 +288,7 @@
             titulo: r.texto && r.nota === undefined ? 'Reportar esta respuesta' : 'Reportar esta reseña',
             porque: 'Pedimos la cuenta para que nadie reporte dos veces lo mismo. Quien la escribió no sabrá que fuiste tú.',
             motivos: MOTIVOS,
+            foto: r.foto,
             enviar: motivo => Cuenta.pedir('reportar_resena', { cual: r.id, motivo })
         }), 'bandera');
     }
@@ -378,7 +373,7 @@
         else acciones.append(botonReportar(x));
         if (x.mia && x.sale === false) caja.append(crear('p', 'resena-marca', 'Varios lectores la reportaron: por ahora solo la ves tú.'));
         caja.append(acciones);
-        li.append(cara(x.autor), caja);
+        li.append(Cuenta.cara(x.autor, x.foto), caja);
         return li;
     }
     function abrirRespuesta(c){
@@ -555,7 +550,7 @@
             avisar(mia ? 'Tu reseña quedó cambiada.' : '¡Gracias! Tu reseña ya está publicada.');
             if (v !== e) return;                       // cerraste la ficha mientras tanto
             // Primero la tuya, que ya se sabe cómo quedó; los totales llegan enseguida
-            e.datos = { ...e.datos, mia: { ...mia, ...data, sale: mia ? mia.sale : true, respuestas: mia ? mia.respuestas : 0 }, total: e.datos.total + (mia ? 0 : 1) };
+            e.datos = { ...e.datos, mia: { ...mia, ...data, ...miFirma(), sale: mia ? mia.sale : true, respuestas: mia ? mia.respuestas : 0 }, total: e.datos.total + (mia ? 0 : 1) };
             e.redactor = null;
             pintarArriba(e);
             const propia = e.arriba.querySelector('.resena');
@@ -615,10 +610,18 @@
         hacerLoQueIbas();
         if (ibaAPublicar(e.o.id)) seguirPublicando(e);
     });
-    // Cambiaste tu nombre: cambia la firma de lo tuyo
-    Cuenta.alCambiarApodo(nombre => {
+    // Cambiaste tu nombre o tu foto: cambia la firma de lo tuyo
+    Cuenta.alCambiarPerfil(({ apodo }) => {
         sabidas.clear();
-        if (nombre && v && v.datos && v.datos.mia){ v.datos.mia.autor = nombre; if (!v.redactor) pintarArriba(v); }
+        if (!apodo || !v) return;
+        if (v.datos && v.datos.mia){
+            Object.assign(v.datos.mia, miFirma());
+            if (!v.redactor) pintarArriba(v);
+        }
+        v.lugar.querySelectorAll('.respuesta.mia').forEach(li => {
+            li.querySelector('.cara').replaceWith(miCara());
+            li.querySelector('strong').textContent = apodo;
+        });
     });
 
     window.FrozenResenas = { montar, desmontar };

@@ -613,11 +613,10 @@
     color: var(--texto-suave);
 }
 
-.lista-de .avatar-inicial{
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    font-size: 12px;
+.lista-de .cara{
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
 }
 
 .lista-de .sello-frozen{
@@ -1087,6 +1086,7 @@
 
 .editor-bolsillo > span{
     display: flex;
+    align-items: center;
     gap: 12px;
     font-size: 13px;
     color: var(--texto-suave);
@@ -1128,7 +1128,7 @@
     cursor: pointer;
 }
 
-.quien input, .interruptor input{
+.quien input{
     position: absolute;
     inset: 0;
     width: 100%;
@@ -1155,18 +1155,18 @@
     margin-top: 1px;
 }
 
-.quien-caja > span, .interruptor > span:last-child{
+.quien-caja > span{
     display: grid;
     gap: 1px;
 }
 
-.quien strong, .interruptor strong{
+.quien strong{
     font-size: 14px;
     font-weight: 600;
     color: var(--hielo);
 }
 
-.quien small, .interruptor small{
+.quien small{
     font-size: 12.5px;
     line-height: 1.35;
     color: var(--texto-suave);
@@ -1188,49 +1188,9 @@
     color: #d3e2f3;
 }
 
-.quien input:focus-visible + .quien-caja, .interruptor input:focus-visible + .interruptor-riel{
+.quien input:focus-visible + .quien-caja{
     outline: 2px solid var(--acero);
     outline-offset: 2px;
-}
-
-.interruptor{
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    cursor: pointer;
-}
-
-.interruptor-riel{
-    flex: none;
-    width: 46px;
-    height: 26px;
-    padding: 3px;
-    border: 1px solid var(--borde-fuerte);
-    border-radius: var(--r-pildora);
-    background: var(--campo);
-    transition: background var(--suave), border-color var(--suave);
-}
-
-.interruptor-riel::before{
-    content: "";
-    display: block;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--texto-suave);
-    transition: transform var(--suave), background var(--suave);
-}
-
-.interruptor input:checked + .interruptor-riel{
-    border-color: var(--cristal);
-    background: var(--profundo);
-}
-
-.interruptor input:checked + .interruptor-riel::before{
-    background: var(--hielo);
-    transform: translateX(20px);
 }
 
 .editor-obras{
@@ -2186,7 +2146,7 @@
 }
 
 @media (forced-colors: active){
-    .pestanas a[aria-current]::before, .quien input:checked + .quien-caja, .interruptor input:checked + .interruptor-riel,
+    .pestanas a[aria-current]::before, .quien input:checked + .quien-caja,
     .boton-gusto[aria-pressed="true"], .agregar-obra[aria-pressed="true"] .guardar-circulo{
         forced-color-adjust: none;
         background: Highlight;
